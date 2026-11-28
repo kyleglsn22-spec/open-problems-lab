@@ -1014,3 +1014,15 @@ In-house Auditor (independent subagent).
   closure-limit result prints as undetermined (none occurred in the logged runs); dead code and duplicate imports
   removed; run-location, floating-point LP and t = 2 extension stated; the control is described as ruling out false
   positives only; Lean-scoping counts marked as estimates.
+
+---
+
+## 2026-11-28 · open-problems-lab PR #64 (team workflow: `WORKFLOW.md`, chunk template, sharded searches `explorer/unstable-asymmetric/shard.py`, `explorer/petersen-colouring/shard5.py`) · **pass, conditional on green CI**
+
+Internal audit, outside review welcome. Reviewed at 22fbc79. No Lean changes.
+
+- **Filters:** `shard.py` applies the same chain as `ext.py` (non-bipartite, vertex-determining, asymmetric, unstable iff |Aut(G×K₂)| > 2|Aut G|, odd-k cycle-pair test); connectivity comes from `geng -c`. `shard5.py` applies the same S test, all 120 dangling orders and the same hub bridgelessness stand-in as `rand5.py`; poles with no P-colouring are now reported as hits (conservative).
+- **Independent runs:** both self-tests pass in a clean worktree (|S| = 1740, |Col F| = 1380, disjoint); k = 5 and k = 7 logs regenerated from the networkx atlas match (4 and 22 five-poles, no hit); n = 9..11 connected-graph totals match OEIS A001349.
+- **Scope:** README correctly says empty Petersen results rule out only the one-F-replacement family and do not raise the general lower bound of 40; hits need `verify.py`.
+- **Privacy:** nothing private in WORKFLOW.md, the template or README edits.
+- **Nits:** optional `is_connected` guard in `shard.py`; the Auditor will rerun about 1 in 10 shards and every hit as WORKFLOW.md says.
