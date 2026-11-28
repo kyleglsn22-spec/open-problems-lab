@@ -1070,3 +1070,18 @@ In-house Auditor (independent subagent).
   qualified; the paper's bound given as "about 10¹⁵"; left-spine sentence added to the NCI-2 argument; LP-dual remark
   softened (floating point, not part of the proof); `lattice.py` described as using random markings; Python
   dependencies listed; `__pycache__` not committed; audit status recorded in `ledger/nci.md`.
+
+## 2026-11-28 · Claim KR-1 (Karp's Conjecture 6, Koide's (1+z)^6(1+18z)^3 counterexample) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statements: `asc`, `F`, `D` (entry `(i,j)` = `F(x+j-i)`), `P = n!·[zⁿ]D` match Karp's §4 (arXiv:1203.1482); the `n!`
+  does not move zeros. `RealRootedNonpos` implies `PF_∞` (Aissen–Schoenberg–Whitney, stated by Karp in §5), the
+  direction a disproof needs; extra hypotheses (f ≥ 0, support in `0..n`, `P ≢ 0`) only weaken the conjecture.
+  Not vacuous: Koide's `f` meets all hypotheses and `P(0) ≠ 0`.
+- Own computation (separate exact Leibniz-determinant script): agrees with `1451520 (x+2) q(x)` at 25 rational
+  points (degree ≤ 9, so the identity holds); `disc q = −10054115528626434151`. `audit/karp_check.py` passes,
+  including Kielhorn's `C(11,k)` example.
+- Logic: `P_eq`, `exists_nonreal_root`, `not_karpConjecture` sound; no sorry/axiom/native_decide; axioms propext,
+  Classical.choice, Quot.sound only; leanchecker exit 0.
+- Notes (fixed in this PR): credit Kielhorn's earlier disproof in the module docstring and ledger frontmatter;
+  mention that `RealRootedNonpos` also forces `f_0 > 0`.

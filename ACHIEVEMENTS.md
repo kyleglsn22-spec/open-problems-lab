@@ -415,3 +415,12 @@ Words we use:
   arithmetic, not Lean. Internal audit: pass with notes (notes applied).
   Proof: [explorer/nci/](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/nci/README.md),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/nci.md).
+- **2026-11-28, about 3:15 PM ET.** We Lean-checked **Koide's counterexample to Karp's 2012 real-rootedness
+  conjecture** (Conjecture 6 of arXiv:1203.1482; counterexample: figshare 10.6084/m9.figshare.34592265; first
+  disproved by Kielhorn in August 2026 with a bigger example). Karp built polynomials from determinants of
+  "rising factorial" series and conjectured that, for the nicest possible inputs, all their roots are real
+  negative numbers. Koide's input, the coefficients of (1+z)^6 (1+18z)^3, gives a polynomial with two complex
+  roots. Lean verifies the whole polynomial identity exactly and writes down a complex root explicitly.
+  Standard axioms only, kernel re-check passed. Internal audit: pass with notes (notes applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Karp/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/karp-rising-factorial.md).
