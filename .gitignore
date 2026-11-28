@@ -1,2 +1,6 @@
 .lake/
 build/
+
+# large generated data
+explorer/erdos757/slack/blocks12.json
+__pycache__/
