@@ -433,3 +433,14 @@ Words we use:
   passed. Internal audit: pass with notes (notes applied). Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/MatrixYoung/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/matrix-young-lin.md).
+- **2026-11-28, about 5:30 PM ET.** We Lean-checked **Chalmers' real counterexample to the Drury permanent
+  conjecture** (Electron. J. Linear Algebra 42 (2026) 730–734; conjecture: Drury, published by Zhang 2016). The
+  permanent is the "determinant without minus signs". Drury conjectured an inequality between the permanent of a
+  positive semidefinite matrix and the permanents of its smaller pieces; Hutchinson broke it with complex numbers
+  in 2017 and asked whether it holds for real matrices, which would have settled the real case of the Chollet
+  conjecture. Chalmers' 8 × 8 integer matrix says no. Lean computes all the permanents involved exactly (via a
+  row-expansion formula we proved, since Mathlib had none) and confirms the violation. Standard axioms only,
+  kernel re-check passed. Internal audit: pass with notes (notes applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/DruryPermanent/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/drury-permanent.md).
+

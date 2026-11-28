@@ -1099,3 +1099,19 @@ In-house Auditor (independent subagent).
   propext, Classical.choice, Quot.sound only; leanchecker exit 0.
 - Notes (applied): Lin's original text (LAA 2024) was not reachable, so `p_j > 0` and complex `M_n` rest on
   Pang's quote; ledger says so. Pang's tex numbers it "Conjecture 1"; Theorem 1 (m ≥ 4) and Theorem 2 (m = 3).
+
+## 2026-11-28 · Claim DR-1 (Drury permanent conjecture, real case; Chalmers' 8 × 8 counterexample) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement: `RealDruryConjecture` matches Conjecture 1.1 of Chalmers (Zhang 2016, Eq. (20)) restricted to real
+  PSD matrices; index 0 is the paper's index 1, `B_{k-1,k-1}` paired with `a_1k` for `k = j + 2`; order `n + 2`
+  restriction harmless (counterexample uses `n = 6`). Not vacuous.
+- Logic: `perRec_eq` (induction from `permanent_succ_column_zero`, proved from `Finset.univ_perm_fin_succ`),
+  `Az_eq` (`decide`), `A_posSemidef` sound; no sorry/admit/native_decide; axioms propext, Classical.choice,
+  Quot.sound only.
+- Own computation (subset DP + Glynn's formula, from scratch): `per A = 1204741248`, `per B = 1193136480`,
+  `per B_jj`, minors and `LHS − RHS = 1261300962276352` all agree with the paper, the Lean values and
+  `audit/drury_check.py`.
+- Notes (applied): the ledger claimed a lower bound 5 for the minimal order; the paper gives only "at most 8".
+  Added the every-order-`n ≥ 8` remark.
+
