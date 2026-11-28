@@ -387,3 +387,12 @@ Words we use:
   re-check passed. Internal audit: pass with notes (notes applied).
   Proof: [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/QuantumCoupon/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/quantum-coupon-collector.md).
+- **2026-11-28, about 12:30 PM ET.** We Lean-checked **Colbrook's negative answer to Problem 4.6(b) of the 2026
+  Simons workshop report** (arXiv:2607.19282). The problem asks about the Nyström method, a standard way to
+  approximate a big matrix by keeping only some of its columns. The hope was that each extra column helps less
+  than the one before ("diminishing returns"), which would make simple greedy column choice provably good, for a
+  natural class of matrices (symmetric diagonally dominant ones). Colbrook showed it fails, with a 3 × 3 example,
+  and also a 4 × 4 one for the stricter reading where some column is already chosen. Lean checks both, computing
+  every error exactly. Standard axioms only, kernel re-check passed. Internal audit: pass with notes (notes
+  applied). Proof: [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Nystrom/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/nystrom-diminishing-returns.md).

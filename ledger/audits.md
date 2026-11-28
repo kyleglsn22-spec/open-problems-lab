@@ -986,3 +986,21 @@ In-house Auditor (independent subagent).
   `audit/quantum_coupon_check.py`.
 - Notes (fixed in this PR): ledger says "facet-averaging argument" for `n ≤ 5`, and that the formal statement is
   quantified exactly as posed.
+
+## 2026-11-28 · Claim NY-1 (Simons workshop Problem 4.6(b), Colbrook's SDD Nyström counterexamples) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statements: `nuclearNorm` (`tr √(AᴴA)` via `CFC.sqrt`), `nystrom` (subtype submatrices, `Matrix.inv`; `0` for
+  `S = ∅`), `nystromError` with `K = (L+γI)⁻¹`, `IsSDD` and `DiminishingReturns` match Colbrook's definitions and
+  (5); `SDDDiminishingReturns` quantifies over all `n`, positive definite SDD `L`, `γ > 0`. Not vacuous.
+- Problem wording (arXiv:2602.05394 §4.1.5) is only "submodularity of the nuclear Nyström error"; read as
+  diminishing returns (as Colbrook and the report's later update do). Its "excludes the empty set" remark allows a
+  stricter nonempty-base reading, which the `A = ∅` witness alone does not cover.
+- Logic of `nuclearNorm_of_posSemidef` through `not_sddDiminishingReturns` checked; trust surface clean; axioms
+  propext, Classical.choice, Quot.sound only; leanchecker exit 0.
+- Own computation (exact Gauss–Jordan and singular-value sums): `47/51, 9/16, 9/16, 1/5`, difference `−7/2040`;
+  Colbrook's `L₄`, `A = {3}`: `−7/20400`.
+- Notes (fixed in this PR): ledger explains both readings; we then also formalized Colbrook's strictly SDD `L₄`
+  with nonempty base `A = {3}` (`not_strictSDDDiminishingReturnsNonempty`, same certificate method), so both
+  readings are now covered. The Auditor re-checked the extension (data equal to Colbrook's `L₄`, proofs, axioms,
+  leanchecker): pass.
