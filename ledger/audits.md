@@ -1026,3 +1026,15 @@ Internal audit, outside review welcome. Reviewed at 22fbc79. No Lean changes.
 - **Scope:** README correctly says empty Petersen results rule out only the one-F-replacement family and do not raise the general lower bound of 40; hits need `verify.py`.
 - **Privacy:** nothing private in WORKFLOW.md, the template or README edits.
 - **Nits:** optional `is_connected` guard in `shard.py`; the Auditor will rerun about 1 in 10 shards and every hit as WORKFLOW.md says.
+
+---
+
+## 2026-11-28 · open-problems-lab PR #81 (Erdős #757 idea-seat pass: `explorer/erdos757/IDEAS.md`, gluing tests, `gadgets/ord_pair.py`) · **pass with notes**
+
+Internal audit, outside review welcome. Reviewed at fff886c. No Lean changes; no new bound on c is claimed.
+
+- **17τ ≤ 8n − 8 (n ≥ 4), f(20) = 12, f(22) = 13, nothing below 5/9 under 29 points:** correct. From `theorem6` (17τ ≤ 4n_H + 4m + i) and m ≤ n − 2; isolated progressions handled by deleting them (17τ ≤ 8n − 8 − 7i when n − 3i ≥ 2, small cases direct). Upper bounds from separated unions, e.g. f(14) + f(3) + f(3) and f(10) + f(12). First admissible sizes below 5/9: (29,16), (31,17), (33,18), (35,19), each needing m = n − 2 (own enumeration).
+- **Conjectures A and B:** labelled as conjectures; tightness, thresholds, c ≥ 6/11 under B, first open cells (A-violators allowed by Henning–Yeo up to n = 27; next (28,23,12)), (25,23,11) as the first A/B disagreement, 47 points under B, smallest chain periods (11,5), (20,9): all confirmed by own enumeration.
+- **Gluing tests:** `glue_edge.py` rerun (15,840 gluings, none with τ ≥ 11; the abstract test covers every embedding of the ten block types). `glue23.py` logic checked, not rerun; it is a sample.
+- **`ord_pair.py`:** certificate telescopes correctly, encoding checked, self-test rerun (FOUND (11,11,10) = 5/9, PASS).
+- **Notes:** (1) spell out the isolated-progression step and name the unions used for f(20), f(22); (2) "Conjecture A is a theorem for n ≤ 17" → "holds for n ≤ 17, given Salavatov's (unaudited, external) computation"; (3) mention component additivity for the isolated-progression term in the n ≤ 15 step; (4) card 3: the targets are the smallest periods reachable by two-gadget alternation, not the smallest B allows (p = 11); (5) `glue23.py` dedupes by WL hash, so say "one representative per WL-hash class (39,758 classes)".
