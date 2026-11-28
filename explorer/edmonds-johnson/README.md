@@ -15,3 +15,5 @@ Need Python 3 with numpy, scipy and sympy. Run from this folder.
 Results of `minors2.py` (2026-11-28): `A₆` 3,388 classes, `A₆⁺` 4,874, `A₇` 5,156 (each including the empty matrix); entries stay in
 `{0, ±1, ±2}`; none contains `A₃` or `A₄`, and none of `A₆, A₆⁺, A₇` is a minor of another. `minors.py`
 reproduces 3,388 for `A₆`.
+
+Question 6.1 attempt (parked): see `question-6-1.md` and `q61/`.

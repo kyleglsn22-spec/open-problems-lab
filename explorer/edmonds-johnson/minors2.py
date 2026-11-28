@@ -35,14 +35,15 @@ def closure(A0, targets):
             if c not in seen: seen[c]=Y; stack.append(Y)
         if len(seen)%500==0: print(len(seen),file=sys.stderr)
     return seen,{k:(canon(v) in seen) for k,v in targets.items()}
-A6=((0,0,1,-1,0,0),(0,1,1,0,2,0),(0,1,0,1,0,2),(1,0,1,0,2,0),(1,0,0,1,0,2))
-A6p=((0,0,1,1,0,0),(0,1,1,0,2,0),(0,1,0,1,0,2),(1,0,1,0,2,0),(1,0,0,1,0,2))
-A7=((0,0,1,-1,2,-2,2),(0,1,1,0,2,0,0),(0,1,0,1,0,2,0),(1,0,1,0,2,0,0),(1,0,0,1,0,2,0))
-A3=((1,2,0),(1,2,2),(1,0,2)); A4=((2,1,1,0),(2,1,0,1),(2,0,1,1))
-T={'A3':A3,'A4':A4,'A6':A6,'A6p':A6p,'A7':A7}
-which=sys.argv[1]
-seen,res=closure({'A6':A6,'A6p':A6p,'A7':A7}[which],T)
-from collections import Counter
-mx=max([abs(x) for v in seen.values() for r in v for x in r]+[0])
-print(which,'classes',len(seen),'max entry',mx,res)
-pickle.dump(seen,open(f'minors_{which}.pkl','wb'))
+if __name__=='__main__':
+    A6=((0,0,1,-1,0,0),(0,1,1,0,2,0),(0,1,0,1,0,2),(1,0,1,0,2,0),(1,0,0,1,0,2))
+    A6p=((0,0,1,1,0,0),(0,1,1,0,2,0),(0,1,0,1,0,2),(1,0,1,0,2,0),(1,0,0,1,0,2))
+    A7=((0,0,1,-1,2,-2,2),(0,1,1,0,2,0,0),(0,1,0,1,0,2,0),(1,0,1,0,2,0,0),(1,0,0,1,0,2,0))
+    A3=((1,2,0),(1,2,2),(1,0,2)); A4=((2,1,1,0),(2,1,0,1),(2,0,1,1))
+    T={'A3':A3,'A4':A4,'A6':A6,'A6p':A6p,'A7':A7}
+    which=sys.argv[1]
+    seen,res=closure({'A6':A6,'A6p':A6p,'A7':A7}[which],T)
+    from collections import Counter
+    mx=max([abs(x) for v in seen.values() for r in v for x in r]+[0])
+    print(which,'classes',len(seen),'max entry',mx,res)
+    pickle.dump(seen,open(f'minors_{which}.pkl','wb'))

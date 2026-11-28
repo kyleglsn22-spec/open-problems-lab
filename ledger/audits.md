@@ -1004,3 +1004,18 @@ In-house Auditor (independent subagent).
   with nonempty base `A = {3}` (`not_strictSDDDiminishingReturnsNonempty`, same certificate method), so both
   readings are now covered. The Auditor re-checked the extension (data equal to Colbrook's `L₄`, proofs, axioms,
   leanchecker): pass.
+
+## 2026-11-28 · open-problems-lab PR #61 (Edmonds–Johnson Question 6.1 attempt, notes only) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- `gsearch.zsearch` is sound for THM matrices: Lemma 3.2 extends to slack `1/t` (an odd tight set has ≥ 3 sides, so
+  slack sum ≥ 3/t ≥ 1 for t = 2, 3); data construction gives every other side slack ≥ 1 with integral data.
+  Exact re-check of the `A₆⁺` and `A₇` witnesses against all `{0,½}`-cuts. `ej.py` enumerates the whole mod-2 kernel,
+  so its closure is exactly `P'`.
+- `matrix_from_graph` encodes `E(X)` by the weighted graph; 273 random outputs all THM.
+- Spot-check: `minortest.py A6p 0 50` (97 classes) finds no failure; class counts 3,364 / 4,850 / 5,146 match.
+- Notes say "evidence, not proof" throughout. Hygiene clean (no private paths, links or emails).
+- Notes (fixed in this PR): an empty integer hull now counts as a failure and no longer ends the search; a
+  closure-limit result prints as undetermined (none occurred in the logged runs); dead code and duplicate imports
+  removed; run-location, floating-point LP and t = 2 extension stated; the control is described as ruling out false
+  positives only; Lean-scoping counts marked as estimates.
