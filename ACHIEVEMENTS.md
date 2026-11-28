@@ -388,11 +388,19 @@ Words we use:
   Proof: [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/QuantumCoupon/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/quantum-coupon-collector.md).
 
-- **2026-11-28, about 2:30 PM ET.** We found an explicit counterexample to the Non-Cancelling Intersections
+- **2026-11-28, 3:09 PM ET.** We found an explicit counterexample to the Non-Cancelling Intersections
   conjecture with 505,523 elements. Wilhelm's August 2026 refutation only shows that some lattice with about 10¹⁵
   elements works, and asks how small one can be. Ours is about 2 billion times smaller, and the proof is a short
   counting argument with an explicit choice of marked points. The same idea gives 309,743 elements for the
   "left-linear" version. This appears to be the first explicit counterexample. Paper proof plus exact computer
   arithmetic, not Lean. Internal audit: pass with notes (notes applied).
   Proof: [explorer/nci/](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/nci/README.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/nci.md).
+
+- **2026-11-28, evening ET.** The explicit 505,523-element counterexample to the Non-Cancelling
+  Intersections conjecture (entry above) is now fully Lean-checked: the lattice itself, its Möbius values, Wilhelm's
+  signed-count and blocking-gadget lemmas, the reduction to the marked plane, and our counting argument. The Lean
+  theorem says the conjecture (every finite lattice has a winning da-tree) is false. This appears to be the first
+  formal proof that the conjecture fails. Internal audit: see the ledger.
+  Proof: [Lattice.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/NCI/Lattice.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/nci.md).
