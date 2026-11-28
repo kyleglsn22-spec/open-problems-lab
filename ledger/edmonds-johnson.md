@@ -60,5 +60,5 @@ Statement notes for the Auditor:
 ## Question 6.1 attempt (2026-11-28, parked)
 No new obstruction found. Searches of graph-built THM matrices (random, and `A₆`-style vertex splits) turned up
 only failures that contain `A₃`. No proper minor of `A₆⁺` or `A₇` was caught failing EJ by our (sound but
-incomplete) detector, with `A₆` as a control. This is evidence, not proof, that both are minimal. Details, tools and
+incomplete) detector (`A₆`, run as a control, gave no false positives). This is evidence, not proof, that both are minimal. Details, tools and
 the scoped plan for a Lean proof of the no-minor clause: `explorer/edmonds-johnson/question-6-1.md`.

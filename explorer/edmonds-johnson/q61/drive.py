@@ -3,7 +3,6 @@ from gsearch import matrix_from_graph, thm, zsearch
 import sys; sys.path.insert(0, "..")
 from minors2 import canon
 from minors import ops
-import sys; sys.path.insert(0, "..")
 from minors2 import closure, canon as _c
 def closure_early(A0,targets,limit=20000):
     tc={_c(v):k for k,v in targets.items()}
@@ -119,7 +118,7 @@ if __name__=='__main__':
         if nm is None:
             T={k:tuple(map(tuple,A)) for k,A in [('A3',A3),('A4',A4),('A6',A6),('A6p',A6p),('A7',A7)]}
             hit,ns=closure_early(tuple(map(tuple,X)),T)
-            nm='contains:'+','.join(hit) if hit else 'NEW (no known minor)'
+            nm=('UNDETERMINED (closure limit)' if hit==['LIMIT'] else 'contains:'+','.join(hit)) if hit else 'NEW (no known minor)'
         found[c]=(nm,nv,e,X)
         print(it,round(time.time()-t0),nm,nv,e,X,flush=True)
     pickle.dump(found,open(f'found_{seed}.pkl','wb'))

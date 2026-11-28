@@ -55,7 +55,9 @@ def thm(X):
     return True
 
 def zsearch(X, t, maxz=None, rng=None):
-    """search z in (1/t)Z^n frac parts, tight sides slack 1/t, distinct nonzero mod-2 normals; z notin P_I"""
+    """search z in (1/t)Z^n frac parts, tight sides slack 1/t, distinct nonzero mod-2 normals; z notin P_I.
+    Lemma 3.2 of Del Pia (stated for 1/3) extends to slack 1/t, t in {2,3}: an odd set of tight sides has >= 3
+    elements, so its slack sum is >= 3/t >= 1. The z-not-in-P_I test is a floating-point LP."""
     m=len(X); n=len(X[0])
     fr=[F(k,t) for k in range(t)]
     allz=list(itertools.product(fr,repeat=n))
@@ -81,9 +83,6 @@ def zsearch(X, t, maxz=None, rng=None):
             nm=norm2(T)
             if not any(nm): continue
             groups.setdefault(nm,[]).append(T)
-        if t==2:
-            # for t=2 frac 1/2 is both 1/t and (t-1)/t: lower and upper both slack 1/2 if width 1; we use one side tight
-            pass
         choices=[g for g in groups.values()]
         for pick in itertools.product(*choices):
             if len(pick)<3: continue
@@ -102,7 +101,7 @@ def zsearch(X, t, maxz=None, rng=None):
             # check slacks: all other sides slack >= 1 (by construction loose ones >= 1; opposite of tight = 2-1/t)
             pts=[x for x in itertools.product(*[range(l[j],u[j]+1) for j in range(n)])
                  if all(b[i]<=sum(a*tt for a,tt in zip(X[i],x))<=c[i] for i in range(m))]
-            if not pts: return ('emptyPI',z,b,c,l,u)
+            if not pts: return (z,b,c,l,u)  # z in P' but P_I empty: also a failure
             P=np.array(pts,float).T
             r=linprog(np.zeros(len(pts)),A_eq=np.vstack([P,np.ones(len(pts))]),b_eq=np.array([float(x) for x in z]+[1.0]),bounds=[(0,None)]*len(pts),method='highs')
             if r.status==2: return (z,b,c,l,u)

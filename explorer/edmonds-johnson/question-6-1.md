@@ -7,15 +7,16 @@ obstructions?
 **Outcome:** no new obstruction found. The evidence below is consistent with the list being complete in the region
 we searched, and with `A₆⁺` and `A₇` being minimal. That region is small, so this is evidence, not proof.
 
-## Tools (all in `q61/`, Python with numpy and scipy)
+## Tools (all in `q61/`, Python with numpy and scipy; run from `q61/`. `../minors2.py` writes its pickle to the current folder; `minortest.py` expects it in `..`)
 - `ej.py`: a general "fails EJ" detector for a THM matrix. It takes random small data `b, c, l, u`, builds the
   Chvátal closure as the `{0,½}`-closure (Appa–Kotnyek, valid for THM matrices), enumerating odd sets through a
   basis of the mod-2 kernel. It then compares LP maxima over the closure with integer maxima over a small set of
   objectives. A reported failure is genuine; a pass proves nothing. It catches `A₃` and `A₄` in seconds but rarely
   catches `A₆`.
 - `gsearch.py`: the targeted detector used for the searches. It looks for a point `z ∈ (⅓ℤ)ⁿ` or `(½ℤ)ⁿ` where
-  every side has slack `1/t` or at least 1, the tight normals are distinct and nonzero mod 2 (Del Pia's Lemma 3.2),
-  and `z ∉ P_I` (an LP over the integer points). It finds `A₄`, `A₆`, `A₆⁺` and `A₇`, but not `A₃`.
+  every side has slack `1/t` or at least 1, the tight normals are distinct and nonzero mod 2 (Del Pia's Lemma 3.2,
+  stated for `1/3`; the same argument gives slack sum `≥ 3/t ≥ 1` for `t = 2`),
+  and `z ∉ P_I` (a floating-point LP over the integer points). It finds `A₄`, `A₆`, `A₆⁺` and `A₇`, but not `A₃`.
   `matrix_from_graph` turns a weighted graph (heavy and light edges, the special vertex `o`) into a matrix. It does
   this by writing all edge vectors in the coordinates of a spanning tree that contains every light edge (Del Pia §2,
   §5). Such matrices are THM, by the argument of his Proposition 2.4.
@@ -32,7 +33,7 @@ we searched, and with `A₆⁺` and `A₇` being minimal. That region is small, 
 | --- | --- | --- |
 | `drive.py`, 13 runs (some stopped early) | 11 distinct failing graphs after shrinking | every one contains `A₃` as a minor (checked by minor closure) |
 | `split.py 5 2`, partial (stopped early) | 18 failing matrices | every one contains `A₃` |
-| `minortest.py A6` (control) | 3,364 proper minor classes | none caught failing, consistent with Del Pia's Thm 1.4 (`A₆` is minimal) |
+| `minortest.py A6` (control) | 3,364 proper minor classes | none caught failing, consistent with Del Pia's Thm 1.4 (`A₆` is minimal); this only rules out false positives, not how often the detector misses a failure |
 | `minortest.py A6p` | 4,850 proper minor classes | none caught failing |
 | `minortest.py A7` | 5,146 proper minor classes | none caught failing |
 
@@ -60,10 +61,10 @@ the three anyway (EJ-4).
 ## Lean proof of "no `A₃`/`A₄` minor" (scoped, not attempted)
 Two routes, each a multi-day project:
 - **Closure certificate.** Matrices as `List (List ℤ)`; an inductive `Minor` (one operation at a time); a list `L` of
-  the 3,388 representatives; and, for each representative and each operation (about 135,000 cases), a certificate
+  the 3,388 representatives; and, for each representative and each operation (roughly 135,000 cases, an estimate), a certificate
   that the result is a row/column permutation and sign change of some member of `L`. It also needs lemmas that every
-  operation commutes with permutations and sign changes, and an invariant that separates `A₃` and `A₄` from the 192
-  3 × 3 and 304 3 × 4 representatives. Feasible but large; kernel memory would need about 100 files.
+  operation commutes with permutations and sign changes, and an invariant that separates `A₃` and `A₄` from the 3 × 3 and 3 × 4
+  representatives (192 and 304 classes in the `A₆` closure, from `../minors2.py`). Feasible but large; kernel memory would need about 100 files.
 - **Paper's argument (§4).** Formalize weighted-graph encodings, Lemma 4.3 (operations act by deleting, contracting
   and lowering weights), non-graphicness of `A₄`'s matroid, and Proposition 4.6. Conceptually cleaner but needs
   matroid and lattice infrastructure that Mathlib lacks.
