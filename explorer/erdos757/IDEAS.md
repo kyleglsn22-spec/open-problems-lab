@@ -101,6 +101,8 @@ allows at all is 11, which a single 13-point gadget would give and which the ear
 Tool: `gadgets/ord_pair.py` (written in this pass; same SAT + exact-geometry method as `ord.py`, with two gadgets
 and two potentials). Self-test `python3 ord_pair.py selftest` rediscovers the 5/9 gadget pair in about 6 seconds.
 Pilot: one `(12, 12)` port pair takes about 30 seconds; there are 4,095 port pairs (about 35 core-hours).
+Pilot logs (`logs/pair-12-12-11-pilot-*.log`, shards 0 and 97 of 200 with a 120-second limit): 42 port pairs,
+all UNSAT.
 A `FOUND` line is only a candidate: the chain must still be checked for relations across copies (as in
 `gadgets/five_ninths_all_k.py`), and the Auditor re-checks every find.
 
