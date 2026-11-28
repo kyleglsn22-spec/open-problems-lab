@@ -1001,3 +1001,28 @@ In-house Auditor (independent subagent).
   closure-limit result prints as undetermined (none occurred in the logged runs); dead code and duplicate imports
   removed; run-location, floating-point LP and t = 2 extension stated; the control is described as ruling out false
   positives only; Lean-scoping counts marked as estimates.
+
+## 2026-11-28 · Claims NCI-1, NCI-2 (explicit small counterexample to the NCI conjecture) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Paper (2608.27416v2, §§2–8) read in full. Lemma 5.1 holds for any lattice. The proof of Lemma 6.1 uses only the
+  leaf-label types, `μ(b) = 0`, level 3, `L` = line and `M = 𝔪(ℓ)`, never `w`. The construction needs
+  `C(w,2) ≥ p−1` (pairs distinct and covering `𝔪(ℓ)`) and `w ≤ p−2` (Remark 3.4). `w = 13`, `p = 79` meets both,
+  with all 78 marked pairs used.
+- Own brute force of `P_{p,𝔪}` with the explicit marking rule at `p = 7, w = 4` and `p = 11, w = 5` (all pairs
+  used, as at `p = 79`): lattice, levels, `μ` (a: −1, c: +1, b: 0, `μ(⊥)` matches the formula), gadget
+  `L` = line and `M = 𝔪(ℓ)`, every element a meet of level-1 elements.
+- Marking: `|𝔪(ℓ)| = 13` on all 6,320 lines; point degrees 13 (5,214 points) and 14 (1,027), so `d = 14`.
+  For `p = 67`: `d = 13`.
+- Window lemma for any `2 ≤ k ≤ p²` (including the `−` case), secant injectivity, the quadratic inequality and the
+  summed identity all checked by hand; Step 3 also checked on random `T` in `AG(2,79)`.
+- Exact integers: every `s ∈ [161, 320]` is excluded (`t` = 3/4/5). With the paper's `w = 14` the window fails, so
+  `w = 13` is essential. `p = 67`: forbidden sizes exactly 158..231. The left-linear step holds because Lemma 6.1
+  keeps the tree shape and sends c, ⊥ and ∅ leaves to ∅. Element counts 505,523 and 309,743.
+- arXiv search (2026-11-28): no later work; v2 is current; Walz's proof is tower-type and probabilistic. "First
+  explicit" is supported, with a date qualifier.
+- Hygiene clean. Checker: `audit/nci_check.py`.
+- Notes (fixed in this PR): conditions on `w` named instead of "never the value of `|𝔪(ℓ)|`"; "first explicit"
+  qualified; the paper's bound given as "about 10¹⁵"; left-spine sentence added to the NCI-2 argument; LP-dual remark
+  softened (floating point, not part of the proof); `lattice.py` described as using random markings; Python
+  dependencies listed; `__pycache__` not committed; audit status recorded in `ledger/nci.md`.
