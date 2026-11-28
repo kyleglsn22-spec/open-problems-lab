@@ -11,10 +11,15 @@ Notation. `A` is a (4,5)-set with `n` points and `m` three-term progressions; `h
 ## What this pass established
 
 1. **A slightly sharper finite bound, and two new exact values.** Using Theorem 6 directly instead of Theorem 7:
-   `17τ ≤ 8n − 8` for every (4,5)-set with `n ≥ 4` (an isolated progression only helps: the other `n − 3` points
-   carry at most `n − 5` progressions). So `f(n) ≥ n − ⌊(8n − 8)/17⌋`, one better than the usual
+   `17τ ≤ 8n − 8` for every (4,5)-set with `n ≥ 4`. Proof: let `i` be the number of isolated progressions.
+   If `i = 0`, Theorem 6 and `m ≤ n − 2` give `17τ ≤ 4n + 4(n − 2)`. If `i ≥ 1`, remove the isolated progressions:
+   the rest has `n' = n − 3i` points, and `τ` is additive, so for `n' ≥ 2` we get
+   `17τ ≤ 17i + 8n' − 8 = 8n − 8 − 7i`. If `n' ≤ 1` then `τ = i ≤ n/3`, which is enough for `i ≥ 2`, and `i = 1`
+   means `n ≤ 4`, where `τ = 1` is fine. So `f(n) ≥ n − ⌊(8n − 8)/17⌋`, one better than the usual
    `n − ⌊(8n − 6)/17⌋` when `n ≡ 3` or `5 (mod 17)`. With separated unions of known sets
-   (`f(a + b) ≤ f(a) + f(b)`): **`f(20) = 12` and `f(22) = 13`**. Both sizes are listed as undetermined on Tao's constant 5b
+   (`f(a + b) ≤ f(a) + f(b)`): **`f(20) = 12` and `f(22) = 13`**. Upper bounds: `f(20) ≤ f(14) + f(3) + f(3) = 8 + 2 + 2`
+   (Ma–Tang set and two progressions) and `f(22) ≤ f(10) + f(12) = 6 + 7` (the 10-point record set and a
+   12-point set with 10 progressions). Both sizes are listed as undetermined on Tao's constant 5b
    page. Paper argument plus known sets; not yet in Lean (task T6).
 2. **No (4,5)-set with fewer than 29 points has ratio below 5/9.** Below 5/9 means `9τ ≥ 4n + 1`, and with
    `17τ ≤ 8n − 8` the first sizes that allow it are `(n, h) = (29, 16), (31, 17), (33, 18), (35, 19)`, each with
@@ -30,10 +35,12 @@ With `m ≤ n − 2` this gives `h ≥ (5n + 2)/9`, so together with our `c ≤ 
 Why believe it (evidence, not proof):
 - It is **tight** on all ten known 14-point record sets (`n = 14, m = 12, τ = 6`: `54 = 54`) and tight per period on
   the 5/9 chain (each copy adds 9 points, 9 progressions, `τ + 4`: `36 = 36`). Among inequalities `aτ ≤ bn + cm`
-  that are compatible with both families and give 5/9, it is the strongest one (largest weight on `m`).
-- For `n ≤ 15` it follows from Henning–Yeo. At `n = 16` it differs from Henning–Yeo in exactly one cell,
+  that are compatible with both families and give 5/9, it is the unique one that is tight on both.
+- For `n ≤ 15` it follows from Henning–Yeo. (A and B are additive over components and hold for an isolated
+  progression, `9 ≤ 10` and `11 ≤ 11`, so the isolated-progression term of Theorem 6 can be dropped.) At `n = 16` it differs from Henning–Yeo in exactly one cell,
   `(n, m, τ) = (16, 14, 7)`, and that cell was shown impossible by Salavatov (Zenodo 10.5281/zenodo.23494596).
-  So Conjecture A is a theorem for `n ≤ 17`.
+  So Conjecture A holds for `n ≤ 17`, given Salavatov's computation (an outside computer result that this lab
+  has not audited).
 - It agrees with every known exact value of `f` (n ≤ 17, 19, 20, 21, 22, 24, 26, 28).
 - It predicts the two-block test below would fail, and it did.
 
@@ -57,7 +64,7 @@ Tasks: T1 (falsify by search), T2 (census of abstract violators), T5 (proof scou
 It is tight on a single progression `(3, 1, 1)`, on the 10-point record set `(10, 7, 4)` and on the 14-point record
 sets `(14, 12, 6)`, which are collinear. It is stronger than Henning–Yeo when `m > 0.7n`, weaker than Conjecture A
 when `m > 6n/7`, and by itself gives `c ≥ 6/11 ≈ 0.5455` (the proved bound is `9/17 ≈ 0.5294`). It also holds for
-`n ≤ 17` for the same reasons as A.
+`n ≤ 17` for the same reasons as A (again given Salavatov's computation).
 
 Why it matters for the upper bound: B says where a set below 5/9 could live.
 - If B is true, a set below 5/9 needs at least **47 points**, and a chain below 5/9 needs a period `p` with
@@ -71,8 +78,9 @@ Tests run in this pass (cheap, done):
   A valid gluing with `τ = 11` would be a `(25, 23, 11)` set. **None**: abstractly `τ ≤ 10` every time. Reason:
   in every block, every progression has a minimum transversal that meets it twice.
 - `slack/glue23.py`: glue a 14-point block and a 12-point block (`m = 10, τ = 5`) along a progression, aiming at
-  `(23, 21, 10)`, a 23-point set below 4/7 (allowed by both conjectures). 39,758 12-point structures tried (a
-  15-minute sample of the enumeration, not all of them). **None** reaches `τ = 10`.
+  `(23, 21, 10)`, a 23-point set below 4/7 (allowed by both conjectures). One representative per hash class (39,758 classes) from a
+  15-minute partial enumeration of the 12-point structures; a hash collision could hide a structure, so this is a
+  sample, not a complete check. **None** reaches `τ = 10`.
 
 So the obvious ways of building tight sets from known tight blocks fail. Task T3 attacks `(25, 23, 11)` and
 `(23, 21, 10)` directly.
@@ -87,8 +95,8 @@ for `A` are bad for `B`.
 
 Targets below 5/9, all within reach of the exact solver because each gadget stays small:
 `(|A|, |B|, G) = (12, 12, 11)` and `(11, 13, 11)` give 11/20 = 0.55; `(13, 13, 12)` gives 6/11.
-(`G` = allowed growth of the Sidon number per `A, B` pair.) By the table in card 2, these are exactly the smallest
-periods that Conjecture B allows; Conjecture A says all three are impossible. Either outcome is informative.
+(`G` = allowed growth of the Sidon number per `A, B` pair.) These are the smallest periods a two-gadget alternation can reach (20 and 22); the smallest period Conjecture B
+allows at all is 11, which a single 13-point gadget would give and which the earlier search did not find. Conjecture A says all three are impossible. Either outcome is informative.
 
 Tool: `gadgets/ord_pair.py` (written in this pass; same SAT + exact-geometry method as `ord.py`, with two gadgets
 and two potentials). Self-test `python3 ord_pair.py selftest` rediscovers the 5/9 gadget pair in about 6 seconds.
@@ -117,7 +125,7 @@ need. If one of them turns out to be realisable, Conjecture A is dead and we hav
 | Two scaling symmetries at once (a 2-dimensional self-similar pattern) | The two scalings commute, and `(1 + λ)(1 + μ)` expands in two ways, which is again a parallelogram. No sign that non-tree-like patterns help: every extremal example so far is a tree-like gluing of small blocks. |
 | Brute-force search for a small set below 5/9 | Impossible below 29 points (fact 2), and below 47 points if Conjecture B holds. |
 | Gluing two known 14-point blocks along a progression | Tested, all 15,840 gluings: `τ ≤ 10` (card 2). |
-| Gluing a known 14-point block to a 12-point block along a progression | Tested on 39,758 structures: none reaches `τ = 10` (card 2). |
+| Gluing a known 14-point block to a 12-point block along a progression | Tested on a partial sample (39,758 hash classes of 12-point structures): none reaches `τ = 10` (card 2). Not exhaustive. |
 
 ## Tasks (proposed for QUEUE.md, in this order; parent issue #82)
 

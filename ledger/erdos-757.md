@@ -110,12 +110,12 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
 - 2026-11-28: Idea-seat pass on the upper bound (`explorer/erdos757/IDEAS.md`). No new bound on `c`.
   - Sharper finite bound from Theorem 6 used directly: `17τ ≤ 8n − 8` for `n ≥ 4`, hence `f(20) = 12` and
     `f(22) = 13` (upper bounds from separated unions of known sets), and no (4,5)-set below 29 points has ratio
-    below 5/9. Paper argument, not yet in Lean, not yet audited.
+    below 5/9. Paper argument, not yet in Lean. Internal audit 2026-11-28: pass with notes (applied).
   - Two conjectures that fit all known data: **A** `9τ ≤ 3n + m` (would give `c = 5/9` exactly; tight on the 14-point
-    record sets and on the 5/9 chain; true for `n ≤ 17` by Henning–Yeo and Salavatov) and **B** `11τ ≤ 3n + 2m`
+    record sets and on the 5/9 chain; holds for `n ≤ 17` given Henning–Yeo and Salavatov's computation, which we have not audited) and **B** `11τ ≤ 3n + 2m`
     (would give `c ≥ 6/11`). First open cells: `(n, m, τ) = (18, 16, 8)`, and `(25, 23, 11)`, where A and B disagree.
   - Negative tests: gluing two of the ten known 14-point blocks along a progression never gives `τ = 11`
-    (15,840 gluings); gluing a 14-point and a 12-point block never gives `τ = 10` (39,758 structures, a sample).
+    (15,840 gluings); gluing a 14-point and a 12-point block never gives `τ = 10` (39,758 hash classes, a partial sample).
   - New search class: chains alternating two different gadgets (`gadgets/ord_pair.py`), not covered by the
     single-gadget results. Pilot only so far.
 
