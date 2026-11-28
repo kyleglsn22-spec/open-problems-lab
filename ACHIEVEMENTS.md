@@ -426,7 +426,7 @@ Words we use:
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/karp-rising-factorial.md).
 
 - **2026-11-28, evening ET.** The explicit 505,523-element counterexample to the Non-Cancelling
-  Intersections conjecture (entry above) is now fully Lean-checked: the lattice itself, its Möbius values, Wilhelm's
+  Intersections conjecture (3:09 PM entry) is now fully Lean-checked: the lattice itself, its Möbius values, Wilhelm's
   signed-count and blocking-gadget lemmas, the reduction to the marked plane, and our counting argument. The Lean
   theorem says the conjecture (every finite lattice has a winning da-tree) is false. This appears to be the first
   formal proof that the conjecture fails (in Wilhelm's lattice form; the link to the original set-family
