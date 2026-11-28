@@ -424,3 +424,12 @@ Words we use:
   Standard axioms only, kernel re-check passed. Internal audit: pass with notes (notes applied). Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Karp/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/karp-rising-factorial.md).
+- **2026-11-28, about 3:45 PM ET.** We Lean-checked **Pang's counterexample to Lin's multivariable matrix Young
+  conjecture** (arXiv:2607.11866; conjecture: Lin 2024, Conjecture 5.1). Young's inequality is a basic
+  estimate for products of numbers; Ando proved a version for two matrices, and Lin conjectured one for any
+  number of matrices. Pang's example uses four simple 2 × 2 matrices (projections onto lines at 0°, 30°, 60°
+  and 90°): their product is "bigger" (3√3/8 ≈ 0.65) than the conjectured bound allows (at most 0.6). Lean
+  checks it with Mathlib's matrix square roots and real matrix powers. Standard axioms only, kernel re-check
+  passed. Internal audit: pass with notes (notes applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/MatrixYoung/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/matrix-young-lin.md).

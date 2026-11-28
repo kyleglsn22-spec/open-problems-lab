@@ -90,5 +90,6 @@ import Lab.QuantumCoupon.Main
 import Lab.Nystrom.Main
 import Lab.OneTwoDomination.Main
 import Lab.Karp.Main
+import Lab.MatrixYoung.Main
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/

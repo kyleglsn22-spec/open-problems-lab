@@ -1085,3 +1085,17 @@ In-house Auditor (independent subagent).
   Classical.choice, Quot.sound only; leanchecker exit 0.
 - Notes (fixed in this PR): credit Kielhorn's earlier disproof in the module docstring and ledger frontmatter;
   mention that `RealRootedNonpos` also forces `f_0 > 0`.
+
+## 2026-11-28 · Claim LY-1 (Lin's multivariable matrix Young conjecture, Pang's m = 4 counterexample) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statements: `absM X = CFC.sqrt (Xᴴ X)`; `(A i) ^ (p i)` elaborates to `CFC.instPowReal` (`CFC.rpow`, not a
+  monoid power); `≤` is the Loewner order (`Matrix.le_iff`); `List.ofFn A` multiplies `A₁A₂A₃A₄` in order;
+  `U ∈ unitaryGroup`; quantifiers ∀ n m A p, ∃ U. Not vacuous; `p_j > 0` vs `p_j > 1` is immaterial for `m ≥ 2`.
+- Own computation (numerical, from scratch): `A₁A₂A₃A₄ = [[0, 3√3/8],[0,0]]`, `|X| = 0.6495·A₄`, RHS
+  `[[1/2, √3/20],[√3/20, 1/2]]` with `λ_max ≈ 0.5866`; `(3/5)I − RHS` has eigenvalues 0.0134, 0.1866.
+  `audit/matrix_young_check.py` (exact `ℚ(√3)`) passes.
+- Logic: `rpow_of_idem`, `absM_eq`, `gap_psd`, `not_linConjecture` sound; no sorry/axiom/native_decide; axioms
+  propext, Classical.choice, Quot.sound only; leanchecker exit 0.
+- Notes (applied): Lin's original text (LAA 2024) was not reachable, so `p_j > 0` and complex `M_n` rest on
+  Pang's quote; ledger says so. Pang's tex numbers it "Conjecture 1"; Theorem 1 (m ≥ 4) and Theorem 2 (m = 3).
