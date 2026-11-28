@@ -1130,3 +1130,37 @@ In-house Auditor (independent subagent).
   `a = 5`) and that the conjecture stays open under it; note "(2.5)" read as (2.7); shortlist says
   "PD-feasibility reading"; "Thm A.10" confirmed against Table 1 of 2608.29595.
 
+## 2026-11-28 · Claim NCI-3 (Lean: the NCI conjecture is false, via P_{79,𝔪}) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement read against arXiv:2608.27416v2 §2–3:
+  - `mobius` satisfies μ(⊤)=1 and μ(v)=−∑_{u>v} μ(u) (`mobius_eq`); `S v = ↓v`.
+  - Leaves are ∅ or `v ≠ ⊤ ∧ μ v ≠ 0`; `+` requires disjoint children and `−` a subset; winning means root `P ∖ {⊤}`.
+    This is exactly Definition 3.1.
+  - The instances quantified in `NCIConjecture` are subsingletons or forced by the lattice, and `Type` only weakens
+    the ∀. Not vacuous: `Fin 2` has a winning tree (checked).
+  - Lattice form only. The link to the set-family form (Remark 3.4) is not in Lean, and `ledger/nci.md` says so.
+- Lattice `E`:
+  - Order as in P_{p,𝔪} with 13 marked points and all 78 = p−1 pairs per line. Meets proved case by case; joins are
+    infs of upper bounds.
+  - The instance's `≤` and `⊤` agree with `E.Le` and `E.top` by `rfl`. Marking matches `explorer/nci`
+    (spot-checked by `decide`). `card_eq` = 505,523.
+  - μ(atom) = −1, μ(cc) = 1, μ(bb) = 0 proved.
+- Trust:
+  - `lake build Lab.NCI.Lattice` succeeds. `#print axioms` for `not_NCIConjecture`, `not_NCIConjectureLeftLinear` and
+    `no_winning_plane_tree` shows only propext, Classical.choice, Quot.sound.
+  - `leanchecker` replays Plane, DATree and Lattice cleanly.
+  - No sorry, admit, axiom, unsafe, implemented_by or native_decide. `maxRecDepth` only limits elaboration and is
+    harmless.
+- Proof spot-checked:
+  - window lemma (including the `−` case);
+  - secant bound (at most 14 marking lines per point);
+  - incidence identities and the per-line quadratic inequality, with t = 3, 4, 5 covering 161..320;
+  - `gadget` via Lemma 5.3 at atom, cc and bb;
+  - `toP`, `state_toP`, `valid_toP`, `allAdm_toP`.
+- Novelty: no formal NCI refutation found in the AFTD KB (2026-11-28), GitHub code search or web search. The only Lean
+  NCI item is an open set-family statement with `sorry` (open-math-agents, mo-467258). The paper's "Claude was used
+  to formalize the proofs" refers to the write-up, not Lean.
+- Hygiene clean; `check_no_sorry.sh` passes.
+- Notes (fixed in this PR): ACHIEVEMENTS now says "in Wilhelm's lattice form"; Lattice.lean and the NCI-3 row state
+  `w = 13` instead of Wilhelm's 14. The unused-tactic linter warnings in `le_trans` are cosmetic and were left as is.

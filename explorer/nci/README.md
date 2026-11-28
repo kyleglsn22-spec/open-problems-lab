@@ -13,7 +13,8 @@ the probabilistic Lemma 7.2, plus a one-line generalization of Lemma 4.2. The on
 arithmetic. For left-linear da-trees (toggle sequences, the setting of Wilhelm's earlier paper arXiv:2608.19414) the
 same argument gives `P_{67,𝔪}` with **309,743 elements** (claim NCI-2).
 
-This is an upper bound for Open Problem 1, not the exact minimum. Not in Lean (yet).
+This is an upper bound for Open Problem 1, not the exact minimum. **NCI-1 is Lean-checked** (claim NCI-3): `Lab/NCI/` proves
+`¬ NCIConjecture` from this lattice. NCI-2 is paper proof plus exact computation only.
 
 ## Setup (Wilhelm §2, §4, §6)
 - `F_p²` has `p² + p` lines, each with `p` points. Every point lies on `p + 1` lines, and two points lie on exactly one line.

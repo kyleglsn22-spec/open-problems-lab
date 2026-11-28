@@ -1,8 +1,8 @@
 ---
 problem: Non-Cancelling Intersections conjecture (Amarilli–Monet–Suciu): smallest lattice without a winning da-tree
 source: https://arxiv.org/abs/2608.27416 (Wilhelm, v2, 31 Aug 2026, Open Problem 1); conjecture arXiv:2401.16210
-lean_statement: none (paper proof plus exact integer computation)
-status: conjecture refuted (Wilhelm); explicit counterexample with 505,523 elements (ours, not Lean)
+lean_statement: Lab/NCI/DATree.lean (`NCIConjecture`, da-trees, Möbius function; stated by us from Wilhelm §2–3)
+status: conjecture refuted (Wilhelm); explicit counterexample with 505,523 elements (ours), Lean-checked (NCI-3)
 ---
 
 # Non-Cancelling Intersections: an explicit small counterexample
@@ -28,6 +28,17 @@ arXiv search 2026-11-28: no later paper on the problem.
 | --- | --- | --- | --- | --- |
 | NCI-1 | `P_{79,𝔪}` with 13 marked points per line and the explicit marking `m(y=ax+b) = {x − a mod 79 ∈ [0,12]}`, `m(x=c) = {y ∈ [0,12]}` has **505,523 elements and no winning da-tree**: to our knowledge (arXiv search 2026-11-28) the first explicit counterexample to the NCI conjecture, about `2 × 10⁹` times smaller than the published one | Kyle + Claude (Opus 5.5), 2026-11-28 | paper proof + exact computation; internal audit pass with notes | `explorer/nci/README.md`, `explorer/nci/explicit.py`, `audit/nci_check.py` |
 | NCI-2 | Same construction, `p = 67`, `w = 12`: `P_{67,𝔪}` (309,743 elements) has no winning **left-linear** da-tree | same | paper proof + exact computation; internal audit pass with notes | same, `python3 explicit.py 67 12 left` |
+| NCI-3 | Lean: `¬ NCIConjecture` (and `¬ NCIConjectureLeftLinear`) via `P_{79,𝔪}` (13 marked points per line, all 78 pairs; Wilhelm's `w` would be 14). The Lean proof covers the lattice instance, `μ(atom) = −1`, `μ(cc) = 1`, `μ(bb) = 0`, Lemma 5.3, Lemma 5.1 for this lattice, Lemma 6.1, the window lemma, the incidence identities over `ZMod 79` and the counting argument | Kyle + Claude (Opus 5.5), 2026-11-28 | proved (Lean), internal audit pass with notes | `not_NCIConjecture` in `Lab/NCI/Lattice.lean`; `no_winning_plane_tree` in `Lab/NCI/Plane.lean` |
+
+Statement notes for the Auditor:
+- The statement is the lattice form: Wilhelm's Definition 3.1, plus his sentence "The NCI conjecture states that every finite lattice has a winning da-tree".
+  - `mobius v` is defined by `μ(⊤) = 1`, `μ(v) = −∑_{u > v} μ(u)`. `S v = ↓v`.
+  - Leaves are `∅`, or `v ≠ ⊤` with `μ(v) ≠ 0`.
+  - `+` nodes need disjoint children; `−` nodes need the right child's state inside the left child's.
+  - A tree wins if its root is `P ∖ {⊤}`.
+- The link to the original set-family form (Remark 3.4) needs every element of `P_{79,𝔪}` to be a meet of level-1 elements. That is checked by hand and by `audit/nci_check.py` (small `p`), not in Lean.
+- The lattice instance on `E` is built from explicit meets (`exists_meet`, 25 constructor cases). Joins are meets of upper bounds.
+- NCI-2 (`p = 67`, left-linear) is not in Lean. The Lean left-linear corollary uses the `p = 79` lattice.
 
 ## Method
 The proof has three ingredients.
