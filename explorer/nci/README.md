@@ -13,6 +13,11 @@ the probabilistic Lemma 7.2, plus a one-line generalization of Lemma 4.2. The on
 arithmetic. For left-linear da-trees (toggle sequences, the setting of Wilhelm's earlier paper arXiv:2608.19414) the
 same argument gives `P_{67,𝔪}` with **309,743 elements** (claim NCI-2).
 
+**Smaller (claim NCI-4, Lean-checked).** The same lattice built on the projective plane `PG(2,61)` instead of an
+affine plane has **238,331 elements** and no winning da-tree. The proof sharpens Step 2 below by looking at the two
+children of one node at once (see "Smaller: `PG(2,61)`" further down). `Lab/NCI/PG/` proves `¬ NCIConjecture`
+from this lattice, so it is now our smallest explicit counterexample.
+
 This is an upper bound for Open Problem 1, not the exact minimum. **NCI-1 is Lean-checked** (claim NCI-3): `Lab/NCI/` proves
 `¬ NCIConjecture` from this lattice. NCI-2 is paper proof plus exact computation only.
 
@@ -89,18 +94,46 @@ of the translated tree holds 0 or 1 points.) Between `∅` and the root `F_p²` 
 `p = 67`, `w = 12` (`C(12,2) = 66 = p − 1`) and the same marking rule (`d = 13`), every `s` in `[158, 231]` is forbidden. So
 `P_{67,𝔪}` (309,743 elements) has no winning left-linear da-tree.
 
+## Smaller: `PG(2,61)`, 238,331 elements (claim NCI-4)
+**The plane.** `PG(2,61)` has `n = 61² + 61 + 1 = 3783` points and `3783` lines, every line has 62 points, every point
+is on 62 lines, and two points lie on exactly one line. We use the cyclic (Singer) model: points and lines are residues
+mod 3783, and `q` lies on `l` iff `q − l ∈ D`, where `D` is a perfect difference set of size 62 (every nonzero residue
+is `d − d'` for exactly one pair from `D`). `pg.py` computes `D` from a primitive cubic over `GF(61)`.
+
+**The lattice.** As in Wilhelm's construction, but with lines of 62 points: a line needs `62 − 1 = 61` level-2
+elements to get `μ(b_ℓ) = 0`. We mark 12 points per line, `𝔪(l) = l + {D[0], …, D[11]}`, and use 61 of the
+`C(12,2) = 66` pairs (all except `(0,j)`, `1 ≤ j ≤ 5`). Then every point is marked for **exactly** 12 lines (the
+affine marking needed 14 at `p = 79`). Size: `1 + 3783 + 3783·61 + 3783 + 1 = 238,331`. Every element is still a
+meet of level-1 elements (`b_ℓ` is the meet of two of the 50 unmarked points of `ℓ`).
+
+**The new counting step.** Step 1 actually gives more than a node in a window. Walking down as before, the first step
+that goes below `k` leaves a `+` node `T = A ⊔ B` with `|B| ≤ |A| ≤ k − 1` and `|A| + |B| ≥ k`, and `A`, `B`, `T` are all
+admissible. On a line `ℓ` write `x = |A ∩ ℓ|`, `y = |B ∩ ℓ|`, and `α`, `β` for the numbers of points of `A`, `B` on `ℓ`
+marked for `ℓ`. Admissibility gives `α ≥ [x ≥ 2]`, `β ≥ [y ≥ 2]`, and `α + β ≥ 1` when `x = y = 1`. The marked points
+of `A` serve at most `12|A|` lines in total, those of `B` at most `12|B|`. This is stronger than Step 2 for `T`
+alone: a line that is a secant of both `A` and `B` needs two marked points. With the moment identities
+`Σ x = 62|A|`, `Σ x(x−1) = |A|(|A|−1)`, the same for `B`, and `Σ xy = |A||B|`, a linear program decides whether
+sizes `(|A|, |B|)` are possible. For `k = 146` every one of the 5,329 size pairs is impossible, and four integer
+certificates (per-line quadratic inequalities, listed in `pg.py` and `Lab/NCI/PG/Count.lean`) cover them all.
+
+The old one-set argument needs `PG(2,73)` (405,227 elements) with the Singer marking. The two-set argument works for
+`q = 61` and fails for `q = 59` (`python3 pg_lp.py 59 12`), so `238,331` is where this method stops.
+
 ## How small can this method go?
 - `count.py` (and `count2.py` for other planes) finds the least prime with a window that works, given a marking with
   `d = w + 1`. In `AG(2, p)` that prime is `p = 79`. No window with `k ≤ 12p` works for any prime `p < 79`, nor for `p = 83`
   (where `w` jumps to 14). The marking rule above attains `d = w + 1` for every `p`.
-- The same construction over the projective plane `PG(2, 73)`, with a cyclic (Singer) marking, would give `d = w` and about
-  405,000 elements. That needs Lemma 6.1 redone for `PG`. We have not written it up and do **not** claim it.
+- With only Steps 2–3, the projective plane `PG(2, 73)` with a Singer marking (`d = w = 13`) would give 405,227 elements.
+  The two-set argument above does better and reaches `PG(2,61)` (238,331 elements, NCI-4). It fails at `q = 59`.
+- Within this lattice family the pair gadget is forced: a short Möbius computation shows that if the elements
+  between `b_ℓ` and the points must keep the blocking property, then the points above each minimal one form a
+  partial linear space on the marked points, so `C(w,2) ≥ (line size) − 1` cannot be avoided (not part of any claim).
 - Plain SAT search for small `p` (`medsat.py`, `win.py`) finds admissible medium-size sets up to `p = 23` for random markings,
   and times out (25 min) at `p = 29`–`41`. So the true minimum may well be much smaller than 79. Proving that would need
   ideas beyond Steps 2–3.
 
 ## Files
-Dependencies: `explicit.py` uses only the standard library. `count.py` and `count2.py` need numpy and scipy;
+Dependencies: `explicit.py` and `pg.py` use only the standard library; `pg_lp.py` needs numpy and scipy. `count.py` and `count2.py` need numpy and scipy;
 `medsat.py`, `win.py` and `lattice.py` (which imports `medsat`) need python-sat.
 
 | File | Purpose |
@@ -109,4 +142,6 @@ Dependencies: `explicit.py` uses only the standard library. `count.py` and `coun
 | `count.py`, `count2.py` | LP lower bound on secants. Smallest working prime for `AG(2,q)` and `PG(2,q)` |
 | `lattice.py` | Builds `P_{p,𝔪}` and brute-force checks lattice, `μ(b) = 0`, `μ(c) = 1`, meets of level-1 elements (small `p`) |
 | `medsat.py`, `win.py` | SAT search for admissible sets in a window (random markings, small `p`) |
+| `pg.py` | NCI-4: Singer difference set mod 3783, the marking (every point marked exactly 12 times), lattice size, the four templates and all 5,329 size pairs (stdlib, exact) |
+| `pg_lp.py` | How the four certificates were found (LP over line types, numpy + scipy); `python3 pg_lp.py 59 12` shows the method fails at `q = 59` |
 | `../../audit/nci_check.py` | The Auditor's independent checker (stdlib, `--big` for `p = 79`, `67`) |

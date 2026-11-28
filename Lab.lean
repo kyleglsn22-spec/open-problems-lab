@@ -91,5 +91,6 @@ import Lab.Nystrom.Main
 import Lab.OneTwoDomination.Main
 import Lab.Karp.Main
 import Lab.NCI.Lattice
+import Lab.NCI.PG.Lattice
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/

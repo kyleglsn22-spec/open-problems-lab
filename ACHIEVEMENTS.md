@@ -433,3 +433,11 @@ Words we use:
   form is checked by hand and by computer, not in Lean). Internal audit: see the ledger.
   Proof: [Lattice.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/NCI/Lattice.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/nci.md).
+
+- **2026-11-28, evening ET.** We shrank our counterexample to the Non-Cancelling Intersections conjecture from
+  505,523 to **238,331 elements**, fully Lean-checked. The new lattice is built on a finite projective plane with
+  3,783 points instead of a flat grid, and the proof uses a sharper count that looks at two pieces of the tree at
+  once. The published bound (Wilhelm, 2026) was about 10¹⁵ elements with no explicit example. This appears to be the
+  smallest known explicit counterexample. Internal audit: see the ledger.
+  Proof: [PG/Lattice.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/NCI/PG/Lattice.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/nci.md).
