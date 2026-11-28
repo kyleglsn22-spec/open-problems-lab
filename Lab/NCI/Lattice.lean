@@ -5,7 +5,8 @@ import Lab.NCI.DATree
 # Wilhelm's lattice `P_{79,𝔪}` and the refutation of the NCI conjecture
 
 `E` is the lattice of Wilhelm (arXiv:2608.27416, §2, after [Wilhelm, arXiv:2608.19414, §5]) for `p = 79` and
-our explicit marking with 13 marked points per line (`Plane.lean`). From top to bottom:
+our explicit marking with 13 marked points per line (`Plane.lean`; Wilhelm takes
+`w = ⌈√(2p)⌉ + 1 = 14`, we take `w = 13`, the least `w` with `C(w,2) ≥ p - 1`, and use all 78 pairs). From top to bottom:
 * `top`;
 * `atom q` for every point `q` of `F_79²` (level 1);
 * `cc l e` for every line `l` and every pair `e = (i, j)`, `i < j`, of indices of its marked points (level 2,

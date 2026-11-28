@@ -401,6 +401,7 @@ Words we use:
   Intersections conjecture (entry above) is now fully Lean-checked: the lattice itself, its Möbius values, Wilhelm's
   signed-count and blocking-gadget lemmas, the reduction to the marked plane, and our counting argument. The Lean
   theorem says the conjecture (every finite lattice has a winning da-tree) is false. This appears to be the first
-  formal proof that the conjecture fails. Internal audit: see the ledger.
+  formal proof that the conjecture fails (in Wilhelm's lattice form; the link to the original set-family
+  form is checked by hand and by computer, not in Lean). Internal audit: see the ledger.
   Proof: [Lattice.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/NCI/Lattice.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/nci.md).
