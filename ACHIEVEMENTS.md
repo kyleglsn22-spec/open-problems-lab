@@ -396,3 +396,13 @@ Words we use:
   every error exactly. Standard axioms only, kernel re-check passed. Internal audit: pass with notes (notes
   applied). Proof: [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Nystrom/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/nystrom-diminishing-returns.md).
+- **2026-11-28, about 2:00 PM ET.** We Lean-checked **Knor, Sedlar and Škrekovski's disproof of the Erveš–Tepeh
+  conjecture** (arXiv:2608.17851). The conjecture links two ways of measuring a network where every point has
+  exactly three links: the smallest "well-covered" set of points (each point outside it touches the set, each
+  point inside it touches two others in it) and the biggest set of points that forms separate loops. It said
+  the first is never bigger than the second once the loops cover a bit over half the points. The 20-point
+  network `H(1)` breaks it: loops reach 12 points, but every well-covered set needs 13. Lean checks all
+  2^20 point sets, and also that the network is connected, so even the connected-only reading fails. Standard
+  axioms only, kernel re-check passed. Internal audit: pass with notes (notes applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/OneTwoDomination/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erves-tepeh-one-two-domination.md).

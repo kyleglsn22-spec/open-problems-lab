@@ -1019,3 +1019,16 @@ In-house Auditor (independent subagent).
   closure-limit result prints as undetermined (none occurred in the logged runs); dead code and duplicate imports
   removed; run-location, floating-point LP and t = 2 extension stated; the control is described as ruling out false
   positives only; Lean-scoping counts marked as estimates.
+
+## 2026-11-28 · Claim OT-1 (Erveš–Tepeh conjecture on (1,2)-domination, graph H(1) of Knor–Sedlar–Škrekovski) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statements: `IsOneTwoDominating`, `gammaOneTwo` (`sInf`, nonempty by the witness `S0`), `IsInducedTwoRegular`,
+  `cInd` (sup over all sets) match the paper's definitions; `n + 4 ≤ 2 * cInd G` is `c_ind ≥ n/2 + 2`; the added
+  `Connected` hypothesis only weakens the conjecture. Not vacuous: `H` is connected (BFS tree), cubic, `2·12 = 20 + 4`.
+- Graph: own builder from the paper's definition of `H(k)` (k = 1, different vertex order) gives exactly the 30 Lean edges.
+- Own computation (brute force over 2^20 sets): `γ₁,₂ = 13` (84 minimum sets), `c_ind = 12` (26 maximum sets).
+- Logic: the `γ₁,₂` search split covers all 2^5 branches on `b0..b4`; bridging lemmas `domCond_of`/`indCond_of`
+  checked; no sorry/axiom/native_decide; axioms propext, Classical.choice, Quot.sound only; leanchecker exit 0.
+- Note (fixed in this PR): the paper numbers theorems with one global counter, so the target is Conjecture 2, the
+  trilobite conjecture is Conjecture 3 and `H(k)` is Definition 5; ledger, docstrings and scripts corrected.
