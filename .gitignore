@@ -2,3 +2,6 @@
 build/
 *.pkl
 __pycache__/
+
+# large generated data
+explorer/erdos757/slack/blocks12.json

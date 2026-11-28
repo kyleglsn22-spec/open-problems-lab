@@ -87,5 +87,8 @@ import Lab.TightHamilton.Main
 import Lab.TotalDomination.Main
 import Lab.LonelyRunner.FunctionField
 import Lab.QuantumCoupon.Main
+import Lab.Nystrom.Main
+import Lab.OneTwoDomination.Main
+import Lab.Karp.Main
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/
