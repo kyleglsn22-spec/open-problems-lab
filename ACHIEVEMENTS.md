@@ -443,4 +443,14 @@ Words we use:
   kernel re-check passed. Internal audit: pass with notes (notes applied). Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/DruryPermanent/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/drury-permanent.md).
+- **2026-11-28, about 6:00 PM ET.** We Lean-checked **the counterexample to Mariet and Sra's 2015 step-size
+  conjecture for learning determinantal point processes** (conjecture: arXiv:1508.00792, §2; counterexample:
+  Count ex Machina, arXiv:2608.29595, Theorem A.10). DPPs are probability models for picking diverse subsets;
+  Mariet and Sra proved their learning update always improves the fit with step size 1 and conjectured the same
+  for every larger step that keeps the matrix valid (positive definite). A 2 × 2 example with step 5 makes the fit
+  worse; Lean verifies every step exactly. Caveat: under a stricter reading of "valid step" (the paper's simpler
+  sufficient bound) the conjecture is still open. Standard axioms only, kernel re-check passed. Internal audit:
+  pass with notes (notes applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/DppStep/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/dpp-feasible-step.md).
 

@@ -157,6 +157,7 @@ Fresh disproofs checked against AFTD (kb generated 2026-11-27):
 | 10 | Karp's Conjecture 6 (2012): zeros of `P_n^{(r)}` from Toeplitz determinants of rising factorial series are real and negative for `PF_∞` inputs (`r = 3`, `n = 9`, input `(1+z)^6(1+18z)^3`) | Koide, figshare 10.6084/m9.figshare.34592265 (Oct 2026); earlier Kielhorn, zenodo 21892106 | No (AFTD: not listed) | **Done (KR-1, PR 62):** Lean disproof; see ledger/karp-rising-factorial.md |
 | 11 | Lin's Conjecture 5.1, multivariable matrix Young inequality (`m = 4`, four rank-one projections in `M_2`) | Pang 2607.11866, Theorem 1 | No (AFTD: not listed) | **LY-1:** Lean disproof; see ledger/matrix-young-lin.md |
 | 12 | Drury permanent conjecture, real case (Hutchinson's open problem; `8 × 8` rank-3 integer Gram matrix) | Chalmers, ELA 42 (2026) 730–734, Thm 2.1 | No (AFTD: not listed) | **DR-1:** Lean disproof; see ledger/drury-permanent.md |
+| 13 | Mariet–Sra feasible-step ascent conjecture for DPP learning (`2 × 2` rational kernel, `a = 5`) | Count ex Machina 2608.29595, Thm A.10 | No (AFTD: not listed; source repo has Python checks only) | **DPP-1:** Lean disproof (PD-feasibility reading); see ledger/dpp-feasible-step.md |
 
 Also seen (QC-1 scouting): Game of Cycles parity conjecture 2610.15145 (15-vertex spider; game tree too big for
 the kernel), Gamma-Theta eternal domination 2609.11500 (243 vertices, ~2M dominating sets), h-perfect almost-kernel

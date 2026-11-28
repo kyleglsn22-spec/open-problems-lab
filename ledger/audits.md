@@ -1115,3 +1115,18 @@ In-house Auditor (independent subagent).
 - Notes (applied): the ledger claimed a lower bound 5 for the minimal order; the paper gives only "at most 8".
   Added the every-order-`n ≥ 8` remark.
 
+## 2026-11-28 · Claim DPP-1 (Mariet–Sra feasible-step ascent conjecture for DPP learning) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement: objective, `Δ`, `U_i` and step (2.7) match Mariet–Sra (arXiv:1508.00792); `loglik` is `m` times
+  their normalized `φ`. "Feasible = new iterate positive definite" is the right reading (Appendix A states the PD
+  condition and optimizes it "to find the largest feasible value of `a`"; Prop. A.1 is only sufficient).
+- Logic: no sorry/admit/native_decide; axioms propext, Classical.choice, Quot.sound only; `L₀` and observations
+  match the source.
+- Own computation (sympy, from scratch): `Δ(L₀)` equals the Lean literal, `L₁` equals the source certificate,
+  `L₁` PD, log-likelihood −3.9111 → −4.1707. The step stays PD up to `a ≈ 5.4`; at `a ≤ 4` the likelihood rises,
+  so under the Prop. A.1 reading (bound ≈ 1.90) this example says nothing.
+- Notes (applied): disclose that the source's case file states the Prop. A.1 reading (inconsistent with its own
+  `a = 5`) and that the conjecture stays open under it; note "(2.5)" read as (2.7); shortlist says
+  "PD-feasibility reading"; "Thm A.10" confirmed against Table 1 of 2608.29595.
+
