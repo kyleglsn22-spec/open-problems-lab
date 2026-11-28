@@ -58,7 +58,7 @@ def cycle_info(G):
 def classify(G):
     """None if filtered out, 'asym' if asymmetric but stable, else a hit dict."""
     n = G.number_of_nodes()
-    if nx.is_bipartite(G):
+    if not nx.is_connected(G) or nx.is_bipartite(G):
         return None
     if len({frozenset(G[v]) for v in G}) < n:
         return None

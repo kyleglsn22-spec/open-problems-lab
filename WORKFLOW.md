@@ -5,9 +5,9 @@ be read in full by your assistant before it starts. If anything here is unclear,
 
 ## The short version
 
-1. Find an open issue labelled [`ready`](../../issues?q=is%3Aopen+label%3Aready). Each one is a **chunk**: a
-   piece of work small enough for one sitting, with a clear "done".
-2. Comment `claiming` on it. First comment wins. A maintainer adds the `claimed` label.
+1. Open [QUEUE.md](QUEUE.md) and take the **first free task** in it. The maintainers set the order; you never
+   need to choose. Each task is a GitHub issue: a **chunk** small enough for one sitting, with a clear "done".
+2. Comment `claiming` on its issue. First comment wins. A maintainer adds the `claimed` label later.
 3. Do the work exactly as the issue says (it gives the commands). Run the script's self-test first.
 4. Open a pull request with the output (see "What a finished chunk looks like"). Write `Closes #<issue>` in it.
 5. A maintainer runs the checks and the audit, then merges. You never need merge rights.
@@ -19,7 +19,7 @@ need longer, just comment with a progress note.
 
 | Role | Who | Does |
 | --- | --- | --- |
-| Maintainer | the lab owner and their assistant | Cuts problems into chunks, merges PRs, keeps `ledger/` up to date |
+| Maintainer | the lab owner and their assistant | Cuts problems into chunks, sets the order in `QUEUE.md`, merges PRs, keeps `ledger/` up to date |
 | Helper | you | Claims chunks, runs them, opens PRs |
 | Auditor | a separate in-house session, never the chunk's author | Re-checks results before merge; reruns about 1 in 10 search shards from scratch, and every shard that reports a find |
 | Idea seat | an occasional session with a stronger model | Proposes new angles on stuck problems as "idea cards"; never runs searches or merges |
