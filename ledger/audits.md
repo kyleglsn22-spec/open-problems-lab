@@ -1000,6 +1000,24 @@ In-house Auditor (independent subagent).
 - Notes (fixed in this PR): ledger says "facet-averaging argument" for `n ≤ 5`, and that the formal statement is
   quantified exactly as posed.
 
+## 2026-11-28 · Claim NY-1 (Simons workshop Problem 4.6(b), Colbrook's SDD Nyström counterexamples) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statements: `nuclearNorm` (`tr √(AᴴA)` via `CFC.sqrt`), `nystrom` (subtype submatrices, `Matrix.inv`; `0` for
+  `S = ∅`), `nystromError` with `K = (L+γI)⁻¹`, `IsSDD` and `DiminishingReturns` match Colbrook's definitions and
+  (5); `SDDDiminishingReturns` quantifies over all `n`, positive definite SDD `L`, `γ > 0`. Not vacuous.
+- Problem wording (arXiv:2602.05394 §4.1.5) is only "submodularity of the nuclear Nyström error"; read as
+  diminishing returns (as Colbrook and the report's later update do). Its "excludes the empty set" remark allows a
+  stricter nonempty-base reading, which the `A = ∅` witness alone does not cover.
+- Logic of `nuclearNorm_of_posSemidef` through `not_sddDiminishingReturns` checked; trust surface clean; axioms
+  propext, Classical.choice, Quot.sound only; leanchecker exit 0.
+- Own computation (exact Gauss–Jordan and singular-value sums): `47/51, 9/16, 9/16, 1/5`, difference `−7/2040`;
+  Colbrook's `L₄`, `A = {3}`: `−7/20400`.
+- Notes (fixed in this PR): ledger explains both readings; we then also formalized Colbrook's strictly SDD `L₄`
+  with nonempty base `A = {3}` (`not_strictSDDDiminishingReturnsNonempty`, same certificate method), so both
+  readings are now covered. The Auditor re-checked the extension (data equal to Colbrook's `L₄`, proofs, axioms,
+  leanchecker): pass.
+
 ## 2026-11-28 · open-problems-lab PR #61 (Edmonds–Johnson Question 6.1 attempt, notes only) · **pass with notes**
 
 In-house Auditor (independent subagent).
@@ -1014,6 +1032,19 @@ In-house Auditor (independent subagent).
   closure-limit result prints as undetermined (none occurred in the logged runs); dead code and duplicate imports
   removed; run-location, floating-point LP and t = 2 extension stated; the control is described as ruling out false
   positives only; Lean-scoping counts marked as estimates.
+
+## 2026-11-28 · Claim OT-1 (Erveš–Tepeh conjecture on (1,2)-domination, graph H(1) of Knor–Sedlar–Škrekovski) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statements: `IsOneTwoDominating`, `gammaOneTwo` (`sInf`, nonempty by the witness `S0`), `IsInducedTwoRegular`,
+  `cInd` (sup over all sets) match the paper's definitions; `n + 4 ≤ 2 * cInd G` is `c_ind ≥ n/2 + 2`; the added
+  `Connected` hypothesis only weakens the conjecture. Not vacuous: `H` is connected (BFS tree), cubic, `2·12 = 20 + 4`.
+- Graph: own builder from the paper's definition of `H(k)` (k = 1, different vertex order) gives exactly the 30 Lean edges.
+- Own computation (brute force over 2^20 sets): `γ₁,₂ = 13` (84 minimum sets), `c_ind = 12` (26 maximum sets).
+- Logic: the `γ₁,₂` search split covers all 2^5 branches on `b0..b4`; bridging lemmas `domCond_of`/`indCond_of`
+  checked; no sorry/axiom/native_decide; axioms propext, Classical.choice, Quot.sound only; leanchecker exit 0.
+- Note (fixed in this PR): the paper numbers theorems with one global counter, so the target is Conjecture 2, the
+  trilobite conjecture is Conjecture 3 and `H(k)` is Definition 5; ledger, docstrings and scripts corrected.
 
 ## 2026-11-28 · Claims NCI-1, NCI-2 (explicit small counterexample to the NCI conjecture) · **pass with notes**
 
@@ -1039,3 +1070,18 @@ In-house Auditor (independent subagent).
   qualified; the paper's bound given as "about 10¹⁵"; left-spine sentence added to the NCI-2 argument; LP-dual remark
   softened (floating point, not part of the proof); `lattice.py` described as using random markings; Python
   dependencies listed; `__pycache__` not committed; audit status recorded in `ledger/nci.md`.
+
+## 2026-11-28 · Claim KR-1 (Karp's Conjecture 6, Koide's (1+z)^6(1+18z)^3 counterexample) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statements: `asc`, `F`, `D` (entry `(i,j)` = `F(x+j-i)`), `P = n!·[zⁿ]D` match Karp's §4 (arXiv:1203.1482); the `n!`
+  does not move zeros. `RealRootedNonpos` implies `PF_∞` (Aissen–Schoenberg–Whitney, stated by Karp in §5), the
+  direction a disproof needs; extra hypotheses (f ≥ 0, support in `0..n`, `P ≢ 0`) only weaken the conjecture.
+  Not vacuous: Koide's `f` meets all hypotheses and `P(0) ≠ 0`.
+- Own computation (separate exact Leibniz-determinant script): agrees with `1451520 (x+2) q(x)` at 25 rational
+  points (degree ≤ 9, so the identity holds); `disc q = −10054115528626434151`. `audit/karp_check.py` passes,
+  including Kielhorn's `C(11,k)` example.
+- Logic: `P_eq`, `exists_nonreal_root`, `not_karpConjecture` sound; no sorry/axiom/native_decide; axioms propext,
+  Classical.choice, Quot.sound only; leanchecker exit 0.
+- Notes (fixed in this PR): credit Kielhorn's earlier disproof in the module docstring and ledger frontmatter;
+  mention that `RealRootedNonpos` also forces `f_0 > 0`.

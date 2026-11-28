@@ -132,3 +132,7 @@ Add a `#print axioms` line for every theorem the ledger marks as checked.
 #print axioms OpenProblemsLab.LonelyRunner.delta_Fstar_le
 #print axioms OpenProblemsLab.QuantumCoupon.not_sraConjecture
 #print axioms OpenProblemsLab.QuantumCoupon.counterexample
+#print axioms OpenProblemsLab.Nystrom.not_sddDiminishingReturns
+#print axioms OpenProblemsLab.Nystrom.not_strictSDDDiminishingReturnsNonempty
+#print axioms OpenProblemsLab.OneTwoDomination.not_ervesTepehConjecture
+#print axioms OpenProblemsLab.Karp.not_karpConjecture
