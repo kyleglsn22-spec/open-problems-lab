@@ -100,7 +100,7 @@ is on 62 lines, and two points lie on exactly one line. We use the cyclic (Singe
 mod 3783, and `q` lies on `l` iff `q − l ∈ D`, where `D` is a perfect difference set of size 62 (every nonzero residue
 is `d − d'` for exactly one pair from `D`). `pg.py` computes `D` from a primitive cubic over `GF(61)`.
 
-**The lattice.** As in Wilhelm's construction, but with lines of 62 points: a line needs `62 − 1 = 61` level-2
+**The lattice.** A variant of Wilhelm's construction (projective instead of affine plane), but with lines of 62 points: a line needs `62 − 1 = 61` level-2
 elements to get `μ(b_ℓ) = 0`. We mark 12 points per line, `𝔪(l) = l + {D[0], …, D[11]}`, and use 61 of the
 `C(12,2) = 66` pairs (all except `(0,j)`, `1 ≤ j ≤ 5`). Then every point is marked for **exactly** 12 lines (the
 affine marking needed 14 at `p = 79`). Size: `1 + 3783 + 3783·61 + 3783 + 1 = 238,331`. Every element is still a
@@ -117,7 +117,7 @@ sizes `(|A|, |B|)` are possible. For `k = 146` every one of the 5,329 size pairs
 certificates (per-line quadratic inequalities, listed in `pg.py` and `Lab/NCI/PG/Count.lean`) cover them all.
 
 The old one-set argument needs `PG(2,73)` (405,227 elements) with the Singer marking. The two-set argument works for
-`q = 61` and fails for `q = 59` (`python3 pg_lp.py 59 12`), so `238,331` is where this method stops.
+`q = 61` and fails for `q = 59` (`python3 pg_lp.py 59 12`, a floating-point LP run, so not a proof that nothing smaller works).
 
 ## How small can this method go?
 - `count.py` (and `count2.py` for other planes) finds the least prime with a window that works, given a marking with
