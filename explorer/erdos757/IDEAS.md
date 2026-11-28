@@ -125,7 +125,7 @@ need. If one of them turns out to be realisable, Conjecture A is dead and we hav
 | --- | --- | --- | --- |
 | T4a | `ord_pair.py 12 12 11`, 8 shards | about 4.5 core-hours per shard | log per shard: counts of UNSAT / TIMEOUT / FOUND |
 | T4b | `ord_pair.py 11 13 11`, 8 shards | similar, to be timed on shard 0 | same |
-| T1 | Falsify Conjecture A by annealing: change the objective of `hyper/hsearch.py` to minimise `3n + m − 9τ`, n = 18 to 30 | 2 to 4 hours per size | best slack per size logged; any negative slack is a hit |
+| T1 | Falsify Conjectures A and B by annealing: `slack/anneal_slack.py n 200000 seed 10` for n = 18 to 30 (minimises `3n + m − 9τ`) | 1 to 3 hours per size | JSON log per size; a `HIT` line (negative slack) goes straight to the Auditor |
 | T2 | Census of abstract violators of A and B up to 15 points (card 4) | needs a faster version of `slack/cell.py` first (builder task) | list of structures with the reason each is not realisable |
 | T3 | Exact cell search for `(18, 16, 8)`, then `(23, 21, 10)` and `(25, 23, 11)`, using the minimal-counterexample properties from card 1 as extra constraints | large; `slack/cell.py` is a correct but slow prototype (13 points: 8 minutes; 16 points: not finished in 25 minutes) | UNSAT with logs, or an explicit set |
 | T4c | `ord_pair.py 13 13 12` | only if T4a and T4b finish in reasonable time | same as T4a |
@@ -138,6 +138,7 @@ need. If one of them turns out to be realisable, Conjecture A is dead and we hav
 - `slack/glue_edge.py`, `slack/glue23.py`, `slack/enum12.py`: the two gluing tests.
 - `slack/cell.py`: exact search for a (4,5)-set with given `(n, m, τ)` (prototype; known-answer checks: finds
   `(12, 10, 5)` and `(14, 12, 6)` sets, proves `(13, 11, 6)` impossible).
+- `slack/anneal_slack.py`: annealing falsifier for Conjectures A and B (task T1; has a self-test).
 - `gadgets/ord_pair.py`: two-gadget chain search (card 3).
 
 Python dependencies: `python-sat`, `ortools`.
