@@ -387,6 +387,25 @@ Words we use:
   re-check passed. Internal audit: pass with notes (notes applied).
   Proof: [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/QuantumCoupon/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/quantum-coupon-collector.md).
+- **2026-11-28, about 12:30 PM ET.** We Lean-checked **Colbrook's negative answer to Problem 4.6(b) of the 2026
+  Simons workshop report** (arXiv:2607.19282). The problem asks about the Nyström method, a standard way to
+  approximate a big matrix by keeping only some of its columns. The hope was that each extra column helps less
+  than the one before ("diminishing returns"), which would make simple greedy column choice provably good, for a
+  natural class of matrices (symmetric diagonally dominant ones). Colbrook showed it fails, with a 3 × 3 example,
+  and also a 4 × 4 one for the stricter reading where some column is already chosen. Lean checks both, computing
+  every error exactly. Standard axioms only, kernel re-check passed. Internal audit: pass with notes (notes
+  applied). Proof: [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Nystrom/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/nystrom-diminishing-returns.md).
+- **2026-11-28, about 2:00 PM ET.** We Lean-checked **Knor, Sedlar and Škrekovski's disproof of the Erveš–Tepeh
+  conjecture** (arXiv:2608.17851). The conjecture links two ways of measuring a network where every point has
+  exactly three links: the smallest "well-covered" set of points (each point outside it touches the set, each
+  point inside it touches two others in it) and the biggest set of points that forms separate loops. It said
+  the first is never bigger than the second once the loops cover a bit over half the points. The 20-point
+  network `H(1)` breaks it: loops reach 12 points, but every well-covered set needs 13. Lean checks all
+  2^20 point sets, and also that the network is connected, so even the connected-only reading fails. Standard
+  axioms only, kernel re-check passed. Internal audit: pass with notes (notes applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/OneTwoDomination/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erves-tepeh-one-two-domination.md).
 
 - **2026-11-28, 3:09 PM ET.** We found an explicit counterexample to the Non-Cancelling Intersections
   conjecture with 505,523 elements. Wilhelm's August 2026 refutation only shows that some lattice with about 10¹⁵
@@ -396,6 +415,15 @@ Words we use:
   arithmetic, not Lean. Internal audit: pass with notes (notes applied).
   Proof: [explorer/nci/](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/nci/README.md),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/nci.md).
+- **2026-11-28, about 3:15 PM ET.** We Lean-checked **Koide's counterexample to Karp's 2012 real-rootedness
+  conjecture** (Conjecture 6 of arXiv:1203.1482; counterexample: figshare 10.6084/m9.figshare.34592265; first
+  disproved by Kielhorn in August 2026 with a bigger example). Karp built polynomials from determinants of
+  "rising factorial" series and conjectured that, for the nicest possible inputs, all their roots are real
+  negative numbers. Koide's input, the coefficients of (1+z)^6 (1+18z)^3, gives a polynomial with two complex
+  roots. Lean verifies the whole polynomial identity exactly and writes down a complex root explicitly.
+  Standard axioms only, kernel re-check passed. Internal audit: pass with notes (notes applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Karp/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/karp-rising-factorial.md).
 
 - **2026-11-28, evening ET.** The explicit 505,523-element counterexample to the Non-Cancelling
   Intersections conjecture (entry above) is now fully Lean-checked: the lattice itself, its Möbius values, Wilhelm's
