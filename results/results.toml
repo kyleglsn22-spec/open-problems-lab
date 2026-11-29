@@ -26,6 +26,17 @@
 
 [[result]]
 kind = "ours"
+date = "2026-11-29"
+title = "Erdős #757: lower bound 9001/17000"
+line = "Every (4,5)-set has a Sidon subset of at least 9001/17000 ≈ 0.52947 of its size, beating the published 9/17 ≈ 0.52941; Lean-checked with no assumptions."
+status = ["Lean-checked", "audited"]
+novelty = "new"
+note = "Henning–Yeo's argument redone with weights 4009/3990/983 for hypergraphs with no 3-regular part (true for (4,5)-sets by sparsity); new pendant-gadget and Claim 4.6 cases closed by bitmask local checks in Lean. No bound above 9/17 found in 2026 sources; the erdosproblems.com page (checked by hand) and Tao's optimization-constants table (5b) still list 9/17."
+prs = [300]
+links = [["LowerBoundK.lean", "Lab/Erdos757/LowerBoundK.lean"], ["Lab/HenningYeoK", "Lab/HenningYeoK/"], ["ledger", "ledger/erdos-757.md"]]
+
+[[result]]
+kind = "ours"
 date = "2026-11-28"
 title = "Non-Cancelling Intersections conjecture"
 line = "An explicit counterexample with 238,331 elements; the published refutation (Wilhelm, 2026) only shows one exists with about 10^15 elements."
