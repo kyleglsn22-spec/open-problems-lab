@@ -1,0 +1,13 @@
+{
+ "script": "petersen-colouring/shard5.py",
+ "version": "1",
+ "k": 15,
+ "res": 9,
+ "mod": 24,
+ "graphs_read": 11177,
+ "five_poles": 11177,
+ "tested_bridgeless": 10843,
+ "hits": [],
+ "seconds": 17033.2,
+ "note": "merged from 16 sub-runs (every 16th graph of the geng stream each); sub-logs in logs/k15-09of24-parts/"
+}
