@@ -1,0 +1,85 @@
+# Erdős #64: a cubic graph with no cycle of length 4, 8, 16, 32, …?
+
+Hard-slot attempt, started 2026-11-29. Erdős problem #64 (prize $1000): does every finite graph with minimum degree at
+least 3 contain a cycle whose length is a power of 2? One counterexample would settle it. The best-studied place to look
+is cubic graphs (every vertex has degree exactly 3). A cubic counterexample is a cubic graph with **no cycle of length 4, 8, 16, 32, …**. Triangles are allowed.
+
+What was known before this search (from the problem page and its forum, as relayed to us; not re-checked here):
+a cubic counterexample needs at least 30 vertices (Markström), a bipartite one at least 32, a cubic bipartite one at
+least 64 (unrefereed forum search). General cubic graphs had been searched up to 34 vertices.
+
+## Result so far
+
+**There is no cubic counterexample with at most N vertices**, for the N in the table below (exhaustive computer
+search, not yet audited). Each row lists every cubic graph on that many vertices that avoids cycles of length 4, 8
+and 16; the number is 0 throughout, so no cycle-length check beyond 16 is even needed.
+
+| Vertices | Cubic graphs with no 4-, 8- or 16-cycle | Search-tree nodes | CPU time | Log |
+| --- | --- | --- | --- | --- |
+| ≤ 30 | 0 | ≤ 10,262 | < 1 s each | selftest |
+| 32 | 0 | 23,172 | 1 s | `logs/n32-42.txt` |
+| 34 | 0 | 51,814 | 3 s | `logs/n32-42.txt` |
+| 36 | 0 | 113,320 | 8 s | `logs/n32-42.txt` |
+| 38 | 0 | 246,164 | 24 s | `logs/n32-42.txt` |
+| 40 | 0 | 523,084 | 57 s | `logs/n32-42.txt` |
+| 42 | 0 | 1,086,518 | 1.7 min | `logs/n32-42.txt` |
+| 44 | 0 | see log | 5.3 min | `logs/n44-shards.txt` |
+| 46 | 0 | see log | 14 min | `logs/n46-shards.txt` |
+
+Larger sizes are being run as helper chunks (see below). Odd vertex counts are impossible for cubic graphs.
+
+Side result (a cross-check, not new): the smallest cubic graphs with no 4-cycle and no 8-cycle have 24 vertices; there
+are exactly 4 of them, then 23 on 26 vertices, 251 on 28, and 2,839 on 30. Every one of them has a 16-cycle.
+
+## How the search works (`cubgen.c`)
+
+An orderly generator in the style of Brinkmann's cubic-graph generator:
+
+- Graphs are built in breadth-first order from vertex 0. When vertex `v` is processed, its missing neighbours are
+  either already-numbered vertices `w > v` or brand-new vertices.
+- A graph is output only for its breadth-first numbering with the lexicographically smallest list of neighbour rows.
+  After vertex `v` is processed its row is final, so every other breadth-first numbering is followed as far as it only
+  uses vertices whose 3 neighbours are already known; if any gives a smaller prefix, the whole branch is cut.
+- Adding edges never destroys a cycle, so a partial graph that already contains a 4-, 8- or 16-cycle is cut at once.
+  This is what makes the search fast: the tree grows only about 2.1 to 2.6 times per 2 extra vertices.
+- Each accepted graph is then checked for every power of 2 up to its size; a graph passing that is printed as `HIT`.
+
+Splitting for helpers: the search tree is cut at vertex 14 into 256 shards (each is exactly one partial graph, and the
+numbering of these shards is the same for every size from 32 vertices up). A heavy shard can be cut further at vertex
+22 (`-S 22:M:k`). The work is very uneven: at 44 vertices, shard 226 alone is a quarter of the time.
+
+## Checks done
+
+| Check | Result |
+| --- | --- |
+| All connected cubic graphs, 4 to 20 vertices (OEIS A002851) | exact match, up to 510,489 |
+| Triangle-free cubic, 6 to 22 vertices (A014371) | exact match, up to 1,435,720 |
+| Girth ≥ 5 cubic, 10 to 22 vertices (A014372) | exact match, up to 90,938 |
+| No 4-cycle (triangles allowed), 16 to 22 vertices, against nauty `geng -c -d3 -D3 -f` | 269, 2,761, 36,101, 553,227: exact match |
+| All 553,227 square-free cubic graphs on 22 vertices, checked by the independent `check_cycles.py` | every one has an 8-cycle, matching `cubgen -f 4,8` (0 graphs) |
+| The 4 / 23 / 251 / 2,839 graphs without 4- and 8-cycles (24 to 30 vertices), checked by `check_cycles.py` | none has a 4- or 8-cycle, all have a 16-cycle, matching `cubgen` (0 graphs avoiding all three) |
+| Pairwise non-isomorphic output (nauty `labelg`) | 251 and 2,839 distinct canonical forms |
+| Shards partition the search (sum over the 256 shards, and over sub-splits) | exact match |
+
+`check_cycles.py` was written separately (Python, depth-first search with a distance bound) so that it shares no code
+with `cubgen.c`.
+
+## Running a chunk (helpers)
+
+Needs Python 3 and a C compiler (`gcc` or `clang`); nothing else.
+
+```
+python3 explorer/erdos64/hunt64.py selftest          # about 30 s; must print SELFTEST PASS
+python3 explorer/erdos64/hunt64.py run --n 54 --res 226 --sub 22:16:0:4 --log explorer/erdos64/logs/n54-c00.json
+```
+
+The issue gives the exact command. The run is resumable: if your machine restarts, run the same command again and
+the finished shards are skipped. If it prints `HIT`, stop and post the line in the issue.
+
+## Open questions turned into tasks or ideas
+
+- Cubic graphs on 52 to 56 vertices: helper chunks (see `QUEUE.md`).
+- Non-cubic graphs: a smallest counterexample has minimum degree 3 and (after deleting edges between two vertices of
+  degree ≥ 4) every edge has an end of degree 3, but it need not be cubic. `cubgen` only covers cubic graphs. A
+  generator for degrees 3 and 4 is an open tooling task.
+- Structured families beyond exhaustive reach (Cayley graphs, voltage lifts of small base graphs): not started.
