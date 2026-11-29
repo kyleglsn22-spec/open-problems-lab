@@ -11,7 +11,7 @@ start. If two people claim within a minute, the earlier comment wins and the oth
 command is in the task). If the problem's setup task below is already done by someone else, you still run the
 self-test, but you do not need to claim the setup task.
 
-Ranked by likely payoff (last re-ranked 2026-11-29, evening). **Headline targets first:** Erdős #757 (settling 5/9), a counterexample for Erdős #64, and Lotka–Volterra 3-species modules (pushing toward a provable upper bound on cycle counts: the ceiling attempt in row 3, then the module searches). Broader search rows follow. Rows 1 to 13 have free tasks (the #757 (11, 13) chains in row 1 are nearly all claimed); the rows under "In progress" are
+Ranked by likely payoff (last re-ranked 2026-11-29, evening). **Headline targets first:** Erdős #757 (settling 5/9), a counterexample for Erdős #64, and Lotka–Volterra 3-species modules (record hunts in rows 3, 8 and 9; the proved-ceiling work on the predation loop is maintainer-side, see #439). Broader search rows follow. Rows 1 to 13 have free tasks (the #757 (11, 13) chains in row 1 are nearly all claimed); the rows under "In progress" are
 fully claimed right now and are listed so nobody duplicates them.
 
 **LV3 chunks (`run_chunk.sh`):** each seed stops after 5,400 s, which on a slow machine can be before all 100 starts are
