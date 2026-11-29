@@ -71,7 +71,6 @@ The same steps run on every pull request and push; see the [Actions tab](https:/
 | [`audit/`](audit/) | Independent re-implementations used to cross-check computations |
 | [`scripts/`](scripts/) | CI checks: no `sorry`, axiom audit, kernel replay |
 | [`ACHIEVEMENTS.md`](ACHIEVEMENTS.md) | Dated log of results |
-| [`WORKFLOW.md`](WORKFLOW.md) | How we work: rules, pull requests, audits |
 
 ## How this was made
 
