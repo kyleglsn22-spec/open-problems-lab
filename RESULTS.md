@@ -103,7 +103,7 @@ Questions from population ecology.
 
 | Date | Result | Status | Proof |
 | --- | --- | --- | --- |
-| 2026-11-29 | **Limit cycles in 3-species Lotka–Volterra food webs.** An omnivory web with 3 nested boom-bust cycles around one coexistence point (best published count for omnivory we found: 2), and a mutualism web with 5.<br>*Weak-focus orders certified with ball arithmetic (Krawczyk test); not Lean. We also independently re-certified the four weak-focus certificates of the 8-cycle competitive preprint arXiv:2611.29524.* | certified numerics<br>audited<br>**new** | [explorer/lv3-limit-cycles](explorer/lv3-limit-cycles/)<br>[ledger](ledger/lv3-limit-cycles.md)<br>[PR #334](https://github.com/kyleglsn22-spec/open-problems-lab/pull/334) |
+| 2026-11-29 | **Limit cycles in 3-species Lotka–Volterra food webs.** An omnivory web with 3 nested boom-bust cycles around one coexistence point, for parameters near a certified weak focus of order 3 (best published count for omnivory we found: 2), and 5 for a plant with two competing mutualists (pattern tri03).<br>*Weak-focus orders certified with ball arithmetic (Krawczyk test); not Lean. We also independently re-certified the four weak-focus certificates of the 8-cycle competitive preprint arXiv:2611.29524.* | certified numerics<br>audited<br>**new** | [explorer/lv3-limit-cycles](explorer/lv3-limit-cycles/)<br>[ledger](ledger/lv3-limit-cycles.md)<br>[PR #334](https://github.com/kyleglsn22-spec/open-problems-lab/pull/334) |
 
 ## Adding a result
 
