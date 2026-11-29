@@ -109,5 +109,6 @@ import Lab.NCI.PG.Lattice
 import Lab.PathPartition.FourColour
 import Lab.PathPartition.Bipartite
 import Lab.FasiHigham.Main
+import Lab.CalvertVamanamurthy.Main
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/
