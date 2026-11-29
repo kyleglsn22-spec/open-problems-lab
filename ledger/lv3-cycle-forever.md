@@ -193,7 +193,7 @@ drops below 5% of its equilibrium density along it.
 | `tri04` (1,2 mutualists; 3 eats 1; 2,3 compete) | 1.38% | 0.19% | 31.7% | 2.9e-06 |
 | `path_C_eats` (1,2 compete; 2 eats 3) | 1.10% | 0.25% | 61.8% | 0.0013 |
 | `tri11` (1,2 mutualists; 1 eats 3; 2 eats 3) | 1.04% | 0.29% | 50.4% | 0.0052 |
-| `tri02` (1 eats 2; 1,3 compete; 2,3 compete) | 1.00% | 0.17% | 35.1% | 0.00025 |
+| `tri02` (1 eats 2; 1,3 compete; 2,3 compete) | 1.00% | 0.17% | 35.05% | 0.00025 |
 | `tri13` (1 eats 2; 1 eats 3; 2,3 mutualists) | 0.91% | 0.21% | 50.4% | 6.5e-05 |
 | `path_C_eaten` (1,2 compete; 3 eats 2) | 0.89% | 0.34% | 61.2% | 0.019 |
 | `tri05` (1,2 mutualists; 1 eats 3; 2,3 compete) | 0.80% | 0.32% | 32.2% | 0.016 |
@@ -211,7 +211,8 @@ fraction is about 0.07 percentage points).
 
 **What it says (ecology).**
 - **Untuned, lasting cycles are uncommon.** Even the best web cycles forever in about 1 random community in 15;
-  the minimal two-link webs in about 1 in 100. Most webs that can cycle usually settle to a steady state instead.
+  the minimal two-link webs in about 1 in 100. Started near the equilibrium, most webs that can cycle settle to
+  a steady state instead.
 - **The easiest roles are "middle links".** The widest window by far (6.6%) is `tri07`: a three-level chain whose top
   and bottom species also compete. Omnivory (`tri14`, 2.5%) and the predation loop (`tri15`, 1.7%) come next. So in
   the role table, a newcomer that slots *between* the two survivors (eats one, is eaten by or competes with the
@@ -223,7 +224,12 @@ fraction is about 0.07 percentage points).
 - **Sanity check.** The three mutualist-predation webs show 0 cycles in 60,000 samples, as LV3-V2 predicts.
 
 **Caveats.** Absolute percentages depend on the sampling ranges (here: strengths within a factor of 10, which is a
-choice). The ranking between webs is the more meaningful output. The permanence test is sufficient, not
+choice). The ranking between webs is the more meaningful output. Two biases, both toward *undercounting* cycles
+(internal audit, PR 836): (i) `steady` only means the equilibrium is locally stable; a stable equilibrium can sit
+inside a stable large cycle (bistability, which the project's higher-order weak foci produce), and such runs are
+not simulated, so the 'cycle' fraction is a lower bound for "can cycle forever from some starting densities";
+(ii) `complex` can hide slowly converging cycles (tri05: 159 complex beside 160 cycles; tri07: 424 complex), so
+those windows may be underestimates. The permanence test is sufficient, not
 necessary, so "not permanent" is slightly overcounted. Replicates with other seeds are queued as helper chunks.
 
 ### Window per replacement role
