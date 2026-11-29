@@ -854,3 +854,14 @@ novelty = "new"
 note = "Found by a symmetric-ansatz SAT helper search (#574). Previously known: 11 (Jac0xb, Nov 28), 12 (ours, BF-3)."
 prs = [794]
 links = [["Cube14.lean", "Lab/BoxFree/Cube14.lean"], ["ledger", "ledger/box-free-cubes.md"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "9 limit cycles in a 4-species food web (LV4-2)"
+line = "Two competing prey, a consumer that eats one of them, and a top predator eating all three (all self-limited, all able to grow on their own) can have 9 small limit cycles around one coexistence point, one more than the best known for any 3-species web (8)."
+status = ["certified numerics", "audited"]
+novelty = "unknown"
+note = "Ball-arithmetic Krawczyk certificate (cert4.py), L9 = 146281.6 at rad 40 / prec 1000 and rad 60 / prec 1400; the Auditor's independent Poincare-map simulation gives drift exponent tending to 19 = 2*9+1. Both other eigenvalues stable. A lower bound only."
+prs = [729]
+links = [["certificate", "explorer/lv4-limit-cycles/certs/tri02_top_order9.json"], ["ledger", "ledger/lv4-limit-cycles.md"]]
