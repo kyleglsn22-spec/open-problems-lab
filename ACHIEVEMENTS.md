@@ -641,6 +641,15 @@ Words we use:
   Ball-arithmetic certificate, not Lean. Internal audit: pass, including an independent simulation of the flow. Proof:
   [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri03_order7.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-6: eight nested cycles in a mutualism-plus-predation web, computer-certified** (2026-11-29, about 11:20 AM ET).
+  In the 3-species Lotka–Volterra web where species 1 is a mutualist of species 2 and 3, and 2 eats 3, we certify a
+  weak focus of order 8, so 8 small limit cycles around one coexistence point. As far as we can find, this is the
+  first time 8 cycles have been shown in a 3-species Lotka–Volterra web that is not purely competitive (the best we
+  found published for webs with predation or mutualism was 2). It matches the largest count known for any 3-species
+  system (8, for competitors: arXiv:2611.29524). Found by
+  a helper search. Ball-arithmetic certificate, not Lean. Internal audit: pass, including an independent simulation. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri10_order8.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **2026-11-29, 11:45 AM ET.** By exhaustive computer search we showed that no cubic graph with at most 52
   vertices is a counterexample to Erdős problem #64 ($1000 prize): every such graph has a cycle of length 4, 8 or
   16. Earlier searches had reached 34 vertices (published bound: 30). Internal audit: pass with notes (up to 50
