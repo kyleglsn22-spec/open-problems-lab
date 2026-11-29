@@ -1555,3 +1555,29 @@ In-house Auditor (independent subagent).
   match the log.
 - Notes (applied): README cost corrected to 2.7–3× per step (measured n = 16/17/18/19: 6/18/48/129 s; n = 22 about
   45–60 min); README says ties for n ≥ 15 are float-precision only. QUEUE row 4 estimates hold. Hygiene clean.
+
+## 2026-11-29 · Claim GMM-1 (Lean: the Gravier–Maffray–Mohar clique-partition conjecture f(G) = w(G) is false for G₅,₄ = C₅[K₄]; arXiv:2611.07924 Thm 1.3) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement is faithful to 2611.07924 §1: `Admissible` = L_m(G) (exact size m, disjoint at distinct non-adjacent
+  vertices), `colourSets`/`ncard` = C_G(L)/N_L, `fPrime` = f', `w` = min ∏ C(m,|Q|) over `Finpartition`s into cliques;
+  `CliquePartitionConjecture` (∀ n, G on `Fin n`, f'(G,n) = w(G,n)) is GMM Conj. 1 via their Lemma 1 (= paper
+  Lemma 2.1; exact-size lists give the same minimum). Colours in ℕ as in the paper. No junk values: at m = n the
+  admissible set is non-empty and every `colourSets` is finite (inside the union of the lists) and non-empty, and
+  `w`'s set contains `⊥`; the proof only uses `sInf ≤` at the genuine `L54` and `le_csInf`. `G54` is C₅[K₄]; `L54` is
+  the paper's Lemma 3.1 construction (t = 4, m = 20).
+- `lake env lean -DautoImplicit=false` exits 0 (about 26 s). `#print axioms not_cliquePartitionConjecture` (also
+  `fPrime_le`, `w_ge`): propext, Classical.choice, Quot.sound. No sorry, admit, axiom, native_decide, unsafe or
+  implemented_by.
+- Own DP confirms `minProd` is exactly the least ∏ C(20,s) (1 ≤ s ≤ 8) for every r ≤ 20; soundness needs only
+  `minProd_step` and r = 20.
+- `audit/clique_partition_check.py` reproduces (about 3 min): 1,200 cliques, max size 8, w(G₅,₄, 20) =
+  76,882,596,160,500 = C(20,8)² C(20,4) exactly, > C(50,20) = 47,129,212,243,960. It is independent of the Lean
+  route (explicit clique list plus exhaustive partition search); smallest-uncovered-vertex branching lists each
+  partition once, and pruning is valid since all factors are ≥ 1.
+- Novelty: AFTD (kb 2026-11-27) cites 2611.07924 only for the definitions and Thm 6.1 (f(G) = n² iff Gᶜ is a star),
+  all stated and unproved; nothing on Thm 1.3, w, the GMM/Wu–Zhang conjectures or G₅,₄. No formalization found on the
+  web. Hygiene clean.
+- Notes (applied): shortlist row 19 and the ledger now say AFTD lists the paper's definitions and Thm 6.1 only; the
+  module docstring says Lean proves `≤ w`, with equality from the paper and the script; unused binders and the unused
+  `DecidableRel` binder removed; docstring notes only `m = n` is used.
