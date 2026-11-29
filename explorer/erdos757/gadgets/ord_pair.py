@@ -171,28 +171,40 @@ def search(nA, nB, G, tlim=None, shard=0, nshards=1, PM=6, conf=None, pairs=None
     return summary
 
 
-RESULT = re.compile(r"portsA=\((\d+), (\d+)\) portsB=\((\d+), (\d+)\) -> (UNSAT|FOUND|TIMEOUT)")
-
-
-def resumable(nA, nB, G, tl, sh, nsh, pm, pairs, logfile):
+def resumable(nA, nB, G, tl, sh, nsh, pm, pairs, logfile, pairs_file=None):
     """Run the slice into `logfile`, skipping pairs already settled there (UNSAT or FOUND), so a killed run can
-    simply be started again with the same command. Ends with one SUMMARY over the whole slice."""
-    done = {}
-    if os.path.exists(logfile):
-        with open(logfile) as f:
-            for m in RESULT.finditer(f.read()):
-                a, b, c, d, r = m.groups()
-                if r != 'TIMEOUT': done[((int(a), int(b)), (int(c), int(d)))] = r
+    simply be started again with the same command. The first line of the log is a PARAMS header; resuming with
+    different parameters is refused. Ends with one SUMMARY over the whole slice."""
+    import hashlib
+    params = dict(nA=nA, nB=nB, G=G, PM=pm, tlim=tl, shard=sh, nshards=nsh,
+                  pairs_file=os.path.basename(pairs_file) if pairs_file else None, slice_len=len(pairs),
+                  slice_sha=hashlib.sha256(json.dumps(pairs).encode()).hexdigest()[:16])
+    header = "PARAMS " + json.dumps(params, sort_keys=True)
+    rx = re.compile(rf"^nA={nA} nB={nB} G={G} portsA=\((\d+), (\d+)\) portsB=\((\d+), (\d+)\) -> "
+                    r"(UNSAT|FOUND|TIMEOUT) ", re.M)
+    done = {}; fresh = True
+    if os.path.exists(logfile) and os.path.getsize(logfile) > 0:
+        with open(logfile) as f: text = f.read()
+        first = text.split("\n", 1)[0]
+        if first != header:
+            sys.exit(f"refusing to resume: {logfile} was written with different parameters\n  log:  {first}\n  now:  {header}")
+        fresh = False
+        for m in rx.finditer(text):
+            a, b, c, d, r = m.groups()
+            if r != 'TIMEOUT': done[((int(a), int(b)), (int(c), int(d)))] = r
+    done = {x: r for x, r in done.items() if x in set(pairs)}
     todo = [x for x in pairs if x not in done]
     with open(logfile, 'a', buffering=1) as out:
         old = sys.stdout; sys.stdout = out
         try:
+            if fresh: print(header, flush=True)
+            else: print("", flush=True)   # ends a line torn by a kill, so the next result starts on its own line
             if done: print(f"RESUME {len(done)} of {len(pairs)} pairs already settled in this log", flush=True)
             if todo: search(nA, nB, G, tl, sh, nsh, pm, pairs=todo, summary_line=False)
             with open(logfile) as f:
-                for m in RESULT.finditer(f.read()):
+                for m in rx.finditer(f.read()):
                     a, b, c, d, r = m.groups()
-                    done[((int(a), int(b)), (int(c), int(d)))] = r
+                    if ((int(a), int(b)), (int(c), int(d))) in set(pairs): done[((int(a), int(b)), (int(c), int(d)))] = r
             summ = {k: sum(1 for x in pairs if done.get(x) == k) for k in ('UNSAT', 'TIMEOUT', 'FOUND')}
             missing = sum(1 for x in pairs if x not in done)
             print("SUMMARY", json.dumps(dict(nA=nA, nB=nB, G=G, shard=sh, nshards=nsh, PM=pm, tlim=tl,
@@ -206,9 +218,9 @@ if __name__ == "__main__":
         # known answer: the 5/9 family (two copies of an 11-point gadget, ports at positions 5 and 7), 10/18
         r = search(11, 11, 10, None, pairs=[((5, 7), (5, 7))])
         print("SELFTEST PASS" if r['FOUND'] == 1 else "SELFTEST FAIL"); sys.exit(0)
-    pairs = None
+    pairs = None; pairs_file = None
     if '--pairs' in sys.argv:   # orbit representatives from pair_filter.py (mirror-symmetry reduced list)
-        i = sys.argv.index('--pairs'); fn = sys.argv[i + 1]; del sys.argv[i:i + 2]
+        i = sys.argv.index('--pairs'); fn = pairs_file = sys.argv[i + 1]; del sys.argv[i:i + 2]
         with open(fn) as f: pairs = [tuple(map(tuple, x)) for x in json.load(f)['pairs']]
     logfile = None
     if '--log' in sys.argv:     # resumable mode: append to this file and skip pairs it already settles
@@ -221,6 +233,6 @@ if __name__ == "__main__":
         if pairs is None:
             pairs = [(pa, pb) for pa in port_list(nA) for pb in port_list(nB)]
             if nA == nB: pairs = [(pa, pb) for pa, pb in pairs if pa <= pb]
-        resumable(nA, nB, G, tl, sh, nsh, pm, pairs[sh::nsh], logfile)
+        resumable(nA, nB, G, tl, sh, nsh, pm, pairs[sh::nsh], logfile, pairs_file)
     else:
         search(nA, nB, G, tl, sh, nsh, pm, pairs=None if pairs is None else pairs[sh::nsh])
