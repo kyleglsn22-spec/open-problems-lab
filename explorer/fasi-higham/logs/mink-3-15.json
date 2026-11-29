@@ -1,0 +1,8 @@
+{"version": "fasi-higham-scan 1.1", "mode": "mink", "mmin": 3, "mmax": 15, "kmax": 120, "nfactor": 10}
+{"mode": "mink", "m": 3, "k": null, "kfirst": 0, "status": "none_up_to_kmax", "seconds": 12.79}
+{"mode": "mink", "m": 5, "k": 66, "kfirst": 0, "status": "negative", "index": 38, "seconds": 6.14}
+{"mode": "mink", "m": 7, "k": 44, "kfirst": 0, "status": "negative", "index": 37, "seconds": 4.35}
+{"mode": "mink", "m": 9, "k": 42, "kfirst": 0, "status": "negative", "index": 41, "seconds": 5.82}
+{"mode": "mink", "m": 11, "k": 43, "kfirst": 0, "status": "negative", "index": 46, "seconds": 9.27}
+{"mode": "mink", "m": 13, "k": 44, "kfirst": 0, "status": "negative", "index": 51, "seconds": 11.96}
+{"mode": "mink", "m": 15, "k": 48, "kfirst": 0, "status": "negative", "index": 57, "seconds": 19.54}
