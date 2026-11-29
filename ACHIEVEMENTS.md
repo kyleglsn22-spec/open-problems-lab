@@ -825,3 +825,12 @@ Words we use:
   pass. Proof:
   [Cube12.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube12.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+- **FB-1: swapping elements between two "bases" can get stuck, checked in Lean** (2026-11-29, about 5:50 PM ET). A
+  matroid abstracts "independent sets of vectors"; its bases are the maximal ones. White (1980) and Farber
+  conjectured that any two pairs of bases using the same elements overall can be turned into each other by
+  swapping one element at a time between the two bases (a "symmetric exchange"). Larson (arXiv:2607.02208, July 2026)
+  found a counterexample: a matroid of 18 vectors over the two-element field. Lean now checks it: the pairs split
+  into two groups that swaps never connect (a count `s` of split pairs stays at 3 and can never reach 7). Kernel
+  check over all 2^18 subsets, standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Farber/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/farber-white-exchange.md).
