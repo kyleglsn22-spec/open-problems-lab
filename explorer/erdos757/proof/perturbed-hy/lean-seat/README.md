@@ -11,7 +11,7 @@ python3 explorer/erdos757/proof/perturbed-hy/fixes.py
 python3 explorer/erdos757/proof/perturbed-hy/lean-seat/apply_p0p1.py
 python3 explorer/erdos757/proof/perturbed-hy/lean-seat/apply_hs.py
 python3 explorer/erdos757/proof/perturbed-hy/sorryloop.py Lab.HYd.Theorem6
-patch -p1 < explorer/erdos757/proof/perturbed-hy/lean-seat/class-k.patch
+patch -p1 < explorer/erdos757/proof/perturbed-hy/lean-seat/class-k-hr.patch
 ```
 
 * **P0, proved** (`Pendant.lean`, `MinCex.no_pendant`, standard axioms only): a minimal
@@ -27,7 +27,7 @@ patch -p1 < explorer/erdos757/proof/perturbed-hy/lean-seat/class-k.patch
 * **Claim46:465 Hs, closed** (`apply_hs.py`): the step only needed the paper's count
   `h(Hs) ≤ 2(c − 3)`, which `card_nbr_sdiff_le` already gives; the stated bound is now
   `983 h + 11005 ≤ 3990 c`. Remaining: Claim46:318 Hr, Claim11b:109, Claim13:143, stub `p2`.
-* **Class K** (`class-k.patch`): the induction runs over linear, `F₇`-free hypergraphs with no
+* **Class K** (`class-k-hr.patch`, which also carries the Hr closure below): the induction runs over linear, `F₇`-free hypergraphs with no
   nonempty 3-regular sub-hypergraph (`No3Reg`; for real sets it follows from sparsity). `MinCex`
   gets a field `K`, every reduction lemma takes `No3Reg E'`. Subset reductions use
   `No3Reg.mono`; Claim 4.3's `H₂` uses `No3Reg.insert_fresh`; Claim 7.6 uses
@@ -37,8 +37,13 @@ patch -p1 < explorer/erdos757/proof/perturbed-hy/lean-seat/class-k.patch
   `Leaf.H3_K` (Claim 4's `H₃` is in `K`) is **proved**: a 3-regular `Q ⊆ H₃` contains `S₀`;
   delete `s ∈ S₀` from `H − {v₁, v₂}`; the two other `Q`-edges at `s` keep their vertices off
   isolated edges, so `h ≤ 2(c − 2)` and the drop is `≥ 35986 ≥ 35021`.
-* **Claim 4.6 Hr narrowed**: the step now passes except in one sub-case, isolated as the stub
-  `FCfg.hr_fail`: `deg r = 3` and a non-centre line `ln g k` (`k = 3, 4`) is an isolated edge of
-  `H₃ − r` (seat 2's cases (b)–(e)).
-* **Gaps `theorem6K` still depends on** (computed by walking its dependencies): `MinCex.p2`
-  and `FCfg.hr_fail`. Nothing else.
+* **Claim 4.6 Hr, closed.** The one failing sub-case (`deg r = 3`, a non-centre line `ln g k`,
+  `k = 3, 4`, isolated in `H₃ − r`) splits three ways (`FCfg.hr_fail`): `|S| = 3` with `S₀` on
+  that line goes through P0 (`caseb`: the copy is a pendant gadget); `|S| = 3` otherwise
+  (`case3`, 10 labels) and `|S| = 4` (`case4`, 11 labels; `z ∉ R` by Claim 4.3) go through the
+  local deletion lemma `LocPic.no_local` (`LocalDel.lean`: labelled local picture, outside
+  unknown, isolated edges counted with Claim 2). The case tables are exhaustive `decide +kernel`
+  enumerations inside Lean (`HrT0..2.lean`, 84 lemmas, one per `(k, l, |S|, A₁)`, each over all
+  `A₂` and `pos`; dispatcher `HrDisp.lean`), with witness deletions from `hr-gen/`. Cost: about
+  45 min of kernel time and ~11 GB peak per file, so far too heavy for CI as is.
+* **Gaps `theorem6K` still depends on** (walking its dependencies): only `MinCex.p2`.

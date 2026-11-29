@@ -1,0 +1,2515 @@
+diff -ruN a/Lab/HYd/Claim11d.lean b/Lab/HYd/Claim11d.lean
+--- a/Lab/HYd/Claim11d.lean	2026-11-29 14:37:40.519720038 +0000
++++ b/Lab/HYd/Claim11d.lean	2026-11-29 14:51:46.176886738 +0000
+@@ -301,7 +301,7 @@
+     rw [Finset.inter_eq_left.2 (subset_verts (isoEdges_subset _ hf)),
+       hL.card3 f (Finset.filter_subset _ _ (isoEdges_subset _ hf))]
+   obtain ⟨Tr, hTr, hTrw⟩ := (C.h.ih Rs (MinCex.sz_lt_of_ssubset hRsE) (hL.mono hRsE.subset)
+-    (C.h.F7.mono hRsE.subset)).1
++    (C.h.F7.mono hRsE.subset) (C.h.K.mono hRsE.subset)).1
+   have hTr2 : (Tr ∩ verts Rs).card ≤ 2 := by
+     have := Finset.card_le_card (Finset.inter_subset_left (s₁ := Tr) (s₂ := verts Rs))
+     unfold wt at hTrw
+diff -ruN a/Lab/HYd/Claim43.lean b/Lab/HYd/Claim43.lean
+--- a/Lab/HYd/Claim43.lean	2026-11-29 14:37:40.519804162 +0000
++++ b/Lab/HYd/Claim43.lean	2026-11-29 14:53:12.067539765 +0000
+@@ -26,6 +26,19 @@
+ 
+ lemma F7L_two : ∀ j : Fin 5, ∀ i ∈ F7L j, ∃ k, k ≠ j ∧ i ∈ F7L k := by decide
+ 
++/-- Adding an edge with a vertex not in `E'` keeps class `K`. -/
++lemma No3Reg.insert_fresh {E' : Finset (Finset α)} (hK : No3Reg E') {f : Finset α} {w : α}
++    (hwf : w ∈ f) (hw : w ∉ verts E') : No3Reg (insert f E') := by
++  intro F hF hne
++  by_cases hfF : f ∈ F
++  · refine ⟨w, subset_verts hfF hwf, ?_⟩
++    rw [(deg_eq_one_iff hfF hwf).2 fun g hg hwg => ?_]; · omega
++    rcases Finset.mem_insert.1 (hF hg) with rfl | hg'
++    · rfl
++    · exact absurd (subset_verts hg' hwg) hw
++  · exact hK F (fun g hg => (Finset.mem_insert.1 (hF hg)).resolve_left
++      (fun h' => hfF (h' ▸ hg))) hne
++
+ /-- Adding an edge with a vertex not in `E'` keeps `F₇`-freeness. -/
+ lemma F7Free.insert_fresh {E' : Finset (Finset α)} (hF : F7Free E') {f : Finset α} {w : α}
+     (hwf : w ∈ f) (hw : w ∉ verts E') : F7Free (insert f E') := by
+@@ -132,10 +145,10 @@
+ 
+ /-- A good hypergraph `E'` of smaller size whose transversals extend by one vertex. -/
+ lemma no_plus_one (h : MinCex E) {E' : Finset (Finset α)} (hs : sz E' < sz E) (hL : IsL3 E')
+-    (hF : F7Free E')
++    (hF : F7Free E') (hK : No3Reg E')
+     (hT : ∀ T, IsTransversal E' T → ∃ T₀ : Finset α, T₀.card ≤ T.card + 1 ∧ IsTransversal E T₀)
+     (hw : wt E' + 17000 + 1021 ≤ wt E) : False := by
+-  obtain ⟨T, hT', hTw⟩ := (h.ih E' hs hL hF).1
++  obtain ⟨T, hT', hTw⟩ := (h.ih E' hs hL hF hK).1
+   obtain ⟨T₀, hc, hT₀⟩ := hT T hT'
+   exact h.no_strict hT₀ (by omega)
+ 
+@@ -309,7 +322,9 @@
+     omega
+   have hh2 : hE H2 ≤ 2 :=
+     hE_insert_erase_le (L.claim42 h) (h.L.card3 e' he'E) h12 hs1.1 hs2.1 (by simp) (by simp)
+-  refine h.no_plus_one (E' := H2) ?_ hL2 hF2 ?_ ?_
++  have hK2 : No3Reg H2 :=
++    (h.K.mono ((Finset.erase_subset _ _).trans (del_subset _ _))).insert_fresh (by simp) hxF
++  refine h.no_plus_one (E' := H2) ?_ hL2 hF2 hK2 ?_ ?_
+   · unfold sz; omega
+   · intro T hT
+     obtain ⟨T', hT'c, hT', hs⟩ := transversal_off_fresh hxF hT
+diff -ruN a/Lab/HYd/Claim44.lean b/Lab/HYd/Claim44.lean
+--- a/Lab/HYd/Claim44.lean	2026-11-29 14:37:40.519818344 +0000
++++ b/Lab/HYd/Claim44.lean	2026-11-29 15:03:56.540996423 +0000
+@@ -35,6 +35,59 @@
+     · subst hb'; exact hlin a ha'
+     · exact hL.linear a ha' b hb' hab
+ 
++/-- Pairwise disjoint sets all meeting `S` number at most `|S|`. -/
++lemma card_le_of_disjoint_meet {I : Finset (Finset α)}
++    (hI : ∀ a ∈ I, ∀ b ∈ I, a ≠ b → Disjoint a b) (S : Finset α)
++    (hS : ∀ a ∈ I, (a ∩ S).Nonempty) : I.card ≤ S.card := by
++  rcases isEmpty_or_nonempty α with hα | hα
++  · rcases I.eq_empty_or_nonempty with rfl | ⟨a, ha⟩
++    · simp
++    · obtain ⟨u, -⟩ := hS a ha; exact (IsEmpty.false u).elim
++  choose! f hf using hS
++  refine Finset.card_le_card_of_injOn f (fun a ha => (Finset.mem_inter.1 (hf a ha)).2) ?_
++  intro a ha b hb hab
++  by_contra hne
++  have h1 := (Finset.mem_inter.1 (hf a ha)).1
++  have h2 := (Finset.mem_inter.1 (hf b hb)).1
++  rw [hab] at h1
++  exact Finset.disjoint_left.1 (hI a ha b hb hne) h1 h2
++
++/-- Isolated edges of `F - X` avoiding a set `C` of "covered" vertices number at most
++`|N(X) \ C|`. -/
++lemma hE_del_le {F : Finset (Finset α)} (h0 : hE F = 0) (X C : Finset α)
++    (hC : ∀ u ∈ C, ∀ e ∈ isoEdges (del F X), u ∉ e) : hE (del F X) ≤ (nbr F X \ C).card := by
++  refine card_le_of_disjoint_meet (fun a ha b hb hab => isoEdges_pairwise ha hb hab) _ ?_
++  intro f hf
++  obtain ⟨u, huf, hun⟩ := Finset.not_disjoint_iff.1 (iso_del_meets_nbr h0 hf)
++  exact ⟨u, Finset.mem_inter.2 ⟨huf, Finset.mem_sdiff.2 ⟨hun, fun huC => hC u huC f hf huf⟩⟩⟩
++
++/-- Counting neighbours of `s` not covered by `C`, when the edges in `B` have their other vertices
++in `C`. -/
++lemma card_nbr_sdiff_le {F : Finset (Finset α)} (h3 : ∀ e ∈ F, e.card = 3) (s : α)
++    {B : Finset (Finset α)} (hB : B ⊆ hit F {s}) (C : Finset α)
++    (hBC : ∀ f ∈ B, ∀ u ∈ f, u ≠ s → u ∈ C) :
++    (nbr F {s} \ C).card + 2 * B.card ≤ 2 * deg F s := by
++  have hsub : nbr F {s} \ C ⊆ (hit F {s} \ B).biUnion (fun f => f.erase s) := by
++    intro w hw
++    rw [Finset.mem_sdiff, nbr, Finset.mem_sdiff, Finset.mem_singleton] at hw
++    obtain ⟨⟨hw1, hws⟩, hwC⟩ := hw
++    obtain ⟨f, hf, hwf⟩ := mem_verts.1 hw1
++    exact Finset.mem_biUnion.2 ⟨f, Finset.mem_sdiff.2 ⟨hf, fun hfB => hwC (hBC f hfB w hwf hws)⟩,
++      Finset.mem_erase.2 ⟨hws, hwf⟩⟩
++  have h1 := (Finset.card_le_card hsub).trans Finset.card_biUnion_le
++  have h2 : ∑ f ∈ hit F {s} \ B, (f.erase s).card = ∑ _f ∈ hit F {s} \ B, 2 := by
++    refine Finset.sum_congr rfl fun f hf => ?_
++    have hf' := (Finset.mem_sdiff.1 hf).1
++    rw [mem_hit, Finset.disjoint_singleton_right, not_not] at hf'
++    rw [Finset.card_erase_of_mem hf'.2, h3 f hf'.1]
++  rw [h2, Finset.sum_const, smul_eq_mul, Finset.card_sdiff_of_subset hB,
++    card_hit_singleton] at h1
++  have := Finset.card_le_card hB
++  rw [card_hit_singleton] at this
++  have : B.card * 2 ≤ deg F s * 2 := by omega
++  rw [Nat.sub_mul] at h1
++  omega
++
+ namespace Leaf
+ 
+ variable {E : Finset (Finset α)} {x v₁ v₂ : α} {e₁ e₂ : Finset α}
+@@ -86,6 +139,122 @@
+     (Finset.card_le_card fun w hw => Finset.mem_inter.2
+       ⟨(Finset.mem_inter.1 hw).1, hS0 (Finset.mem_inter.1 hw).2⟩).trans (L.claim43 h hg)
+ 
++/-- **(K-closure, Claim 4)**: `H₃` is in class `K`. A 3-regular `Q ⊆ H₃` must contain `S₀`
++(else `Q ⊆ E`); then deleting `s ∈ S₀` from `H - {v₁, v₂}` is a strict reduction: the two other
++`Q`-edges at `s` keep their vertices off isolated edges, so `h ≤ 2(c - 2)` and the drop is
++`4A + (c + 3)B - h·C ≥ 35986 ≥ 2·17000 + 1021`. -/
++lemma H3_K (L : Leaf E x v₁ v₂ e₁ e₂) (h : MinCex E) {S₀ : Finset α}
++    (hS0 : S₀ ⊆ (e₁ ∪ e₂) \ {v₁, v₂}) (hc : S₀.card = 3) : No3Reg (insert S₀ (del E {v₁, v₂})) := by
++  intro Q hQ hne
++  by_contra hreg
++  push Not at hreg
++  have hL3 := L.H3_L3 h hS0 hc
++  have hS0Q : S₀ ∈ Q := by
++    by_contra hS
++    obtain ⟨v, hv, hdv⟩ := h.K Q (fun f hf => del_subset _ _
++      ((Finset.mem_insert.1 (hQ hf)).resolve_left fun h' => hS (h' ▸ hf))) hne
++    exact hdv (hreg v hv)
++  obtain ⟨s, hs⟩ : S₀.Nonempty := by rw [← Finset.card_pos, hc]; norm_num
++  have hsQ : deg Q s = 3 := hreg s (subset_verts hS0Q hs)
++  obtain ⟨hsV, hsx, hs1, hs2⟩ := L.S_sub (hS0 hs)
++  have hS0Hs : S₀ ∉ (del E {v₁, v₂}) := fun h' => by
++    have := L.claim43 h h'
++    rw [Finset.inter_eq_left.2 hS0, hc] at this; omega
++  -- the two other `Q`-edges at `s`
++  set B := (Q.filter (s ∈ ·)).erase S₀ with hB
++  have hBc : B.card = 2 := by
++    rw [hB, Finset.card_erase_of_mem (Finset.mem_filter.2 ⟨hS0Q, hs⟩)]
++    have : (Q.filter (s ∈ ·)).card = 3 := hsQ
++    omega
++  have hBHs : ∀ f ∈ B, f ∈ (del E {v₁, v₂}) ∧ s ∈ f := fun f hf => by
++    obtain ⟨hfS, hf'⟩ := Finset.mem_erase.1 hf
++    obtain ⟨hfQ, hsf⟩ := Finset.mem_filter.1 hf'
++    exact ⟨(Finset.mem_insert.1 (hQ hfQ)).resolve_left hfS, hsf⟩
++  have hBhit : B ⊆ hit (del E {v₁, v₂}) {s} := fun f hf =>
++    mem_hit.2 ⟨(hBHs f hf).1, Finset.not_disjoint_iff.2 ⟨s, (hBHs f hf).2, Finset.mem_singleton_self _⟩⟩
++  -- degree of `s` in `(del E {v₁, v₂})`
++  have hdHs : 2 ≤ deg (del E {v₁, v₂}) s := by
++    have := Finset.card_le_card hBhit
++    rw [card_hit_singleton, hBc] at this; exact this
++  -- vertices of `B`-edges are not on isolated edges of `(del (del E {v₁, v₂}) {s})`
++  set C := (verts B).erase s with hC
++  have hCiso : ∀ u ∈ C, ∀ g ∈ isoEdges (del (del E {v₁, v₂}) {s}), u ∉ g := by
++    intro u hu g hg hug
++    obtain ⟨hus, huB⟩ := Finset.mem_erase.1 hu
++    obtain ⟨f, hfB, huf⟩ := mem_verts.1 huB
++    have hfQ : f ∈ Q := (Finset.mem_filter.1 (Finset.mem_erase.1 hfB).2).1
++    have hsf := (hBHs f hfB).2
++    have huQ : deg Q u = 3 := hreg u (subset_verts hfQ huf)
++    have h2 : ((Q.filter (u ∈ ·)).erase f).card = 2 := by
++      rw [Finset.card_erase_of_mem (Finset.mem_filter.2 ⟨hfQ, huf⟩)]
++      have : (Q.filter (u ∈ ·)).card = 3 := huQ
++      omega
++    obtain ⟨a, b, hab, habeq⟩ := Finset.card_eq_two.1 h2
++    have key : ∀ k ∈ (Q.filter (u ∈ ·)).erase f, k ∈ (del (del E {v₁, v₂}) {s}) ∧ u ∈ k := by
++      intro k hk
++      obtain ⟨hkf, hk'⟩ := Finset.mem_erase.1 hk
++      obtain ⟨hkQ, huk⟩ := Finset.mem_filter.1 hk'
++      have hsk : s ∉ k := fun hsk => hkf (hL3.eq_of_two (hQ hkQ) (hQ hfQ) hus huk hsk huf hsf)
++      have hkS : k ≠ S₀ := fun h' => hsk (h' ▸ hs)
++      exact ⟨mem_del.2 ⟨(Finset.mem_insert.1 (hQ hkQ)).resolve_left hkS,
++        Finset.disjoint_singleton_right.2 hsk⟩, huk⟩
++    have ha := key a (by rw [habeq]; simp)
++    have hb := key b (by rw [habeq]; simp)
++    have hiso := (Finset.mem_filter.1 hg).2
++    by_cases hag : a = g
++    · have hbg : b ≠ g := fun h' => hab (hag.trans h'.symm)
++      exact Finset.disjoint_left.1 (hiso b hb.1 hbg) hug hb.2
++    · exact Finset.disjoint_left.1 (hiso a ha.1 hag) hug ha.2
++  have hh := hE_del_le (L.claim42 h) {s} C hCiso
++  have hcn := card_nbr_sdiff_le (fun e he => h.L.card3 e (del_subset _ _ he)) s hBhit C
++    (fun f hf u huf hus => Finset.mem_erase.2 ⟨hus, mem_verts.2 ⟨f, hf, huf⟩⟩)
++  rw [hBc] at hcn
++  -- counts
++  have hm1 : (del E {v₁, v₂}).card + 3 = E.card := L.card_del12 h.L
++  have hm2 : (del (del E {v₁, v₂}) {s}).card + deg (del E {v₁, v₂}) s = (del E {v₁, v₂}).card := by
++    rw [← card_hit_singleton]; exact card_del_add_hit (del E {v₁, v₂}) {s}
++  have hn : (verts (del (del E {v₁, v₂}) {s})).card + 4 ≤ (verts E).card := by
++    have hsub : verts (del (del E {v₁, v₂}) {s}) ⊆ verts E \ {x, v₁, v₂, s} := by
++      intro w hw
++      have hws : w ≠ s := fun h' =>
++        Finset.disjoint_left.1 (verts_del_disjoint (del E {v₁, v₂}) {s}) hw (h' ▸ Finset.mem_singleton_self _)
++      obtain ⟨h1, h2, h3, h4⟩ := L.verts_del12_sub (verts_mono (del_subset _ _) hw)
++      simp only [Finset.mem_sdiff, Finset.mem_insert, Finset.mem_singleton, not_or]
++      exact ⟨h1, h2, h3, h4, hws⟩
++    have h4 : ({x, v₁, v₂, s} : Finset α) ⊆ verts E := by
++      intro w hw
++      simp only [Finset.mem_insert, Finset.mem_singleton] at hw
++      rcases hw with rfl | rfl | rfl | rfl
++      exacts [L.x_verts, L.v1_verts, L.v2_verts, hsV]
++    have h4c : ({x, v₁, v₂, s} : Finset α).card = 4 := by
++      rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_pair (Ne.symm hs2)]
++      · simp only [Finset.mem_insert, Finset.mem_singleton, not_or]; exact ⟨L.v12, Ne.symm hs1⟩
++      · simp only [Finset.mem_insert, Finset.mem_singleton, not_or]; exact ⟨L.x1, L.x2, Ne.symm hsx⟩
++    have := Finset.card_le_card hsub
++    rw [Finset.card_sdiff_of_subset h4, h4c] at this
++    have := Finset.card_le_card h4
++    rw [h4c] at this
++    omega
++  -- the reduction
++  have hss : (del (del E {v₁, v₂}) {s}) ⊆ E := (del_subset _ _).trans (del_subset _ _)
++  obtain ⟨T, hT, hTw⟩ := (h.ih (del (del E {v₁, v₂}) {s}) (by unfold sz; omega) (h.L.mono hss) (h.F7.mono hss)
++    (h.K.mono hss)).1
++  have hTs : IsTransversal (del E {v₁, v₂}) (insert s T) := by
++    intro f hf
++    by_cases hsf : s ∈ f
++    · exact ⟨s, Finset.mem_inter.2 ⟨hsf, Finset.mem_insert_self _ _⟩⟩
++    · obtain ⟨w, hw⟩ := hT f (mem_del.2 ⟨hf, Finset.disjoint_singleton_right.2 hsf⟩)
++      exact ⟨w, Finset.mem_inter.2 ⟨(Finset.mem_inter.1 hw).1,
++        Finset.mem_insert_of_mem (Finset.mem_inter.1 hw).2⟩⟩
++  obtain ⟨v, hv⟩ := L.cover hTs (Finset.mem_insert_self _ _) (Finset.mem_sdiff.1 (hS0 hs)).1
++  have hc1 := Finset.card_insert_le v (insert s T)
++  have hc2 := Finset.card_insert_le s T
++  have h0 := h.hE_eq_zero
++  refine h.no_strict hv ?_
++  unfold wt at hTw ⊢
++  rw [h0]
++  omega
++
+ /-- **Claim 4.4** (with the paragraph after it): `H₃ = (H - {v₁, v₂}) + S₀` contains `F₇`. -/
+ lemma claim44 (L : Leaf E x v₁ v₂ e₁ e₂) (h : MinCex E) {S₀ : Finset α}
+     (hS0 : S₀ ⊆ (e₁ ∪ e₂) \ {v₁, v₂}) (hc : S₀.card = 3) :
+@@ -97,7 +266,7 @@
+   have hm3 : (insert S₀ Hs).card ≤ Hs.card + 1 := Finset.card_insert_le _ _
+   have hh3 : hE (insert S₀ Hs) ≤ 1 := by
+     have := hE_insert_le S₀ Hs; rw [L.claim42 h] at this; exact this
+-  refine h.no_plus_one (E' := insert S₀ Hs) ?_ (L.H3_L3 h hS0 hc) hF ?_ ?_
++  refine h.no_plus_one (E' := insert S₀ Hs) ?_ (L.H3_L3 h hS0 hc) hF (L.H3_K h hS0 hc) ?_ ?_
+   · unfold sz; omega
+   · intro T hT
+     obtain ⟨s, hs⟩ := hT S₀ (Finset.mem_insert_self _ _)
+diff -ruN a/Lab/HYd/Claim45.lean b/Lab/HYd/Claim45.lean
+--- a/Lab/HYd/Claim45.lean	2026-11-29 14:37:40.519828275 +0000
++++ b/Lab/HYd/Claim45.lean	2026-11-29 15:45:24.740075408 +0000
+@@ -14,81 +14,6 @@
+ 
+ set_option linter.unusedSectionVars false
+ 
+-/-- Extend `g : Fin 7 → α` by `7 ↦ x`, `8 ↦ v₁`, `9 ↦ v₂`. -/
+-def ext10 (g : Fin 7 → α) (x v₁ v₂ : α) (i : Fin 10) : α :=
+-  if h : (i : ℕ) < 7 then g ⟨i, h⟩ else if (i : ℕ) = 7 then x else if (i : ℕ) = 8 then v₁ else v₂
+-
+-lemma ext10_emb (g : Fin 7 → α) (x v₁ v₂ : α) (i : Fin 7) : ext10 g x v₁ v₂ (emb7 i) = g i := by
+-  simp [ext10, emb7, i.isLt]
+-
+-lemma ext10_comp (g : Fin 7 → α) (x v₁ v₂ : α) : ext10 g x v₁ v₂ ∘ emb7 = g :=
+-  funext (ext10_emb g x v₁ v₂)
+-
+-@[simp] lemma ext10_7 (g : Fin 7 → α) (x v₁ v₂ : α) : ext10 g x v₁ v₂ 7 = x := by simp [ext10]
+-@[simp] lemma ext10_8 (g : Fin 7 → α) (x v₁ v₂ : α) : ext10 g x v₁ v₂ 8 = v₁ := by simp [ext10]
+-@[simp] lemma ext10_9 (g : Fin 7 → α) (x v₁ v₂ : α) : ext10 g x v₁ v₂ 9 = v₂ := by simp [ext10]
+-
+-lemma ext10_injective {g : Fin 7 → α} (hg : Function.Injective g) {x v₁ v₂ : α}
+-    (h1 : x ≠ v₁) (h2 : x ≠ v₂) (h12 : v₁ ≠ v₂) (hx : ∀ i, g i ≠ x) (hv1 : ∀ i, g i ≠ v₁)
+-    (hv2 : ∀ i, g i ≠ v₂) : Function.Injective (ext10 g x v₁ v₂) := by
+-  intro i j hij
+-  have hi := i.isLt; have hj := j.isLt
+-  unfold ext10 at hij
+-  apply Fin.ext
+-  split_ifs at hij <;>
+-    first
+-    | omega
+-    | exact Fin.mk.inj_iff.1 (hg hij)
+-    | exact absurd hij (hx _)
+-    | exact absurd hij.symm (hx _)
+-    | exact absurd hij (hv1 _)
+-    | exact absurd hij.symm (hv1 _)
+-    | exact absurd hij (hv2 _)
+-    | exact absurd hij.symm (hv2 _)
+-    | exact absurd hij h1
+-    | exact absurd hij.symm h1
+-    | exact absurd hij h2
+-    | exact absurd hij.symm h2
+-    | exact absurd hij h12
+-    | exact absurd hij.symm h12
+-
+-/-- A transversal of size 3 of `F₇` minus line `l`, meeting `l \ {a}`. -/
+-lemma F7_tr3 : ∀ l : Fin 5, ∀ a ∈ F7L l, ∃ T ∈ ([{0, 1, 4}, {1, 3, 6}] : List (Finset (Fin 7))),
+-    (∀ k, k ≠ l → ¬ Disjoint (F7L k) T) ∧ ¬ Disjoint ((F7L l).erase a) T := by decide +kernel
+-
+-
+-lemma gadget_image {g : Fin 7 → α} (hg : Function.Injective g) (x v₁ v₂ : α) (l : Fin 5)
+-    (a b : Fin 7) :
+-    (gadget l a b).image (fun e => e.image (ext10 g x v₁ v₂)) =
+-      (Finset.univ.erase l).image (ln g) ∪
+-        {{x, v₁, v₂}, insert v₁ ((ln g l).erase (g b)), insert v₂ ((ln g l).erase (g a))} := by
+-  unfold gadget
+-  rw [Finset.image_union, Finset.image_image]
+-  congr 1
+-  · refine Finset.image_congr fun i _ => ?_
+-    simp only [Function.comp, ln, Finset.image_image, ext10_comp]
+-  · simp only [Finset.image_insert, Finset.image_singleton, Finset.image_image, ext10_comp,
+-      ext10_7, ext10_8, ext10_9, ln, Finset.image_erase hg]
+-
+-
+-/-- An edge `f ∋ v` with `f \ {v} ⊆ S₀`, `|S₀| = 3`, `v ∉ S₀` is `{v} ∪ (S₀ \ {b})`. -/
+-lemma edge_form {S₀ f : Finset α} {v : α} (hf3 : f.card = 3) (hv : v ∈ f)
+-    (hsub : f.erase v ⊆ S₀) (hS03 : S₀.card = 3) (hvS : v ∉ S₀) :
+-    ∃ b ∈ S₀, f = insert v (S₀.erase b) ∧ b ∉ f := by
+-  have hc : (S₀ \ f.erase v).card = 1 := by
+-    rw [Finset.card_sdiff_of_subset hsub, Finset.card_erase_of_mem hv, hf3, hS03]
+-  obtain ⟨b, hb⟩ := Finset.card_eq_one.1 hc
+-  have hbS : b ∈ S₀ \ f.erase v := hb ▸ Finset.mem_singleton_self b
+-  rw [Finset.mem_sdiff] at hbS
+-  have hbf : b ∉ f := fun h' => hbS.2 (Finset.mem_erase.2 ⟨fun hbv => hvS (hbv ▸ hbS.1), h'⟩)
+-  refine ⟨b, hbS.1, ?_, hbf⟩
+-  have heq : f.erase v = S₀.erase b := by
+-    refine Finset.eq_of_subset_of_card_le (fun w hw => Finset.mem_erase.2 ⟨fun hwb => ?_, hsub hw⟩)
+-      ?_
+-    · exact hbS.2 (hwb ▸ hw)
+-    · rw [Finset.card_erase_of_mem hbS.1, Finset.card_erase_of_mem hv, hf3, hS03]
+-  rw [← heq, Finset.insert_erase hv]
+-
+ namespace FCfg
+ 
+ variable {E : Finset (Finset α)} {x v₁ v₂ : α} {e₁ e₂ S₀ : Finset α} {g : Fin 7 → α} {l : Fin 5}
+diff -ruN a/Lab/HYd/Claim46.lean b/Lab/HYd/Claim46.lean
+--- a/Lab/HYd/Claim46.lean	2026-11-29 14:37:40.520373072 +0000
++++ b/Lab/HYd/Claim46.lean	2026-11-29 16:41:50.681853403 +0000
+@@ -1,4 +1,8 @@
+ import Lab.HYd.F7Copy
++import Lab.HYd.LocalDel
++import Lab.HYd.Ext10
++import Lab.HYd.Pendant
++import Lab.HYd.HrDisp
+ 
+ /-!
+ # Henning–Yeo Claim 4.6 and the end of Claim 4
+@@ -12,69 +16,16 @@
+ 
+ variable {α : Type*} [DecidableEq α]
+ 
+-/-- Pairwise disjoint sets all meeting `S` number at most `|S|`. -/
+-lemma card_le_of_disjoint_meet {I : Finset (Finset α)}
+-    (hI : ∀ a ∈ I, ∀ b ∈ I, a ≠ b → Disjoint a b) (S : Finset α)
+-    (hS : ∀ a ∈ I, (a ∩ S).Nonempty) : I.card ≤ S.card := by
+-  rcases isEmpty_or_nonempty α with hα | hα
+-  · rcases I.eq_empty_or_nonempty with rfl | ⟨a, ha⟩
+-    · simp
+-    · obtain ⟨u, -⟩ := hS a ha; exact (IsEmpty.false u).elim
+-  choose! f hf using hS
+-  refine Finset.card_le_card_of_injOn f (fun a ha => (Finset.mem_inter.1 (hf a ha)).2) ?_
+-  intro a ha b hb hab
+-  by_contra hne
+-  have h1 := (Finset.mem_inter.1 (hf a ha)).1
+-  have h2 := (Finset.mem_inter.1 (hf b hb)).1
+-  rw [hab] at h1
+-  exact Finset.disjoint_left.1 (hI a ha b hb hne) h1 h2
+-
+-/-- Isolated edges of `F - X` avoiding a set `C` of "covered" vertices number at most
+-`|N(X) \ C|`. -/
+-lemma hE_del_le {F : Finset (Finset α)} (h0 : hE F = 0) (X C : Finset α)
+-    (hC : ∀ u ∈ C, ∀ e ∈ isoEdges (del F X), u ∉ e) : hE (del F X) ≤ (nbr F X \ C).card := by
+-  refine card_le_of_disjoint_meet (fun a ha b hb hab => isoEdges_pairwise ha hb hab) _ ?_
+-  intro f hf
+-  obtain ⟨u, huf, hun⟩ := Finset.not_disjoint_iff.1 (iso_del_meets_nbr h0 hf)
+-  exact ⟨u, Finset.mem_inter.2 ⟨huf, Finset.mem_sdiff.2 ⟨hun, fun huC => hC u huC f hf huf⟩⟩⟩
+-
+-/-- Counting neighbours of `s` not covered by `C`, when the edges in `B` have their other vertices
+-in `C`. -/
+-lemma card_nbr_sdiff_le {F : Finset (Finset α)} (h3 : ∀ e ∈ F, e.card = 3) (s : α)
+-    {B : Finset (Finset α)} (hB : B ⊆ hit F {s}) (C : Finset α)
+-    (hBC : ∀ f ∈ B, ∀ u ∈ f, u ≠ s → u ∈ C) :
+-    (nbr F {s} \ C).card + 2 * B.card ≤ 2 * deg F s := by
+-  have hsub : nbr F {s} \ C ⊆ (hit F {s} \ B).biUnion (fun f => f.erase s) := by
+-    intro w hw
+-    rw [Finset.mem_sdiff, nbr, Finset.mem_sdiff, Finset.mem_singleton] at hw
+-    obtain ⟨⟨hw1, hws⟩, hwC⟩ := hw
+-    obtain ⟨f, hf, hwf⟩ := mem_verts.1 hw1
+-    exact Finset.mem_biUnion.2 ⟨f, Finset.mem_sdiff.2 ⟨hf, fun hfB => hwC (hBC f hfB w hwf hws)⟩,
+-      Finset.mem_erase.2 ⟨hws, hwf⟩⟩
+-  have h1 := (Finset.card_le_card hsub).trans Finset.card_biUnion_le
+-  have h2 : ∑ f ∈ hit F {s} \ B, (f.erase s).card = ∑ _f ∈ hit F {s} \ B, 2 := by
+-    refine Finset.sum_congr rfl fun f hf => ?_
+-    have hf' := (Finset.mem_sdiff.1 hf).1
+-    rw [mem_hit, Finset.disjoint_singleton_right, not_not] at hf'
+-    rw [Finset.card_erase_of_mem hf'.2, h3 f hf'.1]
+-  rw [h2, Finset.sum_const, smul_eq_mul, Finset.card_sdiff_of_subset hB,
+-    card_hit_singleton] at h1
+-  have := Finset.card_le_card hB
+-  rw [card_hit_singleton] at this
+-  have : B.card * 2 ≤ deg F s * 2 := by omega
+-  rw [Nat.sub_mul] at h1
+-  omega
+-
+ namespace MinCex
+ 
+ variable {E : Finset (Finset α)}
+ 
+ /-- A good hypergraph `E'` of smaller size whose transversals extend by `k` vertices. -/
+ lemma no_plus (h : MinCex E) {E' : Finset (Finset α)} (k : ℕ) (hs : sz E' < sz E)
+-    (hL : IsL3 E') (hF : F7Free E')
++    (hL : IsL3 E') (hF : F7Free E') (hK : No3Reg E')
+     (hT : ∀ T, IsTransversal E' T → ∃ T₀ : Finset α, T₀.card ≤ T.card + k ∧ IsTransversal E T₀)
+     (hw : wt E' + 17000 * k + 1021 ≤ wt E) : False := by
+-  obtain ⟨T, hT', hTw⟩ := (h.ih E' hs hL hF).1
++  obtain ⟨T, hT', hTw⟩ := (h.ih E' hs hL hF hK).1
+   obtain ⟨T₀, hc, hT₀⟩ := hT T hT'
+   exact h.no_strict hT₀ (by omega)
+ 
+@@ -182,6 +133,524 @@
+ lemma ln_ne (C : FCfg E x v₁ v₂ e₁ e₂ S₀ g l) {k k' : Fin 5} (h : k ≠ k') : ln g k ≠ ln g k' :=
+   fun h' => h ((ln_inj C.hg).1 h')
+ 
++/-! ### The failing sub-case of Claim 4.6: local pictures -/
++
++/-- The local edges: the lines `j ≠ l`, `{x, v₁, v₂}`, `e₁`, `e₂`. -/
++def locE (g : Fin 7 → α) (l : Fin 5) (x v₁ v₂ : α) (e₁ e₂ : Finset α) : Finset (Finset α) :=
++  (Finset.univ.erase l).image (ln g) ∪ {{x, v₁, v₂}, e₁, e₂}
++
++lemma mem_locE_line {j : Fin 5} (hj : j ≠ l) : ln g j ∈ locE g l x v₁ v₂ e₁ e₂ :=
++  Finset.mem_union_left _ (Finset.mem_image.2 ⟨j, Finset.mem_erase.2 ⟨hj, Finset.mem_univ _⟩, rfl⟩)
++
++lemma special (C : FCfg E x v₁ v₂ e₁ e₂ S₀ g l) {f : Finset α} (hf : f ∈ E) (hfs : f ∉ Hs) :
++    f ∈ locE g l x v₁ v₂ e₁ e₂ := by
++  refine Finset.mem_union_right _ ?_
++  simp only [Finset.mem_insert, Finset.mem_singleton]
++  by_contra hno
++  push Not at hno
++  exact hfs (C.L.mem_del12.2 ⟨hf, hno.1, hno.2.1, hno.2.2⟩)
++
++lemma locE_sub (C : FCfg E x v₁ v₂ e₁ e₂ S₀ g l) : locE g l x v₁ v₂ e₁ e₂ ⊆ E := by
++  intro f hf
++  rcases Finset.mem_union.1 hf with hf | hf
++  · obtain ⟨j, hj, rfl⟩ := Finset.mem_image.1 hf
++    exact del_subset _ _ (C.ln_Hs (Finset.ne_of_mem_erase hj))
++  · simp only [Finset.mem_insert, Finset.mem_singleton] at hf
++    rcases hf with rfl | rfl | rfl
++    exacts [C.L.he, C.L.e1E, C.L.e2E]
++
++/-- A local edge of `H - {v₁, v₂}` is a line of the copy. -/
++lemma locE_cop (C : FCfg E x v₁ v₂ e₁ e₂ S₀ g l) {f : Finset α}
++    (hf : f ∈ locE g l x v₁ v₂ e₁ e₂) (hfs : f ∈ Hs) : f ∈ cop g := by
++  rcases Finset.mem_union.1 hf with hf | hf
++  · obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 hf
++    exact mem_cop.2 ⟨j, rfl⟩
++  · obtain ⟨-, h0, h1, h2⟩ := C.L.mem_del12.1 hfs
++    simp only [Finset.mem_insert, Finset.mem_singleton] at hf
++    rcases hf with rfl | rfl | rfl <;> contradiction
++
++lemma loc_r (C : FCfg E x v₁ v₂ e₁ e₂ S₀ g l) (hd : deg (H3) (g 0) = 3) {f : Finset α}
++    (hf : f ∈ E) (h0 : g 0 ∈ f) : f ∈ locE g l x v₁ v₂ e₁ e₂ := by
++  by_cases hfs : f ∈ Hs
++  · have hlines : ({ln g 0, ln g 1, ln g 2} : Finset (Finset α)) ⊆ (H3).filter (g 0 ∈ ·) := by
++      intro f hf
++      simp only [Finset.mem_insert, Finset.mem_singleton] at hf
++      rcases hf with rfl | rfl | rfl <;>
++        exact Finset.mem_filter.2 ⟨C.hln _, (mem_ln C.hg).2 (by decide)⟩
++    have h3l : ({ln g 0, ln g 1, ln g 2} : Finset (Finset α)).card = 3 :=
++      Finset.card_eq_three.2 ⟨_, _, _, C.ln_ne (by decide), C.ln_ne (by decide),
++        C.ln_ne (by decide), rfl⟩
++    have heq : (H3).filter (g 0 ∈ ·) = {ln g 0, ln g 1, ln g 2} := by
++      symm; refine Finset.eq_of_subset_of_card_le hlines ?_
++      rw [h3l]; unfold deg at hd; omega
++    have : f ∈ (H3).filter (g 0 ∈ ·) := Finset.mem_filter.2 ⟨Finset.mem_insert_of_mem hfs, h0⟩
++    rw [heq] at this
++    have hne : ∀ j, f = ln g j → j ≠ l := fun j hj hjl => C.S0_not_Hs (by rw [← C.hl, ← hjl, ← hj]; exact hfs)
++    simp only [Finset.mem_insert, Finset.mem_singleton] at this
++    rcases this with h' | h' | h' <;> exact h' ▸ mem_locE_line (hne _ h')
++  · exact C.special hf hfs
++
++lemma loc_M (C : FCfg E x v₁ v₂ e₁ e₂ S₀ g l) (hd : deg (H3) (g 0) = 3) {k : Fin 5}
++    (hkI : ln g k ∈ isoEdges (del (H3) {g 0})) {j : Fin 7} (hj : j ∈ F7L k) {f : Finset α}
++    (hf : f ∈ E) (hjf : g j ∈ f) : f ∈ locE g l x v₁ v₂ e₁ e₂ := by
++  by_cases hfs : f ∈ Hs
++  · by_cases h0 : g 0 ∈ f
++    · exact C.loc_r hd hf h0
++    have hfd : f ∈ del (H3) {g 0} :=
++      mem_del.2 ⟨Finset.mem_insert_of_mem hfs, Finset.disjoint_singleton_right.2 h0⟩
++    by_cases hfk : f = ln g k
++    · subst hfk
++      exact mem_locE_line fun hkl => C.S0_not_Hs (by rw [← C.hl, ← hkl]; exact hfs)
++    · exact absurd hjf (Finset.disjoint_left.1 ((Finset.mem_filter.1 hkI).2 f hfd hfk)
++        ((mem_ln C.hg).2 hj))
++  · exact C.special hf hfs
++
++lemma loc_x (C : FCfg E x v₁ v₂ e₁ e₂ S₀ g l) {f : Finset α} (hf : f ∈ E) (hx : x ∈ f) :
++    f ∈ locE g l x v₁ v₂ e₁ e₂ := by
++  rw [eq_of_deg_one C.L.dx C.L.he Leaf.x_e hf hx]
++  exact Finset.mem_union_right _ (by simp)
++
++lemma loc_v1 (C : FCfg E x v₁ v₂ e₁ e₂ S₀ g l) {f : Finset α} (hf : f ∈ E) (hv : v₁ ∈ f) :
++    f ∈ locE g l x v₁ v₂ e₁ e₂ := by
++  refine Finset.mem_union_right _ ?_
++  rcases C.L.at1 f hf hv with rfl | rfl <;> simp
++
++lemma loc_v2 (C : FCfg E x v₁ v₂ e₁ e₂ S₀ g l) {f : Finset α} (hf : f ∈ E) (hv : v₂ ∈ f) :
++    f ∈ locE g l x v₁ v₂ e₁ e₂ := by
++  refine Finset.mem_union_right _ ?_
++  rcases C.L.at2 f hf hv with rfl | rfl <;> simp
++
++/-- Every vertex of the copy is the centre, on `ln g k`, or on the other non-centre line. -/
++lemma F7_split : ∀ k : Fin 5, (k = 3 ∨ k = 4) → ∀ i : Fin 7, i = 0 ∨ i ∈ F7L k ∨ i ∈ Mp k := by
++  decide
++
++/-- **Closing a local picture.** If the labelled local edges have a favorable local check for
++every outdeg pattern that meets the other non-centre line, the sub-case is impossible. -/
++lemma finish {n : ℕ} (C : FCfg E x v₁ v₂ e₁ e₂ S₀ g l) (hnc : ¬ IsClosed (H3) (cop g))
++    (hd : deg (H3) (g 0) = 3) {k : Fin 5} (hk : k = 3 ∨ k = 4)
++    (hkI : ln g k ∈ isoEdges (del (H3) {g 0}))
++    (φ : Fin n → α) (hφ : Function.Injective φ) (emb : Fin 7 → Fin n)
++    (hemb : ∀ i, φ (emb i) = g i) (a b c : Fin n) (ha : φ a = x) (hb : φ b = v₁) (hc : φ c = v₂)
++    (A₁ A₂ : Finset (Fin n)) (he1 : e₁ = (insert b A₁).image φ) (he2 : e₂ = (insert c A₂).image φ)
++    (out : Finset (Fin n))
++    (hcls : ∀ i, i ∉ out → i = emb 0 ∨ (∃ j ∈ F7L k, i = emb j) ∨ i = a ∨ i = b ∨ i = c)
++    (hMp : ∀ j ∈ Mp k, emb j ∈ out)
++    (htab : ∀ pos ⊆ out, (pos ∩ (Mp k).image emb).Nonempty →
++      ∃ Q X₀, LocalCheck (hrL emb a b c l A₁ A₂) pos pos Q X₀) : False := by
++  have hline : ∀ j : Fin 5, ((F7L j).image emb).image φ = ln g j := fun j => by
++    rw [Finset.image_image]; unfold ln; congr 1; funext i; exact hemb i
++  -- the labelled local edges are exactly `locE`
++  have hLimg : ∀ f, f ∈ locE g l x v₁ v₂ e₁ e₂ ↔ ∃ e ∈ hrL emb a b c l A₁ A₂, f = e.image φ := by
++    intro f
++    constructor
++    · intro hf
++      rcases Finset.mem_union.1 hf with hf | hf
++      · obtain ⟨j, hj, rfl⟩ := Finset.mem_image.1 hf
++        exact ⟨(F7L j).image emb, Finset.mem_union_left _ (Finset.mem_image.2 ⟨j, hj, rfl⟩),
++          (hline j).symm⟩
++      · simp only [Finset.mem_insert, Finset.mem_singleton] at hf
++        rcases hf with rfl | rfl | rfl
++        · exact ⟨{a, b, c}, Finset.mem_union_right _ (by simp), by simp [ha, hb, hc]⟩
++        · exact ⟨insert b A₁, Finset.mem_union_right _ (by simp), he1⟩
++        · exact ⟨insert c A₂, Finset.mem_union_right _ (by simp), he2⟩
++    · rintro ⟨e, he, rfl⟩
++      rcases Finset.mem_union.1 he with he | he
++      · obtain ⟨j, hj, rfl⟩ := Finset.mem_image.1 he
++        rw [hline j]; exact Finset.mem_union_left _ (Finset.mem_image.2 ⟨j, hj, rfl⟩)
++      · simp only [Finset.mem_insert, Finset.mem_singleton] at he
++        refine Finset.mem_union_right _ ?_
++        rcases he with rfl | rfl | rfl
++        · simp [ha, hb, hc]
++        · rw [← he1]; simp
++        · rw [← he2]; simp
++  -- pinned labels lie only on local edges
++  have hpin : ∀ i, i ∉ out → ∀ f ∈ E, φ i ∈ f → f ∈ locE g l x v₁ v₂ e₁ e₂ := by
++    intro i hi f hf hif
++    rcases hcls i hi with rfl | ⟨j, hj, rfl⟩ | rfl | rfl | rfl
++    · rw [hemb] at hif; exact C.loc_r hd hf hif
++    · rw [hemb] at hif; exact C.loc_M hd hkI hj hf hif
++    · rw [ha] at hif; exact C.loc_x hf hif
++    · rw [hb] at hif; exact C.loc_v1 hf hif
++    · rw [hc] at hif; exact C.loc_v2 hf hif
++  classical
++  set pos := out.filter (fun i => ∃ f ∈ E, f ∉ locE g l x v₁ v₂ e₁ e₂ ∧ φ i ∈ f) with hpos
++  have hnotloc : ∀ f, (∀ e ∈ hrL emb a b c l A₁ A₂, f ≠ e.image φ) → f ∉ locE g l x v₁ v₂ e₁ e₂ :=
++    fun f hf hfl => by obtain ⟨e, he, rfl⟩ := (hLimg _).1 hfl; exact hf e he rfl
++  let P : LocPic E n :=
++    { φ := φ, inj := hφ, L := hrL emb a b c l A₁ A₂, out := pos
++      hL := fun e he => C.locE_sub ((hLimg _).2 ⟨e, he, rfl⟩)
++      hout := fun f hf hfl i hif => by
++        have hfl' := hnotloc f hfl
++        have hio : i ∈ out := by
++          by_contra hio; exact hfl' (hpin i hio f hf hif)
++        exact Finset.mem_filter.2 ⟨hio, f, hf, hfl', hif⟩
++      pos := pos
++      hpos := fun i hi => by
++        obtain ⟨-, f, hf, hfl, hif⟩ := Finset.mem_filter.1 hi
++        exact ⟨f, hf, fun e he h' => hfl ((hLimg _).2 ⟨e, he, h'⟩), hif⟩ }
++  -- some vertex of the other non-centre line has an outside edge (else `R` is closed in `H₃`)
++  have hne : (pos ∩ (Mp k).image emb).Nonempty := by
++    by_contra hno
++    rw [Finset.not_nonempty_iff_eq_empty] at hno
++    apply hnc
++    refine ⟨fun f hf => by obtain ⟨j, rfl⟩ := mem_cop.1 hf; exact C.hln j, fun f hf hmeet => ?_⟩
++    rcases Finset.mem_insert.1 hf with rfl | hfs
++    · exact mem_cop.2 ⟨l, C.hl⟩
++    obtain ⟨u, huf, hu⟩ := Finset.not_disjoint_iff.1 hmeet
++    obtain ⟨i, rfl⟩ := mem_verts_cop.1 hu
++    have hfE := del_subset _ _ hfs
++    refine C.locE_cop ?_ hfs
++    rcases F7_split k hk i with rfl | hi | hi
++    · exact C.loc_r hd hfE huf
++    · exact C.loc_M hd hkI hi hfE huf
++    · by_contra hfl
++      have : emb i ∈ pos ∩ (Mp k).image emb :=
++        Finset.mem_inter.2 ⟨Finset.mem_filter.2 ⟨hMp i hi, f, hfE, hfl, by rw [hemb]; exact huf⟩,
++          Finset.mem_image_of_mem _ hi⟩
++      rw [hno] at this; exact Finset.notMem_empty _ this
++  obtain ⟨Q, X₀, hQX⟩ := htab pos (Finset.filter_subset _ _) hne
++  exact P.no_local C.h Q X₀ hQX
++
++/-- Vertices of the copy are not `x, v₁, v₂`. -/
++lemma g_ne (C : FCfg E x v₁ v₂ e₁ e₂ S₀ g l) (i : Fin 7) : g i ≠ x ∧ g i ≠ v₁ ∧ g i ≠ v₂ := by
++  have hw := C.g_verts i
++  rw [verts_insert, Finset.mem_union] at hw
++  rcases hw with hw | hw
++  · obtain ⟨-, h1, h2, h3⟩ := C.L.S_sub (C.hS0 hw); exact ⟨h1, h2, h3⟩
++  · obtain ⟨-, h1, h2, h3⟩ := C.L.verts_del12_sub hw; exact ⟨h1, h2, h3⟩
++
++/-- Labelled shapes of `e₁, e₂`: given labels `P` covering `S = (e₁ ∪ e₂) \ {v₁, v₂}`. -/
++lemma shape {n : ℕ} (C : FCfg E x v₁ v₂ e₁ e₂ S₀ g l) (φ : Fin n → α) (hφ : Function.Injective φ)
++    (b c : Fin n) (hb : φ b = v₁) (hc : φ c = v₂) (P : Finset (Fin n)) (hbP : b ∉ P) (hcP : c ∉ P)
++    (hP : ∀ u ∈ (e₁ ∪ e₂) \ {v₁, v₂}, ∃ i ∈ P, φ i = u) :
++    e₁ = (insert b (P.filter (φ · ∈ e₁))).image φ ∧ e₂ = (insert c (P.filter (φ · ∈ e₂))).image φ ∧
++      (P.filter (φ · ∈ e₁)).card = 2 ∧ (P.filter (φ · ∈ e₂)).card = 2 ∧
++      (P.filter (φ · ∈ e₁) ∩ P.filter (φ · ∈ e₂)).card ≤ 1 := by
++  have L := C.L; have h := C.h
++  have hv2e1 := L.v2_not_e1 h.L
++  have hv1e2 := L.v1_not_e2 h.L
++  have he1 : e₁ = (insert b (P.filter (φ · ∈ e₁))).image φ := by
++    ext u
++    constructor
++    · intro hu
++      by_cases hu1 : u = v₁
++      · exact Finset.mem_image.2 ⟨b, Finset.mem_insert_self _ _, hb.trans hu1.symm⟩
++      · have huS : u ∈ (e₁ ∪ e₂) \ {v₁, v₂} := by
++          simp only [Finset.mem_sdiff, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton,
++            not_or]
++          exact ⟨Or.inl hu, hu1, fun h' => hv2e1 (h' ▸ hu)⟩
++        obtain ⟨i, hi, rfl⟩ := hP u huS
++        exact Finset.mem_image.2 ⟨i, Finset.mem_insert_of_mem (Finset.mem_filter.2 ⟨hi, hu⟩), rfl⟩
++    · intro hu
++      obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hu
++      rcases Finset.mem_insert.1 hi with rfl | hi
++      · rw [hb]; exact L.v1e1
++      · exact (Finset.mem_filter.1 hi).2
++  have he2 : e₂ = (insert c (P.filter (φ · ∈ e₂))).image φ := by
++    ext u
++    constructor
++    · intro hu
++      by_cases hu2 : u = v₂
++      · exact Finset.mem_image.2 ⟨c, Finset.mem_insert_self _ _, hc.trans hu2.symm⟩
++      · have huS : u ∈ (e₁ ∪ e₂) \ {v₁, v₂} := by
++          simp only [Finset.mem_sdiff, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton,
++            not_or]
++          exact ⟨Or.inr hu, fun h' => hv1e2 (h' ▸ hu), hu2⟩
++        obtain ⟨i, hi, rfl⟩ := hP u huS
++        exact Finset.mem_image.2 ⟨i, Finset.mem_insert_of_mem (Finset.mem_filter.2 ⟨hi, hu⟩), rfl⟩
++    · intro hu
++      obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hu
++      rcases Finset.mem_insert.1 hi with rfl | hi
++      · rw [hc]; exact L.v2e2
++      · exact (Finset.mem_filter.1 hi).2
++  have hc1 : (P.filter (φ · ∈ e₁)).card = 2 := by
++    have := h.L.card3 _ L.e1E
++    rw [he1, Finset.card_image_of_injective _ hφ,
++      Finset.card_insert_of_notMem (fun h' => hbP (Finset.mem_filter.1 h').1)] at this
++    omega
++  have hc2 : (P.filter (φ · ∈ e₂)).card = 2 := by
++    have := h.L.card3 _ L.e2E
++    rw [he2, Finset.card_image_of_injective _ hφ,
++      Finset.card_insert_of_notMem (fun h' => hcP (Finset.mem_filter.1 h').1)] at this
++    omega
++  refine ⟨he1, he2, hc1, hc2, ?_⟩
++  have hlin := h.L.linear e₁ L.e1E e₂ L.e2E (L.e12 h.L)
++  rw [← Finset.card_image_of_injective _ hφ]
++  refine le_trans (Finset.card_le_card fun u hu => ?_) hlin
++  obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hu
++  obtain ⟨h1, h2⟩ := Finset.mem_inter.1 hi
++  exact Finset.mem_inter.2 ⟨(Finset.mem_filter.1 h1).2, (Finset.mem_filter.1 h2).2⟩
++
++lemma S0_sub_union {n : ℕ} (C : FCfg E x v₁ v₂ e₁ e₂ S₀ g l) (φ : Fin n → α)
++    (emb : Fin 7 → Fin n) (hemb : ∀ i, φ (emb i) = g i) (P : Finset (Fin n))
++    (hPe : ∀ j ∈ F7L l, emb j ∈ P) :
++    (F7L l).image emb ⊆ P.filter (φ · ∈ e₁) ∪ P.filter (φ · ∈ e₂) := by
++  intro i hi
++  obtain ⟨j, hj, rfl⟩ := Finset.mem_image.1 hi
++  have hgS : g j ∈ (e₁ ∪ e₂) \ {v₁, v₂} := C.hS0 (by rw [← C.hl]; exact (mem_ln C.hg).2 hj)
++  rcases Finset.mem_union.1 (Finset.mem_sdiff.1 hgS).1 with h' | h'
++  · exact Finset.mem_union_left _ (Finset.mem_filter.2 ⟨hPe j hj, by rw [hemb]; exact h'⟩)
++  · exact Finset.mem_union_right _ (Finset.mem_filter.2 ⟨hPe j hj, by rw [hemb]; exact h'⟩)
++
++lemma cls10 : ∀ k : Fin 5, (k = 3 ∨ k = 4) → ∀ i : Fin 10, i ∉ (Mp k).image emb7 →
++    i = emb7 0 ∨ (∃ j ∈ F7L k, i = emb7 j) ∨ i = 7 ∨ i = 8 ∨ i = 9 := by decide
++
++lemma cls11 : ∀ k : Fin 5, (k = 3 ∨ k = 4) → ∀ i : Fin 11, i ∉ insert 10 ((Mp k).image emb11) →
++    i = emb11 0 ∨ (∃ j ∈ F7L k, i = emb11 j) ∨ i = 7 ∨ i = 8 ∨ i = 9 := by decide
++
++lemma emb7_mem_iff : ∀ j : Fin 7, ∀ l : Fin 5, emb7 j ∈ (F7L l).image emb7 ↔ j ∈ F7L l := by decide
++lemma emb11_mem_iff : ∀ j : Fin 7, ∀ l : Fin 5, emb11 j ∈ (F7L l).image emb11 ↔ j ∈ F7L l := by
++  decide
++
++/-- Sub-case `|S| = 3`, `S₀ ≠ ln g k`. -/
++lemma case3 (C : FCfg E x v₁ v₂ e₁ e₂ S₀ g l) (hnc : ¬ IsClosed (H3) (cop g))
++    (hd : deg (H3) (g 0) = 3) {k : Fin 5} (hk : k = 3 ∨ k = 4)
++    (hkI : ln g k ∈ isoEdges (del (H3) {g 0})) (hS : (e₁ ∪ e₂) \ {v₁, v₂} ⊆ S₀) (hlk : l ≠ k) :
++    False := by
++  have L := C.L
++  have hinj := ext10_injective C.hg L.x1 L.x2 L.v12 (fun i => (C.g_ne i).1)
++    (fun i => (C.g_ne i).2.1) (fun i => (C.g_ne i).2.2)
++  set φ := ext10 g x v₁ v₂ with hφ
++  set P := (F7L l).image emb7 with hPdef
++  have hbP : (8 : Fin 10) ∉ P := by
++    rw [hPdef]; exact (by decide : ∀ l : Fin 5, (8 : Fin 10) ∉ (F7L l).image emb7) l
++  have hcP : (9 : Fin 10) ∉ P := by
++    rw [hPdef]; exact (by decide : ∀ l : Fin 5, (9 : Fin 10) ∉ (F7L l).image emb7) l
++  have hP : ∀ u ∈ (e₁ ∪ e₂) \ {v₁, v₂}, ∃ i ∈ P, φ i = u := by
++    intro u hu
++    have := hS hu
++    rw [← C.hl] at this
++    obtain ⟨j, hj, rfl⟩ := mem_ln_iff.1 this
++    exact ⟨emb7 j, Finset.mem_image_of_mem _ hj, ext10_emb _ _ _ _ j⟩
++  obtain ⟨he1, he2, hc1, hc2, hint⟩ := C.shape φ hinj 8 9 (ext10_8 _ _ _ _) (ext10_9 _ _ _ _) P
++    hbP hcP hP
++  have hsub := C.S0_sub_union φ emb7 (ext10_emb _ _ _ _) P (fun j hj => Finset.mem_image_of_mem _ hj)
++  refine C.finish hnc hd hk hkI φ hinj emb7 (ext10_emb _ _ _ _) 7 8 9 (ext10_7 _ _ _ _)
++    (ext10_8 _ _ _ _) (ext10_9 _ _ _ _) _ _ he1 he2 ((Mp k).image emb7) (cls10 k hk)
++    (fun j hj => Finset.mem_image_of_mem _ hj) ?_
++  intro pos hpos hne
++  exact hr_tab10 hk (Finset.mem_powersetCard.2 ⟨Finset.filter_subset _ _, hc1⟩)
++    (Finset.mem_powersetCard.2 ⟨Finset.filter_subset _ _, hc2⟩) (Finset.mem_powerset.2 hpos)
++    ⟨hsub, hint, hlk, hpos, hne⟩
++
++/-- `Fin 11` labelling: the copy, then `x, v₁, v₂, z`. -/
++def ext11 (g : Fin 7 → α) (x v₁ v₂ z : α) (i : Fin 11) : α :=
++  if h : (i : ℕ) < 7 then g ⟨i, h⟩ else if (i : ℕ) = 7 then x else if (i : ℕ) = 8 then v₁
++  else if (i : ℕ) = 9 then v₂ else z
++
++omit [DecidableEq α] in
++lemma ext11_emb (g : Fin 7 → α) (x v₁ v₂ z : α) (i : Fin 7) : ext11 g x v₁ v₂ z (emb11 i) = g i := by
++  simp [ext11, emb11, i.isLt]
++
++omit [DecidableEq α] in
++@[simp] lemma ext11_7 (g : Fin 7 → α) (x v₁ v₂ z : α) : ext11 g x v₁ v₂ z 7 = x := by simp [ext11]
++omit [DecidableEq α] in
++@[simp] lemma ext11_8 (g : Fin 7 → α) (x v₁ v₂ z : α) : ext11 g x v₁ v₂ z 8 = v₁ := by simp [ext11]
++omit [DecidableEq α] in
++@[simp] lemma ext11_9 (g : Fin 7 → α) (x v₁ v₂ z : α) : ext11 g x v₁ v₂ z 9 = v₂ := by simp [ext11]
++omit [DecidableEq α] in
++@[simp] lemma ext11_10 (g : Fin 7 → α) (x v₁ v₂ z : α) : ext11 g x v₁ v₂ z 10 = z := by simp [ext11]
++
++omit [DecidableEq α] in
++lemma ext11_injective {g : Fin 7 → α} (hg : Function.Injective g) {x v₁ v₂ z : α}
++    (h1 : x ≠ v₁) (h2 : x ≠ v₂) (h12 : v₁ ≠ v₂) (hzx : z ≠ x) (hz1 : z ≠ v₁) (hz2 : z ≠ v₂)
++    (hx : ∀ i, g i ≠ x) (hv1 : ∀ i, g i ≠ v₁) (hv2 : ∀ i, g i ≠ v₂) (hz : ∀ i, g i ≠ z) :
++    Function.Injective (ext11 g x v₁ v₂ z) := by
++  intro i j hij
++  have hi := i.isLt; have hj := j.isLt
++  unfold ext11 at hij
++  apply Fin.ext
++  split_ifs at hij <;>
++    first
++    | omega
++    | exact Fin.mk.inj_iff.1 (hg hij)
++    | exact absurd hij (hx _)
++    | exact absurd hij.symm (hx _)
++    | exact absurd hij (hv1 _)
++    | exact absurd hij.symm (hv1 _)
++    | exact absurd hij (hv2 _)
++    | exact absurd hij.symm (hv2 _)
++    | exact absurd hij (hz _)
++    | exact absurd hij.symm (hz _)
++    | exact absurd hij h1
++    | exact absurd hij.symm h1
++    | exact absurd hij h2
++    | exact absurd hij.symm h2
++    | exact absurd hij h12
++    | exact absurd hij.symm h12
++    | exact absurd hij hzx
++    | exact absurd hij.symm hzx
++    | exact absurd hij hz1
++    | exact absurd hij.symm hz1
++    | exact absurd hij hz2
++    | exact absurd hij.symm hz2
++
++/-- A point off a line `l` is collinear (on another line) with some point of `l`. -/
++lemma F7_off2 : ∀ l : Fin 5, ∀ j : Fin 7, j ∉ F7L l →
++    ∃ s ∈ F7L l, ∃ k : Fin 5, k ≠ l ∧ j ∈ F7L k ∧ s ∈ F7L k := by decide
++
++/-- Sub-case `|S| = 4`. -/
++lemma case4 (C : FCfg E x v₁ v₂ e₁ e₂ S₀ g l) (hnc : ¬ IsClosed (H3) (cop g))
++    (hd : deg (H3) (g 0) = 3) {k : Fin 5} (hk : k = 3 ∨ k = 4)
++    (hkI : ln g k ∈ isoEdges (del (H3) {g 0})) (hS : ¬ (e₁ ∪ e₂) \ {v₁, v₂} ⊆ S₀) : False := by
++  have L := C.L; have h := C.h
++  obtain ⟨z, hzS, hzS0⟩ := Finset.not_subset.1 hS
++  obtain ⟨-, hzx, hz1, hz2⟩ := L.S_sub hzS
++  -- `S = S₀ ∪ {z}`
++  have hScard : ((e₁ ∪ e₂) \ {v₁, v₂}).card ≤ 4 := by
++    have hsub : (e₁ ∪ e₂) \ {v₁, v₂} ⊆ e₁.erase v₁ ∪ e₂.erase v₂ := by
++      intro u hu
++      simp only [Finset.mem_sdiff, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton,
++        not_or] at hu
++      rcases hu.1 with h' | h'
++      · exact Finset.mem_union_left _ (Finset.mem_erase.2 ⟨hu.2.1, h'⟩)
++      · exact Finset.mem_union_right _ (Finset.mem_erase.2 ⟨hu.2.2, h'⟩)
++    refine (Finset.card_le_card hsub).trans ((Finset.card_union_le _ _).trans ?_)
++    rw [Finset.card_erase_of_mem L.v1e1, Finset.card_erase_of_mem L.v2e2, h.L.card3 _ L.e1E,
++      h.L.card3 _ L.e2E]
++  have hSeq : (e₁ ∪ e₂) \ {v₁, v₂} = insert z S₀ := by
++    symm
++    refine Finset.eq_of_subset_of_card_le (Finset.insert_subset hzS C.hS0) ?_
++    rw [Finset.card_insert_of_notMem hzS0, C.hc]; omega
++  -- `z` is not on the copy (Claim 4.3)
++  have hzg : ∀ i, g i ≠ z := by
++    intro j hj
++    have hjl : j ∉ F7L l := fun h' => hzS0 (by rw [← C.hl, ← hj]; exact (mem_ln C.hg).2 h')
++    obtain ⟨s, hs, k', hk'l, hjk', hsk'⟩ := F7_off2 l j hjl
++    have h43 := L.claim43 h (C.ln_Hs hk'l)
++    have hsj : s ≠ j := fun h' => hjl (h' ▸ hs)
++    have hsub : ({g j, g s} : Finset α) ⊆ ln g k' ∩ ((e₁ ∪ e₂) \ {v₁, v₂}) := by
++      intro u hu
++      simp only [Finset.mem_insert, Finset.mem_singleton] at hu
++      rcases hu with rfl | rfl
++      · exact Finset.mem_inter.2 ⟨(mem_ln C.hg).2 hjk', hj ▸ hzS⟩
++      · exact Finset.mem_inter.2 ⟨(mem_ln C.hg).2 hsk', C.hS0 (by rw [← C.hl]; exact (mem_ln C.hg).2 hs)⟩
++    have := Finset.card_le_card hsub
++    rw [Finset.card_pair (fun h' => hsj (C.hg h').symm)] at this
++    omega
++  have hinj := ext11_injective C.hg L.x1 L.x2 L.v12 hzx hz1 hz2 (fun i => (C.g_ne i).1)
++    (fun i => (C.g_ne i).2.1) (fun i => (C.g_ne i).2.2) hzg
++  set φ := ext11 g x v₁ v₂ z with hφ
++  set P := insert 10 ((F7L l).image emb11) with hPdef
++  have hbP : (8 : Fin 11) ∉ P := by
++    rw [hPdef]; exact (by decide : ∀ l : Fin 5, (8 : Fin 11) ∉ insert 10 ((F7L l).image emb11)) l
++  have hcP : (9 : Fin 11) ∉ P := by
++    rw [hPdef]; exact (by decide : ∀ l : Fin 5, (9 : Fin 11) ∉ insert 10 ((F7L l).image emb11)) l
++  have hP : ∀ u ∈ (e₁ ∪ e₂) \ {v₁, v₂}, ∃ i ∈ P, φ i = u := by
++    intro u hu
++    rw [hSeq] at hu
++    rcases Finset.mem_insert.1 hu with rfl | hu
++    · exact ⟨10, Finset.mem_insert_self _ _, ext11_10 _ _ _ _ _⟩
++    · rw [← C.hl] at hu
++      obtain ⟨j, hj, rfl⟩ := mem_ln_iff.1 hu
++      exact ⟨emb11 j, Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ hj), ext11_emb _ _ _ _ _ j⟩
++  obtain ⟨he1, he2, hc1, hc2, hint⟩ := C.shape φ hinj 8 9 (ext11_8 _ _ _ _ _) (ext11_9 _ _ _ _ _) P
++    hbP hcP hP
++  have hsub := C.S0_sub_union φ emb11 (ext11_emb _ _ _ _ _) P
++    (fun j hj => Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ hj))
++  have h10 : (10 : Fin 11) ∈ P.filter (φ · ∈ e₁) ∪ P.filter (φ · ∈ e₂) := by
++    rcases Finset.mem_union.1 (Finset.mem_sdiff.1 hzS).1 with h' | h'
++    · exact Finset.mem_union_left _ (Finset.mem_filter.2 ⟨Finset.mem_insert_self _ _, by
++        rw [hφ, ext11_10]; exact h'⟩)
++    · exact Finset.mem_union_right _ (Finset.mem_filter.2 ⟨Finset.mem_insert_self _ _, by
++        rw [hφ, ext11_10]; exact h'⟩)
++  refine C.finish hnc hd hk hkI φ hinj emb11 (ext11_emb _ _ _ _ _) 7 8 9 (ext11_7 _ _ _ _ _)
++    (ext11_8 _ _ _ _ _) (ext11_9 _ _ _ _ _) _ _ he1 he2 (insert 10 ((Mp k).image emb11))
++    (cls11 k hk) (fun j hj => Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ hj)) ?_
++  intro pos hpos hne
++  exact hr_tab11 hk (Finset.mem_powersetCard.2 ⟨Finset.filter_subset _ _, hc1⟩)
++    (Finset.mem_powersetCard.2 ⟨Finset.filter_subset _ _, hc2⟩) (Finset.mem_powerset.2 hpos)
++    ⟨hsub, hint, h10, hpos, hne⟩
++
++/-- Sub-case (b): `|S| = 3` and `S₀ = ln g k`. Then `H` contains a pendant `H₁₀`/`H₁₀'` attached
++through the other non-centre line, with inner leaf `x`: impossible by (P0). -/
++lemma caseb (C : FCfg E x v₁ v₂ e₁ e₂ S₀ g l) (hd : deg (H3) (g 0) = 3) {k : Fin 5}
++    (hk : k = 3 ∨ k = 4) (hkI : ln g k ∈ isoEdges (del (H3) {g 0}))
++    (hS : (e₁ ∪ e₂) \ {v₁, v₂} ⊆ S₀) (hlk : l = k) : False := by
++  have L := C.L
++  have h := C.h
++  have hvS0 : ∀ v, (v = v₁ ∨ v = v₂) → v ∉ S₀ := by
++    rintro v hv h'
++    have := (Finset.mem_sdiff.1 (C.hS0 h')).2
++    rcases hv with rfl | rfl <;> simp at this
++  have sub1 : e₁.erase v₁ ⊆ S₀ := fun w hw => hS (Finset.mem_sdiff.2
++    ⟨Finset.mem_union_left _ (Finset.mem_of_mem_erase hw), by
++      simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
++      exact ⟨Finset.ne_of_mem_erase hw, fun h' => L.v2_not_e1 h.L (h' ▸ Finset.mem_of_mem_erase hw)⟩⟩)
++  have sub2 : e₂.erase v₂ ⊆ S₀ := fun w hw => hS (Finset.mem_sdiff.2
++    ⟨Finset.mem_union_right _ (Finset.mem_of_mem_erase hw), by
++      simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
++      exact ⟨fun h' => L.v1_not_e2 h.L (h' ▸ Finset.mem_of_mem_erase hw), Finset.ne_of_mem_erase hw⟩⟩)
++  obtain ⟨bα, hbS, he1, -⟩ := edge_form (h.L.card3 _ L.e1E) L.v1e1 sub1 C.hc (hvS0 v₁ (Or.inl rfl))
++  obtain ⟨aα, haS, he2, -⟩ := edge_form (h.L.card3 _ L.e2E) L.v2e2 sub2 C.hc (hvS0 v₂ (Or.inr rfl))
++  have hab : aα ≠ bα := by
++    rintro rfl
++    obtain ⟨p, hp, q, hq, hpq⟩ := Finset.one_lt_card.1
++      (by rw [Finset.card_erase_of_mem haS, C.hc]; norm_num : 1 < (S₀.erase aα).card)
++    have hp1 : p ∈ e₁ := by rw [he1]; exact Finset.mem_insert_of_mem hp
++    have hq1 : q ∈ e₁ := by rw [he1]; exact Finset.mem_insert_of_mem hq
++    have hp2 : p ∈ e₂ := by rw [he2]; exact Finset.mem_insert_of_mem hp
++    have hq2 : q ∈ e₂ := by rw [he2]; exact Finset.mem_insert_of_mem hq
++    exact L.e12 h.L (h.L.eq_of_two L.e1E L.e2E hpq hp1 hq1 hp2 hq2)
++  have haS' : aα ∈ ln g l := by rw [C.hl]; exact haS
++  have hbS' : bα ∈ ln g l := by rw [C.hl]; exact hbS
++  obtain ⟨a', ha', rfl⟩ := mem_ln_iff.1 haS'
++  obtain ⟨b', hb', rfl⟩ := mem_ln_iff.1 hbS'
++  have hab' : a' ≠ b' := fun h' => hab (h' ▸ rfl)
++  have hinj := ext10_injective C.hg L.x1 L.x2 L.v12 (fun i => (C.g_ne i).1)
++    (fun i => (C.g_ne i).2.1) (fun i => (C.g_ne i).2.2)
++  set F := (gadget l a' b').image (fun e => e.image (ext10 g x v₁ v₂)) with hFdef
++  have hFloc : F = locE g l x v₁ v₂ e₁ e₂ := by
++    rw [hFdef, gadget_image C.hg, C.hl, ← he1, ← he2]; rfl
++  -- the attaching line: the other non-centre line
++  obtain ⟨m, hm, hml, hmMp⟩ : ∃ m : Fin 5, m ≠ l ∧ (m = 3 ∨ m = 4) ∧ F7L m = Mp k := by
++    subst hlk; rcases hk with rfl | rfl
++    · exact ⟨4, by decide, Or.inr rfl, rfl⟩
++    · exact ⟨3, by decide, Or.inl rfl, rfl⟩
++  have hfF : ln g m ∈ F := hFloc ▸ mem_locE_line hm
++  have hP : IsPendant E F (ln g m) := by
++    refine ⟨hFloc ▸ C.locE_sub, ⟨l, a', b', ha', hb', hab', ext10 g x v₁ v₂, hinj, rfl⟩, hfF, ?_⟩
++    intro e he heF
++    rw [Finset.disjoint_left]
++    intro u hue huI
++    obtain ⟨huF, hum⟩ := Finset.mem_sdiff.1 huI
++    obtain ⟨i, rfl⟩ := mem_verts_copy huF
++    apply heF
++    rw [hFloc]
++    have hi := i.isLt
++    by_cases h7 : (i : ℕ) < 7
++    · have hgi : ext10 g x v₁ v₂ i = g ⟨i, h7⟩ := by simp [ext10, h7]
++      rw [hgi] at hue hum
++      rcases F7_split k hk ⟨i, h7⟩ with h0 | hM | hM'
++      · rw [h0] at hue; exact C.loc_r hd he hue
++      · exact C.loc_M hd hkI hM he hue
++      · exact absurd ((mem_ln C.hg).2 (hmMp ▸ hM')) hum
++    · have : i = 7 ∨ i = 8 ∨ i = 9 := by omega
++      rcases this with rfl | rfl | rfl
++      · rw [ext10_7] at hue; exact C.loc_x he hue
++      · rw [ext10_8] at hue; exact C.loc_v1 he hue
++      · rw [ext10_9] at hue; exact C.loc_v2 he hue
++  have hxF : ({x, v₁, v₂} : Finset α) ∈ F := by
++    rw [hFloc]; exact Finset.mem_union_right _ (by simp)
++  have hxm : x ∉ ln g m := fun h' => by
++    obtain ⟨j, -, hj⟩ := mem_ln_iff.1 h'; exact (C.g_ne j).1 hj
++  have hdF : deg F x = 1 := by
++    have h1 : deg F x ≤ deg E x := Finset.card_le_card (Finset.filter_subset_filter _ (hFloc ▸ C.locE_sub))
++    have h2 : 0 < deg F x := Finset.card_pos.2 ⟨_, Finset.mem_filter.2 ⟨hxF, Leaf.x_e⟩⟩
++    rw [L.dx] at h1; omega
++  exact h.no_pendant hP (subset_verts hxF Leaf.x_e) hxm hdF
++
++/-- **Claim 4.6, failing sub-case**: `deg r = 3` and a non-centre line `ln g k`
++(`k = 3, 4`) is an isolated edge of `H₃ - r`. Seat 2's case split (b)–(e). -/
++lemma hr_fail (C : FCfg E x v₁ v₂ e₁ e₂ S₀ g l) (hnc : ¬ IsClosed (H3) (cop g))
++    (hd : deg (H3) (g 0) = 3) {k : Fin 5} (hk : k = 3 ∨ k = 4)
++    (hkI : ln g k ∈ isoEdges (del (H3) {g 0})) : False := by
++  by_cases hS : (e₁ ∪ e₂) \ {v₁, v₂} ⊆ S₀
++  · by_cases hlk : l = k
++    · exact C.caseb hd hk hkI hS hlk
++    · exact C.case3 hnc hd hk hkI hS hlk
++  · exact C.case4 hnc hd hk hkI hS
++
+ /-- **Claim 4.6**: if `R` is not a union of components of `H₃`, then `H₃ - r` contains `F₇`. -/
+ lemma claim46 (C : FCfg E x v₁ v₂ e₁ e₂ S₀ g l) (hnc : ¬ IsClosed (H3) (cop g)) :
+     ¬ F7Free (del (H3) {g 0}) := by
+@@ -298,7 +767,7 @@
+         · rfl
+       omega
+   refine C.h.no_plus (E' := del (H3) {g 0}) 2 (C.sz_lt (del_subset _ _))
+-    (C.L3_H3.mono (del_subset _ _)) hF ?_ ?_
++    (C.L3_H3.mono (del_subset _ _)) hF ((C.L.H3_K C.h C.hS0 C.hc).mono (del_subset _ _)) ?_ ?_
+   · intro T hT
+     have hT' := hT.of_del
+     obtain ⟨s, hsT, hsS⟩ : ∃ s ∈ T ∪ {g 0}, s ∈ S₀ := by
+@@ -315,7 +784,28 @@
+     simp only [Finset.card_singleton] at *
+     omega
+   · have := C.verts_H3; have := C.card_H3; have := C.card_Hs; have := C.wt_E
+-    unfold wt; sorry
++    by_cases hcase : deg (H3) (g 0) = 3 ∧ hE (del (H3) {g 0}) = 1
++    · -- the only failing case: `deg r = 3` and one non-centre line is isolated in `H₃ - r`
++      exfalso
++      obtain ⟨k, hk, hkI⟩ : ∃ k : Fin 5, (k = 3 ∨ k = 4) ∧ ln g k ∈ I := by
++        by_contra hno
++        push Not at hno
++        have h0 : I.filter (fun e => e = ln g 3 ∨ e = ln g 4) = ∅ := by
++          rw [Finset.filter_eq_empty_iff]
++          rintro e he (rfl | rfl)
++          · exact hno 3 (Or.inl rfl) he
++          · exact hno 4 (Or.inr rfl) he
++        have hsub2 : I ⊆ I.filter (fun e => Disjoint e (ln g 3 ∪ ln g 4)) := by
++          intro e he
++          rcases Finset.mem_union.1 (hsplit he) with h' | h'
++          · rw [h0] at h'; simp at h'
++          · exact h'
++        have hle := Finset.card_le_card hsub2
++        have hI' : hE (del (H3) {g 0}) = I.card := rfl
++        omega
++      exact C.hr_fail hnc hcase.1 hk hkI
++    · rw [not_and_or] at hcase
++      unfold wt; omega
+ 
+ 
+ lemma F7_third : ∀ a b : Fin 5, a ≠ b → 0 ∈ F7L a → 0 ∈ F7L b →
+@@ -452,7 +942,7 @@
+       rw [Finset.card_eq_three.2 ⟨_, _, _, n1, n2, n3, rfl⟩] at hc
+       omega
+   refine C.h.no_plus (E' := del (H3) {g i}) 2 (C.sz_lt (del_subset _ _))
+-    (C.L3_H3.mono (del_subset _ _)) hF ?_ ?_
++    (C.L3_H3.mono (del_subset _ _)) hF ((C.L.H3_K C.h C.hS0 C.hc).mono (del_subset _ _)) ?_ ?_
+   · intro T hT
+     obtain ⟨v, hv⟩ := C.cover3 hT.of_del (Finset.mem_union_right _ (Finset.mem_singleton_self _))
+       hs_S0
+diff -ruN a/Lab/HYd/Claim5.lean b/Lab/HYd/Claim5.lean
+--- a/Lab/HYd/Claim5.lean	2026-11-29 14:37:40.519847585 +0000
++++ b/Lab/HYd/Claim5.lean	2026-11-29 14:40:03.391640426 +0000
+@@ -164,9 +164,9 @@
+     exact Finset.disjoint_singleton_right.1 (mem_del.1 this).2 hxe
+   have hLK := h.L.mono (hK.1.trans (del_subset _ _))
+   obtain ⟨T₁, hT₁, hT₁w⟩ := (h.ih K (sz_lt_of_ssubset hss) hLK
+-    (h.F7.mono (hK.1.trans (del_subset _ _)))).2 ⟨y, hdyK⟩ hexc
++    (h.F7.mono (hK.1.trans (del_subset _ _))) (h.K.mono (hK.1.trans (del_subset _ _)))).2 ⟨y, hdyK⟩ hexc
+   obtain ⟨T₂, hT₂, hT₂w⟩ := (h.ih _ (sz_lt_of_ssubset hss2)
+-    (h.L.mono hss2.subset) (h.F7.mono hss2.subset)).1
++    (h.L.mono hss2.subset) (h.F7.mono hss2.subset) (h.K.mono hss2.subset)).1
+   have hT := (hT₁.split hK.1 hT₂).of_del (X := {x})
+   have hw := hK.wt_eq
+   have hxE : x ∈ verts E := subset_verts he hxe
+diff -ruN a/Lab/HYd/Count.lean b/Lab/HYd/Count.lean
+--- a/Lab/HYd/Count.lean	2026-11-29 14:37:40.519888431 +0000
++++ b/Lab/HYd/Count.lean	2026-11-29 14:38:10.281647773 +0000
+@@ -93,7 +93,7 @@
+   have hw := wt_del_le hR hRd hD
+   have h0 := h.hE_eq_zero
+   refine h.no_favorable (X := X) (sz_del_lt (hDne.mono hD)) (h.L.mono (del_subset E X))
+-    (h.F7.mono (del_subset E X)) (fun T hT => hT.of_del) ?_
++    (h.F7.mono (del_subset E X)) (h.K.mono (del_subset E X)) (fun T hT => hT.of_del) ?_
+   unfold wt at hw ⊢
+   omega
+ 
+@@ -105,7 +105,7 @@
+   have hw := wt_del_le hR hRd hD
+   have h0 := h.hE_eq_zero
+   refine h.good_of_reduction (X := X) (sz_del_lt (hDne.mono hD)) (h.L.mono (del_subset E X))
+-    (h.F7.mono (del_subset E X)) (fun T hT => hT.of_del) ?_
++    (h.F7.mono (del_subset E X)) (h.K.mono (del_subset E X)) (fun T hT => hT.of_del) ?_
+   unfold wt at hw ⊢
+   omega
+ 
+diff -ruN a/Lab/HYd/Ext10.lean b/Lab/HYd/Ext10.lean
+--- a/Lab/HYd/Ext10.lean	1970-01-01 00:00:00.000000000 +0000
++++ b/Lab/HYd/Ext10.lean	2026-11-29 15:45:24.740179346 +0000
+@@ -0,0 +1,86 @@
++import Lab.HYd.F7Copy
++
++/-! Labelling `Fin 10` by a copy of `F₇` plus `x, v₁, v₂` (moved here from `Claim45`). -/
++
++namespace OpenProblemsLab.HYd
++
++variable {α : Type*} [DecidableEq α]
++
++set_option linter.unusedSectionVars false
++
++/-- Extend `g : Fin 7 → α` by `7 ↦ x`, `8 ↦ v₁`, `9 ↦ v₂`. -/
++def ext10 (g : Fin 7 → α) (x v₁ v₂ : α) (i : Fin 10) : α :=
++  if h : (i : ℕ) < 7 then g ⟨i, h⟩ else if (i : ℕ) = 7 then x else if (i : ℕ) = 8 then v₁ else v₂
++
++lemma ext10_emb (g : Fin 7 → α) (x v₁ v₂ : α) (i : Fin 7) : ext10 g x v₁ v₂ (emb7 i) = g i := by
++  simp [ext10, emb7, i.isLt]
++
++lemma ext10_comp (g : Fin 7 → α) (x v₁ v₂ : α) : ext10 g x v₁ v₂ ∘ emb7 = g :=
++  funext (ext10_emb g x v₁ v₂)
++
++@[simp] lemma ext10_7 (g : Fin 7 → α) (x v₁ v₂ : α) : ext10 g x v₁ v₂ 7 = x := by simp [ext10]
++@[simp] lemma ext10_8 (g : Fin 7 → α) (x v₁ v₂ : α) : ext10 g x v₁ v₂ 8 = v₁ := by simp [ext10]
++@[simp] lemma ext10_9 (g : Fin 7 → α) (x v₁ v₂ : α) : ext10 g x v₁ v₂ 9 = v₂ := by simp [ext10]
++
++lemma ext10_injective {g : Fin 7 → α} (hg : Function.Injective g) {x v₁ v₂ : α}
++    (h1 : x ≠ v₁) (h2 : x ≠ v₂) (h12 : v₁ ≠ v₂) (hx : ∀ i, g i ≠ x) (hv1 : ∀ i, g i ≠ v₁)
++    (hv2 : ∀ i, g i ≠ v₂) : Function.Injective (ext10 g x v₁ v₂) := by
++  intro i j hij
++  have hi := i.isLt; have hj := j.isLt
++  unfold ext10 at hij
++  apply Fin.ext
++  split_ifs at hij <;>
++    first
++    | omega
++    | exact Fin.mk.inj_iff.1 (hg hij)
++    | exact absurd hij (hx _)
++    | exact absurd hij.symm (hx _)
++    | exact absurd hij (hv1 _)
++    | exact absurd hij.symm (hv1 _)
++    | exact absurd hij (hv2 _)
++    | exact absurd hij.symm (hv2 _)
++    | exact absurd hij h1
++    | exact absurd hij.symm h1
++    | exact absurd hij h2
++    | exact absurd hij.symm h2
++    | exact absurd hij h12
++    | exact absurd hij.symm h12
++
++/-- A transversal of size 3 of `F₇` minus line `l`, meeting `l \ {a}`. -/
++lemma F7_tr3 : ∀ l : Fin 5, ∀ a ∈ F7L l, ∃ T ∈ ([{0, 1, 4}, {1, 3, 6}] : List (Finset (Fin 7))),
++    (∀ k, k ≠ l → ¬ Disjoint (F7L k) T) ∧ ¬ Disjoint ((F7L l).erase a) T := by decide +kernel
++
++
++lemma gadget_image {g : Fin 7 → α} (hg : Function.Injective g) (x v₁ v₂ : α) (l : Fin 5)
++    (a b : Fin 7) :
++    (gadget l a b).image (fun e => e.image (ext10 g x v₁ v₂)) =
++      (Finset.univ.erase l).image (ln g) ∪
++        {{x, v₁, v₂}, insert v₁ ((ln g l).erase (g b)), insert v₂ ((ln g l).erase (g a))} := by
++  unfold gadget
++  rw [Finset.image_union, Finset.image_image]
++  congr 1
++  · refine Finset.image_congr fun i _ => ?_
++    simp only [Function.comp, ln, Finset.image_image, ext10_comp]
++  · simp only [Finset.image_insert, Finset.image_singleton, Finset.image_image, ext10_comp,
++      ext10_7, ext10_8, ext10_9, ln, Finset.image_erase hg]
++
++
++/-- An edge `f ∋ v` with `f \ {v} ⊆ S₀`, `|S₀| = 3`, `v ∉ S₀` is `{v} ∪ (S₀ \ {b})`. -/
++lemma edge_form {S₀ f : Finset α} {v : α} (hf3 : f.card = 3) (hv : v ∈ f)
++    (hsub : f.erase v ⊆ S₀) (hS03 : S₀.card = 3) (hvS : v ∉ S₀) :
++    ∃ b ∈ S₀, f = insert v (S₀.erase b) ∧ b ∉ f := by
++  have hc : (S₀ \ f.erase v).card = 1 := by
++    rw [Finset.card_sdiff_of_subset hsub, Finset.card_erase_of_mem hv, hf3, hS03]
++  obtain ⟨b, hb⟩ := Finset.card_eq_one.1 hc
++  have hbS : b ∈ S₀ \ f.erase v := hb ▸ Finset.mem_singleton_self b
++  rw [Finset.mem_sdiff] at hbS
++  have hbf : b ∉ f := fun h' => hbS.2 (Finset.mem_erase.2 ⟨fun hbv => hvS (hbv ▸ hbS.1), h'⟩)
++  refine ⟨b, hbS.1, ?_, hbf⟩
++  have heq : f.erase v = S₀.erase b := by
++    refine Finset.eq_of_subset_of_card_le (fun w hw => Finset.mem_erase.2 ⟨fun hwb => ?_, hsub hw⟩)
++      ?_
++    · exact hbS.2 (hwb ▸ hw)
++    · rw [Finset.card_erase_of_mem hbS.1, Finset.card_erase_of_mem hv, hf3, hS03]
++  rw [← heq, Finset.insert_erase hv]
++
++end OpenProblemsLab.HYd
+diff -ruN a/Lab/HYd/Framework.lean b/Lab/HYd/Framework.lean
+--- a/Lab/HYd/Framework.lean	2026-11-29 14:37:40.520285768 +0000
++++ b/Lab/HYd/Framework.lean	2026-11-29 14:44:29.227365078 +0000
+@@ -56,6 +56,24 @@
+     (∃ F, IsClosed E F ∧ x ∈ verts F ∧ IsGadget F) ∨
+     ∃ F f, IsPendant E F f ∧ x ∈ verts F ∧ x ∉ f)
+ 
++/-- Class `K`: no nonempty 3-regular sub-hypergraph (follows from sparsity for real sets). -/
++def No3Reg (E : Finset (Finset α)) : Prop :=
++  ∀ F ⊆ E, F.Nonempty → ∃ v ∈ verts F, deg F v ≠ 3
++
++lemma No3Reg.mono {E E' : Finset (Finset α)} (h : No3Reg E) (hs : E' ⊆ E) : No3Reg E' :=
++  fun F hF hne => h F (hF.trans hs) hne
++
++/-- Adding an edge through a vertex of degree `< 3` (after adding) keeps class `K`. -/
++lemma No3Reg.insert_of_deg {E' : Finset (Finset α)} (hK : No3Reg E') {f : Finset α} {w : α}
++    (hwf : w ∈ f) (hd : deg (insert f E') w < 3) : No3Reg (insert f E') := by
++  intro F hF hne
++  by_cases hfF : f ∈ F
++  · refine ⟨w, subset_verts hfF hwf, fun h3 => ?_⟩
++    have : deg F w ≤ deg (insert f E') w := Finset.card_le_card (Finset.filter_subset_filter _ hF)
++    omega
++  · exact hK F (fun g hg => (Finset.mem_insert.1 (hF hg)).resolve_left
++      (fun h' => hfF (h' ▸ hg))) hne
++
+ /-- Theorem 6 (with the strict part for hypergraphs that have a vertex of degree 1). -/
+ def Goal6 (E : Finset (Finset α)) : Prop :=
+   Good E ∧ ((∃ x, deg E x = 1) → ¬ HasExc E → Strict E)
+@@ -198,7 +216,8 @@
+ structure MinCex (E : Finset (Finset α)) : Prop where
+   L : IsL3 E
+   F7 : F7Free E
+-  ih : ∀ E' : Finset (Finset α), sz E' < sz E → IsL3 E' → F7Free E' → Goal6 E'
++  K : No3Reg E
++  ih : ∀ E' : Finset (Finset α), sz E' < sz E → IsL3 E' → F7Free E' → No3Reg E' → Goal6 E'
+   bad : ¬ Goal6 E
+ 
+ namespace MinCex
+@@ -220,10 +239,10 @@
+ /-- A favorable reduction: `H' ⊆`-smaller, with `w(H') + 17|X| < w(H)` and `X ∪ T'` a
+ transversal for every transversal `T'` of `H'`. -/
+ lemma no_favorable (h : MinCex E) {E' : Finset (Finset α)} {X : Finset α}
+-    (hs : sz E' < sz E) (hL : IsL3 E') (hF : F7Free E')
++    (hs : sz E' < sz E) (hL : IsL3 E') (hF : F7Free E') (hK : No3Reg E')
+     (hT : ∀ T, IsTransversal E' T → IsTransversal E (T ∪ X))
+     (hw : wt E' + 17000 * X.card + 1021 ≤ wt E) : False := by
+-  obtain ⟨T, hT', hTw⟩ := (h.ih E' hs hL hF).1
++  obtain ⟨T, hT', hTw⟩ := (h.ih E' hs hL hF hK).1
+   have hU := hT T hT'
+   have hc := Finset.card_union_le T X
+   have hs' : Strict E := ⟨T ∪ X, hU, by omega⟩
+@@ -231,10 +250,10 @@
+ 
+ /-- A good reduction (`w(H') + 17|X| ≤ w(H)`) gives `Good E`. -/
+ lemma good_of_reduction (h : MinCex E) {E' : Finset (Finset α)} {X : Finset α}
+-    (hs : sz E' < sz E) (hL : IsL3 E') (hF : F7Free E')
++    (hs : sz E' < sz E) (hL : IsL3 E') (hF : F7Free E') (hK : No3Reg E')
+     (hT : ∀ T, IsTransversal E' T → IsTransversal E (T ∪ X))
+     (hw : wt E' + 17000 * X.card ≤ wt E) : Good E := by
+-  obtain ⟨T, hT', hTw⟩ := (h.ih E' hs hL hF).1
++  obtain ⟨T, hT', hTw⟩ := (h.ih E' hs hL hF hK).1
+   have hc := Finset.card_union_le T X
+   exact ⟨T ∪ X, hT T hT', by omega⟩
+ 
+@@ -266,9 +285,9 @@
+     have : e ∈ E \ F := by rw [h']; exact hF.1 he
+     exact (Finset.mem_sdiff.1 this).2 he
+   exact h.bad (goal6_of_split hF
+-    (h.ih F (sz_lt_of_ssubset hss) (h.L.mono hF.1) (h.F7.mono hF.1))
++    (h.ih F (sz_lt_of_ssubset hss) (h.L.mono hF.1) (h.F7.mono hF.1) (h.K.mono hF.1))
+     (h.ih (E \ F) (sz_lt_of_ssubset hss2) (h.L.mono Finset.sdiff_subset)
+-      (h.F7.mono Finset.sdiff_subset)))
++      (h.F7.mono Finset.sdiff_subset) (h.K.mono Finset.sdiff_subset)))
+ 
+ /-- Claim 1(b): no isolated edge. -/
+ lemma hE_eq_zero (h : MinCex E) : hE E = 0 := by
+diff -ruN a/Lab/HYd/GFactA.lean b/Lab/HYd/GFactA.lean
+--- a/Lab/HYd/GFactA.lean	2026-11-29 14:37:40.520098012 +0000
++++ b/Lab/HYd/GFactA.lean	2026-11-29 15:45:09.421208707 +0000
+@@ -1,4 +1,4 @@
+-import Lab.HYd.Claim5
++import Lab.HYd.Framework
+ 
+ /-!
+ # Structure of the hypergraphs `H₁₀`, `H₁₀'`: facts about the templates (by `decide`)
+diff -ruN a/Lab/HYd/HrDisp.lean b/Lab/HYd/HrDisp.lean
+--- a/Lab/HYd/HrDisp.lean	1970-01-01 00:00:00.000000000 +0000
++++ b/Lab/HYd/HrDisp.lean	2026-11-29 16:39:43.490646050 +0000
+@@ -0,0 +1,144 @@
++import Lab.HYd.HrT2
++
++/-! Claim 4.6 failing sub-case: dispatch a configuration to its local check. -/
++
++namespace OpenProblemsLab.HYd
++
++set_option maxRecDepth 100000
++set_option maxHeartbeats 0
++
++lemma hr_tab10 {k l : Fin 5} (hk : k = 3 ∨ k = 4) {A₁ A₂ pos : Finset (Fin 10)}
++    (hA₁ : A₁ ∈ ((F7L l).image emb7).powersetCard 2) (hA₂ : A₂ ∈ ((F7L l).image emb7).powersetCard 2)
++    (hpos : pos ∈ ((Mp k).image emb7).powerset) (hv : HrValid10 k l A₁ A₂ pos) :
++    ∃ Q X₀, LocalCheck (hrL emb7 7 8 9 l A₁ A₂) pos pos Q X₀ := by
++  rcases hk with rfl | rfl <;> fin_cases l
++  · have key : ∀ A ∈ ((F7L 0).image emb7).powersetCard 2, A = ({0, 1} : Finset (Fin 10)) ∨ A = ({0, 2} : Finset (Fin 10)) ∨ A = ({1, 2} : Finset (Fin 10)) := by decide +kernel
++    rcases key A₁ hA₁ with rfl | rfl | rfl
++    · obtain ⟨w, -, hw⟩ := hr_check_3_0_10_0_1 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_0_10_0_2 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_0_10_1_2 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++  · have key : ∀ A ∈ ((F7L 1).image emb7).powersetCard 2, A = ({0, 3} : Finset (Fin 10)) ∨ A = ({0, 4} : Finset (Fin 10)) ∨ A = ({3, 4} : Finset (Fin 10)) := by decide +kernel
++    rcases key A₁ hA₁ with rfl | rfl | rfl
++    · obtain ⟨w, -, hw⟩ := hr_check_3_1_10_0_3 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_1_10_0_4 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_1_10_3_4 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++  · have key : ∀ A ∈ ((F7L 2).image emb7).powersetCard 2, A = ({0, 5} : Finset (Fin 10)) ∨ A = ({0, 6} : Finset (Fin 10)) ∨ A = ({5, 6} : Finset (Fin 10)) := by decide +kernel
++    rcases key A₁ hA₁ with rfl | rfl | rfl
++    · obtain ⟨w, -, hw⟩ := hr_check_3_2_10_0_5 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_2_10_0_6 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_2_10_5_6 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++  · exact absurd rfl hv.2.2.1
++  · have key : ∀ A ∈ ((F7L 4).image emb7).powersetCard 2, A = ({2, 4} : Finset (Fin 10)) ∨ A = ({2, 6} : Finset (Fin 10)) ∨ A = ({4, 6} : Finset (Fin 10)) := by decide +kernel
++    rcases key A₁ hA₁ with rfl | rfl | rfl
++    · obtain ⟨w, -, hw⟩ := hr_check_3_4_10_2_4 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_4_10_2_6 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_4_10_4_6 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++  · have key : ∀ A ∈ ((F7L 0).image emb7).powersetCard 2, A = ({0, 1} : Finset (Fin 10)) ∨ A = ({0, 2} : Finset (Fin 10)) ∨ A = ({1, 2} : Finset (Fin 10)) := by decide +kernel
++    rcases key A₁ hA₁ with rfl | rfl | rfl
++    · obtain ⟨w, -, hw⟩ := hr_check_4_0_10_0_1 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_0_10_0_2 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_0_10_1_2 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++  · have key : ∀ A ∈ ((F7L 1).image emb7).powersetCard 2, A = ({0, 3} : Finset (Fin 10)) ∨ A = ({0, 4} : Finset (Fin 10)) ∨ A = ({3, 4} : Finset (Fin 10)) := by decide +kernel
++    rcases key A₁ hA₁ with rfl | rfl | rfl
++    · obtain ⟨w, -, hw⟩ := hr_check_4_1_10_0_3 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_1_10_0_4 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_1_10_3_4 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++  · have key : ∀ A ∈ ((F7L 2).image emb7).powersetCard 2, A = ({0, 5} : Finset (Fin 10)) ∨ A = ({0, 6} : Finset (Fin 10)) ∨ A = ({5, 6} : Finset (Fin 10)) := by decide +kernel
++    rcases key A₁ hA₁ with rfl | rfl | rfl
++    · obtain ⟨w, -, hw⟩ := hr_check_4_2_10_0_5 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_2_10_0_6 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_2_10_5_6 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++  · have key : ∀ A ∈ ((F7L 3).image emb7).powersetCard 2, A = ({1, 3} : Finset (Fin 10)) ∨ A = ({1, 5} : Finset (Fin 10)) ∨ A = ({3, 5} : Finset (Fin 10)) := by decide +kernel
++    rcases key A₁ hA₁ with rfl | rfl | rfl
++    · obtain ⟨w, -, hw⟩ := hr_check_4_3_10_1_3 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_3_10_1_5 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_3_10_3_5 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++  · exact absurd rfl hv.2.2.1
++
++lemma hr_tab11 {k l : Fin 5} (hk : k = 3 ∨ k = 4) {A₁ A₂ pos : Finset (Fin 11)}
++    (hA₁ : A₁ ∈ (insert 10 ((F7L l).image emb11)).powersetCard 2) (hA₂ : A₂ ∈ (insert 10 ((F7L l).image emb11)).powersetCard 2)
++    (hpos : pos ∈ (insert 10 ((Mp k).image emb11)).powerset) (hv : HrValid11 k l A₁ A₂ pos) :
++    ∃ Q X₀, LocalCheck (hrL emb11 7 8 9 l A₁ A₂) pos pos Q X₀ := by
++  rcases hk with rfl | rfl <;> fin_cases l
++  · have key : ∀ A ∈ (insert 10 ((F7L 0).image emb11)).powersetCard 2, A = ({0, 1} : Finset (Fin 11)) ∨ A = ({0, 2} : Finset (Fin 11)) ∨ A = ({0, 10} : Finset (Fin 11)) ∨ A = ({1, 2} : Finset (Fin 11)) ∨ A = ({1, 10} : Finset (Fin 11)) ∨ A = ({2, 10} : Finset (Fin 11)) := by decide +kernel
++    rcases key A₁ hA₁ with rfl | rfl | rfl | rfl | rfl | rfl
++    · obtain ⟨w, -, hw⟩ := hr_check_3_0_11_0_1 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_0_11_0_2 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_0_11_0_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_0_11_1_2 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_0_11_1_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_0_11_2_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++  · have key : ∀ A ∈ (insert 10 ((F7L 1).image emb11)).powersetCard 2, A = ({0, 3} : Finset (Fin 11)) ∨ A = ({0, 4} : Finset (Fin 11)) ∨ A = ({0, 10} : Finset (Fin 11)) ∨ A = ({3, 4} : Finset (Fin 11)) ∨ A = ({3, 10} : Finset (Fin 11)) ∨ A = ({4, 10} : Finset (Fin 11)) := by decide +kernel
++    rcases key A₁ hA₁ with rfl | rfl | rfl | rfl | rfl | rfl
++    · obtain ⟨w, -, hw⟩ := hr_check_3_1_11_0_3 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_1_11_0_4 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_1_11_0_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_1_11_3_4 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_1_11_3_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_1_11_4_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++  · have key : ∀ A ∈ (insert 10 ((F7L 2).image emb11)).powersetCard 2, A = ({0, 5} : Finset (Fin 11)) ∨ A = ({0, 6} : Finset (Fin 11)) ∨ A = ({0, 10} : Finset (Fin 11)) ∨ A = ({5, 6} : Finset (Fin 11)) ∨ A = ({5, 10} : Finset (Fin 11)) ∨ A = ({6, 10} : Finset (Fin 11)) := by decide +kernel
++    rcases key A₁ hA₁ with rfl | rfl | rfl | rfl | rfl | rfl
++    · obtain ⟨w, -, hw⟩ := hr_check_3_2_11_0_5 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_2_11_0_6 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_2_11_0_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_2_11_5_6 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_2_11_5_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_2_11_6_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++  · have key : ∀ A ∈ (insert 10 ((F7L 3).image emb11)).powersetCard 2, A = ({1, 3} : Finset (Fin 11)) ∨ A = ({1, 5} : Finset (Fin 11)) ∨ A = ({1, 10} : Finset (Fin 11)) ∨ A = ({3, 5} : Finset (Fin 11)) ∨ A = ({3, 10} : Finset (Fin 11)) ∨ A = ({5, 10} : Finset (Fin 11)) := by decide +kernel
++    rcases key A₁ hA₁ with rfl | rfl | rfl | rfl | rfl | rfl
++    · obtain ⟨w, -, hw⟩ := hr_check_3_3_11_1_3 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_3_11_1_5 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_3_11_1_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_3_11_3_5 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_3_11_3_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_3_11_5_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++  · have key : ∀ A ∈ (insert 10 ((F7L 4).image emb11)).powersetCard 2, A = ({2, 4} : Finset (Fin 11)) ∨ A = ({2, 6} : Finset (Fin 11)) ∨ A = ({2, 10} : Finset (Fin 11)) ∨ A = ({4, 6} : Finset (Fin 11)) ∨ A = ({4, 10} : Finset (Fin 11)) ∨ A = ({6, 10} : Finset (Fin 11)) := by decide +kernel
++    rcases key A₁ hA₁ with rfl | rfl | rfl | rfl | rfl | rfl
++    · obtain ⟨w, -, hw⟩ := hr_check_3_4_11_2_4 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_4_11_2_6 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_4_11_2_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_4_11_4_6 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_4_11_4_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_3_4_11_6_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++  · have key : ∀ A ∈ (insert 10 ((F7L 0).image emb11)).powersetCard 2, A = ({0, 1} : Finset (Fin 11)) ∨ A = ({0, 2} : Finset (Fin 11)) ∨ A = ({0, 10} : Finset (Fin 11)) ∨ A = ({1, 2} : Finset (Fin 11)) ∨ A = ({1, 10} : Finset (Fin 11)) ∨ A = ({2, 10} : Finset (Fin 11)) := by decide +kernel
++    rcases key A₁ hA₁ with rfl | rfl | rfl | rfl | rfl | rfl
++    · obtain ⟨w, -, hw⟩ := hr_check_4_0_11_0_1 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_0_11_0_2 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_0_11_0_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_0_11_1_2 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_0_11_1_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_0_11_2_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++  · have key : ∀ A ∈ (insert 10 ((F7L 1).image emb11)).powersetCard 2, A = ({0, 3} : Finset (Fin 11)) ∨ A = ({0, 4} : Finset (Fin 11)) ∨ A = ({0, 10} : Finset (Fin 11)) ∨ A = ({3, 4} : Finset (Fin 11)) ∨ A = ({3, 10} : Finset (Fin 11)) ∨ A = ({4, 10} : Finset (Fin 11)) := by decide +kernel
++    rcases key A₁ hA₁ with rfl | rfl | rfl | rfl | rfl | rfl
++    · obtain ⟨w, -, hw⟩ := hr_check_4_1_11_0_3 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_1_11_0_4 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_1_11_0_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_1_11_3_4 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_1_11_3_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_1_11_4_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++  · have key : ∀ A ∈ (insert 10 ((F7L 2).image emb11)).powersetCard 2, A = ({0, 5} : Finset (Fin 11)) ∨ A = ({0, 6} : Finset (Fin 11)) ∨ A = ({0, 10} : Finset (Fin 11)) ∨ A = ({5, 6} : Finset (Fin 11)) ∨ A = ({5, 10} : Finset (Fin 11)) ∨ A = ({6, 10} : Finset (Fin 11)) := by decide +kernel
++    rcases key A₁ hA₁ with rfl | rfl | rfl | rfl | rfl | rfl
++    · obtain ⟨w, -, hw⟩ := hr_check_4_2_11_0_5 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_2_11_0_6 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_2_11_0_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_2_11_5_6 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_2_11_5_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_2_11_6_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++  · have key : ∀ A ∈ (insert 10 ((F7L 3).image emb11)).powersetCard 2, A = ({1, 3} : Finset (Fin 11)) ∨ A = ({1, 5} : Finset (Fin 11)) ∨ A = ({1, 10} : Finset (Fin 11)) ∨ A = ({3, 5} : Finset (Fin 11)) ∨ A = ({3, 10} : Finset (Fin 11)) ∨ A = ({5, 10} : Finset (Fin 11)) := by decide +kernel
++    rcases key A₁ hA₁ with rfl | rfl | rfl | rfl | rfl | rfl
++    · obtain ⟨w, -, hw⟩ := hr_check_4_3_11_1_3 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_3_11_1_5 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_3_11_1_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_3_11_3_5 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_3_11_3_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_3_11_5_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++  · have key : ∀ A ∈ (insert 10 ((F7L 4).image emb11)).powersetCard 2, A = ({2, 4} : Finset (Fin 11)) ∨ A = ({2, 6} : Finset (Fin 11)) ∨ A = ({2, 10} : Finset (Fin 11)) ∨ A = ({4, 6} : Finset (Fin 11)) ∨ A = ({4, 10} : Finset (Fin 11)) ∨ A = ({6, 10} : Finset (Fin 11)) := by decide +kernel
++    rcases key A₁ hA₁ with rfl | rfl | rfl | rfl | rfl | rfl
++    · obtain ⟨w, -, hw⟩ := hr_check_4_4_11_2_4 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_4_11_2_6 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_4_11_2_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_4_11_4_6 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_4_11_4_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++    · obtain ⟨w, -, hw⟩ := hr_check_4_4_11_6_10 A₂ hA₂ pos hpos hv; exact ⟨w.1, w.2, hw⟩
++
++end OpenProblemsLab.HYd
+diff -ruN a/Lab/HYd/HrT0.lean b/Lab/HYd/HrT0.lean
+--- a/Lab/HYd/HrT0.lean	1970-01-01 00:00:00.000000000 +0000
++++ b/Lab/HYd/HrT0.lean	2026-11-29 15:53:11.777324514 +0000
+@@ -0,0 +1,259 @@
++import Lab.HYd.LocalDel
++
++/-! Claim 4.6 failing sub-case: the local check holds in every configuration
++(enumerated here by `decide`; witnesses `(Q, X₀)` per configuration family). -/
++
++namespace OpenProblemsLab.HYd
++
++/-- `Fin 7 ↪ Fin 11`. -/
++def emb11 : Fin 7 → Fin 11 := Fin.castLE (by norm_num)
++
++/-- The other non-centre line. -/
++def Mp (k : Fin 5) : Finset (Fin 7) := if k = 3 then F7L 4 else F7L 3
++
++/-- Local edges: lines `j ≠ l`, `{x, v₁, v₂} = {7, 8, 9}`, `e₁ = {8} ∪ A₁`, `e₂ = {9} ∪ A₂`. -/
++def hrL {n : ℕ} (emb : Fin 7 → Fin n) (a b c : Fin n) (l : Fin 5) (A₁ A₂ : Finset (Fin n)) :
++    Finset (Finset (Fin n)) :=
++  ((Finset.univ.erase l).image (fun j => (F7L j).image emb)) ∪ {{a, b, c}, insert b A₁, insert c A₂}
++
++/-- Valid configurations, `|S| = 3` (labels `Fin 10`). -/
++def HrValid10 (k l : Fin 5) (A₁ A₂ pos : Finset (Fin 10)) : Prop :=
++  (F7L l).image emb7 ⊆ A₁ ∪ A₂ ∧ (A₁ ∩ A₂).card ≤ 1 ∧ l ≠ k ∧ pos ⊆ (Mp k).image emb7 ∧
++    (pos ∩ (Mp k).image emb7).Nonempty
++
++instance (k l : Fin 5) (A₁ A₂ pos : Finset (Fin 10)) : Decidable (HrValid10 k l A₁ A₂ pos) := by
++  unfold HrValid10; infer_instance
++
++/-- Valid configurations, `|S| = 4` (labels `Fin 11`, `z = 10`). -/
++def HrValid11 (k l : Fin 5) (A₁ A₂ pos : Finset (Fin 11)) : Prop :=
++  (F7L l).image emb11 ⊆ A₁ ∪ A₂ ∧ (A₁ ∩ A₂).card ≤ 1 ∧ (10 : Fin 11) ∈ A₁ ∪ A₂ ∧
++    pos ⊆ insert 10 ((Mp k).image emb11) ∧ (pos ∩ (Mp k).image emb11).Nonempty
++
++instance (k l : Fin 5) (A₁ A₂ pos : Finset (Fin 11)) : Decidable (HrValid11 k l A₁ A₂ pos) := by
++  unfold HrValid11; infer_instance
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_0_10_0_1 : ∀ A₂ ∈ ((F7L 0).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 3).image emb7).powerset, HrValid10 3 0 ({0, 1} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({4} : Finset (Fin 10)), ({4, 5, 8} : Finset (Fin 10))), (({6} : Finset (Fin 10)), ({3, 6, 8} : Finset (Fin 10))), (({4, 6} : Finset (Fin 10)), ({1, 4, 6, 9} : Finset (Fin 10))), (({2} : Finset (Fin 10)), ({0, 2} : Finset (Fin 10))), (({4, 6} : Finset (Fin 10)), ({1, 4, 6, 8} : Finset (Fin 10))), (({4} : Finset (Fin 10)), ({4, 5, 9} : Finset (Fin 10))), (({6} : Finset (Fin 10)), ({3, 6, 9} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 0 ({0, 1} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_0_10_0_2 : ∀ A₂ ∈ ((F7L 0).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 3).image emb7).powerset, HrValid10 3 0 ({0, 2} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({4} : Finset (Fin 10)), ({4, 5, 8} : Finset (Fin 10))), (({6} : Finset (Fin 10)), ({3, 6, 8} : Finset (Fin 10))), (({4, 6} : Finset (Fin 10)), ({1, 4, 6, 9} : Finset (Fin 10))), (({2} : Finset (Fin 10)), ({0, 2} : Finset (Fin 10))), (({4, 6} : Finset (Fin 10)), ({1, 4, 6, 8} : Finset (Fin 10))), (({4} : Finset (Fin 10)), ({4, 5, 9} : Finset (Fin 10))), (({6} : Finset (Fin 10)), ({3, 6, 9} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 0 ({0, 2} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_0_10_1_2 : ∀ A₂ ∈ ((F7L 0).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 3).image emb7).powerset, HrValid10 3 0 ({1, 2} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({4} : Finset (Fin 10)), ({4, 5, 8} : Finset (Fin 10))), (({6} : Finset (Fin 10)), ({3, 6, 8} : Finset (Fin 10))), (({4, 6} : Finset (Fin 10)), ({1, 4, 6, 9} : Finset (Fin 10))), (({2} : Finset (Fin 10)), ({0, 2} : Finset (Fin 10))), (({4, 6} : Finset (Fin 10)), ({1, 4, 6, 8} : Finset (Fin 10))), (({4} : Finset (Fin 10)), ({4, 5, 9} : Finset (Fin 10))), (({6} : Finset (Fin 10)), ({3, 6, 9} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 0 ({1, 2} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_0_11_0_1 : ∀ A₂ ∈ (insert 10 ((F7L 0).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 0 ({0, 1} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({4} : Finset (Fin 11)), ({4, 5, 8} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({3, 6, 9} : Finset (Fin 11))), (({2} : Finset (Fin 11)), ({0, 1, 2} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 8} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 0 ({0, 1} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_0_11_0_2 : ∀ A₂ ∈ (insert 10 ((F7L 0).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 0 ({0, 2} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({4} : Finset (Fin 11)), ({4, 5, 8} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({3, 6, 9} : Finset (Fin 11))), (({2} : Finset (Fin 11)), ({0, 1, 2} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 8} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 0 ({0, 2} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_0_11_0_10 : ∀ A₂ ∈ (insert 10 ((F7L 0).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 0 ({0, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({4} : Finset (Fin 11)), ({4, 5, 8} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({3, 6, 9} : Finset (Fin 11))), (({2} : Finset (Fin 11)), ({0, 1, 2} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 8} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 0 ({0, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_0_11_1_2 : ∀ A₂ ∈ (insert 10 ((F7L 0).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 0 ({1, 2} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({4} : Finset (Fin 11)), ({4, 5, 8} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({3, 6, 9} : Finset (Fin 11))), (({2} : Finset (Fin 11)), ({0, 1, 2} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 8} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 0 ({1, 2} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_0_11_1_10 : ∀ A₂ ∈ (insert 10 ((F7L 0).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 0 ({1, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({4} : Finset (Fin 11)), ({4, 5, 8} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({3, 6, 9} : Finset (Fin 11))), (({2} : Finset (Fin 11)), ({0, 1, 2} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 8} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 0 ({1, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_0_11_2_10 : ∀ A₂ ∈ (insert 10 ((F7L 0).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 0 ({2, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({4} : Finset (Fin 11)), ({4, 5, 8} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({3, 6, 9} : Finset (Fin 11))), (({2} : Finset (Fin 11)), ({0, 1, 2} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 8} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 0 ({2, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_1_10_0_3 : ∀ A₂ ∈ ((F7L 1).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 3).image emb7).powerset, HrValid10 3 1 ({0, 3} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 10)), ({2, 5, 8} : Finset (Fin 10))), (({6} : Finset (Fin 10)), ({1, 6, 8} : Finset (Fin 10))), (({2, 6} : Finset (Fin 10)), ({2, 3, 6, 9} : Finset (Fin 10))), (({4} : Finset (Fin 10)), ({0, 4} : Finset (Fin 10))), (({2, 6} : Finset (Fin 10)), ({2, 3, 6, 8} : Finset (Fin 10))), (({2} : Finset (Fin 10)), ({2, 5, 9} : Finset (Fin 10))), (({6} : Finset (Fin 10)), ({1, 6, 9} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 1 ({0, 3} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_1_10_0_4 : ∀ A₂ ∈ ((F7L 1).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 3).image emb7).powerset, HrValid10 3 1 ({0, 4} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 10)), ({2, 5, 8} : Finset (Fin 10))), (({6} : Finset (Fin 10)), ({1, 6, 8} : Finset (Fin 10))), (({2, 6} : Finset (Fin 10)), ({2, 3, 6, 9} : Finset (Fin 10))), (({4} : Finset (Fin 10)), ({0, 4} : Finset (Fin 10))), (({2, 6} : Finset (Fin 10)), ({2, 3, 6, 8} : Finset (Fin 10))), (({2} : Finset (Fin 10)), ({2, 5, 9} : Finset (Fin 10))), (({6} : Finset (Fin 10)), ({1, 6, 9} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 1 ({0, 4} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_1_10_3_4 : ∀ A₂ ∈ ((F7L 1).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 3).image emb7).powerset, HrValid10 3 1 ({3, 4} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 10)), ({2, 5, 8} : Finset (Fin 10))), (({6} : Finset (Fin 10)), ({1, 6, 8} : Finset (Fin 10))), (({2, 6} : Finset (Fin 10)), ({2, 3, 6, 9} : Finset (Fin 10))), (({4} : Finset (Fin 10)), ({0, 4} : Finset (Fin 10))), (({2, 6} : Finset (Fin 10)), ({2, 3, 6, 8} : Finset (Fin 10))), (({2} : Finset (Fin 10)), ({2, 5, 9} : Finset (Fin 10))), (({6} : Finset (Fin 10)), ({1, 6, 9} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 1 ({3, 4} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_1_11_0_3 : ∀ A₂ ∈ (insert 10 ((F7L 1).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 1 ({0, 3} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 11)), ({2, 5, 8} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({1, 6, 9} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({0, 3, 4} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 1 ({0, 3} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_1_11_0_4 : ∀ A₂ ∈ (insert 10 ((F7L 1).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 1 ({0, 4} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 11)), ({2, 5, 8} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({1, 6, 9} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({0, 3, 4} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 1 ({0, 4} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_1_11_0_10 : ∀ A₂ ∈ (insert 10 ((F7L 1).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 1 ({0, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 11)), ({2, 5, 8} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({1, 6, 9} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({0, 3, 4} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 1 ({0, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_1_11_3_4 : ∀ A₂ ∈ (insert 10 ((F7L 1).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 1 ({3, 4} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 11)), ({2, 5, 8} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({1, 6, 9} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({0, 3, 4} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 1 ({3, 4} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_1_11_3_10 : ∀ A₂ ∈ (insert 10 ((F7L 1).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 1 ({3, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 11)), ({2, 5, 8} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({1, 6, 9} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({0, 3, 4} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 1 ({3, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_1_11_4_10 : ∀ A₂ ∈ (insert 10 ((F7L 1).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 1 ({4, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 11)), ({2, 5, 8} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({1, 6, 9} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({0, 3, 4} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 1 ({4, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_2_10_0_5 : ∀ A₂ ∈ ((F7L 2).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 3).image emb7).powerset, HrValid10 3 2 ({0, 5} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 10)), ({2, 3, 8} : Finset (Fin 10))), (({4} : Finset (Fin 10)), ({1, 4, 8} : Finset (Fin 10))), (({2, 4} : Finset (Fin 10)), ({2, 4, 5, 9} : Finset (Fin 10))), (({6} : Finset (Fin 10)), ({0, 6} : Finset (Fin 10))), (({2, 4} : Finset (Fin 10)), ({2, 4, 5, 8} : Finset (Fin 10))), (({2} : Finset (Fin 10)), ({2, 3, 9} : Finset (Fin 10))), (({4} : Finset (Fin 10)), ({1, 4, 9} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 2 ({0, 5} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_2_10_0_6 : ∀ A₂ ∈ ((F7L 2).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 3).image emb7).powerset, HrValid10 3 2 ({0, 6} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 10)), ({2, 3, 8} : Finset (Fin 10))), (({4} : Finset (Fin 10)), ({1, 4, 8} : Finset (Fin 10))), (({2, 4} : Finset (Fin 10)), ({2, 4, 5, 9} : Finset (Fin 10))), (({6} : Finset (Fin 10)), ({0, 6} : Finset (Fin 10))), (({2, 4} : Finset (Fin 10)), ({2, 4, 5, 8} : Finset (Fin 10))), (({2} : Finset (Fin 10)), ({2, 3, 9} : Finset (Fin 10))), (({4} : Finset (Fin 10)), ({1, 4, 9} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 2 ({0, 6} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_2_10_5_6 : ∀ A₂ ∈ ((F7L 2).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 3).image emb7).powerset, HrValid10 3 2 ({5, 6} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 10)), ({2, 3, 8} : Finset (Fin 10))), (({4} : Finset (Fin 10)), ({1, 4, 8} : Finset (Fin 10))), (({2, 4} : Finset (Fin 10)), ({2, 4, 5, 9} : Finset (Fin 10))), (({6} : Finset (Fin 10)), ({0, 6} : Finset (Fin 10))), (({2, 4} : Finset (Fin 10)), ({2, 4, 5, 8} : Finset (Fin 10))), (({2} : Finset (Fin 10)), ({2, 3, 9} : Finset (Fin 10))), (({4} : Finset (Fin 10)), ({1, 4, 9} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 2 ({5, 6} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_2_11_0_5 : ∀ A₂ ∈ (insert 10 ((F7L 2).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 2 ({0, 5} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 11)), ({2, 3, 8} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({1, 4, 9} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({0, 5, 6} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 2 ({0, 5} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_2_11_0_6 : ∀ A₂ ∈ (insert 10 ((F7L 2).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 2 ({0, 6} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 11)), ({2, 3, 8} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({1, 4, 9} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({0, 5, 6} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 2 ({0, 6} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_2_11_0_10 : ∀ A₂ ∈ (insert 10 ((F7L 2).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 2 ({0, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 11)), ({2, 3, 8} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({1, 4, 9} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({0, 5, 6} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 2 ({0, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_2_11_5_6 : ∀ A₂ ∈ (insert 10 ((F7L 2).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 2 ({5, 6} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 11)), ({2, 3, 8} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({1, 4, 9} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({0, 5, 6} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 2 ({5, 6} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_2_11_5_10 : ∀ A₂ ∈ (insert 10 ((F7L 2).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 2 ({5, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 11)), ({2, 3, 8} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({1, 4, 9} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({0, 5, 6} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 2 ({5, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_2_11_6_10 : ∀ A₂ ∈ (insert 10 ((F7L 2).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 2 ({6, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 11)), ({2, 3, 8} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({1, 4, 9} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({0, 5, 6} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 2 ({6, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_3_11_1_3 : ∀ A₂ ∈ (insert 10 ((F7L 3).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 3 ({1, 3} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([((∅ : Finset (Fin 11)), ({0, 8} : Finset (Fin 11))), ((∅ : Finset (Fin 11)), ({0, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 3 ({1, 3} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++end OpenProblemsLab.HYd
+diff -ruN a/Lab/HYd/HrT1.lean b/Lab/HYd/HrT1.lean
+--- a/Lab/HYd/HrT1.lean	1970-01-01 00:00:00.000000000 +0000
++++ b/Lab/HYd/HrT1.lean	2026-11-29 15:53:11.777403660 +0000
+@@ -0,0 +1,231 @@
++import Lab.HYd.HrT0
++
++/-! Claim 4.6 failing sub-case: local checks, part 1. -/
++
++namespace OpenProblemsLab.HYd
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_3_11_1_5 : ∀ A₂ ∈ (insert 10 ((F7L 3).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 3 ({1, 5} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([((∅ : Finset (Fin 11)), ({0, 8} : Finset (Fin 11))), ((∅ : Finset (Fin 11)), ({0, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 3 ({1, 5} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_3_11_1_10 : ∀ A₂ ∈ (insert 10 ((F7L 3).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 3 ({1, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([((∅ : Finset (Fin 11)), ({0, 8} : Finset (Fin 11))), ((∅ : Finset (Fin 11)), ({0, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 3 ({1, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_3_11_3_5 : ∀ A₂ ∈ (insert 10 ((F7L 3).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 3 ({3, 5} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([((∅ : Finset (Fin 11)), ({0, 8} : Finset (Fin 11))), ((∅ : Finset (Fin 11)), ({0, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 3 ({3, 5} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_3_11_3_10 : ∀ A₂ ∈ (insert 10 ((F7L 3).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 3 ({3, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([((∅ : Finset (Fin 11)), ({0, 8} : Finset (Fin 11))), ((∅ : Finset (Fin 11)), ({0, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 3 ({3, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_3_11_5_10 : ∀ A₂ ∈ (insert 10 ((F7L 3).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 3 ({5, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([((∅ : Finset (Fin 11)), ({0, 8} : Finset (Fin 11))), ((∅ : Finset (Fin 11)), ({0, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 3 ({5, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_4_10_2_4 : ∀ A₂ ∈ ((F7L 4).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 3).image emb7).powerset, HrValid10 3 4 ({2, 4} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 10)), ({2, 3, 6} : Finset (Fin 10))), (({4} : Finset (Fin 10)), ({1, 4, 6} : Finset (Fin 10))), (({2, 4} : Finset (Fin 10)), ({2, 4, 5} : Finset (Fin 10))), (({6} : Finset (Fin 10)), ({1, 6, 8} : Finset (Fin 10))), (({2, 6} : Finset (Fin 10)), ({2, 3, 6} : Finset (Fin 10))), (({6} : Finset (Fin 10)), ({1, 6, 9} : Finset (Fin 10))), (({2} : Finset (Fin 10)), ({2, 4, 5} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 4 ({2, 4} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_4_10_2_6 : ∀ A₂ ∈ ((F7L 4).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 3).image emb7).powerset, HrValid10 3 4 ({2, 6} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 10)), ({2, 3, 6} : Finset (Fin 10))), (({4} : Finset (Fin 10)), ({1, 4, 6} : Finset (Fin 10))), (({2, 4} : Finset (Fin 10)), ({2, 4, 5} : Finset (Fin 10))), (({6} : Finset (Fin 10)), ({1, 6, 8} : Finset (Fin 10))), (({2, 6} : Finset (Fin 10)), ({2, 3, 6} : Finset (Fin 10))), (({6} : Finset (Fin 10)), ({1, 6, 9} : Finset (Fin 10))), (({2} : Finset (Fin 10)), ({2, 4, 5} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 4 ({2, 6} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_4_10_4_6 : ∀ A₂ ∈ ((F7L 4).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 3).image emb7).powerset, HrValid10 3 4 ({4, 6} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 10)), ({2, 3, 6} : Finset (Fin 10))), (({4} : Finset (Fin 10)), ({1, 4, 6} : Finset (Fin 10))), (({2, 4} : Finset (Fin 10)), ({2, 4, 5} : Finset (Fin 10))), (({6} : Finset (Fin 10)), ({1, 6, 8} : Finset (Fin 10))), (({2, 6} : Finset (Fin 10)), ({2, 3, 6} : Finset (Fin 10))), (({6} : Finset (Fin 10)), ({1, 6, 9} : Finset (Fin 10))), (({2} : Finset (Fin 10)), ({2, 4, 5} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 4 ({4, 6} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_4_11_2_4 : ∀ A₂ ∈ (insert 10 ((F7L 4).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 4 ({2, 4} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 11)), ({2, 3, 6, 8} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({1, 4, 9} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({2, 3, 6} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 9} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 8} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 8} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 4 ({2, 4} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_4_11_2_6 : ∀ A₂ ∈ (insert 10 ((F7L 4).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 4 ({2, 6} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 11)), ({2, 3, 6, 8} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({1, 4, 9} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({2, 3, 6} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 9} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 8} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 8} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 4 ({2, 6} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_4_11_2_10 : ∀ A₂ ∈ (insert 10 ((F7L 4).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 4 ({2, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 11)), ({2, 3, 6, 8} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({1, 4, 9} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({2, 3, 6} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 9} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 8} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 8} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 4 ({2, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_4_11_4_6 : ∀ A₂ ∈ (insert 10 ((F7L 4).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 4 ({4, 6} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 11)), ({2, 3, 6, 8} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({1, 4, 9} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({2, 3, 6} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 9} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 8} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 8} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 4 ({4, 6} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_4_11_4_10 : ∀ A₂ ∈ (insert 10 ((F7L 4).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 4 ({4, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 11)), ({2, 3, 6, 8} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({1, 4, 9} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({2, 3, 6} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 9} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 8} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 8} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 4 ({4, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_3_4_11_6_10 : ∀ A₂ ∈ (insert 10 ((F7L 4).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 3).image emb11)).powerset, HrValid11 3 4 ({6, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({2} : Finset (Fin 11)), ({2, 3, 6, 8} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11))), (({4} : Finset (Fin 11)), ({1, 4, 9} : Finset (Fin 11))), (({6} : Finset (Fin 11)), ({2, 3, 6} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 9} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 9} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 8} : Finset (Fin 11))), (({2, 6} : Finset (Fin 11)), ({2, 3, 6, 8} : Finset (Fin 11))), (({2, 4} : Finset (Fin 11)), ({2, 4, 5, 8} : Finset (Fin 11))), (({4, 6} : Finset (Fin 11)), ({1, 4, 6, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 4 ({6, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_0_10_0_1 : ∀ A₂ ∈ ((F7L 0).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 4).image emb7).powerset, HrValid10 4 0 ({0, 1} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({3} : Finset (Fin 10)), ({3, 6, 8} : Finset (Fin 10))), (({5} : Finset (Fin 10)), ({4, 5, 8} : Finset (Fin 10))), (({3, 5} : Finset (Fin 10)), ({2, 3, 5, 8} : Finset (Fin 10))), (({1} : Finset (Fin 10)), ({0, 1} : Finset (Fin 10))), (({3, 5} : Finset (Fin 10)), ({2, 3, 5, 9} : Finset (Fin 10))), (({1} : Finset (Fin 10)), ({1, 4, 9} : Finset (Fin 10))), (({1} : Finset (Fin 10)), ({1, 6, 9} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 0 ({0, 1} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_0_10_0_2 : ∀ A₂ ∈ ((F7L 0).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 4).image emb7).powerset, HrValid10 4 0 ({0, 2} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({3} : Finset (Fin 10)), ({3, 6, 8} : Finset (Fin 10))), (({5} : Finset (Fin 10)), ({4, 5, 8} : Finset (Fin 10))), (({3, 5} : Finset (Fin 10)), ({2, 3, 5, 8} : Finset (Fin 10))), (({1} : Finset (Fin 10)), ({0, 1} : Finset (Fin 10))), (({3, 5} : Finset (Fin 10)), ({2, 3, 5, 9} : Finset (Fin 10))), (({1} : Finset (Fin 10)), ({1, 4, 9} : Finset (Fin 10))), (({1} : Finset (Fin 10)), ({1, 6, 9} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 0 ({0, 2} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_0_10_1_2 : ∀ A₂ ∈ ((F7L 0).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 4).image emb7).powerset, HrValid10 4 0 ({1, 2} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({3} : Finset (Fin 10)), ({3, 6, 8} : Finset (Fin 10))), (({5} : Finset (Fin 10)), ({4, 5, 8} : Finset (Fin 10))), (({3, 5} : Finset (Fin 10)), ({2, 3, 5, 8} : Finset (Fin 10))), (({1} : Finset (Fin 10)), ({0, 1} : Finset (Fin 10))), (({3, 5} : Finset (Fin 10)), ({2, 3, 5, 9} : Finset (Fin 10))), (({1} : Finset (Fin 10)), ({1, 4, 9} : Finset (Fin 10))), (({1} : Finset (Fin 10)), ({1, 6, 9} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 0 ({1, 2} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_0_11_0_1 : ∀ A₂ ∈ (insert 10 ((F7L 0).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 0 ({0, 1} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({3} : Finset (Fin 11)), ({3, 6, 8} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({4, 5, 9} : Finset (Fin 11))), (({1} : Finset (Fin 11)), ({0, 1, 2} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 8} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 0 ({0, 1} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_0_11_0_2 : ∀ A₂ ∈ (insert 10 ((F7L 0).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 0 ({0, 2} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({3} : Finset (Fin 11)), ({3, 6, 8} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({4, 5, 9} : Finset (Fin 11))), (({1} : Finset (Fin 11)), ({0, 1, 2} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 8} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 0 ({0, 2} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_0_11_0_10 : ∀ A₂ ∈ (insert 10 ((F7L 0).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 0 ({0, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({3} : Finset (Fin 11)), ({3, 6, 8} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({4, 5, 9} : Finset (Fin 11))), (({1} : Finset (Fin 11)), ({0, 1, 2} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 8} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 0 ({0, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_0_11_1_2 : ∀ A₂ ∈ (insert 10 ((F7L 0).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 0 ({1, 2} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({3} : Finset (Fin 11)), ({3, 6, 8} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({4, 5, 9} : Finset (Fin 11))), (({1} : Finset (Fin 11)), ({0, 1, 2} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 8} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 0 ({1, 2} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_0_11_1_10 : ∀ A₂ ∈ (insert 10 ((F7L 0).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 0 ({1, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({3} : Finset (Fin 11)), ({3, 6, 8} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({4, 5, 9} : Finset (Fin 11))), (({1} : Finset (Fin 11)), ({0, 1, 2} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 8} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 0 ({1, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_0_11_2_10 : ∀ A₂ ∈ (insert 10 ((F7L 0).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 0 ({2, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({3} : Finset (Fin 11)), ({3, 6, 8} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({4, 5, 9} : Finset (Fin 11))), (({1} : Finset (Fin 11)), ({0, 1, 2} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 8} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 0 ({2, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_1_10_0_3 : ∀ A₂ ∈ ((F7L 1).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 4).image emb7).powerset, HrValid10 4 1 ({0, 3} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 10)), ({1, 6, 8} : Finset (Fin 10))), (({5} : Finset (Fin 10)), ({2, 5, 8} : Finset (Fin 10))), (({1, 5} : Finset (Fin 10)), ({1, 4, 5, 8} : Finset (Fin 10))), (({3} : Finset (Fin 10)), ({0, 3} : Finset (Fin 10))), (({1, 5} : Finset (Fin 10)), ({1, 4, 5, 9} : Finset (Fin 10))), (({1} : Finset (Fin 10)), ({1, 6, 9} : Finset (Fin 10))), (({3} : Finset (Fin 10)), ({2, 3, 9} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 1 ({0, 3} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_1_10_0_4 : ∀ A₂ ∈ ((F7L 1).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 4).image emb7).powerset, HrValid10 4 1 ({0, 4} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 10)), ({1, 6, 8} : Finset (Fin 10))), (({5} : Finset (Fin 10)), ({2, 5, 8} : Finset (Fin 10))), (({1, 5} : Finset (Fin 10)), ({1, 4, 5, 8} : Finset (Fin 10))), (({3} : Finset (Fin 10)), ({0, 3} : Finset (Fin 10))), (({1, 5} : Finset (Fin 10)), ({1, 4, 5, 9} : Finset (Fin 10))), (({1} : Finset (Fin 10)), ({1, 6, 9} : Finset (Fin 10))), (({3} : Finset (Fin 10)), ({2, 3, 9} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 1 ({0, 4} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_1_10_3_4 : ∀ A₂ ∈ ((F7L 1).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 4).image emb7).powerset, HrValid10 4 1 ({3, 4} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 10)), ({1, 6, 8} : Finset (Fin 10))), (({5} : Finset (Fin 10)), ({2, 5, 8} : Finset (Fin 10))), (({1, 5} : Finset (Fin 10)), ({1, 4, 5, 8} : Finset (Fin 10))), (({3} : Finset (Fin 10)), ({0, 3} : Finset (Fin 10))), (({1, 5} : Finset (Fin 10)), ({1, 4, 5, 9} : Finset (Fin 10))), (({1} : Finset (Fin 10)), ({1, 6, 9} : Finset (Fin 10))), (({3} : Finset (Fin 10)), ({2, 3, 9} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 1 ({3, 4} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_1_11_0_3 : ∀ A₂ ∈ (insert 10 ((F7L 1).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 1 ({0, 3} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 11)), ({1, 6, 8} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({2, 5, 9} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({0, 3, 4} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 1 ({0, 3} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_1_11_0_4 : ∀ A₂ ∈ (insert 10 ((F7L 1).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 1 ({0, 4} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 11)), ({1, 6, 8} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({2, 5, 9} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({0, 3, 4} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 1 ({0, 4} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++end OpenProblemsLab.HYd
+diff -ruN a/Lab/HYd/HrT2.lean b/Lab/HYd/HrT2.lean
+--- a/Lab/HYd/HrT2.lean	1970-01-01 00:00:00.000000000 +0000
++++ b/Lab/HYd/HrT2.lean	2026-11-29 15:53:11.777672820 +0000
+@@ -0,0 +1,231 @@
++import Lab.HYd.HrT1
++
++/-! Claim 4.6 failing sub-case: local checks, part 2. -/
++
++namespace OpenProblemsLab.HYd
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_1_11_0_10 : ∀ A₂ ∈ (insert 10 ((F7L 1).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 1 ({0, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 11)), ({1, 6, 8} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({2, 5, 9} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({0, 3, 4} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 1 ({0, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_1_11_3_4 : ∀ A₂ ∈ (insert 10 ((F7L 1).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 1 ({3, 4} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 11)), ({1, 6, 8} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({2, 5, 9} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({0, 3, 4} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 1 ({3, 4} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_1_11_3_10 : ∀ A₂ ∈ (insert 10 ((F7L 1).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 1 ({3, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 11)), ({1, 6, 8} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({2, 5, 9} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({0, 3, 4} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 1 ({3, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_1_11_4_10 : ∀ A₂ ∈ (insert 10 ((F7L 1).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 1 ({4, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 11)), ({1, 6, 8} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({2, 5, 9} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({0, 3, 4} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 1 ({4, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_2_10_0_5 : ∀ A₂ ∈ ((F7L 2).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 4).image emb7).powerset, HrValid10 4 2 ({0, 5} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 10)), ({1, 4, 8} : Finset (Fin 10))), (({3} : Finset (Fin 10)), ({2, 3, 8} : Finset (Fin 10))), (({1, 3} : Finset (Fin 10)), ({1, 3, 6, 8} : Finset (Fin 10))), (({5} : Finset (Fin 10)), ({0, 5} : Finset (Fin 10))), (({1, 3} : Finset (Fin 10)), ({1, 3, 6, 9} : Finset (Fin 10))), (({1} : Finset (Fin 10)), ({1, 4, 9} : Finset (Fin 10))), (({3} : Finset (Fin 10)), ({2, 3, 9} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 2 ({0, 5} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_2_10_0_6 : ∀ A₂ ∈ ((F7L 2).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 4).image emb7).powerset, HrValid10 4 2 ({0, 6} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 10)), ({1, 4, 8} : Finset (Fin 10))), (({3} : Finset (Fin 10)), ({2, 3, 8} : Finset (Fin 10))), (({1, 3} : Finset (Fin 10)), ({1, 3, 6, 8} : Finset (Fin 10))), (({5} : Finset (Fin 10)), ({0, 5} : Finset (Fin 10))), (({1, 3} : Finset (Fin 10)), ({1, 3, 6, 9} : Finset (Fin 10))), (({1} : Finset (Fin 10)), ({1, 4, 9} : Finset (Fin 10))), (({3} : Finset (Fin 10)), ({2, 3, 9} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 2 ({0, 6} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_2_10_5_6 : ∀ A₂ ∈ ((F7L 2).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 4).image emb7).powerset, HrValid10 4 2 ({5, 6} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 10)), ({1, 4, 8} : Finset (Fin 10))), (({3} : Finset (Fin 10)), ({2, 3, 8} : Finset (Fin 10))), (({1, 3} : Finset (Fin 10)), ({1, 3, 6, 8} : Finset (Fin 10))), (({5} : Finset (Fin 10)), ({0, 5} : Finset (Fin 10))), (({1, 3} : Finset (Fin 10)), ({1, 3, 6, 9} : Finset (Fin 10))), (({1} : Finset (Fin 10)), ({1, 4, 9} : Finset (Fin 10))), (({3} : Finset (Fin 10)), ({2, 3, 9} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 2 ({5, 6} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_2_11_0_5 : ∀ A₂ ∈ (insert 10 ((F7L 2).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 2 ({0, 5} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 11)), ({1, 4, 8} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({2, 3, 9} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({0, 5, 6} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 2 ({0, 5} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_2_11_0_6 : ∀ A₂ ∈ (insert 10 ((F7L 2).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 2 ({0, 6} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 11)), ({1, 4, 8} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({2, 3, 9} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({0, 5, 6} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 2 ({0, 6} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_2_11_0_10 : ∀ A₂ ∈ (insert 10 ((F7L 2).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 2 ({0, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 11)), ({1, 4, 8} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({2, 3, 9} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({0, 5, 6} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 2 ({0, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_2_11_5_6 : ∀ A₂ ∈ (insert 10 ((F7L 2).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 2 ({5, 6} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 11)), ({1, 4, 8} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({2, 3, 9} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({0, 5, 6} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 2 ({5, 6} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_2_11_5_10 : ∀ A₂ ∈ (insert 10 ((F7L 2).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 2 ({5, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 11)), ({1, 4, 8} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({2, 3, 9} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({0, 5, 6} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 2 ({5, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_2_11_6_10 : ∀ A₂ ∈ (insert 10 ((F7L 2).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 2 ({6, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 11)), ({1, 4, 8} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({2, 3, 9} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({0, 5, 6} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 2 ({6, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_3_10_1_3 : ∀ A₂ ∈ ((F7L 3).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 4).image emb7).powerset, HrValid10 4 3 ({1, 3} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 10)), ({1, 3, 6} : Finset (Fin 10))), (({3} : Finset (Fin 10)), ({2, 3, 5} : Finset (Fin 10))), (({5} : Finset (Fin 10)), ({4, 5, 8} : Finset (Fin 10))), (({1, 3} : Finset (Fin 10)), ({1, 3, 6} : Finset (Fin 10))), (({3, 5} : Finset (Fin 10)), ({2, 3, 5} : Finset (Fin 10))), (({5} : Finset (Fin 10)), ({4, 5, 9} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 3 ({1, 3} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_3_10_1_5 : ∀ A₂ ∈ ((F7L 3).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 4).image emb7).powerset, HrValid10 4 3 ({1, 5} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 10)), ({1, 3, 6} : Finset (Fin 10))), (({3} : Finset (Fin 10)), ({2, 3, 5} : Finset (Fin 10))), (({5} : Finset (Fin 10)), ({4, 5, 8} : Finset (Fin 10))), (({1, 3} : Finset (Fin 10)), ({1, 3, 6} : Finset (Fin 10))), (({3, 5} : Finset (Fin 10)), ({2, 3, 5} : Finset (Fin 10))), (({5} : Finset (Fin 10)), ({4, 5, 9} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 3 ({1, 5} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_3_10_3_5 : ∀ A₂ ∈ ((F7L 3).image emb7).powersetCard 2,
++    ∀ pos ∈ ((Mp 4).image emb7).powerset, HrValid10 4 3 ({3, 5} : Finset (Fin 10)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 10)), ({1, 3, 6} : Finset (Fin 10))), (({3} : Finset (Fin 10)), ({2, 3, 5} : Finset (Fin 10))), (({5} : Finset (Fin 10)), ({4, 5, 8} : Finset (Fin 10))), (({1, 3} : Finset (Fin 10)), ({1, 3, 6} : Finset (Fin 10))), (({3, 5} : Finset (Fin 10)), ({2, 3, 5} : Finset (Fin 10))), (({5} : Finset (Fin 10)), ({4, 5, 9} : Finset (Fin 10)))] : List (Finset (Fin 10) × Finset (Fin 10))),
++        LocalCheck (hrL emb7 7 8 9 3 ({3, 5} : Finset (Fin 10)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_3_11_1_3 : ∀ A₂ ∈ (insert 10 ((F7L 3).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 3 ({1, 3} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({1, 4, 5, 8} : Finset (Fin 11))), (({1} : Finset (Fin 11)), ({1, 4, 5} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({2, 3, 9} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({4, 5, 9} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 8} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 8} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 3 ({1, 3} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_3_11_1_5 : ∀ A₂ ∈ (insert 10 ((F7L 3).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 3 ({1, 5} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({1, 4, 5, 8} : Finset (Fin 11))), (({1} : Finset (Fin 11)), ({1, 4, 5} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({2, 3, 9} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({4, 5, 9} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 8} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 8} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 3 ({1, 5} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_3_11_1_10 : ∀ A₂ ∈ (insert 10 ((F7L 3).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 3 ({1, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({1, 4, 5, 8} : Finset (Fin 11))), (({1} : Finset (Fin 11)), ({1, 4, 5} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({2, 3, 9} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({4, 5, 9} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 8} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 8} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 3 ({1, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_3_11_3_5 : ∀ A₂ ∈ (insert 10 ((F7L 3).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 3 ({3, 5} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({1, 4, 5, 8} : Finset (Fin 11))), (({1} : Finset (Fin 11)), ({1, 4, 5} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({2, 3, 9} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({4, 5, 9} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 8} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 8} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 3 ({3, 5} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_3_11_3_10 : ∀ A₂ ∈ (insert 10 ((F7L 3).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 3 ({3, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({1, 4, 5, 8} : Finset (Fin 11))), (({1} : Finset (Fin 11)), ({1, 4, 5} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({2, 3, 9} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({4, 5, 9} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 8} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 8} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 3 ({3, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_3_11_5_10 : ∀ A₂ ∈ (insert 10 ((F7L 3).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 3 ({5, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([(({1} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({1, 4, 5, 8} : Finset (Fin 11))), (({1} : Finset (Fin 11)), ({1, 4, 5} : Finset (Fin 11))), (({3} : Finset (Fin 11)), ({2, 3, 9} : Finset (Fin 11))), (({5} : Finset (Fin 11)), ({4, 5, 9} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 8} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 8} : Finset (Fin 11))), (({1, 3} : Finset (Fin 11)), ({1, 3, 6, 8} : Finset (Fin 11))), (({1, 5} : Finset (Fin 11)), ({1, 4, 5, 9} : Finset (Fin 11))), (({3, 5} : Finset (Fin 11)), ({2, 3, 5, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 3 ({5, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_4_11_2_4 : ∀ A₂ ∈ (insert 10 ((F7L 4).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 4 ({2, 4} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([((∅ : Finset (Fin 11)), ({0, 8} : Finset (Fin 11))), ((∅ : Finset (Fin 11)), ({0, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 4 ({2, 4} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_4_11_2_6 : ∀ A₂ ∈ (insert 10 ((F7L 4).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 4 ({2, 6} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([((∅ : Finset (Fin 11)), ({0, 8} : Finset (Fin 11))), ((∅ : Finset (Fin 11)), ({0, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 4 ({2, 6} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_4_11_2_10 : ∀ A₂ ∈ (insert 10 ((F7L 4).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 4 ({2, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([((∅ : Finset (Fin 11)), ({0, 8} : Finset (Fin 11))), ((∅ : Finset (Fin 11)), ({0, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 4 ({2, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_4_11_4_6 : ∀ A₂ ∈ (insert 10 ((F7L 4).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 4 ({4, 6} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([((∅ : Finset (Fin 11)), ({0, 8} : Finset (Fin 11))), ((∅ : Finset (Fin 11)), ({0, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 4 ({4, 6} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_4_11_4_10 : ∀ A₂ ∈ (insert 10 ((F7L 4).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 4 ({4, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([((∅ : Finset (Fin 11)), ({0, 8} : Finset (Fin 11))), ((∅ : Finset (Fin 11)), ({0, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 4 ({4, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++lemma hr_check_4_4_11_6_10 : ∀ A₂ ∈ (insert 10 ((F7L 4).image emb11)).powersetCard 2,
++    ∀ pos ∈ (insert 10 ((Mp 4).image emb11)).powerset, HrValid11 4 4 ({6, 10} : Finset (Fin 11)) A₂ pos →
++      ∃ w ∈ ([((∅ : Finset (Fin 11)), ({0, 8} : Finset (Fin 11))), ((∅ : Finset (Fin 11)), ({0, 9} : Finset (Fin 11)))] : List (Finset (Fin 11) × Finset (Fin 11))),
++        LocalCheck (hrL emb11 7 8 9 4 ({6, 10} : Finset (Fin 11)) A₂) pos pos w.1 w.2 := by
++  decide +kernel
++
++end OpenProblemsLab.HYd
+diff -ruN a/Lab/HYd/LocalDel.lean b/Lab/HYd/LocalDel.lean
+--- a/Lab/HYd/LocalDel.lean	1970-01-01 00:00:00.000000000 +0000
++++ b/Lab/HYd/LocalDel.lean	2026-11-29 15:30:31.317694906 +0000
+@@ -0,0 +1,286 @@
++import Lab.HYd.Count
++
++/-!
++# Local deletions with an unknown outside
++
++A *local picture* of `E`: an injective labelling `φ : Fin n → α`, a set `L` of local edges
++(all in `E`), and a set `out` of labels that may lie on non-local ("outside") edges; every other
++label lies only on local edges. Deleting `X = φ '' X₀` then has a drop computable from the
++local data alone (`LocalCheck`), counting isolated edges per vertex as in the paper:
++
++* a local edge can be isolated only if it survives and meets no other surviving local edge;
++* an outside isolated edge contains a vertex of `N(X)`: either a vertex of an outside hit edge
++  (at most two per such edge, each worth `3990 − 2·983 > 0`) or a label in `out` lying on a hit
++  local edge and on no surviving local edge.
++-/
++
++namespace OpenProblemsLab.HYd
++
++variable {α : Type*} [DecidableEq α]
++
++section Local
++
++variable {n : ℕ}
++
++/-- Surviving local edges. -/
++def survL (L : Finset (Finset (Fin n))) (X₀ : Finset (Fin n)) : Finset (Finset (Fin n)) :=
++  L.filter (fun e => Disjoint e X₀)
++
++/-- Hit local edges. -/
++def hitL (L : Finset (Finset (Fin n))) (X₀ : Finset (Fin n)) : Finset (Finset (Fin n)) :=
++  L.filter (fun e => ¬ Disjoint e X₀)
++
++/-- Labels that disappear: off `X₀`, not in `out`, on some local edge, all of them hit. -/
++def goneL (L : Finset (Finset (Fin n))) (out X₀ : Finset (Fin n)) : Finset (Fin n) :=
++  (Finset.univ \ X₀).filter (fun i => i ∉ out ∧ (∃ e ∈ L, i ∈ e) ∧
++    ∀ e ∈ L, i ∈ e → ¬ Disjoint e X₀)
++
++/-- Surviving local edges that may be isolated. -/
++def isoL (L : Finset (Finset (Fin n))) (X₀ : Finset (Fin n)) : Finset (Finset (Fin n)) :=
++  (survL L X₀).filter (fun e => ∀ e' ∈ survL L X₀, e' ≠ e → Disjoint e e')
++
++/-- Labels that may lie on an isolated edge of `H − X`: off `X₀`, on a hit local edge, and either
++on a possibly isolated local edge or in `out` and on no surviving local edge. -/
++def riskL (L : Finset (Finset (Fin n))) (out X₀ : Finset (Fin n)) : Finset (Fin n) :=
++  (Finset.univ \ X₀).filter (fun i => (∃ e ∈ L, i ∈ e ∧ ¬ Disjoint e X₀) ∧
++    ((∃ e ∈ isoL L X₀, i ∈ e) ∨ (i ∈ out ∧ ∀ e ∈ L, i ∈ e → ¬ Disjoint e X₀)))
++
++/-- Labels pairwise on a common local edge (so no outside edge holds two of them). -/
++def CoLocal (L : Finset (Finset (Fin n))) (Q : Finset (Fin n)) : Prop :=
++  ∀ i ∈ Q, ∀ j ∈ Q, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e
++
++instance (L : Finset (Finset (Fin n))) (Q : Finset (Fin n)) : Decidable (CoLocal L Q) := by
++  unfold CoLocal; infer_instance
++
++/-- The local check (doubled, using Claim 2: an isolated edge of `H − X` has two vertices that
++lost an incidence). `pos` are labels known to lie on an outside edge; `Q ⊆ X₀ ∩ pos` co-local
++labels, giving `|Q|` distinct outside hit edges. -/
++def LocalCheck (L : Finset (Finset (Fin n))) (out pos Q X₀ : Finset (Fin n)) : Prop :=
++  (∀ i ∈ X₀, ∃ e ∈ L, i ∈ e) ∧ (hitL L X₀).Nonempty ∧ Q ⊆ X₀ ∩ pos ∧ CoLocal L Q ∧
++    34000 * X₀.card + 983 * (riskL L out X₀).card + 2042 ≤
++      8018 * (X₀.card + (goneL L out X₀).card) + 7980 * (hitL L X₀).card + 6014 * Q.card
++
++instance (L : Finset (Finset (Fin n))) (out pos Q X₀ : Finset (Fin n)) :
++    Decidable (LocalCheck L out pos Q X₀) := by unfold LocalCheck; infer_instance
++
++end Local
++
++/-- A local picture of `E`. -/
++structure LocPic (E : Finset (Finset α)) (n : ℕ) where
++  φ : Fin n → α
++  inj : Function.Injective φ
++  L : Finset (Finset (Fin n))
++  out : Finset (Fin n)
++  hL : ∀ e ∈ L, e.image φ ∈ E
++  hout : ∀ f ∈ E, (∀ e ∈ L, f ≠ e.image φ) → ∀ i, φ i ∈ f → i ∈ out
++  pos : Finset (Fin n)
++  hpos : ∀ i ∈ pos, ∃ f ∈ E, (∀ e ∈ L, f ≠ e.image φ) ∧ φ i ∈ f
++
++namespace LocPic
++
++variable {E : Finset (Finset α)} {n : ℕ} (P : LocPic E n)
++
++lemma mem_image_iff {i : Fin n} {s : Finset (Fin n)} : P.φ i ∈ s.image P.φ ↔ i ∈ s :=
++  ⟨fun h => by obtain ⟨j, hj, hji⟩ := Finset.mem_image.1 h; exact P.inj hji ▸ hj,
++    Finset.mem_image_of_mem _⟩
++
++lemma disjoint_image_iff {s t : Finset (Fin n)} :
++    Disjoint (s.image P.φ) (t.image P.φ) ↔ Disjoint s t := by
++  constructor
++  · intro h; rw [Finset.disjoint_left] at h ⊢
++    exact fun i his hit => h (Finset.mem_image_of_mem _ his) (Finset.mem_image_of_mem _ hit)
++  · intro h; rw [Finset.disjoint_left] at h ⊢
++    intro u hu hu'
++    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hu
++    exact h hi ((P.mem_image_iff).1 hu')
++
++/-- Claim 2 in the form: no edge has two distinct vertices of degree 1. -/
++lemma _root_.OpenProblemsLab.HYd.MinCex.no_two_leaves' (h : MinCex E) {f : Finset α} (hf : f ∈ E)
++    {a b : α} (hab : a ≠ b) (ha : a ∈ f) (hb : b ∈ f) (hda : deg E a = 1) (hdb : deg E b = 1) :
++    False := by
++  have h3 := h.L.card3 f hf
++  obtain ⟨c, hc⟩ : ((f.erase a).erase b).Nonempty := by
++    rw [← Finset.card_pos, Finset.card_erase_of_mem (Finset.mem_erase.2 ⟨hab.symm, hb⟩),
++      Finset.card_erase_of_mem ha, h3]; norm_num
++  have hcb := Finset.ne_of_mem_erase hc
++  have hc' := Finset.mem_of_mem_erase hc
++  have hca := Finset.ne_of_mem_erase hc'
++  have hcf := Finset.mem_of_mem_erase hc'
++  have heq : ({c, a, b} : Finset α) = f := by
++    refine Finset.eq_of_subset_of_card_le ?_ ?_
++    · intro w hw; simp only [Finset.mem_insert, Finset.mem_singleton] at hw
++      rcases hw with rfl | rfl | rfl <;> assumption
++    · rw [h3, Finset.card_insert_of_notMem (by simp [hca, hcb]), Finset.card_pair hab]
++  exact h.no_two_leaves (heq ▸ hf) hca hcb hab hda hdb
++
++/-- **The local deletion lemma**: a minimal counterexample has no local picture with a
++favorable local check. -/
++theorem no_local (h : MinCex E) (Q X₀ : Finset (Fin n))
++    (hc : LocalCheck P.L P.out P.pos Q X₀) : False := by
++  obtain ⟨hX₀, hne, hQ, hQc, hineq⟩ := hc
++  set X := X₀.image P.φ with hXdef
++  have hdisX : ∀ s : Finset (Fin n), Disjoint (s.image P.φ) X ↔ Disjoint s X₀ := fun s =>
++    P.disjoint_image_iff
++  set Limg := P.L.image (fun e => e.image P.φ) with hLimg
++  have himg_inj : Function.Injective (fun e : Finset (Fin n) => e.image P.φ) :=
++    Finset.image_injective P.inj
++  have hnotL : ∀ f, (∀ e ∈ P.L, f ≠ e.image P.φ) → f ∉ Limg := fun f hf hfL => by
++    obtain ⟨e, he, rfl⟩ := Finset.mem_image.1 hfL; exact hf e he rfl
++  -- outside hit edges and their surviving vertices
++  set OH := (hit E X).filter (fun f => f ∉ Limg) with hOH
++  set NO := OH.biUnion (fun f => f \ X) with hNO
++  have hNOc : NO.card ≤ 2 * OH.card := by
++    refine Finset.card_biUnion_le.trans ?_
++    rw [mul_comm, ← smul_eq_mul, ← Finset.sum_const]
++    refine Finset.sum_le_sum fun f hf => ?_
++    obtain ⟨hfE, hfX⟩ := mem_hit.1 (Finset.mem_filter.1 hf).1
++    obtain ⟨u, hu1, hu2⟩ := Finset.not_disjoint_iff.1 hfX
++    have h3 := h.L.card3 f hfE
++    have : f \ X ⊆ f.erase u := fun w hw =>
++      Finset.mem_erase.2 ⟨fun hwu => (Finset.mem_sdiff.1 hw).2 (hwu ▸ hu2), (Finset.mem_sdiff.1 hw).1⟩
++    have := Finset.card_le_card this
++    rw [Finset.card_erase_of_mem hu1, h3] at this
++    omega
++  -- `Q` gives `|Q|` distinct outside hit edges
++  have hQOH : Q.card ≤ OH.card := by
++    choose! o ho using P.hpos
++    refine Finset.card_le_card_of_injOn o (fun i hi => ?_) ?_
++    · have hiX : i ∈ X₀ := (Finset.mem_inter.1 (hQ hi)).1
++      have hip : i ∈ P.pos := (Finset.mem_inter.1 (hQ hi)).2
++      obtain ⟨hoE, hoL, hio⟩ := ho i hip
++      exact Finset.mem_filter.2 ⟨mem_hit.2 ⟨hoE, Finset.not_disjoint_iff.2
++        ⟨P.φ i, hio, Finset.mem_image_of_mem _ hiX⟩⟩, hnotL _ hoL⟩
++    · intro i hi j hj hij
++      by_contra hne'
++      obtain ⟨e, heL, hie, hje⟩ := hQc i hi j hj hne'
++      obtain ⟨hoE, hoL, hio⟩ := ho i (Finset.mem_inter.1 (hQ hi)).2
++      obtain ⟨-, -, hjo⟩ := ho j (Finset.mem_inter.1 (hQ hj)).2
++      have hjo' : P.φ j ∈ o i := hij ▸ hjo
++      have hlin := h.L.linear (o i) hoE (e.image P.φ) (P.hL e heL) (hoL e heL)
++      have hsub : ({P.φ i, P.φ j} : Finset α) ⊆ o i ∩ e.image P.φ := by
++        intro w hw; simp only [Finset.mem_insert, Finset.mem_singleton] at hw
++        rcases hw with rfl | rfl
++        · exact Finset.mem_inter.2 ⟨hio, Finset.mem_image_of_mem _ hie⟩
++        · exact Finset.mem_inter.2 ⟨hjo', Finset.mem_image_of_mem _ hje⟩
++      have := Finset.card_le_card hsub
++      rw [Finset.card_pair (fun h' => hne' (P.inj h'))] at this
++      omega
++  -- isolated edges: each has two vertices in `S`
++  set S := (riskL P.L P.out X₀).image P.φ ∪ NO with hS
++  have hiso : 2 * hE (del E X) ≤ S.card := by
++    refine mul_hE_le S 2 fun f hf => ?_
++    have hfd := isoEdges_subset _ hf
++    have hfE := del_subset _ _ hfd
++    have hfX := (mem_del.1 hfd).2
++    -- a vertex of `f` outside `N(X)` has degree 1
++    have hdeg1 : ∀ w ∈ f, w ∉ nbr E X → deg E w = 1 := by
++      intro w hwf hwn
++      unfold deg
++      rw [Finset.card_eq_one]
++      refine ⟨f, Finset.ext fun g => ⟨fun hg => ?_, fun hg => ?_⟩⟩
++      · obtain ⟨hgE, hwg⟩ := Finset.mem_filter.1 hg
++        rw [Finset.mem_singleton]
++        by_contra hgf
++        by_cases hgX : Disjoint g X
++        · exact Finset.disjoint_left.1 ((Finset.mem_filter.1 hf).2 g (mem_del.2 ⟨hgE, hgX⟩) hgf)
++            hwf hwg
++        · exact hwn (Finset.mem_sdiff.2 ⟨mem_verts.2 ⟨g, mem_hit.2 ⟨hgE, hgX⟩, hwg⟩,
++            fun hwX => Finset.disjoint_left.1 hfX hwf hwX⟩)
++      · rw [Finset.mem_singleton] at hg; subst hg; exact Finset.mem_filter.2 ⟨hfE, hwf⟩
++    have h1 : (f.filter (fun w => ¬ (w ∈ nbr E X))).card ≤ 1 := by
++      rw [Finset.card_le_one]
++      intro a ha b hb
++      by_contra hab
++      obtain ⟨ha1, ha2⟩ := Finset.mem_filter.1 ha
++      obtain ⟨hb1, hb2⟩ := Finset.mem_filter.1 hb
++      exact h.no_two_leaves' hfE hab ha1 hb1 (hdeg1 a ha1 ha2) (hdeg1 b hb1 hb2)
++    have h2 := Finset.card_filter_add_card_filter_not (s := f) (p := fun w => w ∈ nbr E X)
++    rw [h.L.card3 f hfE] at h2
++    refine le_trans (b := (f.filter (fun w => w ∈ nbr E X)).card) (by omega)
++      (Finset.card_le_card (fun u hu => ?_))
++    obtain ⟨huf, hun⟩ := Finset.mem_filter.1 hu
++    refine Finset.mem_inter.2 ⟨huf, ?_⟩
++    rw [nbr, Finset.mem_sdiff] at hun
++    obtain ⟨hu1, huX⟩ := hun
++    obtain ⟨g, hg, hug⟩ := mem_verts.1 hu1
++    by_cases hgL : g ∈ Limg
++    · obtain ⟨e, heL, rfl⟩ := Finset.mem_image.1 hgL
++      obtain ⟨i, hie, rfl⟩ := Finset.mem_image.1 hug
++      have hiX : i ∉ X₀ := fun h' => huX (Finset.mem_image_of_mem _ h')
++      have heX : ¬ Disjoint e X₀ := fun hd => (mem_hit.1 hg).2 ((hdisX e).2 hd)
++      refine Finset.mem_union_left _ (Finset.mem_image_of_mem _ ?_)
++      refine Finset.mem_filter.2 ⟨Finset.mem_sdiff.2 ⟨Finset.mem_univ _, hiX⟩, ⟨e, heL, hie, heX⟩, ?_⟩
++      by_cases hfL : f ∈ Limg
++      · -- `f` is a local isolated edge
++        left
++        obtain ⟨e', he'L, rfl⟩ := Finset.mem_image.1 hfL
++        have he'X : Disjoint e' X₀ := (hdisX e').1 hfX
++        refine ⟨e', Finset.mem_filter.2 ⟨Finset.mem_filter.2 ⟨he'L, he'X⟩, fun e'' he'' hne'' => ?_⟩,
++          (P.mem_image_iff).1 huf⟩
++        obtain ⟨he''L, he''X⟩ := Finset.mem_filter.1 he''
++        have he''d : e''.image P.φ ∈ del E X := mem_del.2 ⟨P.hL e'' he''L, (hdisX e'').2 he''X⟩
++        have := (Finset.mem_filter.1 hf).2 _ he''d (fun h' => hne'' (himg_inj h'))
++        exact (P.disjoint_image_iff).1 this
++      · right
++        refine ⟨P.hout f hfE (fun e' he' h' => hfL (h' ▸ Finset.mem_image_of_mem _ he')) i huf, ?_⟩
++        intro e' he'L hie' hdis
++        have he'd : e'.image P.φ ∈ del E X := mem_del.2 ⟨P.hL e' he'L, (hdisX e').2 hdis⟩
++        have hne' : e'.image P.φ ≠ f := fun h' => hfL (h' ▸ Finset.mem_image_of_mem _ he'L)
++        exact Finset.disjoint_left.1 ((Finset.mem_filter.1 hf).2 _ he'd hne') huf
++          (Finset.mem_image_of_mem _ hie')
++    · exact Finset.mem_union_right _ (Finset.mem_biUnion.2 ⟨g, Finset.mem_filter.2 ⟨hg, hgL⟩,
++        Finset.mem_sdiff.2 ⟨hug, huX⟩⟩)
++  have hSc : S.card ≤ (riskL P.L P.out X₀).card + 2 * OH.card :=
++    (Finset.card_union_le _ _).trans (Nat.add_le_add Finset.card_image_le hNOc)
++  -- vanishing vertices
++  set R := (X₀ ∪ goneL P.L P.out X₀).image P.φ with hR
++  have hRc : R.card = X₀.card + (goneL P.L P.out X₀).card := by
++    rw [hR, Finset.card_image_of_injective _ P.inj, Finset.card_union_of_disjoint]
++    rw [Finset.disjoint_left]
++    intro i hi hi'
++    exact (Finset.mem_sdiff.1 (Finset.mem_filter.1 hi').1).2 hi
++  have hRV : R ⊆ verts E := by
++    intro u hu
++    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hu
++    obtain ⟨e, heL, hie⟩ : ∃ e ∈ P.L, i ∈ e := by
++      rcases Finset.mem_union.1 hi with hi | hi
++      · exact hX₀ i hi
++      · exact (Finset.mem_filter.1 hi).2.2.1
++    exact subset_verts (P.hL e heL) (Finset.mem_image_of_mem _ hie)
++  have hRd : Disjoint R (verts (del E X)) := by
++    rw [Finset.disjoint_left]
++    intro u hu hu'
++    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hu
++    rcases Finset.mem_union.1 hi with hi | hi
++    · exact Finset.disjoint_left.1 (verts_del_disjoint E X) hu' (Finset.mem_image_of_mem _ hi)
++    · obtain ⟨-, hio, -, hall⟩ := Finset.mem_filter.1 hi
++      obtain ⟨f, hf, hif⟩ := mem_verts.1 hu'
++      have hfE := del_subset _ _ hf
++      by_cases hfL : ∃ e ∈ P.L, f = e.image P.φ
++      · obtain ⟨e, heL, rfl⟩ := hfL
++        exact hall e heL ((P.mem_image_iff).1 hif) ((hdisX e).1 (mem_del.1 hf).2)
++      · push Not at hfL
++        exact hio (P.hout f hfE hfL i hif)
++  -- hit edges
++  have hD : (hitL P.L X₀).card + OH.card ≤ (hit E X).card := by
++    rw [← Finset.card_filter_add_card_filter_not (s := hit E X) (p := fun f => f ∈ Limg)]
++    refine Nat.add_le_add_right ?_ _
++    rw [← Finset.card_image_of_injective _ himg_inj]
++    refine Finset.card_le_card fun f hf => ?_
++    obtain ⟨e, he, rfl⟩ := Finset.mem_image.1 hf
++    obtain ⟨heL, heX⟩ := Finset.mem_filter.1 he
++    exact Finset.mem_filter.2 ⟨mem_hit.2 ⟨P.hL e heL, fun hd => heX ((hdisX e).1 hd)⟩,
++      Finset.mem_image_of_mem _ heL⟩
++  have hDne : (hit E X).Nonempty := by
++    obtain ⟨e, he⟩ := hne
++    obtain ⟨heL, heX⟩ := Finset.mem_filter.1 he
++    exact ⟨_, mem_hit.2 ⟨P.hL e heL, fun hd => heX ((hdisX e).1 hd)⟩⟩
++  have hXc : X.card = X₀.card := Finset.card_image_of_injective _ P.inj
++  refine h.no_fav_del (X := X) (R := R) (D := hit E X) (hE (del E X)) hRV hRd subset_rfl hDne
++    le_rfl ?_
++  rw [hRc, hXc]
++  omega
++
++end LocPic
++
++end OpenProblemsLab.HYd
+diff -ruN a/Lab/HYd/Pendant.lean b/Lab/HYd/Pendant.lean
+--- a/Lab/HYd/Pendant.lean	2026-11-29 14:37:40.520350777 +0000
++++ b/Lab/HYd/Pendant.lean	2026-11-29 15:45:09.442485725 +0000
+@@ -143,7 +143,7 @@
+         Finset.disjoint_left.1 hdis hue huf
+   have hgood : Good E := by
+     refine h.good_of_reduction (E' := del E I) (X := X) ?_ (h.L.mono (del_subset _ _))
+-      (h.F7.mono (del_subset _ _)) ?_ ?_
++      (h.F7.mono (del_subset _ _)) (h.K.mono (del_subset _ _)) ?_ ?_
+     · unfold sz; omega
+     · intro T hT e he
+       by_cases hd : Disjoint e I
+@@ -158,8 +158,9 @@
+         exact ⟨g j, Finset.mem_inter.2 ⟨Finset.mem_image_of_mem g hje,
+           Finset.mem_union_right _ (Finset.mem_image_of_mem g hjX)⟩⟩
+     · have hXc : X.card = 3 := by rw [hX, Finset.card_image_of_injective _ hg, hX0c]
+-      rw [h.wt_eq, hXc]
++      rw [hXc]
+       unfold wt
++      rw [h.hE_eq_zero]
+       omega
+   exact h.bad ⟨hgood, fun _ hne => absurd hexc hne⟩
+ 
+diff -ruN a/Lab/HYd/Star.lean b/Lab/HYd/Star.lean
+--- a/Lab/HYd/Star.lean	2026-11-29 14:37:40.520204302 +0000
++++ b/Lab/HYd/Star.lean	2026-11-29 15:45:09.423257416 +0000
+@@ -1,4 +1,5 @@
+ import Lab.HYd.Gadget
++import Lab.HYd.Claim5
+ 
+ /-!
+ # Henning–Yeo Claim 7, first part (Claim 7.1)
+diff -ruN a/Lab/HYd/Star5.lean b/Lab/HYd/Star5.lean
+--- a/Lab/HYd/Star5.lean	2026-11-29 14:37:40.520261896 +0000
++++ b/Lab/HYd/Star5.lean	2026-11-29 14:44:29.227690049 +0000
+@@ -12,10 +12,10 @@
+ variable {E : Finset (Finset α)}
+ /-- Type-1 version of `no_plus`: a good reduction is impossible. -/
+ lemma no_plus_good (h : MinCex E) {E' : Finset (Finset α)} (k : ℕ) (hs : sz E' < sz E)
+-    (hL : IsL3 E') (hF : F7Free E')
++    (hL : IsL3 E') (hF : F7Free E') (hK : No3Reg E')
+     (hT : ∀ T, IsTransversal E' T → ∃ T₀ : Finset α, T₀.card ≤ T.card + k ∧ IsTransversal E T₀)
+     (hw : wt E' + 17000 * k ≤ wt E) : False := by
+-  obtain ⟨T, hT', hTw⟩ := (h.ih E' hs hL hF).1
++  obtain ⟨T, hT', hTw⟩ := (h.ih E' hs hL hF hK).1
+   obtain ⟨T₀, hc, hT₀⟩ := hT T hT'
+   exact h.not_good ⟨T₀, hT₀, by omega⟩
+ end MinCex
+@@ -206,7 +206,20 @@
+       rw [hE, Finset.card_eq_zero] at this
+       rw [this] at hiso
+       exact Finset.notMem_empty _ hiso
+-  refine h.no_plus_good 3 ?_ ((h.L.mono (del_subset _ _)).insert hc hlin) hF ?_ ?_
++  -- class `K`: each vertex of `S₀` lies on exactly one edge of `H_f`, so has degree 2 after adding
++  have hK' : No3Reg (insert S₀ (del E (nx x u v))) := by
++    obtain ⟨s, hs⟩ : S₀.Nonempty := by rw [← Finset.card_pos, hc]; norm_num
++    obtain ⟨g, -, -, hu⟩ := T.unique_edge h (hS hs)
++    refine (h.K.mono (del_subset _ _)).insert_of_deg hs ?_
++    have hsub : (insert S₀ (del E (nx x u v))).filter (s ∈ ·) ⊆ {S₀, g} := by
++      intro e he
++      obtain ⟨he1, hse⟩ := Finset.mem_filter.1 he
++      rcases Finset.mem_insert.1 he1 with rfl | he2
++      · simp
++      · rw [hu e he2 hse]; simp
++    exact lt_of_le_of_lt (Finset.card_le_card hsub)
++      (lt_of_le_of_lt (Finset.card_insert_le _ _) (by simp))
++  refine h.no_plus_good 3 ?_ ((h.L.mono (del_subset _ _)).insert hc hlin) hF hK' ?_ ?_
+   · unfold sz; omega
+   · intro T' hT'
+     obtain ⟨s, hs⟩ := hT' S₀ (Finset.mem_insert_self _ _)
+diff -ruN a/Lab/HYd/Theorem6.lean b/Lab/HYd/Theorem6.lean
+--- a/Lab/HYd/Theorem6.lean	2026-11-29 14:37:40.520361091 +0000
++++ b/Lab/HYd/Theorem6.lean	2026-11-29 14:37:50.399354509 +0000
+@@ -153,53 +153,26 @@
+ 
+ /-- A minimal counterexample does not exist. -/
+ lemma false (h : MinCex E) : False := by
+-  have hL := h.L
+-  have hreg := h.claim10
+-  obtain ⟨e₀, he₀⟩ := h.nonempty
+-  obtain ⟨x, hx⟩ : e₀.Nonempty := Finset.card_pos.1 (by rw [hL.card3 e₀ he₀]; omega)
+-  have hxE : x ∈ verts E := subset_verts he₀ hx
+-  have hx3 := hreg x hxE
+-  obtain ⟨p, hp, q, hq, hpq, hnpq⟩ := h.claim12 hxE
+-  obtain ⟨hpx, fp, hfp, hxfp, hpfp⟩ := mem_nbr_singleton.1 hp
+-  obtain ⟨hqx, fq, hfq, hxfq, hqfq⟩ := mem_nbr_singleton.1 hq
+-  have hfpq : fq ≠ fp := fun h' => hnpq ⟨fp, hfp, hpfp, h' ▸ hqfq⟩
+-  obtain ⟨fr, hfr, hxfr, hrp, hrq, -⟩ := other_two hx3 hfp hfq hxfp hxfq hfpq
+-  obtain ⟨p', hp', -, -⟩ := exists_third_of_card3 (hL.card3 fp hfp) hxfp hpfp (Ne.symm hpx)
+-  obtain ⟨q', hq', -, -⟩ := exists_third_of_card3 (hL.card3 fq hfq) hxfq hqfq (Ne.symm hqx)
+-  obtain ⟨r, hr⟩ : (fr.erase x).Nonempty :=
+-    Finset.card_pos.1 (by rw [Finset.card_erase_of_mem hxfr, hL.card3 fr hfr]; omega)
+-  obtain ⟨hrx, hrfr⟩ := Finset.mem_erase.1 hr
+-  obtain ⟨r', hr', -, -⟩ := exists_third_of_card3 (hL.card3 fr hfr) hxfr hrfr (Ne.symm hrx)
+-  have hp'' : ({x, p', p} : Finset α) = fp := by rw [Finset.pair_comm]; exact hp'.symm
+-  have hq'' : ({x, q', q} : Finset α) = fq := by rw [Finset.pair_comm]; exact hq'.symm
+-  have N₁ : Nx3 E x ![r, p', q] ![r', p, q'] := Nx3.mk7 (hr' ▸ hfr) (hp'' ▸ hfp) (hq' ▸ hfq)
+-    (by rw [← hr', hp'']; exact hrp) (by rw [← hr', ← hq']; exact hrq)
+-    (by rw [hp'', ← hq']; exact hfpq.symm)
+-  have N₂ : Nx3 E x ![r, p, q'] ![r', p', q] := Nx3.mk7 (hr' ▸ hfr) (hp' ▸ hfp) (hq'' ▸ hfq)
+-    (by rw [← hr', ← hp']; exact hrp) (by rw [← hr', hq'']; exact hrq)
+-    (by rw [← hp', hq'']; exact hfpq.symm)
+-  by_cases A1 : Adj E r q
+-  · exact h.finalF N₁ (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide) hnpq A1
+-  by_cases A2 : Adj E r p
+-  · exact h.finalF N₂ (i := 0) (j := 2) (k := 1) (by decide) (by decide) (by decide)
+-      (fun h' => hnpq h'.symm) A2
+-  exact h.claim11' (a := r) (b := p) (c := q) (N₁.u_nbr hL 0) hp hq
+-    (N₁.uv' hL (s := 0) (t := 1) (by decide)) (N₁.uu hL (s := 0) (t := 2) (by decide)) hpq A2 A1
+-    hnpq
++  -- class `K`: by Claim 10 a minimal counterexample is 3-regular, which `K` forbids
++  obtain ⟨v, hv, hne⟩ := h.K E subset_rfl h.nonempty
++  exact hne (h.claim10 v hv)
+ 
+ end MinCex
+ 
+ /-- Every linear 3-uniform `F₇`-free hypergraph satisfies Theorem 6 (`Goal6`). -/
+-theorem goal6_all : ∀ E : Finset (Finset α), IsL3 E → F7Free E → Goal6 E := by
++theorem goal6_all : ∀ E : Finset (Finset α), IsL3 E → F7Free E → No3Reg E → Goal6 E := by
+   intro E
+   induction hn : sz E using Nat.strong_induction_on generalizing E with
+   | _ n ih =>
+-    intro hL hF
++    intro hL hF hK
+     by_contra hbad
+-    exact MinCex.false ⟨hL, hF, fun E' hlt hL' hF' => ih (sz E') (hn ▸ hlt) E' rfl hL' hF', hbad⟩
++    exact MinCex.false ⟨hL, hF, hK, fun E' hlt hL' hF' hK' => ih (sz E') (hn ▸ hlt) E' rfl hL' hF' hK',
++      hbad⟩
+ 
+ /-- **Henning–Yeo Theorem 6** (first half): `17 τ(H) ≤ 4n + 4m + h` for every linear 3-uniform
+ hypergraph `H` without a copy of `F₇`. -/
+-theorem theorem6 : Theorem6Bound α := fun E hL hF => (goal6_all E hL hF).1
++theorem theorem6K : ∀ E : Finset (Finset α), IsL3 E → F7Free E → No3Reg E →
++    ∃ T : Finset α, IsTransversal E T ∧ 17000 * T.card ≤ wt E :=
++  fun E hL hF hK => (goal6_all E hL hF hK).1
+ 
+ end OpenProblemsLab.HYd
