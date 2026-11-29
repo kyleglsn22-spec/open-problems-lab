@@ -1,11 +1,12 @@
 /-!
 # A box-free 2-colouring of the 12 × 12 × 12 grid
 
-Alm and Miller (Problem 1) ask for the largest `n` such that the cells of the grid
+Alm and Miller (arXiv 2611.19635) study the largest `n` such that the cells of the grid
 `[n] × [n] × [n]` can be coloured with two colours so that no *box*
 `{x₁, x₂} × {y₁, y₂} × {z₁, z₂}` (with `x₁ ≠ x₂`, `y₁ ≠ y₂`, `z₁ ≠ z₂`) has all eight
 corners the same colour. Before this file, colourings were known up to `n = 11`, and every
-colouring of the `21 × 21 × 21` grid has such a box.
+colouring of the `21 × 21 × 21` grid has such a box. (Their Problem 1, "determine `m(11)`", the
+least number of monochromatic boxes on the 11-cube, was answered `m(11) = 0` by the 11-cube.)
 
 This file gives an explicit colouring of the `12 × 12 × 12` grid with no monochromatic box
 (`cube12_boxFree`), found by a SAT search with a symmetry ansatz
@@ -153,7 +154,7 @@ theorem cube12_boxFree : BoxFree cube12 := by
   · exact not_mono_y _ _ _ _ _ _ h hy hz
   · exact fun m => not_mono_y _ _ _ _ _ _ h hy hz m.swap_x
 
-/-- Hence the answer to Alm–Miller Problem 1 is at least 12. -/
+/-- Hence the largest box-free cube has side at least 12 (and at most 20, by Alm–Miller). -/
 theorem exists_boxFree_12 : ∃ c : Fin 12 → Fin 12 → Fin 12 → Bool, BoxFree c :=
   ⟨cube12, cube12_boxFree⟩
 

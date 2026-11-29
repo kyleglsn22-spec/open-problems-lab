@@ -1,7 +1,9 @@
 # Box-free 2-colourings of the n × n × n cube
 
-Problem 1 of Alm and Miller (arXiv 2611.19635, 14 Nov 2026) asks for the largest cube `[n]^3` that can be coloured
-red and blue with no monochromatic axis-parallel box. A box is `{x1, x2} × {y1, y2} × {z1, z2}` with `x1 < x2`,
+Alm and Miller (arXiv 2611.19635, 14 Nov 2026) study the largest cube `[n]^3` that can be coloured
+red and blue with no monochromatic axis-parallel box. (Their Problem 1 is literally "determine `m(11)`", the least
+number of monochromatic boxes on the 11-cube; they conjectured `m(11) = 8`. The box-free 11-cube below gives
+`m(11) = 0`, which answers Problem 1 and refutes that conjecture.) A box is `{x1, x2} × {y1, y2} × {z1, z2}` with `x1 < x2`,
 `y1 < y2` and `z1 < z2`.
 - Alm and Miller found box-free colourings for `n ≤ 10`, and proved that every 21-cube has a monochromatic box.
 - On 28 Nov 2026 a box-free 11-cube was posted with a Lean proof (github `Jac0xb/alm-miller-box-free-colorings-lean`).
@@ -20,7 +22,7 @@ The colouring was found by SAT (CaDiCaL, about 35 s). The search assumes the col
 - the coordinate rotation `(x, y, z) → (y, z, x)`.
 
 With these symmetries there are only 100 unknown bits (spec `n=12,q=12,shift=2,tflip=0,H=1,rot=1,neg=none` in
-`ansatz.py`). Lean proof: `Lab/BoxFree/Cube12.lean` (`cube12_boxFree`; the kernel evaluates a bitmask checker over all 66 × 66 plane/line pairs, ~5 s). `verify12.py` also checks that the Lean `rows` table is the same colouring. In-house audit pending.
+`ansatz.py`). Lean proof: `Lab/BoxFree/Cube12.lean` (`cube12_boxFree`; the kernel evaluates a bitmask checker over all 66 × 66 plane/line pairs, ~5 s). `verify12.py` also checks that the Lean `rows` table is the same colouring. In-house audit: pass (2026-11-29).
 
 ## Also found
 **BF-1: a box-free 11-cube described by 9 bits.** It is invariant under `x → x+1` and `x → u·x` with `u` a

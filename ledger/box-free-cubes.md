@@ -1,6 +1,6 @@
 ---
-problem: Largest box-free 2-coloured cube (Alm–Miller, Problem 1)
-source: https://arxiv.org/abs/2611.19635 (Alm and Miller, 14 Nov 2026), Problem 1
+problem: Largest box-free 2-coloured cube (Alm–Miller; their Problem 1 asks for m(11))
+source: https://arxiv.org/abs/2611.19635 (Alm and Miller, 14 Nov 2026); Problem 1 = determine m(11), answered m(11) = 0 by the box-free 11-cube
 lean_statement: none yet (Jac0xb's Lean statement for the 11-cube: github Jac0xb/alm-miller-box-free-colorings-lean)
 status: active
 ---
@@ -24,7 +24,7 @@ for which some colouring has no monochromatic box?
 | ID | Claim | Author (person + AI/model) | Status | Evidence |
 | --- | --- | --- | --- | --- |
 | BF-1 | A box-free 11-cube that is invariant under `Z_11 ⋊ QR(11)` acting diagonally and under rotating the three coordinates; it is described by 9 bits | Kyle + Claude (Opus 5.5), 2026-11-29 | draft (computer check only) | `explorer/box-free/ansatz.py selftest`; colouring in `explorer/box-free/README.md` |
-| BF-3 | **A box-free 12-cube exists** (`explorer/box-free/cube12.txt`), invariant under the diagonal shift by 2 mod 12 and the coordinate rotation | Kyle + Claude (Opus 5.5), 2026-11-29 | Lean-proved (`Lab/BoxFree/Cube12.lean`, kernel `decide`, axioms propext + Quot.sound); audit pending | `Lab/BoxFree/Cube12.lean`, `explorer/box-free/verify12.py` |
+| BF-3 | **A box-free 12-cube exists** (`explorer/box-free/cube12.txt`), invariant under the diagonal shift by 2 mod 12 and the coordinate rotation | Kyle + Claude (Opus 5.5), 2026-11-29 | Lean-proved (`Lab/BoxFree/Cube12.lean`, kernel `decide`, axioms propext + Quot.sound); internal audit PASS (2026-11-29) | `Lab/BoxFree/Cube12.lean`, `explorer/box-free/verify12.py` |
 | BF-2 | No box-free 12-cube or 13-cube is invariant under any of the symmetry groups listed in `explorer/box-free/README.md` (about 90 groups) | Kyle + Claude (Opus 5.5), 2026-11-29 | draft (SAT verdicts, no proof certificates) | `explorer/box-free/logs/` |
 
 ## Log
