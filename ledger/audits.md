@@ -1537,3 +1537,7 @@ Internal audit, outside review welcome. Reviewed at fff886c. No Lean changes; no
 ## 2026-11-29 · open-problems-lab PR #165 (Petersen k = 15 shard 9 of 24, merged from 16 sub-runs) · **pass**
 
 - The 16 sub-logs sum to the merged log: 11,177 read (= `geng -cu`), 10,843 tested, no hits. The per-sub counts match the 1-based NR mod 16 split of the geng stream, so the sub-runs partition the shard. My independent rerun of sub-run 0 gave 698/680, identical to the sub-log, with no hits.
+
+## 2026-11-29 · open-problems-lab PR #167 (Petersen k = 15 shards 14, 18, 22, 23 of 24) · **pass**
+
+- All four shard sizes equal `geng -cu` (3,221 / 4,505 / 4,065 / 6,259, 18,050 in total). My full independent rerun of shard 14 (geng stream split four ways) gave 3,221 read and 3,141 tested, with no hits, identical to the log.
