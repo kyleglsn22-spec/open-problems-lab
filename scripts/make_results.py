@@ -31,6 +31,7 @@ SECTIONS = [
 STATUSES = {
     "Lean-checked": "Lean-checked",
     "computer proof": "exact computer proof",
+    "written proof": "written proof (not Lean)",
     "certified numerics": "certified numerics",
     "exhaustive search": "exhaustive search",
     "computer search": "computer search (evidence)",
@@ -43,6 +44,7 @@ NOVELTY = {
     "first-formal": "first formal proof",
     "others-first": "others first",
     "negative": "",
+    "unknown": "novelty not established",
 }
 REQUIRED = ["kind", "date", "title", "line", "status", "novelty", "prs", "links"]
 

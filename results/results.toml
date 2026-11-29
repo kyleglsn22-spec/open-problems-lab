@@ -755,3 +755,14 @@ novelty = "new"
 note = "Weak-focus orders certified with ball arithmetic (Krawczyk test); not Lean. The order-8 and one order-7 point came from helper searches. We also independently re-certified the four weak-focus certificates of the 8-cycle competitive preprint arXiv:2611.29524."
 prs = [334, 357, 353]
 links = [["explorer/lv3-limit-cycles", "explorer/lv3-limit-cycles/"], ["ledger", "ledger/lv3-limit-cycles.md"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "No cycles in mutualist 3-species food webs (LV3-B1)"
+line = "Proved that a 3-species Lotka–Volterra web whose species all help each other (tri09), or where two mutualists both compete with a third (tri01), can never oscillate when every species is self-limited: no periodic orbit of any size, for any growth rates. The first proved upper bound (maximum 0) in the 16-pattern limit-cycle map."
+status = ["written proof", "audited"]
+novelty = "unknown"
+note = "Short Stokes/curl argument in log coordinates (method of Busenberg–van den Driessche 1993), with the spanning surface built from the periodic orbit, so no boundedness assumption is needed. May be folklore; not Lean-checked."
+prs = [429]
+links = [["proof", "ledger/lv3-balanced-no-cycles.md"], ["numerics", "explorer/lv3-limit-cycles/balanced_check.py"]]
