@@ -9,6 +9,7 @@ Reproduce from the repo root:
 explorer/erdos757/proof/perturbed-hy/mkcopy.sh 4009 3990 983 1021
 python3 explorer/erdos757/proof/perturbed-hy/fixes.py
 python3 explorer/erdos757/proof/perturbed-hy/lean-seat/apply_p0p1.py
+python3 explorer/erdos757/proof/perturbed-hy/lean-seat/apply_hs.py
 python3 explorer/erdos757/proof/perturbed-hy/sorryloop.py Lab.HYd.Theorem6
 ```
 
@@ -22,3 +23,6 @@ python3 explorer/erdos757/proof/perturbed-hy/sorryloop.py Lab.HYd.Theorem6
   the open stub `MinCex.p2` (this is where P2 goes).
 * **Result** (`failures-p0p1-4009-3990.txt`): exactly the 4 baseline `omega` failures remain
   (Claim46:318 Hr, Claim46:465 Hs, Claim11b:109, Claim13:143). P1 breaks nothing else.
+* **Claim46:465 Hs, closed** (`apply_hs.py`): the step only needed the paper's count
+  `h(Hs) ≤ 2(c − 3)`, which `card_nbr_sdiff_le` already gives; the stated bound is now
+  `983 h + 11005 ≤ 3990 c`. Remaining: Claim46:318 Hr, Claim11b:109, Claim13:143, stub `p2`.
