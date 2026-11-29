@@ -49,3 +49,12 @@ the wrap-around, or a proof-side lower-bound improvement instead).
 - `fopt.py`: free arcs with free odds in [0,1] (needs Marquardt's `results/zp_k4_c.json` copied here).
 - `mslib.py`, `ms.py`, `polish.py`: multistart over antipodal arc colourings, then basin hopping.
 - Build: `gcc -O3 -shared -fPIC -o librc.so rc.c` (same for `rcf.c`), `gcc -O3 -o t2q t2q.c`.
+
+## Helper chunks (2026-11-29)
+
+`ms_chunk.py` is a resumable multistart over **general** circle colourings (no antipodal symmetry, 20 to 80 arcs),
+the region the runs above did not cover. Chunks: issues #248 to #258 (parent #231), 4 seeds × 4 starts each. The
+self-test checks the evaluator against Marquardt's continuum value 0.1096440255 (directly and through the
+general-mode evaluator) and that a perturbed start returns to it. One general start took about 5.5 minutes in a
+test (48 arcs, value 0.11143). Antipodal starts with 66 to 122 arcs were also tried, but one start took over 15
+minutes, so they were dropped.
