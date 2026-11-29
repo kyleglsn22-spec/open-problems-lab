@@ -1,0 +1,6 @@
+# Weight 17000 tau <= 4009 n + 3990 m + 983 h, strict slack 1021; after fixes.py.
+# Steps where `omega` fails (replaced by `sorry` by sorryloop.py); everything else re-checks.
+Lab/HYd/Claim46.lean:318  Claim 4.6, the deletion Hr = H3 - r  (worst case deg r = 3, h(Hr) = 1: short by 18)
+Lab/HYd/Claim46.lean:465  end of Claim 4, the deletion Hs = H3 - s0 (Lean uses h(Hs) <= 4c-11; paper's h(Hs) <= 2(c-3) passes)
+Lab/HYd/Claim11b.lean:109 Claim 11.1 (3-regular case), sub-case h(H - S) = 1: short by 37
+Lab/HYd/Claim13.lean:143  Claim 13 (3-regular case), sub-case h = 1: short by 18

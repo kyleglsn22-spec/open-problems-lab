@@ -1541,3 +1541,184 @@ Internal audit, outside review welcome. Reviewed at fff886c. No Lean changes; no
 ## 2026-11-29 · open-problems-lab PR #167 (Petersen k = 15 shards 14, 18, 22, 23 of 24) · **pass**
 
 - All four shard sizes equal `geng -cu` (3,221 / 4,505 / 4,065 / 6,259, 18,050 in total). My full independent rerun of shard 14 (geng stream split four ways) gave 3,221 read and 3,141 tested, with no hits, identical to the log.
+
+## 2026-11-29 · PR #207 (Alon coupon-collector d = 2: extremal union-of-cycles search, `explorer/alon-coupon/`, log n = 9–13, QUEUE row 4; no Lean) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- `cc()` in `search.py` is the same first-step recursion as `step`/`ccFrom` in `Lab/AlonCoupon/Basic.lean` (|A(S)| > 0
+  for S ≠ V since there are no isolated vertices); the descending mask order is valid (every successor `S | 1<<u` is
+  numerically larger); cycle neighbours (i ± 1 mod p) are correct including 3-cycles (`[3,3,3]` from cycles equals 3K3
+  from edges); partitions into parts ≥ 3 are non-decreasing with no duplicates (counts 4/5/6/9/10 for n = 9–13).
+- `--selftest` passes; an independent dense Markov-chain solve (self-loops kept) matches all four expected fractions
+  (3K3, C4+C5, 3C4, 4K3) to within 2e-14, and a Monte Carlo run agrees within its standard error.
+- Rerunning n = 9–13 reproduces `logs/n09-13.json` exactly apart from `seconds`; the README table and its exact ties
+  match the log.
+- Notes (applied): README cost corrected to 2.7–3× per step (measured n = 16/17/18/19: 6/18/48/129 s; n = 22 about
+  45–60 min); README says ties for n ≥ 15 are float-precision only. QUEUE row 4 estimates hold. Hygiene clean.
+
+## 2026-11-29 · Claim GMM-1 (Lean: the Gravier–Maffray–Mohar clique-partition conjecture f(G) = w(G) is false for G₅,₄ = C₅[K₄]; arXiv:2611.07924 Thm 1.3) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement is faithful to 2611.07924 §1: `Admissible` = L_m(G) (exact size m, disjoint at distinct non-adjacent
+  vertices), `colourSets`/`ncard` = C_G(L)/N_L, `fPrime` = f', `w` = min ∏ C(m,|Q|) over `Finpartition`s into cliques;
+  `CliquePartitionConjecture` (∀ n, G on `Fin n`, f'(G,n) = w(G,n)) is GMM Conj. 1 via their Lemma 1 (= paper
+  Lemma 2.1; exact-size lists give the same minimum). Colours in ℕ as in the paper. No junk values: at m = n the
+  admissible set is non-empty and every `colourSets` is finite (inside the union of the lists) and non-empty, and
+  `w`'s set contains `⊥`; the proof only uses `sInf ≤` at the genuine `L54` and `le_csInf`. `G54` is C₅[K₄]; `L54` is
+  the paper's Lemma 3.1 construction (t = 4, m = 20).
+- `lake env lean -DautoImplicit=false` exits 0 (about 26 s). `#print axioms not_cliquePartitionConjecture` (also
+  `fPrime_le`, `w_ge`): propext, Classical.choice, Quot.sound. No sorry, admit, axiom, native_decide, unsafe or
+  implemented_by.
+- Own DP confirms `minProd` is exactly the least ∏ C(20,s) (1 ≤ s ≤ 8) for every r ≤ 20; soundness needs only
+  `minProd_step` and r = 20.
+- `audit/clique_partition_check.py` reproduces (about 3 min): 1,200 cliques, max size 8, w(G₅,₄, 20) =
+  76,882,596,160,500 = C(20,8)² C(20,4) exactly, > C(50,20) = 47,129,212,243,960. It is independent of the Lean
+  route (explicit clique list plus exhaustive partition search); smallest-uncovered-vertex branching lists each
+  partition once, and pruning is valid since all factors are ≥ 1.
+- Novelty: AFTD (kb 2026-11-27) cites 2611.07924 only for the definitions and Thm 6.1 (f(G) = n² iff Gᶜ is a star),
+  all stated and unproved; nothing on Thm 1.3, w, the GMM/Wu–Zhang conjectures or G₅,₄. No formalization found on the
+  web. Hygiene clean.
+- Notes (applied): shortlist row 19 and the ledger now say AFTD lists the paper's definitions and Thm 6.1 only; the
+  module docstring says Lean proves `≤ w`, with equality from the paper and the script; unused binders and the unused
+  `DecidableRel` binder removed; docstring notes only `m = n` is used.
+
+## 2026-11-29 · Claim LOV-1 (Lean: Lovász's 1975 matching-reduction conjecture is false for r = 3; line hypergraph of GP(11, 2); arXiv:2506.21286, first disproof arXiv:2505.05339) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement is faithful to Clow–Haxell–Mohar 2505.05339 Conj. 1.2 (= AGPS 2506.21286 Conj. 1). `IsPartiteUniform 3 E`
+  (some `f : Fin m → Fin 3` with `e.card = 3` and `e.image f = univ`) is "3-partite 3-uniform"; `matchingNumber` is the
+  sup of `card` over pairwise-disjoint subfamilies (finite, no junk value); `deleteVerts` keeps exactly the edges missing
+  `S`; `LovaszConjecture3` asks for `S.card ≤ 2`, weaker than "exactly 2", so its negation is at least as strong as
+  refuting the conjecture; `E.Nonempty` is the "at least one edge" hypothesis. `ge` is Definition 8 of 2506.21286
+  (n = 11, k = 2); `star`/`L` are the incidence sets and the line hypergraph; `col` is a proper Tait colouring.
+  Soundness does not depend on `L` being GP(11, 2): every step is proved about the concrete `L`.
+- `lake env lean -DautoImplicit=false` exits 0 (about 41 s); `#print axioms not_lovaszConjecture3` (scratch file
+  outside the repo): propext, Classical.choice, Quot.sound; `lake build Lab.LovaszRyser.Main` succeeds and
+  `lake env leanchecker Lab.LovaszRyser.Main` exits 0. No sorry, admit, axiom, native_decide, unsafe or
+  implemented_by; only `decide +kernel`.
+- Proof route checked: α ≤ 8 by double counting (each vertex in 5 of 11 five-rung segments; each segment is the `pv`
+  image of a 10-vertex pattern with α ≤ 4, a Bool check over 1024 cases; 5α ≤ 44); a matching of stars gives an
+  independent set of centres; 71 independent 8-sets cover all 33 × 33 edge pairs including i = j; the reduction from
+  `S` to `{i, j}` covers |S| = 0, 1, 2 and the monotonicity step is correct.
+- `audit/lovasz_check.py` passes (0.3 s) and is independent of `cands`, `seg`, `pv`, `col`: rebuilds GP(11, 2), finds a
+  3-edge-colouring, computes α = 8 and the minimum over edge pairs of α(G − endpoints) = 8 by branch and bound, and
+  checks star-disjointness ⇔ non-adjacency.
+- Novelty: AFTD has nothing on 2505.05339, 2506.21286 or the Lovász/Ryser matching conjecture; no Lean formalization
+  of this conjecture or a counterexample to it found. openai/math formalizes a separate claimed counterexample to
+  Ryser's conjecture for very large r, which says nothing about r = 3. Hygiene clean.
+- Notes (applied): ledger says Ryser is open for small r ≥ 4 with a 2026 preprint claiming counterexamples for very
+  large r; F168D and the Combinatorica reference added; script docstring item 4 reworded; two unused simp arguments
+  removed; shortlist novelty cell mentions the separate Ryser formalization.
+
+## 2026-11-29 · open-problems-lab PR #169 (`ord_pair.py --log` resumable mode for the (11, 13, 11) orbit chunks) · **pass at v2** (v1 changed)
+
+- v1 did not tie a log to its parameters, so a reused log could report a false "all UNSAT". v2 (55c8c3c) writes a
+  `PARAMS` header (sizes, PM, time limit, shard, pairs file, slice length and slice hash) and refuses to resume a log
+  whose header differs. Checked by resuming with matching and mismatching parameters.
+
+## 2026-11-29 · Claim PP-2 (Lean: four colours need eight monochromatic paths on every K_{n,n}, n ≥ 48; open-problems-lab PR #251) · **pass**
+
+- Statement faithful (balanced complete bipartite graph, 4-edge-colouring, partition of the vertices into
+  monochromatic paths). CI replayed; `#print axioms`: propext, Classical.choice, Quot.sound only. My own `fam.py`
+  recomputation of the base family gives 8.
+
+## 2026-11-29 · open-problems-lab PR #260 (QUEUE re-rank; C37 degree-5 and Erdős #1186 helper chunks) · **pass at v2**
+
+- v2 (599f33b) runs only the 17 prime-order symmetry types (`prime_types`); I recomputed the list of types and the
+  chunk split.
+
+## 2026-11-29 · open-problems-lab PR #263 ((11, 13, 11) orbit chunk 0, shards 0–3) · **pass**
+
+- Headers, slice hashes and pair sets match `pairs[s::216]`; all UNSAT, missing 0. Two sampled pairs rerun UNSAT.
+
+## 2026-11-29 · Claim 757-5 (Lean: 17τ ≤ 8n − 8; f(20) = 12, f(22) = 13; open-problems-lab PR #276) · **pass**
+
+- Statement faithful; the 20- and 22-point witnesses (`D₀ ∪ D₁`, `U ∪ D₁`) checked by my own Python (all (4,5)
+  conditions, Sidon numbers 12 and 13). Values are not new (found earlier outside); hturcotte1/Erdos-757 has no Lean,
+  so ours is the first Lean proof we know of. Axioms standard.
+
+## 2026-11-29 · open-problems-lab PR #281 (Erdős #757 Conjecture A scaffolding and smallest-counterexample lemmas, Lean) · **pass at v2**
+
+- v2 (dfc6371): `ConjectureASet` and its hypergraph form agree; `IsMinCounter` is faithful to "smallest
+  counterexample". These are reductions, not progress on Conjecture A itself.
+
+## 2026-11-29 · open-problems-lab PR #147, later commits (7c1d180, 7d54cbf: Petersen k = 15 shards 5 and 7, Mizzi n = 11 shards 16 and 17, Alon n = 14–18) · **pass**
+
+- k = 15 shard 5 rerun in full: 5,621 read, 5,338 tested, identical. Shard 7: size 17,260 = `geng -cu` (not rerun).
+- Mizzi shards 16 and 17 rerun with my own canonical-double-cover pipeline: 20,359,389 and 25,950,562 candidates,
+  all stable, identical. Alon n = 14–18 rerun with main's `search.py`: identical.
+
+## 2026-11-29 · open-problems-lab PR #278 (QUEUE.md path-partition helper searches #264–#277; `hunt.py` k8 fix) · **pass**
+
+## 2026-11-29 · open-problems-lab PRs #283, #262, #259 (Erdős #757 notes: perturbed Henning–Yeo weights; Conjecture A proof-attempt notes; literature pass) · **pass as notes**
+
+- #283 v2 (3e6a1b9): derivations (I)–(IV) checked. #259: cells and slacks reproduced.
+
+## 2026-11-29 · open-problems-lab PR #229 (Petersen k = 15 shards 1–4 of 24) · **pass**
+
+- Sizes equal `geng -cu`; shard 4 rerun in full: 4,965 read, 4,835 tested, no hits, identical.
+
+## 2026-11-29 · open-problems-lab PR #228 (Petersen k = 15 shards 10, 11, 20, 21; (11, 13, 11) chunks 1, 3, 6, 8) · **pass**
+
+- Sizes equal `geng -cu`; shard 11 rerun in full: 6,196 read, 6,071 tested, no hits, identical. Chunk logs: headers,
+  slice hashes, pair sets exact, all UNSAT; one sampled pair per chunk rerun UNSAT.
+
+## 2026-11-29 · open-problems-lab PRs #279, #282, #284 ((11, 13, 11) chunks 5; 2, 4, 7; 51–53. Alon d = 2 n = 21, 22) · **pass**
+
+- All chunk logs: headers, slice hashes and pair sets exact, all UNSAT, missing 0. Sampled pairs rerun UNSAT
+  ((1,6),(3,10); (3,7),(3,6); (2,5),(9,5); (3,5),(5,4); (3,7),(2,6)). Shards 208–211 were also run independently in
+  closed PR #287, with identical verdicts.
+- Alon n = 21 rerun: 60 graphs (= partitions of 21 into parts ≥ 3), identical, best [4,4,4,4,5]. n = 22: 73 graphs,
+  structurally consistent; top case not rerun.
+
+## 2026-11-29 · open-problems-lab PR #285 (Mizzi n = 11, shards 18–21 of 32) · **pass**
+
+- `graphs_read` equals `geng -cu 11 r/32` for all four; sub-logs sum to the merged logs. Independent rerun of shard 18
+  sub-run 01 (`NR%16==1`) with my own double-cover pipeline: 1,312,605 candidates, all stable, identical.
+
+## 2026-11-29 · open-problems-lab PR #297 (QUEUE.md: Mizzi n = 11 shards 24–31, issues #289–#296) · **pass**
+
+- Issue mapping and status lines correct; the #289 resume loop (skip on final line, `.tmp` then `mv`, ≤ 4 jobs,
+  `NR%16==j`) is sound. Suggested: check the 16 `graphs_read` sum against `geng -cu`, since there is no `pipefail`.
+
+## 2026-11-29 · open-problems-lab PR #286 (Erdős #757 seat 2 notes §6–§7: pendant-H₁₀ potential, proof plan for 9001/17000) · **pass as notes** (19a4517, re-checked at a2de24f)
+
+- Arithmetic at (A, B) = (4009, 3990): 8A + 9B − 68000 = −18, 7A + 6B = 52003 ≥ 51000, 15·7999 − 7·17000 = 985;
+  δ formula 9β − 8α = 68000 − 8A − 9B = 18.
+- Reran `center_nonlocal.py` (1949 exactly in the 9 degree patterns stated, −18 otherwise), `combo.py` (5013, 985),
+  `combo2.py` (985, 4010), `p2_general_f.py` (6192 configurations, least drop 2970), `p2_general.py` (worst −18) and
+  `p2_ident.py` seeds 0–3 × 400 (least 6960): all as stated.
+- A plan, not a proof: everything is in general position (fresh outside vertices are never deleted and are never leaves),
+  and Claim 4 must be re-checked with the new `HasExc`.
+
+## 2026-11-29 · open-problems-lab PR #288 (helper logs: Erdős #757 (11, 13, 11) orbit chunk 9, shards 40 to 43 of 216, #180, RocketSloth) · **pass**
+
+Second in-house Auditor (search logs), head b4d2e11.
+- PARAMS headers match the issue (nA 11, nB 13, G 11, PM 6, tlim null, chunks-11-13-11.json, 216 shards); slice_len 9 and slice_sha recomputed from `pairs[s::216]` match for all four shards, and each log covers exactly its slice. 36/36 UNSAT, no FOUND, TIMEOUT or RESUME; SUMMARY lines agree. No overlap with logs on main.
+- Fresh rerun (`ord_pair.py selftest` → SELFTEST PASS), one pair per shard: 40 ((1,4),(5,7)), 41 ((3,7),(10,1)), 42 ((2,8),(1,5)), 43 ((2,3),(11,8)), all UNSAT.
+- The PR says Petersen k = 15 shards 6 and 8 (#122, #124) will be added later; those need a fresh audit before merge.
+
+## 2026-11-29 · open-problems-lab PR #299 (shortlist: Erdős #634, 19 settled by Beeson–Roşu; #128 to rank 2) · **pass** (786fae7)
+
+- Citation checked against arXiv:2607.23453 v4 (2026-11-10): prime N is possible only for N = 2, 3 or N ≡ 1 mod 4, so
+  19 is impossible; proofs formalized in Lean; v1–v3 had retracted proofs for two shapes. Wording now limits the claim
+  to primes (composite n still open), after an audit note on d98b897.
+
+## 2026-11-29 · open-problems-lab PR #308 (Erdős #757 third route: left/right tree bounds for Conjecture A, notes) · **pass as notes** (d41e845)
+
+- `tree_check.py selftest` passes. Both summaries rerun from freshly downloaded `hturcotte1/Erdos-757` files are identical
+  to the committed logs (2,910 census rows; 19,630 step-3 rows: tree 861, cut 77, scans 1106/1131, max-degree 605/638).
+- Independent script (no networkx or pysat): `edges_list` equals the set's progressions in every sampled row; leaf-stripping
+  forest matching reproduces the 861 tree-bound failures. Own HiGHS LP: τ*(S_0, S_1, S_2) = 3.2, 6.138, 9.143.
+- Notes: the §2 rows for K = 6, 7 and the outside record sets are not covered by the reproduce commands; "new observation"
+  could be softened.
+
+## 2026-11-29 · Claims FH-1 (Lean: the Fasi–Higham Padé positivity conjecture is false; Scardino arXiv:2610.39051 Thm 8.5) and CV-1 (Lean: Calvert–Vamanamurthy fails for quartics in three variables; Aduén arXiv:2611.02068 Thm 2.1) · **pass** (open-problems-lab PR #309, dfda412)
+
+- FH-1: `padeDen` is (1.1) of 2610.39051; `FasiHighamConjecture` is its Conjecture 1 (all k, odd m, every coefficient
+  of the ℚ⟦X⟧ inverse); `inv_mk_eq` ties the kernel recurrence to the true inverse. Own exact recurrence reproduces
+  c₃₈(66,5), c₃₇(44,7), c₄₂(45,9), c₄₁(42,9) < 0 (each the first negative index). The "smaller k" claim is a finite scan (FH-2).
+- CV-1: `CVProperty 3 4` (degree ≤ 4; p has exact degree 4). sympy: only critical point 0, Hessian eigenvalues 2, 3 ± √5,
+  p(3, −2, −3) = −5.
+- CI: both files built and replayed by leanchecker; `#print axioms`: propext, Classical.choice, Quot.sound; no
+  native_decide. Audit scripts pass.

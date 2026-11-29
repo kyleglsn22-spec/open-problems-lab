@@ -528,3 +528,50 @@ Words we use:
   at 118 vertices; we got down to 64 using their building block with new sizes. Internal audit passed.
   This appears to be first. Proof: PR #161,
   [FourColour.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/PathPartition/FourColour.lean).
+- **GMM-1: the Gravier–Maffray–Mohar clique-partition conjecture (2003) is false, checked in Lean** (2026-11-29). The
+  conjecture predicted the best way to hand out colour lists on a graph so that colourings use as few different sets
+  of colours as possible: split the graph into groups of mutually linked points and give each group its own colours.
+  A 2026 paper (arXiv:2611.07924) found a 20-point graph (five groups of four, arranged in a ring) where overlapping
+  lists do better: at most 47,129,212,243,960 colour sets, against at least 76,882,596,160,500 for every group split.
+  Lean checks both bounds. Standard axioms only. This appears to be the first formal proof. Internal audit: pass with
+  notes (notes applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/CliquePartition/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/clique-partition.md).
+
+- **2026-11-29, about 8 AM ET.** We proved, with a computer-checked Lean proof, that four colours can
+  force eight single-colour paths on the complete bipartite graph K_{n,n} for every n of 48 or more. This
+  disproves Pokrovskiy's bound of 2r − 1 = 7 paths for four colours from n = 48 on. Liu and Wu showed it this
+  month from n = 60; we split each of their 5-vertex blocks into 3 + 1 vertices with swapped colours, so 4
+  vertices per block are enough. Internal audit passed. This appears to be first. Proof: PR #251,
+  [Bipartite.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/PathPartition/Bipartite.lean).
+- **LOV-1: Lovász's 1975 hypergraph matching conjecture is false for r = 3, checked in Lean** (2026-11-29). Lovász
+  guessed that in every "3-partite" hypergraph (a structure where each link joins three points, one from each of three
+  groups) you can always delete 2 points and lower the maximum number of non-overlapping links. Abiad, Garbe, Povill
+  and Spiegel (2025) showed a 33-point example built from the generalized Petersen graph GP(11, 2) where no choice of
+  2 points works; Lean now checks it completely. Standard axioms only, kernel re-check passed. This appears to be the
+  first formal proof. Internal audit: pass with notes (notes applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/LovaszRyser/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lovasz-matching.md).
+
+- **2026-11-29, about 8 AM ET.** We proved in Lean the exact values f(20) = 12 and f(22) = 13 for Erdős
+  problem #757: every 20-point (4,5)-set has a Sidon subset of 12 points (22 points: 13), and these numbers
+  cannot be improved. These two values were already found by others with computer searches (hturcotte1/Erdos-757,
+  Salavatov); our proof is a short different argument from the Henning–Yeo theorem, and it is the first Lean
+  proof we know of. Internal audit passed. Proof: PR #276,
+  [ExactValues.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Erdos757/ExactValues.lean).
+
+- **FH-1: the Fasi–Higham positivity conjecture is false, checked in Lean** (2026-11-29, about 10 AM ET). Fasi and
+  Higham (2019) guessed that a certain power series used to compute the matrix exponential (the reciprocal of a Padé
+  denominator) always has positive coefficients when its degree m is odd. Scardino (arXiv:2610.39051, October 2026)
+  found exact negative coefficients; Lean now checks all three of his, plus a fourth one we found with a smaller
+  parameter (k = 42 instead of 45 for m = 9). The practically important "diagonal" case k = m is still open. Standard
+  axioms only. This appears to be the first formal proof. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/FasiHigham/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/fasi-higham-pade.md).
+- **CV-1: a 1980 question of Calvert and Vamanamurthy answered "no" for quartics in three variables, checked in Lean**
+  (2026-11-29, about 10 AM ET). They asked whether a polynomial whose only flat point is a local low point must have its
+  lowest value there. Aduén (arXiv:2611.02068, November 2026) gave p = y² + (1 + y)z² + (z − x(1 + y))²: its only
+  critical point is the origin, a local minimum with value 0, yet p(3, −2, −3) = −5. Lean checks all of it. Standard
+  axioms only. This appears to be the first formal proof. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/CalvertVamanamurthy/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/calvert-vamanamurthy.md).

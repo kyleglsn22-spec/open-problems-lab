@@ -1,0 +1,10 @@
+# Weight 17000 tau <= 4007 n + 3990 m + 989 h, strict slack 1023 (direction (7,-10), keeps H10 tight); no fixes applied.
+Lab/HYd/Claim4.lean:161   Claim 4.1
+Lab/HYd/Claim43.lean:330  Claim 4.3
+Lab/HYd/Claim46.lean:318  Claim 4.6 (Hr)
+Lab/HYd/Claim46.lean:465  end of Claim 4 (Hs)
+Lab/HYd/Claim5.lean:58    Claim 5 (fixed by fixes.py: only a good reduction is needed)
+Lab/HYd/Star3.lean:271    Claim 7.x
+Lab/HYd/Star5.lean:230    Claim 7.6 (fixed by fixes.py)
+Lab/HYd/Claim11b.lean:109 Claim 11.1
+Lab/HYd/Claim13.lean:143  Claim 13
