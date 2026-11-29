@@ -744,3 +744,14 @@ Words we use:
   only. The only earlier formal check covered just the finite-field form. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/RonjomSandrib/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ronjom-sandrib-galois-lift.md).
+
+- **2026-11-29, 1:59 PM ET.** We raised the best proved lower bound for Erdős problem #757 from 9/17 ≈ 0.52941
+  (Ma–Tang, 2026) to 9001/17000 ≈ 0.52947, with a computer-checked Lean proof and no assumptions. A small step,
+  but the first move of this bound that we know of. The method: redo the Henning–Yeo hypergraph argument with new
+  weights (17000 τ ≤ 4009 n + 3990 m + 983 h) for the sparse hypergraphs that (4,5)-sets actually produce, with the
+  new cases closed by computer-checked local checks. Lean-checked, standard axioms only. Internal audit: pass.
+  Appears to be first (no bound above 9/17 found in a 2026 literature search; erdosproblems.com itself still to be
+  checked by a person). Proof: PR #300,
+  [LowerBoundK.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Erdos757/LowerBoundK.lean),
+  [Lab/HenningYeoK](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/HenningYeoK/),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-757.md) (claim 757-6).
