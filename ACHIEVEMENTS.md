@@ -606,3 +606,11 @@ Words we use:
   "real numbers" spirit of the question is untouched (see ledger). Standard axioms only. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Becker/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/becker-diagonal-compositions.md).
+
+- **2026-11-29, 10:51 AM ET.** We settled f(25) = 15 for Erdős problem #757: no set of 25 real numbers in which
+  every 4 points have 5 different distances can have a largest Sidon subset of only 14. This size was listed as open.
+  With it, our "rule A" (9τ ≤ 3n + m, which would make 5/9 the exact answer) holds for every such set of at most 27
+  points. Computer proof with our own independent engine (it reproduces all 144 published cell lists of an outside
+  project exactly); it used the outside inequality I11 (hturcotte1/Erdos-757), which we re-verify ourselves in a
+  follow-up. Internal audit: pass (including a full rerun and an independent realisability check).
+  Proof: PR #312, [cell25/README.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/cell25/README.md).
