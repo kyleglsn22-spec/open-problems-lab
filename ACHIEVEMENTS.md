@@ -757,3 +757,12 @@ Words we use:
   cycle (five new, including a predator eating one of two competitors). Internal audit: pass. Novelty not
   established. Proof: PR #438,
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).
+- **2026-11-29, about 3:10 PM ET. Erdős #757, claim 757-13: rule A holds for every set of up to 28 points, on our own
+  code alone.** We re-checked the outside inequality I11 (11τ ≤ 3n + 2m) with our own engine for every size up to
+  28 points (all 59 cases where it could fail are empty; 28 points is one size past what the outside project claims).
+  So f(25) = 15 no longer depends on outside work, and rule A (which would make 5/9 the exact answer) holds for every
+  set of at most 28 points. We also found Q8, an 8-point pattern of progressions that no such set can contain, with
+  an exact 729-case certificate; every pattern rejected in the f(25) proof contains it. Internal audit: pass
+  (independent rerun identical for n ≤ 27; independent Q8 checker agrees). Proof: PR #351,
+  [cell25/README.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/cell25/README.md),
+  [Q8.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/census/Q8.md).
