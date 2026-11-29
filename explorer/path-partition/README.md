@@ -54,4 +54,49 @@ with inside colours `3, 2, 1, 3, 3, 3, 3, 3, 4`.
 - Is 64 optimal for blow-ups of `AG(2,3)`? Local search says yes heuristically, but there is no proof.
 - What is the true smallest `n` with a 4-colouring of `K_n` needing 5 paths? There is no lower bound beyond small
   cases.
-- The bipartite statement (Liu–Wu Theorem 1.2, `K_{n,n}`, 8 paths, `n ≥ 60`) has not been attempted here.
+- The bipartite statement is now PP-2 below (48 instead of 60).
+
+# Bipartite version: 8 paths on `K_{n,n}` for every `n ≥ 48` (PP-2)
+
+Pokrovskiy conjectured that every `r`-edge-colouring of `K_{n,n}` has a vertex partition into at most `2r - 1`
+monochromatic paths. Liu–Wu (Theorem 1.2) disproved this for `r = 4` on every `K_{n,n}` with `n ≥ 60`.
+
+**Result (Lean-checked, `Lab/PathPartition/Bipartite.lean`, `four_colours_eight_paths`): for every `n ≥ 48` there is
+a 4-colouring of `K_{n,n}` in which no 7 monochromatic paths partition the vertices.**
+
+## Construction
+`n = 48 + 4u + r`, `0 ≤ r ≤ 3`. Left side: classes `V₀, V₁, V₂, V₃` of sizes `2u + 29`, `2u + 17 + r`, `1`, `1`.
+Each right vertex has a type `(a, b, e)`: it sees `V₀` in colour `a`, `V₁` in colour `b ≠ a`, and `V₂`, `V₃` in the
+other two colours, in increasing order (`e = 0`) or decreasing order (`e = 1`). For each of the 12 pairs `(a, b)`:
+one vertex of type `(a, b, 1)` and three of type `(a, b, 0)`; the pairs `(0,1), (1,2), (2,3), (3,0)` get `u` more
+vertices of type `(a, b, 0)`, and the first `r` of them one more again.
+
+## Why it works (Liu–Wu's argument, with one change)
+Liu–Wu put 5 vertices on each pair `(a, b)`, all of one type. Their proof shows that the 7 paths must be 3 paths at
+`V₀`, 2 at `V₁` and one each at `V₂`, `V₃`, and that some pair `(a, b)` can only be covered by the two short paths at
+`V₂` and `V₃`, which have room for 4 right vertices. We split each pair into two types that see `V₂` and `V₃` in
+swapped colours. A path through `V₂` or `V₃` has a single colour, so it can only take vertices of one of the two types,
+at most 2. Three vertices of one type plus one of the other cannot be covered: either both short paths take the same
+type and the other type is missed, or each type gets at most 2. So 4 vertices per pair suffice instead of 5, and the
+right side shrinks from 60 to 48. The left side then still has room: `V₀` needs `> 2(13 + u + 1)` vertices and `V₁`
+`> 13 + u + 1`.
+
+## Checks and search
+- `bipartite/bprelax.py`: an integer program for the fewest monochromatic paths in a blow-up of a 4-coloured
+  complete bipartite graph. It is a valid lower bound for every blow-up, and exact when every colour component is
+  complete bipartite (true here). `bipartite/brute.py` compares it with exhaustive search on 400 random small
+  blow-ups (all 223 exact cases agree).
+- `bipartite/fam.py`: the family needs exactly 8 paths for every `n = 48 .. 71`; Liu–Wu's construction at 60 also
+  gives 8. Removing one left and one right vertex from the 48-vertex example (any choice) gives 7.
+- An exploratory local search from Liu–Wu's construction (script not kept) reached 55 before this family was found. Local search started at 48
+  (about 25 minutes on two cores) found nothing smaller.
+- Within this proof pattern 48 is the least possible: each of the 12 pairs `(a, b)` can be the uncovered one, and each
+  needs at least 4 vertices (with 2 + 2 the two short paths cover it). Going lower needs a different pattern.
+
+## Helper searches (`hunt.py`)
+`python3 hunt.py selftest` checks the known answers (PP-1 needs 5 and is tight; Liu–Wu 118 needs 5; Liu–Wu 60 and
+PP-2 48 need 8; PP-2 minus any vertex pair needs 7). The modes `kn-split`, `bip-below` and `k8` are the searches cut
+into QUEUE.md tasks; each writes one JSON line per seed or base and resumes from its log.
+- `knrelax.py`: the `K_n` analogue of `bprelax.py` for any base colouring (not only clique bases): per colour
+  component and per set of classes that is independent in that colour, (vertices in the set) ≤ (other vertices) +
+  (number of paths). A valid lower bound for every blow-up; exact for clique bases such as `AG(2,3)`.

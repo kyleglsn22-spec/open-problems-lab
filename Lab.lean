@@ -102,5 +102,6 @@ import Lab.Hessian.Main
 import Lab.CliquePartition.Main
 import Lab.NCI.PG.Lattice
 import Lab.PathPartition.FourColour
+import Lab.PathPartition.Bipartite
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/
