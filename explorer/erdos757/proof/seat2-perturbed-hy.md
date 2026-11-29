@@ -218,9 +218,12 @@ a non-centre line `M` whose three vertices have degree 2 in `H₃` (a vertex off
   needed, and Good follows from the same deletion (`35003 ≥ 34000`), or directly from P0.
 * **`S₀ = M`, `|S| = 4`** (`S = M ∪ {z}`): `X = {r, v₁, z}` or `{r, v₁, 6}`-type deletions; conservative drop
   (any outside, `hr_case2.py` with `p2_cert.drop_lb`) at least **7036** above `17000·|X|`, so ≥ S.
+  The full list of configurations of (c)–(e), including `z` a vertex of `R`, with a deletion set for each, is
+  `perturbed-hy/hr_table.txt` (`hr_table.py`): 480 lines; every non-closed one has drop ≥ 2025, and every closed one
+  (32) is a 10-vertex, 7-edge graph with `τ = 3`, slack 17020.
 * **`S₀ = M'`**: `M` is an edge of `H` whose vertices have degree 2 in `H₃`. If `|S| = 3` the structure is closed,
   so again Claim 4.5. If `|S| = 4` and `z ∈ M`, it is closed: a 10-vertex, 7-edge graph with `τ = 3`, slack 17020
-  ≥ S (`hr_case.py`). If `z ∉ R`, `X = {r, v₂, z}` has conservative drop at least **8019** above `17000·|X|`.
+  ≥ S (`hr_case.py`). Otherwise the conservative drop is at least **2025** above `17000·|X|`.
 
 So in the new setting Claim 4.6 `Hr` needs one structure lemma (the `|S| = 3`, `S₀ = M` case is a pendant) and
 three explicit deletions. `p2_cert.py` is the conservative counter used here: outside the listed edges anything is
