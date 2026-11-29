@@ -1,0 +1,22 @@
+nA=12 nB=12 G=11 portsA=(1, 2) portsB=(1, 2) -> UNSAT iters=1 conflicts=0 29.1s
+nA=12 nB=12 G=11 portsA=(1, 4) portsB=(3, 7) -> UNSAT iters=9 conflicts=16 34.9s
+nA=12 nB=12 G=11 portsA=(1, 6) portsB=(6, 7) -> UNSAT iters=3 conflicts=20 32.8s
+nA=12 nB=12 G=11 portsA=(1, 8) portsB=(10, 1) -> UNSAT iters=1 conflicts=20 16.9s
+nA=12 nB=12 G=11 portsA=(2, 1) portsB=(4, 10) -> UNSAT iters=1 conflicts=20 18.1s
+nA=12 nB=12 G=11 portsA=(2, 4) portsB=(9, 5) -> UNSAT iters=8 conflicts=34 34.1s
+nA=12 nB=12 G=11 portsA=(2, 7) portsB=(6, 1) -> UNSAT iters=1 conflicts=34 28.2s
+nA=12 nB=12 G=11 portsA=(2, 10) portsB=(3, 7) -> UNSAT iters=1 conflicts=34 28.3s
+nA=12 nB=12 G=11 portsA=(3, 2) portsB=(9, 10) -> UNSAT iters=2 conflicts=36 23.9s
+nA=12 nB=12 G=11 portsA=(3, 6) portsB=(9, 2) -> UNSAT iters=1 conflicts=36 22.0s
+nA=12 nB=12 G=11 portsA=(3, 9) portsB=(9, 4) -> UNSAT iters=3 conflicts=40 29.1s
+nA=12 nB=12 G=11 portsA=(4, 2) portsB=(10, 6) -> UNSAT iters=1 conflicts=40 28.8s
+nA=12 nB=12 G=11 portsA=(4, 7) portsB=(6, 4) -> UNSAT iters=6 conflicts=50 37.3s
+nA=12 nB=12 G=11 portsA=(4, 10) portsB=(9, 10) -> UNSAT iters=1 conflicts=50 28.7s
+nA=12 nB=12 G=11 portsA=(5, 4) portsB=(8, 9) -> UNSAT iters=3 conflicts=54 39.7s
+nA=12 nB=12 G=11 portsA=(5, 9) portsB=(9, 5) -> UNSAT iters=1 conflicts=54 33.7s
+nA=12 nB=12 G=11 portsA=(6, 4) portsB=(7, 3) -> UNSAT iters=1 conflicts=54 44.9s
+nA=12 nB=12 G=11 portsA=(6, 10) portsB=(7, 9) -> UNSAT iters=1 conflicts=54 31.7s
+nA=12 nB=12 G=11 portsA=(7, 6) portsB=(7, 8) -> UNSAT iters=1 conflicts=54 51.4s
+nA=12 nB=12 G=11 portsA=(8, 4) portsB=(8, 10) -> UNSAT iters=1 conflicts=54 33.9s
+nA=12 nB=12 G=11 portsA=(9, 5) portsB=(10, 6) -> UNSAT iters=1 conflicts=54 26.9s
+SUMMARY {"nA": 12, "nB": 12, "G": 11, "shard": 0, "nshards": 200, "PM": 6, "tlim": 120.0, "port_pairs": 21, "UNSAT": 21, "TIMEOUT": 0, "FOUND": 0}

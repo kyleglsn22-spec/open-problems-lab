@@ -1000,6 +1000,24 @@ In-house Auditor (independent subagent).
 - Notes (fixed in this PR): ledger says "facet-averaging argument" for `n ≤ 5`, and that the formal statement is
   quantified exactly as posed.
 
+## 2026-11-28 · Claim NY-1 (Simons workshop Problem 4.6(b), Colbrook's SDD Nyström counterexamples) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statements: `nuclearNorm` (`tr √(AᴴA)` via `CFC.sqrt`), `nystrom` (subtype submatrices, `Matrix.inv`; `0` for
+  `S = ∅`), `nystromError` with `K = (L+γI)⁻¹`, `IsSDD` and `DiminishingReturns` match Colbrook's definitions and
+  (5); `SDDDiminishingReturns` quantifies over all `n`, positive definite SDD `L`, `γ > 0`. Not vacuous.
+- Problem wording (arXiv:2602.05394 §4.1.5) is only "submodularity of the nuclear Nyström error"; read as
+  diminishing returns (as Colbrook and the report's later update do). Its "excludes the empty set" remark allows a
+  stricter nonempty-base reading, which the `A = ∅` witness alone does not cover.
+- Logic of `nuclearNorm_of_posSemidef` through `not_sddDiminishingReturns` checked; trust surface clean; axioms
+  propext, Classical.choice, Quot.sound only; leanchecker exit 0.
+- Own computation (exact Gauss–Jordan and singular-value sums): `47/51, 9/16, 9/16, 1/5`, difference `−7/2040`;
+  Colbrook's `L₄`, `A = {3}`: `−7/20400`.
+- Notes (fixed in this PR): ledger explains both readings; we then also formalized Colbrook's strictly SDD `L₄`
+  with nonempty base `A = {3}` (`not_strictSDDDiminishingReturnsNonempty`, same certificate method), so both
+  readings are now covered. The Auditor re-checked the extension (data equal to Colbrook's `L₄`, proofs, axioms,
+  leanchecker): pass.
+
 ## 2026-11-28 · open-problems-lab PR #61 (Edmonds–Johnson Question 6.1 attempt, notes only) · **pass with notes**
 
 In-house Auditor (independent subagent).
@@ -1014,6 +1032,93 @@ In-house Auditor (independent subagent).
   closure-limit result prints as undetermined (none occurred in the logged runs); dead code and duplicate imports
   removed; run-location, floating-point LP and t = 2 extension stated; the control is described as ruling out false
   positives only; Lean-scoping counts marked as estimates.
+
+## 2026-11-28 · Claim OT-1 (Erveš–Tepeh conjecture on (1,2)-domination, graph H(1) of Knor–Sedlar–Škrekovski) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statements: `IsOneTwoDominating`, `gammaOneTwo` (`sInf`, nonempty by the witness `S0`), `IsInducedTwoRegular`,
+  `cInd` (sup over all sets) match the paper's definitions; `n + 4 ≤ 2 * cInd G` is `c_ind ≥ n/2 + 2`; the added
+  `Connected` hypothesis only weakens the conjecture. Not vacuous: `H` is connected (BFS tree), cubic, `2·12 = 20 + 4`.
+- Graph: own builder from the paper's definition of `H(k)` (k = 1, different vertex order) gives exactly the 30 Lean edges.
+- Own computation (brute force over 2^20 sets): `γ₁,₂ = 13` (84 minimum sets), `c_ind = 12` (26 maximum sets).
+- Logic: the `γ₁,₂` search split covers all 2^5 branches on `b0..b4`; bridging lemmas `domCond_of`/`indCond_of`
+  checked; no sorry/axiom/native_decide; axioms propext, Classical.choice, Quot.sound only; leanchecker exit 0.
+- Note (fixed in this PR): the paper numbers theorems with one global counter, so the target is Conjecture 2, the
+  trilobite conjecture is Conjecture 3 and `H(k)` is Definition 5; ledger, docstrings and scripts corrected.
+
+## 2026-11-28 · Claims NCI-1, NCI-2 (explicit small counterexample to the NCI conjecture) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Paper (2608.27416v2, §§2–8) read in full. Lemma 5.1 holds for any lattice. The proof of Lemma 6.1 uses only the
+  leaf-label types, `μ(b) = 0`, level 3, `L` = line and `M = 𝔪(ℓ)`, never `w`. The construction needs
+  `C(w,2) ≥ p−1` (pairs distinct and covering `𝔪(ℓ)`) and `w ≤ p−2` (Remark 3.4). `w = 13`, `p = 79` meets both,
+  with all 78 marked pairs used.
+- Own brute force of `P_{p,𝔪}` with the explicit marking rule at `p = 7, w = 4` and `p = 11, w = 5` (all pairs
+  used, as at `p = 79`): lattice, levels, `μ` (a: −1, c: +1, b: 0, `μ(⊥)` matches the formula), gadget
+  `L` = line and `M = 𝔪(ℓ)`, every element a meet of level-1 elements.
+- Marking: `|𝔪(ℓ)| = 13` on all 6,320 lines; point degrees 13 (5,214 points) and 14 (1,027), so `d = 14`.
+  For `p = 67`: `d = 13`.
+- Window lemma for any `2 ≤ k ≤ p²` (including the `−` case), secant injectivity, the quadratic inequality and the
+  summed identity all checked by hand; Step 3 also checked on random `T` in `AG(2,79)`.
+- Exact integers: every `s ∈ [161, 320]` is excluded (`t` = 3/4/5). With the paper's `w = 14` the window fails, so
+  `w = 13` is essential. `p = 67`: forbidden sizes exactly 158..231. The left-linear step holds because Lemma 6.1
+  keeps the tree shape and sends c, ⊥ and ∅ leaves to ∅. Element counts 505,523 and 309,743.
+- arXiv search (2026-11-28): no later work; v2 is current; Walz's proof is tower-type and probabilistic. "First
+  explicit" is supported, with a date qualifier.
+- Hygiene clean. Checker: `audit/nci_check.py`.
+- Notes (fixed in this PR): conditions on `w` named instead of "never the value of `|𝔪(ℓ)|`"; "first explicit"
+  qualified; the paper's bound given as "about 10¹⁵"; left-spine sentence added to the NCI-2 argument; LP-dual remark
+  softened (floating point, not part of the proof); `lattice.py` described as using random markings; Python
+  dependencies listed; `__pycache__` not committed; audit status recorded in `ledger/nci.md`.
+
+## 2026-11-28 · Claim KR-1 (Karp's Conjecture 6, Koide's (1+z)^6(1+18z)^3 counterexample) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statements: `asc`, `F`, `D` (entry `(i,j)` = `F(x+j-i)`), `P = n!·[zⁿ]D` match Karp's §4 (arXiv:1203.1482); the `n!`
+  does not move zeros. `RealRootedNonpos` implies `PF_∞` (Aissen–Schoenberg–Whitney, stated by Karp in §5), the
+  direction a disproof needs; extra hypotheses (f ≥ 0, support in `0..n`, `P ≢ 0`) only weaken the conjecture.
+  Not vacuous: Koide's `f` meets all hypotheses and `P(0) ≠ 0`.
+- Own computation (separate exact Leibniz-determinant script): agrees with `1451520 (x+2) q(x)` at 25 rational
+  points (degree ≤ 9, so the identity holds); `disc q = −10054115528626434151`. `audit/karp_check.py` passes,
+  including Kielhorn's `C(11,k)` example.
+- Logic: `P_eq`, `exists_nonreal_root`, `not_karpConjecture` sound; no sorry/axiom/native_decide; axioms propext,
+  Classical.choice, Quot.sound only; leanchecker exit 0.
+- Notes (fixed in this PR): credit Kielhorn's earlier disproof in the module docstring and ledger frontmatter;
+  mention that `RealRootedNonpos` also forces `f_0 > 0`.
+## 2026-11-28 · Claim NCI-3 (Lean: the NCI conjecture is false, via P_{79,𝔪}) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement read against arXiv:2608.27416v2 §2–3:
+  - `mobius` satisfies μ(⊤)=1 and μ(v)=−∑_{u>v} μ(u) (`mobius_eq`); `S v = ↓v`.
+  - Leaves are ∅ or `v ≠ ⊤ ∧ μ v ≠ 0`; `+` requires disjoint children and `−` a subset; winning means root `P ∖ {⊤}`.
+    This is exactly Definition 3.1.
+  - The instances quantified in `NCIConjecture` are subsingletons or forced by the lattice, and `Type` only weakens
+    the ∀. Not vacuous: `Fin 2` has a winning tree (checked).
+  - Lattice form only. The link to the set-family form (Remark 3.4) is not in Lean, and `ledger/nci.md` says so.
+- Lattice `E`:
+  - Order as in P_{p,𝔪} with 13 marked points and all 78 = p−1 pairs per line. Meets proved case by case; joins are
+    infs of upper bounds.
+  - The instance's `≤` and `⊤` agree with `E.Le` and `E.top` by `rfl`. Marking matches `explorer/nci`
+    (spot-checked by `decide`). `card_eq` = 505,523.
+  - μ(atom) = −1, μ(cc) = 1, μ(bb) = 0 proved.
+- Trust:
+  - `lake build Lab.NCI.Lattice` succeeds. `#print axioms` for `not_NCIConjecture`, `not_NCIConjectureLeftLinear` and
+    `no_winning_plane_tree` shows only propext, Classical.choice, Quot.sound.
+  - `leanchecker` replays Plane, DATree and Lattice cleanly.
+  - No sorry, admit, axiom, unsafe, implemented_by or native_decide. `maxRecDepth` only limits elaboration and is
+    harmless.
+- Proof spot-checked:
+  - window lemma (including the `−` case);
+  - secant bound (at most 14 marking lines per point);
+  - incidence identities and the per-line quadratic inequality, with t = 3, 4, 5 covering 161..320;
+  - `gadget` via Lemma 5.3 at atom, cc and bb;
+  - `toP`, `state_toP`, `valid_toP`, `allAdm_toP`.
+- Novelty: no formal NCI refutation found in the AFTD KB (2026-11-28), GitHub code search or web search. The only Lean
+  NCI item is an open set-family statement with `sorry` (open-math-agents, mo-467258). The paper's "Claude was used
+  to formalize the proofs" refers to the write-up, not Lean.
+- Hygiene clean; `check_no_sorry.sh` passes.
+- Notes (fixed in this PR): ACHIEVEMENTS now says "in Wilhelm's lattice form"; Lattice.lean and the NCI-3 row state
+  `w = 13` instead of Wilhelm's 14. The unused-tactic linter warnings in `le_trans` are cosmetic and were left as is.
 
 ---
 
@@ -1044,3 +1149,8 @@ Internal audit, outside review welcome. Reviewed at fff886c. No Lean changes; no
 - **Mizzi asymmetric unstable graphs, n = 10:** the four shard logs add up to 11,716,571 asymmetric connected graphs. I reran shard 1/4 independently with nauty CLI tools and my own canonical-double-cover builder (`geng -cq 10 1/4 | pickg -a1`, build G×K₂, `countg --a`): 1,747,187 asymmetric connected graphs, 150 bipartite (excluded), 1,747,037 candidates, every |Aut(G×K₂)| = 2, so 0 unstable. This matches the log. The checker was first validated on C6 plus a pendant vertex (group 16) and on Petersen (240).
 - **Petersen colouring five-poles:** reran k = 9 (166/166/163) and k = 11 (1492/1492/1457), no hits, both identical to the logs. The geng k = 5 and 7 logs match the earlier atlas logs.
 - **Note:** the scripts (`shard5.py` etc.) come from PR #64. Merge PR #64 first so the results can be reproduced from main.
+
+## PR #80: Mizzi n = 9 validation log (outside helper RocketSloth, chunk #68): PASS
+
+- **Counts:** independent rerun with nauty CLI tools and my own canonical-double-cover builder: `geng -cq 9` gives 261,080 connected graphs (OEIS A001349(9), = `graphs_read`); 131,452 asymmetric (OEIS A124059(9)); 74 bipartite excluded, 131,378 candidates (= `asymmetric_candidates`); every |Aut(G×K₂)| = 2, so 0 unstable (= log). Agrees with the earlier `ext.py` n = 9 result (0).
+- **Note:** the script that wrote the log (`shard.py`) comes from PR #64. Merge PR #64 first.

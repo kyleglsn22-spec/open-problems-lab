@@ -118,7 +118,7 @@ Also already formalized (skip): Costas-array conjecture disproof 2611.00098 (aut
 | --- | --- | --- |
 | Albertson–Berman ratio `c_P ≤ 25/52` (Problem 5.1) and Chappell–Pelsmajer `d = 2..6` (Problem 5.3) | 2608.23260 | Attempted: gadget calculus and searches, no improvement; see ledger/albertson-berman.md. Easy slot: **Done (AB-1)**, Lean disproof of the conjecture itself via `G₂₉` |
 | Petersen colouring: smallest counterexample, gap `40 ≤ n ≤ 52` | 2608.10028 | Attempted 2026-11-28: SAT tooling, replacement searches in `G52` and random assemblies, nothing below 52; see ledger/petersen-colouring.md. Needs exhaustive weak-snark generation; parked |
-| Non-cancelling intersections: smallest lattice without a winning tree | 2608.27416 | Not started (small primes `p = 5, 7` look unhelpful) |
+| Non-cancelling intersections: smallest lattice without a winning tree | 2608.27416 | **Done (NCI-1, NCI-2, 2026-11-28):** explicit counterexample with 505,523 elements (`p = 79`), versus about 10¹⁵ published, by an elementary counting argument; left-linear case 309,743 (`p = 67`). See ledger/nci.md. Exact minimum still open |
 
 ## Round 7 easy-slot scouting (2026-11-28)
 
@@ -146,13 +146,15 @@ Fresh disproofs checked against AFTD (kb generated 2026-11-27):
 | # | Candidate | Source | Formalized elsewhere? | Plan |
 | --- | --- | --- | --- | --- |
 | 1 | Henning–Yeo identifying vertex cover bound (family `H_{t,r}`, smallest has 8 vertices) | Wang 2608.19455 | No | **Done (IDC-1, PR 51):** Lean disproof of the whole family, every `Δ ≥ 4`; see ledger/identifying-vertex-cover.md |
-| 2 | Erveš–Tepeh conjectures on (1,2)-domination vs induced cycles in cubic graphs (counterexamples on 18–22 vertices, family `H(k)`) | Knor–Sedlar–Škrekovski 2608.17851 | No | Candidate |
+| 2 | Erveš–Tepeh conjectures on (1,2)-domination vs induced cycles in cubic graphs (counterexamples on 18–22 vertices, family `H(k)`) | Knor–Sedlar–Škrekovski 2608.17851 | No | **Done (OT-1, PR 62):** Lean disproof via `H(1)` (20 vertices); see ledger/erves-tepeh-one-two-domination.md |
 | 3 | TxGraffiti saturation number vs harmonic index (friendship graph `F_4`, 9 vertices) | Gupta 2606.15761 (after Bıyıkoğlu) | No | **Done (SAT-1, PR 52):** Lean disproof, all `F_k`, `k ≥ 4`; see ledger/saturation-harmonic.md |
 | 4 | Teschner's bondage-number conjecture `b(G) ≤ (3/2)Δ` (cubic bipartite graph on 18 vertices, `b = 5`) | Yavari 2609.04257 | No | **Done (BOND-1, PR 54):** Lean disproof; see ledger/bondage-number.md |
 | 5 | Rödl–Ruciński–Szemerédi exact codegree conjecture for tight Hamiltonian cycles, all-`n` form (7-vertex 3-graph `H₃`, also `k = 4, 5`) | Ferudun, Zenodo 10.5281/zenodo.23006717 (Sep 2026) | No | **Done (TH-1, PR 56):** Lean disproof for `k = 3, 4, 5`; see ledger/tight-hamilton-codegree.md |
 | 6 | Goddard–Henning Conjecture 32 (proper 4-colouring of triangulations with two total dominating colour pairs; 36-vertex triangulation) | Kwon–Park–Sano 2611.00572 | No (AFTD lists only its open Conjecture 1.4) | **Done (GHT-1, PR 58):** Lean disproof (`n = 36`); see ledger/goddard-henning-total-domination.md |
 | 7 | Chow–Rimanić lonely runner conjecture over function fields (13 polynomials over `𝔽₂`, `C₃(2) ≤ 13 < 15`) | Hu 2608.18818 | No | **Done (LR-1, PR 59):** Lean disproof; see ledger/lonely-runner-function-field.md |
-| 8 | Sra's quantum coupon-collector conjecture `Qₙ ≻ 0` (MathOverflow 263833; `n = 6`, six `3 × 3` matrices) | Count ex Machina 2608.29595, §8 | No (AFTD: not listed; repo has exact Python checks only) | **QC-1:** Lean disproof; see ledger/quantum-coupon-collector.md |
+| 8 | Sra's quantum coupon-collector conjecture `Qₙ ≻ 0` (MathOverflow 263833; `n = 6`, six `3 × 3` matrices) | Count ex Machina 2608.29595, §8 | No (AFTD: not listed; repo has exact Python checks only) | **Done (QC-1, PR 60):** Lean disproof; see ledger/quantum-coupon-collector.md |
+| 9 | Simons workshop Problem 4.6(b): diminishing returns of the Nyström error for SDD matrices (`3 × 3` with empty base, `4 × 4` with nonempty base, `γ = 1`) | Colbrook 2607.19282, Thm 10 and §6 | No (AFTD: not listed) | **Done (NY-1 + OT-1, PR 62):** Lean disproof; see ledger/nystrom-diminishing-returns.md |
+| 10 | Karp's Conjecture 6 (2012): zeros of `P_n^{(r)}` from Toeplitz determinants of rising factorial series are real and negative for `PF_∞` inputs (`r = 3`, `n = 9`, input `(1+z)^6(1+18z)^3`) | Koide, figshare 10.6084/m9.figshare.34592265 (Oct 2026); earlier Kielhorn, zenodo 21892106 | No (AFTD: not listed) | **KR-1:** Lean disproof; see ledger/karp-rising-factorial.md |
 
 Also seen (QC-1 scouting): Game of Cycles parity conjecture 2610.15145 (15-vertex spider; game tree too big for
 the kernel), Gamma-Theta eternal domination 2609.11500 (243 vertices, ~2M dominating sets), h-perfect almost-kernel
