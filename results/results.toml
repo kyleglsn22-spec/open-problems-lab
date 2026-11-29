@@ -833,6 +833,9 @@ note = "Ball-arithmetic Krawczyk certificate (cert.py), L4 = -117.135 at rad 30 
 prs = [709]
 links = [["certificate", "explorer/lv3-limit-cycles/certs/path_C_eaten_order4.json"], ["ledger", "ledger/lv3-which-webs-cycle.md"]]
 
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
 title = "9 limit cycles in a 4-species food web (LV4-2)"
 line = "Two competing prey, a consumer that eats one of them, and a top predator eating all three (all self-limited, all able to grow on their own) can have 9 small limit cycles around one coexistence point, one more than the best known for any 3-species web (8)."
 status = ["certified numerics", "audited"]
