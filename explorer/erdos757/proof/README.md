@@ -42,8 +42,7 @@ is a transversal of `H`. Combine with `9τ(H) ≥ 3n + m + 1`. ∎
 
 Consequences (each a direct instance):
 1. `H` is connected, and has no isolated vertex (`S = ∅`).
-2. **Every vertex lies in a minimum transversal** (`W = {v}`, `e ≥ 1`... and also `d(v) ≤ 5`):
-   `S = Y = {v}` gives `d(v) ≤ 5`.
+2. **Every vertex lies in a minimum transversal** (`W = {v}`), and `d(v) ≤ 5` (`S = Y = {v}`).
 3. **Two vertices with `e({u, v}) ≥ 3` lie together in a minimum transversal** (`|W| = 2`). Three vertices
    meeting at least 9 edges lie together in one; four meeting at least 15 edges, and so on.
 4. Let `L(v)` be the set of other vertices all of whose edges contain `v`. Then `3|L(v)| + d(v) ≤ 5`
