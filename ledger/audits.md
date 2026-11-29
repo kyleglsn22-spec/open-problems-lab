@@ -2046,3 +2046,31 @@ Independent mpmath Taylor drift check, using no PR code:
 - tri11 local exponents 15.13 and 15.28, negative.
 
 Both match the expected 15; the creep comes from the next-order term. The ledger table corruption found at d95cf07 was fixed in 23d1828. The class-27 boundary-cycle entry is a numerical conjecture and was not audited.
+
+
+## 2026-11-29 · open-problems-lab PRs #316, #424, #418 (second-Auditor batch 7) · **pass**
+
+Second in-house Auditor (search logs).
+
+- **#316 at 66b2481: pass.**
+  - C37 degree-5 chunks 1, 2 and 4 (#233, #234, #236): each covers `prime_types()[K::16]` exactly. All are UNKNOWN at the 2700 s limit, as expected.
+  - Path-partition k8 shards 1, 3, 4 and 5 of 6 (#273-#275, #277): 140 units each, 560 of the 840 bases. There are no hits, and unit k8/7 reran identically.
+  - **Caveat:** best is null in all 560 units, because gen.py's 4-path LP relaxation never certifies anything at m = 8. So "no hits" here is not evidence of anything.
+- **#424 at 230e353: pass.** The replaced tri04_order7 cert output is now the passing run (rad 40, prec 1000, L7 = −29.35060485). It matches the second Auditor's rerun.
+- **#418:** re-checked at 7d3760b. All 32 orbit shards are OK.
+
+
+## 2026-11-29 · open-problems-lab PR #429 (LV3-B1: balanced triangles tri01/tri09 have no periodic orbits, any growth rates) · **pass (after a hypothesis fix)**
+
+In-house Auditor; fix found at fd33646, passed at 71c692d. This is a written proof, not Lean. Every step was checked by hand:
+- Kamke comparison (no irreducibility needed); periodic orbits are unordered.
+- Graph over e^⊥.
+- McShane-type extension H with (∇H)_i ≤ 1/3.
+- Normal N = √3(e/3 − ∇H) ≥ 0.
+- Stokes orientation.
+
+The curl identity curl(g×e) = (Dg)e − (tr Dg)e was verified symbolically (sympy) for all 8 sign vectors.
+
+Required fix, now made: Step 6 also needs A_jj ≥ 0. The original (S) allowed a self-promoting species, and the counterexample A = [[−3,−.1,−.1],[−.1,1,−.1],[−.1,−.1,1]] then gives a curl of mixed sign.
+
+The Lipschitz Stokes lemma is accepted as a standard sketch (Federer 4.1). `balanced_check.py` reran with the same output. Novelty is not established, since the result may be folklore (Liang–Jiang 2002 has not been read).
