@@ -1,0 +1,14 @@
+PARAMS {"G": 12, "PM": 6, "nA": 13, "nB": 13, "nshards": 128, "pairs_file": "chunks-13-13-12.json", "shard": 35, "slice_len": 12, "slice_sha": "0ddb74d174b5ab4f", "tlim": null}
+nA=13 nB=13 G=12 portsA=(1, 2) portsB=(4, 7) -> UNSAT iters=1 conflicts=0 101.1s
+nA=13 nB=13 G=12 portsA=(1, 3) portsB=(6, 8) -> UNSAT iters=1 conflicts=0 139.2s
+nA=13 nB=13 G=12 portsA=(1, 4) portsB=(9, 2) -> UNSAT iters=1 conflicts=0 97.0s
+nA=13 nB=13 G=12 portsA=(1, 6) portsB=(2, 4) -> UNSAT iters=1 conflicts=0 143.5s
+nA=13 nB=13 G=12 portsA=(1, 7) portsB=(6, 3) -> UNSAT iters=1 conflicts=0 141.1s
+nA=13 nB=13 G=12 portsA=(1, 8) portsB=(10, 9) -> UNSAT iters=1 conflicts=0 136.3s
+nA=13 nB=13 G=12 portsA=(1, 10) portsB=(7, 2) -> UNSAT iters=1 conflicts=0 107.3s
+nA=13 nB=13 G=12 portsA=(2, 3) portsB=(8, 6) -> UNSAT iters=20 conflicts=38 78.0s
+nA=13 nB=13 G=12 portsA=(2, 5) portsB=(7, 9) -> UNSAT iters=1 conflicts=38 70.2s
+nA=13 nB=13 G=12 portsA=(2, 7) portsB=(9, 5) -> UNSAT iters=2 conflicts=40 94.2s
+nA=13 nB=13 G=12 portsA=(2, 10) portsB=(8, 4) -> UNSAT iters=1 conflicts=40 82.7s
+nA=13 nB=13 G=12 portsA=(3, 7) portsB=(6, 5) -> UNSAT iters=5 conflicts=48 124.1s
+SUMMARY {"nA": 13, "nB": 13, "G": 12, "shard": 35, "nshards": 128, "PM": 6, "tlim": null, "port_pairs": 12, "UNSAT": 12, "TIMEOUT": 0, "FOUND": 0, "missing": 0}
