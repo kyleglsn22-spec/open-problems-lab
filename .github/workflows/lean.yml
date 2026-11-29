@@ -4,6 +4,7 @@
 # and leanchecker replays every module that is new or changed (or imports something that
 # changed); a module is skipped only if this exact build of it already passed leanchecker
 # (scripts/check_kernel.sh, incremental mode). A newer push cancels the older PR run.
+# Caches are written only by pushes to main (after a full replay), never by PR runs.
 # Every push to main replays ALL modules from scratch (full mode), as does a manual run.
 name: Open Problems Lab - Lean checks
 
@@ -32,8 +33,9 @@ jobs:
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Cache dependencies (mathlib, formal-conjectures)
-        uses: actions/cache@v4
+      - name: Restore dependencies (mathlib, formal-conjectures)
+        id: deps
+        uses: actions/cache/restore@v4
         with:
           path: .lake/packages
           key: lab-deps-${{ hashFiles('lakefile.toml', 'lake-manifest.json', 'lean-toolchain') }}
@@ -57,10 +59,17 @@ jobs:
         env:
           KERNEL_REPLAY: ${{ (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.full_replay)) && 'incremental' || 'full' }}
         run: bash scripts/check_kernel.sh
-      # Saved even when a later step fails, so the next push only redoes what changed.
-      # Replay records are written only for modules that passed, so this is safe.
+      # Caches are saved only by pushes to main, i.e. by merged code that just ran a FULL replay.
+      # A PR run never saves, so code in a PR cannot plant replay records or build outputs that a
+      # later run of the same PR would trust; PRs only reuse main's caches.
+      - name: Save dependencies
+        if: ${{ github.event_name == 'push' && steps.deps.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: .lake/packages
+          key: lab-deps-${{ hashFiles('lakefile.toml', 'lake-manifest.json', 'lean-toolchain') }}
       - name: Save our build outputs and kernel-replay records
-        if: ${{ !cancelled() }}
+        if: ${{ github.event_name == 'push' }}
         uses: actions/cache/save@v4
         with:
           path: .lake/build
