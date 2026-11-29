@@ -110,6 +110,8 @@ helper search (#442, seed 3, start 3).
 
 **LV3-P2.** In `path_C_eats` (two species compete, and one of them eats a third; all self-limited; in `patterns.py`: 1 and 2 compete, 2 eats 3) there is a weak focus of **order 5**, so **5 small limit cycles**. Certificate: `certs/path_C_eats_order5.json`. Running `cert.py --rad 30 --prec 600` gives `certified: true` with L5 = −5748.29 ± 3e−7; the same at rad 40, prec 900. Growth rates +9.69, +252.8, +109.3 (all species grow on their own); entries range from 0.20 to 307. Found by a helper search (#440, seed 2 start 81, PR 316); 6 more order-5 records in that chunk also certify (seed 1 starts 26, 37; seed 3 start 88; seed 4 starts 25, 70, 73), checked by the maintainer for seed 4 starts 25 and 73. Awaiting internal audit.
 
+**LV3-P3.** In `path_M_eaten` (two mutualists, one of which is eaten by a third species; all self-limited; in `patterns.py`: 1 and 2 mutualists, 3 eats 2) there is a weak focus of **order 6**, so **6 small limit cycles**, the most this certification method can certify for a two-link web. Certificate: `certs/path_M_eaten_order6.json`. Running `cert.py --rad 35 --prec 700` gives `certified: true` with L6 = 432.178 ± 3e−8, T = 1.8271; the same at rad 45, prec 1000. Moderate entries (0.38 to 18.4); growth rates −1.56, −9.74, −8.75 (both mutualists obligate, and the predator needs its prey). Found by a helper search (#443, seed 1 start 87; seed 2 start 96 converges to the same point). Awaiting internal audit.
+
 With 5 parameters on the Hopf surface, this certification method cannot certify more than order 6 here. This
 says nothing about non-generic weak foci, so it is not a ceiling. That is why the ceiling attempt moved to the predation loop
 (`lv3-tri15-ceiling.md`).
