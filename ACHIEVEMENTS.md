@@ -707,7 +707,7 @@ Words we use:
   a disturbance, with no species going extinct or exploding (permanence). This includes the two smallest possible
   webs: a predator eating one of two competitors, and a competitor that also eats a third species. The other 3 (two
   mutualists joined to a third species only by predation) can only oscillate when the mutualism would run away on its
-  own. Also a "role table" for restoration: which newcomer roles can make a pair of species cycle. Proofs plus
+  own (for tri12, proved for cycles born at a Hopf point). Also a "role table" for restoration: which newcomer roles can make a pair of species cycle. Proofs plus
   ball-arithmetic certificates; internal audit: pass. Proof:
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-cycle-forever.md).
 - **LV3-24: eight nested cycles in a mutualism, predation and competition web, the mildest of our 8s** (2026-11-29, about 5:50 PM ET).
