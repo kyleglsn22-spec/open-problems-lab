@@ -1,0 +1,11 @@
+{"n": 19, "rep": 0, "m": 11, "tau": 7, "slackA": 5, "slackB": 2}
+{"n": 19, "rep": 1, "m": 10, "tau": 7, "slackA": 4, "slackB": 0}
+{"n": 19, "rep": 2, "m": 10, "tau": 7, "slackA": 4, "slackB": 0}
+{"n": 19, "rep": 3, "m": 10, "tau": 7, "slackA": 4, "slackB": 0}
+{"n": 19, "rep": 4, "m": 10, "tau": 7, "slackA": 4, "slackB": 0}
+{"n": 19, "rep": 5, "m": 10, "tau": 7, "slackA": 4, "slackB": 0}
+{"n": 19, "rep": 6, "m": 10, "tau": 7, "slackA": 4, "slackB": 0}
+{"n": 19, "rep": 7, "m": 10, "tau": 7, "slackA": 4, "slackB": 0}
+{"n": 19, "rep": 8, "m": 10, "tau": 7, "slackA": 4, "slackB": 0}
+{"n": 19, "rep": 9, "m": 10, "tau": 7, "slackA": 4, "slackB": 0}
+{"version": "anneal_slack 1", "n": 19, "steps": 200000, "seed": 1, "restarts": 10, "seconds": 3390, "best": {"n": 19, "rep": 1, "m": 10, "tau": 7, "slackA": 4, "slackB": 0, "edges": [[3, 15, 11], [12, 10, 14], [6, 4, 10], [4, 12, 17], [5, 17, 7], [1, 14, 16], [2, 0, 9], [13, 8, 18], [7, 16, 12], [6, 1, 12]]}}
