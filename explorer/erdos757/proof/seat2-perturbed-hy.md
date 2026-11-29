@@ -140,6 +140,56 @@ The census seat realised all 24 in their smallest form (gadget, leaf edge `{7, x
 outside edge at each vertex of `f`, all outside points new: 22 points, 13 progressions; `census/glue_h10.py`), so
 they cannot be excluded on realisability grounds. Any fix has to look outside the gadget, which is the case for a potential that counts pendant `H₁₀`'s.
 
+## 6. Counting pendant H₁₀'s in the potential (relocates the deficit)
+
+Add `+δ·p(H)` to the weight, `p` = number of pendant `H₁₀`'s. For real sets this costs nothing: removing the 7 inner
+points of every pendant leaves a real set, so `m − 6p ≤ n − 7p − 2`, i.e. `m ≤ n − 2 − p`, and
+`A n + B m + δ p ≤ (A + B) n − (B − δ) p`. A pendant needs `δ ≥ 9β − 8α = 68000 − 8A − 9B` (with `A = 4000 + α`, `B = 4000 − β` as in §1; = 18 at (4009, 3990)), since its
+strict slack is `8α − 9β`.
+But in Claim 6's centre-line case, deleting `x` creates a pendant in `H − x`, so `H − x` gets the extra `δ` and the
+deletion needs `δ` more slack; deleting `x` with the 7 inner vertices (8 vertices, 9 edges) gives `8A + 9B − 68000
+= −18` again. The deficit moves; it does not go away. A random search (`cex_search.py`: centre-line pendant, `x` of
+degree 3, 2 to 7 random extra edges, sparse) found no counterexample to the perturbed inequality (least slack 4011).
+
+## 7. A proof plan for 9001/17000 (not proved; case analysis by script, generic positions only)
+
+In the Lean proof the strict part of a *smaller* graph is used in one place only, `claim6` (`Claim5.lean`), and
+the strict part of `H` itself is what Claim 4 establishes. So the repair of §5 is one definition change plus one
+new lemma:
+
+* **(P1)** Extend `HasExc` (`Framework.lean`) by a third case: the leaf lies in a *pendant gadget*, a copy of
+  `H₁₀`/`H₁₀'` whose inner vertices only meet edges of the copy and which meets the rest only in one line `f`.
+  Then a graph whose leaves are all pendant leaves needs only Good, and the Claim 4.6 `Hr` failure (§3) is no longer
+  an obligation. A pendant itself is removed by a Good reduction: `7A + 6B = 52003 ≥ 3·17000`.
+* **(P2)** New lemma: in a minimal counterexample, if `deg x = 3`, `deg y = 2`, `x, y` adjacent, then `y` is not a
+  pendant leaf of `H − x`. With it, `claim6` keeps its present conclusion, so its five uses (Claims 7.1, 7.3, 10)
+  are untouched. Case analysis (minimal counterexample: no leaves, Δ ≤ 3, `h(H − x) = 0`):
+  * pendant attached through a non-centre line: `{r, c, y}`, drop `55993 − 51000 = 4993`;
+  * centre line, and `w` (third vertex of the edge `xy`) has degree 3 and each other edge at `x` has a vertex of
+    degree 3: delete a 3-cover of the gadget plus those three neighbours, drop `1949`
+    (`perturbed-hy/center_nonlocal.py`, all 32 degree patterns);
+  * otherwise some other neighbour `z` of `x` has degree 2, and by `claim6` applied to `(x, z)` it is the leaf of
+    an `H₁₀` component of `H − x` (drop ≥ 4010) or of another pendant (non-centre: 4993; centre: delete `x` and
+    both inner 3-covers, `(Δn, Δm) = (15, 15)`, drop `985`) (`combo.py`, `combo2.py`).
+  So every case has a Good deletion with margin ≥ 985/17000.
+  * Wider check (`p2_general_f.py`): every gadget and attaching line (120 pairs), `w` either new or a degree-2
+    inner vertex, the other two edges at `x` meeting up to two more degree-2 inner vertices, outside vertices of
+    degree 3, and deletions that may also use the vertices of the attaching line: 6192 configurations, least drop
+    **2970** (the earlier −18 came from never deleting attachment vertices; the plain centre-line case gives 6979 by
+    deleting `x`, one inner vertex and the line). Without attachment vertices (`p2_general.py`) the worst case is −18,
+    with `x` meeting two inner vertices.
+  * Identifications (`p2_ident.py`, random, 4 × 400 configurations): outside vertices of `x`'s edges and of the
+    attaching line share outside edges at random (linear, Δ ≤ 3, all of them degree 3). Least drop 6960. Since every
+    margin is at least 2970 and a created isolated edge costs 983, up to three created isolated edges are absorbed.
+* **(P3)** §2 items 1–2: the paper's `h(Hs) ≤ 2(c − 3)` and the class `K` (no 3-regular sub-hypergraph) for
+  Claims 11–15.
+
+Gaps before this is a proof: the scripts put every outside vertex in general position (fresh outside edges, no
+identifications between the structures, no isolated edge created in `H − X`), and Claim 4 must be re-checked with
+the new `HasExc` (it must now also exclude pendant leaves in `H − {v₁, v₂}` and `Hr`, `Hs`). The natural next step
+is the Lean experiment: change `HasExc` in the scratch copy, state (P2) with `sorry`, and let `sorryloop.py` list
+what else breaks.
+
 Files: `perturbed-hy/` (scripts, failure lists). Reproduce: from the repository root,
 `explorer/erdos757/proof/perturbed-hy/mkcopy.sh 4009 3990 983 1021 && python3 explorer/erdos757/proof/perturbed-hy/fixes.py && python3 explorer/erdos757/proof/perturbed-hy/sorryloop.py Lab.HYd.Theorem6`
 (about 15 minutes with the Mathlib cache; delete `Lab/HYd` afterwards).
