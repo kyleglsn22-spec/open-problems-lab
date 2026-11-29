@@ -702,6 +702,13 @@ Words we use:
   (tri11, reached by continuing from the order-6 point). Ball-arithmetic certificates, not Lean. Internal audit: see
   ledger. Proof: [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-21: five nested cycles for one predator eating two competing prey** (2026-11-29, about 1:25 PM ET).
+  In the 3-species Lotka–Volterra web where one predator eats two prey that compete with each other, we certify a
+  weak focus of order 5, so 5 small limit cycles (up from 4), at a milder point than before: an obligate predator,
+  and both prey able to grow on their own. Found in helper logs and certified by the second Auditor; re-certified by
+  the maintainer. Ball-arithmetic certificate, not Lean. Internal audit: see ledger. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri08_order5.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **2026-11-29, 11:45 AM ET.** By exhaustive computer search we showed that no cubic graph with at most 52
   vertices is a counterexample to Erdős problem #64 ($1000 prize): every such graph has a cycle of length 4, 8 or
   16. Earlier searches had reached 34 vertices (published bound: 30). Internal audit: pass with notes (up to 50
