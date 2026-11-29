@@ -2255,3 +2255,9 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 - PR 316 at 0fe44c8: #757 slack anneal n=33 seeds 1-4 (#497), no HIT, exact τ=12, slackA 11/10/9/10, slackB 7/5/3/5, matching. PASS.
 - PR 563 at f98f409: #757 T4c (13,13,12) chunks 13 and 21 (#520, #528), shards 52-55 and 84-87, 96 pairs all UNSAT; shard 85 pair 5 reran UNSAT. PASS.
 - PR 313 at 5b6d3f7: #64 n=56 c29-c31 (#480-#482), exact units, complete, no hits; 249/5 reran identically. PASS.
+
+## 2026-11-29 · open-problems-lab PR #729 (LV4-1 order 8, LV4-2 order 9 in 4-species webs) · **pass**
+- Internal Auditor review on PR 729 (GitHub review, 2026-11-29 5:43 PM ET). selftest4.py PASS; check_l1.py agrees with Kuznetsov to 1e-14.
+- LV4-2: cert4.py certified at rad 40/prec 1000 and rad 60/prec 1400, L9 = +146281.6124. Independent check without focusn.py (mpmath Taylor integration, Poincaré return map): drift exponents 19.11, 19.18, 19.32, 19.55, tending to 19, positive. Control (A44 shifted by 1e-15) shows linear drift.
+- LV4-1: certified at rad 40/prec 900, L8 = +0.2047; drift exponent 16.8, positive.
+- Wording fix requested (predator entries read the wrong way round in the ledger); fixed by the claim owner before merge.
