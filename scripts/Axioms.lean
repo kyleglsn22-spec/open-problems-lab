@@ -166,3 +166,11 @@ Add a `#print axioms` line for every theorem the ledger marks as checked.
 #print axioms OpenProblemsLab.LovaszRyser.not_lovaszConjecture3
 #print axioms Lab.PathPartition.four_colours_five_paths
 #print axioms Lab.PathPartition.Bipartite.four_colours_eight_paths
+#print axioms OpenProblemsLab.FasiHigham.not_fasiHighamConjecture
+#print axioms OpenProblemsLab.FasiHigham.c41_42_9
+#print axioms OpenProblemsLab.CalvertVamanamurthy.not_cvProperty_three_four
+#print axioms OpenProblemsLab.Volcic.not_volcicConjecture
+#print axioms OpenProblemsLab.Mouchet.not_mouchetConjecture
+#print axioms OpenProblemsLab.BerndtStraub.not_berndtStraubConjecture
+#print axioms OpenProblemsLab.Becker.not_beckerConjecture
+#print axioms OpenProblemsLab.LinWimmer.not_linWimmerConjecture
