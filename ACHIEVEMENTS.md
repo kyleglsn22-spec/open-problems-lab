@@ -838,6 +838,6 @@ Words we use:
   6 PM ET). Same question as BF-3: colour every cell of an n × n × n grid red or blue so that no "box" of 8 cells
   {x₁,x₂} × {y₁,y₂} × {z₁,z₂} is all one colour. Alm and Miller (arXiv:2611.19635) proved n ≤ 20; the best colouring
   we knew of was our 12-cube. A helper SAT search (issue #574) found a 14-cube, so the answer is now between 14 and
-  20 (and 13-cubes exist too). Lean checks every box; standard axioms only. Internal audit: pending. Proof:
+  20 (and 13-cubes exist too). Lean checks every box; standard axioms only. Internal audit: pass. Proof:
   [Cube14.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube14.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
