@@ -1690,3 +1690,35 @@ In-house Auditor (independent subagent).
   `p2_ident.py` seeds 0–3 × 400 (least 6960): all as stated.
 - A plan, not a proof: everything is in general position (fresh outside vertices are never deleted and are never leaves),
   and Claim 4 must be re-checked with the new `HasExc`.
+
+## 2026-11-29 · open-problems-lab PR #288 (helper logs: Erdős #757 (11, 13, 11) orbit chunk 9, shards 40 to 43 of 216, #180, RocketSloth) · **pass**
+
+Second in-house Auditor (search logs), head b4d2e11.
+- PARAMS headers match the issue (nA 11, nB 13, G 11, PM 6, tlim null, chunks-11-13-11.json, 216 shards); slice_len 9 and slice_sha recomputed from `pairs[s::216]` match for all four shards, and each log covers exactly its slice. 36/36 UNSAT, no FOUND, TIMEOUT or RESUME; SUMMARY lines agree. No overlap with logs on main.
+- Fresh rerun (`ord_pair.py selftest` → SELFTEST PASS), one pair per shard: 40 ((1,4),(5,7)), 41 ((3,7),(10,1)), 42 ((2,8),(1,5)), 43 ((2,3),(11,8)), all UNSAT.
+- The PR says Petersen k = 15 shards 6 and 8 (#122, #124) will be added later; those need a fresh audit before merge.
+
+## 2026-11-29 · open-problems-lab PR #299 (shortlist: Erdős #634, 19 settled by Beeson–Roşu; #128 to rank 2) · **pass** (786fae7)
+
+- Citation checked against arXiv:2607.23453 v4 (2026-11-10): prime N is possible only for N = 2, 3 or N ≡ 1 mod 4, so
+  19 is impossible; proofs formalized in Lean; v1–v3 had retracted proofs for two shapes. Wording now limits the claim
+  to primes (composite n still open), after an audit note on d98b897.
+
+## 2026-11-29 · open-problems-lab PR #308 (Erdős #757 third route: left/right tree bounds for Conjecture A, notes) · **pass as notes** (d41e845)
+
+- `tree_check.py selftest` passes. Both summaries rerun from freshly downloaded `hturcotte1/Erdos-757` files are identical
+  to the committed logs (2,910 census rows; 19,630 step-3 rows: tree 861, cut 77, scans 1106/1131, max-degree 605/638).
+- Independent script (no networkx or pysat): `edges_list` equals the set's progressions in every sampled row; leaf-stripping
+  forest matching reproduces the 861 tree-bound failures. Own HiGHS LP: τ*(S_0, S_1, S_2) = 3.2, 6.138, 9.143.
+- Notes: the §2 rows for K = 6, 7 and the outside record sets are not covered by the reproduce commands; "new observation"
+  could be softened.
+
+## 2026-11-29 · Claims FH-1 (Lean: the Fasi–Higham Padé positivity conjecture is false; Scardino arXiv:2610.39051 Thm 8.5) and CV-1 (Lean: Calvert–Vamanamurthy fails for quartics in three variables; Aduén arXiv:2611.02068 Thm 2.1) · **pass** (open-problems-lab PR #309, dfda412)
+
+- FH-1: `padeDen` is (1.1) of 2610.39051; `FasiHighamConjecture` is its Conjecture 1 (all k, odd m, every coefficient
+  of the ℚ⟦X⟧ inverse); `inv_mk_eq` ties the kernel recurrence to the true inverse. Own exact recurrence reproduces
+  c₃₈(66,5), c₃₇(44,7), c₄₂(45,9), c₄₁(42,9) < 0 (each the first negative index). The "smaller k" claim is a finite scan (FH-2).
+- CV-1: `CVProperty 3 4` (degree ≤ 4; p has exact degree 4). sympy: only critical point 0, Hessian eigenvalues 2, 3 ± √5,
+  p(3, −2, −3) = −5.
+- CI: both files built and replayed by leanchecker; `#print axioms`: propext, Classical.choice, Quot.sound; no
+  native_decide. Audit scripts pass.
