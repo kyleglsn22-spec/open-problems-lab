@@ -119,6 +119,7 @@ Also already formalized (skip): Costas-array conjecture disproof 2611.00098 (aut
 | Albertson–Berman ratio `c_P ≤ 25/52` (Problem 5.1) and Chappell–Pelsmajer `d = 2..6` (Problem 5.3) | 2608.23260 | Attempted: gadget calculus and searches, no improvement; see ledger/albertson-berman.md. Easy slot: **Done (AB-1)**, Lean disproof of the conjecture itself via `G₂₉` |
 | Petersen colouring: smallest counterexample, gap `40 ≤ n ≤ 52` | 2608.10028 | Attempted 2026-11-28: SAT tooling, replacement searches in `G52` and random assemblies, nothing below 52; see ledger/petersen-colouring.md. Needs exhaustive weak-snark generation; parked |
 | Non-cancelling intersections: smallest lattice without a winning tree | 2608.27416 | **Done (NCI-1, NCI-2, 2026-11-28):** explicit counterexample with 505,523 elements (`p = 79`), versus about 10¹⁵ published, by an elementary counting argument; left-linear case 309,743 (`p = 67`). See ledger/nci.md. Exact minimum still open |
+| Happy Edge Conjecture: smallest convex counterexample, gap `11 ≤ n ≤ 30` | 2611.05300 | Attempted 2026-11-29: exact flip-distance solver reproduces the 30-point example; gadget analysis (sizes ≤ 7 exhaustive, size-6 pairs 5% sampled) finds no smaller construction of the paper's type; see explorer/happy-edge/. Parked |
 
 ## Round 7 easy-slot scouting (2026-11-28)
 
