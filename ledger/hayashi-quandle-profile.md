@@ -2,7 +2,7 @@
 problem: Hayashi's cycle-length conjecture — in a finite connected quandle, every cycle length of the inner automorphism R_x divides the longest cycle length
 source: https://arxiv.org/abs/2611.00856 (E. Graham, counterexample of order 1890, Nov 2026, AI-assisted, unrefereed; checks in Zenodo 10.5281/zenodo.24027691); conjecture: C. Hayashi, Comm. Algebra 41 (2013), arXiv:1110.1849, Conjecture 1.1
 lean_statement: Lab/Hayashi/Basic.lean (statement `Conjecture`, `Connected`); proof Lab/Hayashi/Main.lean, with Quandle.lean (the quandle, connectivity, periods) and kernel checks in GenActLo.lean, GenAct.lean, Pow.lean, Paths.lean, Witness210.lean, Witness210b.lean, Witness60.lean
-status: disproved (formalized), internal audit pending
+status: disproved (formalized), internal audit pass (2026-11-29)
 ---
 
 # Hayashi: cycle lengths in connected quandles
@@ -20,7 +20,7 @@ conjectured that if `X` is finite and connected then every cycle length of `R_x`
 ## Claims
 | ID | Claim | Author (person + AI) | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| HQ-1 | Lean: `Conjecture` is false. `Q` = the `K`-conjugacy class of `c₀` in an explicit finite affine group (blocks over `F₂, F₃, F₅, F₇`), with `x ◃ y = x y x⁻¹`, is connected, and `R_{c₀}` has a cycle of length 60 while every cycle has length dividing one of 210, 140, 84, 60 and a cycle of length 210 exists. So the longest cycle is 210 and `60 ∤ 210` | Kyle + Claude, 2026-11-29 | proved, internal audit pending | `not_conjecture` in `Lab/Hayashi/Main.lean`; independent brute force `audit/hayashi_quandle_check.py` (enumerates all 1890 points, full cycle type, transitivity) |
+| HQ-1 | Lean: `Conjecture` is false. `Q` = the `K`-conjugacy class of `c₀` in an explicit finite affine group (blocks over `F₂, F₃, F₅, F₇`), with `x ◃ y = x y x⁻¹`, is connected, and `R_{c₀}` has a cycle of length 60 while every cycle has length dividing one of 210, 140, 84, 60 and a cycle of length 210 exists. So the longest cycle is 210 and `60 ∤ 210` | Kyle + Claude, 2026-11-29 | proved, internal audit pass (2026-11-29) | `not_conjecture` in `Lab/Hayashi/Main.lean`; independent brute force `audit/hayashi_quandle_check.py` (enumerates all 1890 points, full cycle type, transitivity) |
 
 Statement notes for the Auditor:
 - Mathlib's `Quandle` is a left-action convention: `Rack.act' x = (x ◃ ·)` is an automorphism. This is
