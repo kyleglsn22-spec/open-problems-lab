@@ -613,3 +613,13 @@ Words we use:
   only. This appears to be the first formal proof. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/LinWimmer/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lin-wimmer-rank.md).
+- **LV3: three, and five, nested boom-bust cycles in small food webs, computer-certified** (2026-11-29, about 11 AM
+  ET). We study how many limit cycles (self-sustained population oscillations) a 3-species Lotka–Volterra community
+  can have around one coexistence point, separately for each ecological interaction pattern. In an omnivory web
+  (consumer eats resource, omnivore eats both), we certify a weak focus of order 3, which means 3 small nested cycles;
+  the best published count for omnivory we found is 2. In a web where one species has two mutualist partners that
+  compete with each other, we certify order 5, which means 5 cycles. Ball-arithmetic certificates (Krawczyk test).
+  Not Lean. We also independently re-certified the four weak-focus certificates of the 8-cycle competitive preprint
+  arXiv:2611.29524. Internal audit: pass. Proof:
+  [certificates and code](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
