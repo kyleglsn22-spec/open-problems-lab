@@ -2294,3 +2294,17 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 - LV4-2: cert4.py certified at rad 40/prec 1000 and rad 60/prec 1400, L9 = +146281.6124. Independent check without focusn.py (mpmath Taylor integration, Poincaré return map): drift exponents 19.11, 19.18, 19.32, 19.55, tending to 19, positive. Control (A44 shifted by 1e-15) shows linear drift.
 - LV4-1: certified at rad 40/prec 900, L8 = +0.2047; drift exponent 16.8, positive.
 - Wording fix requested (predator entries read the wrong way round in the ledger); fixed by the claim owner before merge.
+- PR 797 re-check at b2a6b19: claims.yml duplicate claim -> -1 reaction (no email), docs updated. PASS.
+- PR 809 at 4e84942: LV3 catalogue tri04 -> 8 (rows match LV3-24 cert; tallies right; mildest wording corrected). PASS.
+- (batch 24) PR 796 at 68d861b: T4c #521 shards 56-59, shard 57 pair reran UNSAT. PASS (merged b545e8e).
+- (batch 24) PR 561 at 15db515: Fasi–Higham diag m=107-113 (#324), all positive (N = 60m+200); exact m=107 rerun identical (positive, 6620). PASS.
+- (batch 24) PR 803 at 87dc11b: C64-3, all 1,939,864 cubic Cayley graphs ≤ 5000 (Potočnik census) have a 4/8/16/32-cycle; log sums over 2,499 orders; independent networkx + half-path recount matches per-order split for orders 4-360, 720, 2400, 5000; VT ≤ 1280 and Conder ≤ 2048 logs total correctly. PASS.
+- (batch 24) PR 800: LV4 wsd2611 chunks (all order 0): FAIL as evidence; every start dies at the first Newton step (residual ~1e13 at eps 0.05; eps 0.001 works). Rerun requested; do not merge.
+- PR 811 at ec8a0b1: LV3-V1..V3 bookkeeping, PASS with required tri12 qualifier ('can only oscillate' proved for tri12 only for Hopf-born cycles).
+- PR 813 at f3fd92a: QUEUE row 9 LV4 code on main (v1.1). PASS.
+- (batch 25) PR 673 at 77aebf7: #64 n=58 c69-c74, c76, c77 (#660-#665, #667, #668) exact units, complete, 0 hits; c77 res 121 and c74 res 250 sub 2 reran identically. #757 slack n=40 seeds 1,2,4: CP-SAT τ=14, slackA 14/15/14, slackB 6/8/6, no hit; seed 3 timed out (#504 stays open). PASS.
+- PR 816 at 82ae322: LV3 paper author line, references verified (9 spot-checked via Crossref/arXiv, all match), 3D history fix, LV4 section matches LV4-2. PASS (nits: YHX classes, WSD conjecture attribution).
+| 2026-11-29 | PR #820 (1b78ebe) | #757 slack annealing n=39 seeds 1-4 (#503), helper log | PASS: 4 logs match spec; slack identities hold; tau recomputed (RC2) for every best agrees; no HIT |
+| 2026-11-29 | PR #821 (931331e, ffa356f) | RW-1a one-species reintroduction deadline theorem (written proof) | PASS: all lemmas, Lemma 4 sign, Prop 5 omega-limits, comparison bounds checked by hand; numerics reproduced. Corollary uniformity gap (h_T -> 0) found at 931331e, fixed by Lemma 6 at ffa356f |
+| 2026-11-29 | PR #818 (1ebced1) | LV3-C2 tri15 slice E: L1 <= 0, zero only on symmetric line (cyclicity 1 off it) | PASS with qualifier: all 3 scripts reproduced; Hopf, independent Kuznetsov L1 sign (300 pts), resultant factorisations checked; final root location is 200-digit numerics (not interval), keep that in status; nit: big() also drops (b-2), covered since b=2 is a candidate |
+| 2026-11-29 | PR #817 (36faef5) | #421 tri00 seeds 409-416, helper log (second Auditor, batch 26) | PASS: best orders 4/4/6/4/4/6/5/6; hetero.py rerun matches every class-27 record, no hit; three order-6 records certified (rad 30/45) |
