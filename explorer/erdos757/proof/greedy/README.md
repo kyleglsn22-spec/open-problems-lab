@@ -38,10 +38,9 @@ already-kept vertices. Implied constant of a hypergraph: `c(H) = 9·E|G| / (12n 
   **min c(H) ≈ 0.5374** (cell `(12,10,5)`). Every 14-point B-tight block: `E|G| ≈ 7.95` vs `α = 8`. (`greedy_c.py`)
 - 300 random gluings of the worst 12 small cases (connecting edge, kept in C): min ≈ 0.5406 (`glue.py`).
 - Random hill-climbed Δ ≤ 3 members of C, `n = 20, 30`: ≥ 0.542 (`bigsearch.py`).
-- Hypertree limits: `P(v ∈ G) = 0.6667, 0.6143, 0.5675` for `d = 1, 2, 3` (ODE `q' = (1 − q²)^{d−1}`). These are
-  above the B targets `2/3, 20/33, 6/11`, so on large-girth parts random greedy even satisfies B.
+- Hypertree limits: `P(v ∈ G) = 0.6667, 0.6143, 0.5675` for `d = 1, 2, 3` (ODE `q' = (1 − q²)^{d−1}`). These meet (d = 1) or exceed
+  the B targets `2/3, 20/33, 6/11`, so on large-girth parts random greedy even satisfies B.
 - Degree-dependent priorities (degree-3 vertices later) help a little: min 0.5425 on a 250-graph sample (`prio.py`).
-)
 
 So **empirically, random greedy gives `c ≈ 0.537` on every case we have**, against the proved 9001/17000 ≈ 0.5295.
 
