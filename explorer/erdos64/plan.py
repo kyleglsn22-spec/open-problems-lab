@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Cut the cubic search on n vertices into helper chunks, using measured shard times
-at a smaller size (logs/n48-shards.txt) scaled by the observed growth per 2 vertices.
+at a smaller size (logs/n50-shards.txt) scaled by the observed growth per 2 vertices.
 
 usage: plan.py N [--growth 2.56] [--unit 900] [--chunk 3600] [--base logs/n48-shards.txt]
 Prints one line per chunk: the hunt64.py arguments and the predicted seconds.
@@ -9,10 +9,10 @@ import argparse, math, re
 
 ap = argparse.ArgumentParser()
 ap.add_argument("n", type=int)
-ap.add_argument("--growth", type=float, default=2.56)
+ap.add_argument("--growth", type=float, default=2.66)
 ap.add_argument("--unit", type=float, default=900, help="max predicted seconds for one resumable unit")
 ap.add_argument("--chunk", type=float, default=3600, help="target predicted seconds per chunk")
-ap.add_argument("--base", default="logs/n48-shards.txt")
+ap.add_argument("--base", default="logs/n50-shards.txt")
 ap.add_argument("--overhead", type=float, default=1.4, help="cost factor of a sub-split")
 a = ap.parse_args()
 

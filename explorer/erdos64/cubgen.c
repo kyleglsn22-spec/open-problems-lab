@@ -14,6 +14,9 @@
  *     BFS numbering as far as it only touches vertices whose 3 neighbours are
  *     already known; if one gives a strictly smaller prefix, no completion of
  *     this partial graph can be canonical, so the branch is cut.
+ *   - In that test, two unnumbered neighbours that hang off as isomorphic
+ *     pendant trees are interchangeable (swapping them is an automorphism
+ *     fixing everything numbered), so only one of their orders is followed.
  *   - Forbidden cycle lengths are tested whenever an edge closes a cycle
  *     (an edge between two labelled vertices).  Since adding edges never
  *     removes a cycle, a partial graph containing a forbidden cycle is cut.
@@ -85,6 +88,48 @@ static int closes_forbidden(int a, int b)
 /* ---------- canonicity test ---------- */
 static int alab[MAXN], aq[MAXN];
 static int curv;   /* rows 0..curv are final */
+/* ---- exact symmetry pruning for the canonicity test ----
+ * If two still-unnumbered neighbours y1, y2 of the vertex being numbered hang
+ * off it as isomorphic pendant trees (removing the edge to x cuts off a tree
+ * containing no numbered vertex), then swapping the two trees is an
+ * automorphism of the partial graph that fixes every numbered vertex.  Both
+ * orders of y1, y2 then give exactly the same code, so only one is followed.
+ * Without this, tree-like partial graphs make the test exponential. */
+static int tmark[MAXN], tstamp = 0;
+#define TBUF (2 * MAXN + 4)
+/* writes the canonical string of the tree hanging from u (parent par) into out;
+ * returns its length, or -1 if it is not a pendant tree avoiding x */
+static int tcode(int u, int par, int x, char *out)
+{
+    if (tmark[u] == tstamp || alab[u] >= 0) return -1;
+    tmark[u] = tstamp;
+    char c[2][TBUF];
+    int lc[2], nc = 0;
+    for (int i = 0; i < deg[u]; i++) {
+        int w = adj[u][i];
+        if (w == par) continue;
+        if (w == x) return -1;
+        lc[nc] = tcode(w, u, x, c[nc]);
+        if (lc[nc] < 0) return -1;
+        nc++;
+    }
+    int len = 0;
+    out[len++] = '(';
+    if (nc == 2 && strcmp(c[0], c[1]) > 0) {
+        memcpy(out + len, c[1], lc[1]); len += lc[1];
+        memcpy(out + len, c[0], lc[0]); len += lc[0];
+    } else
+        for (int i = 0; i < nc; i++) { memcpy(out + len, c[i], lc[i]); len += lc[i]; }
+    out[len++] = ')';
+    out[len] = 0;
+    return len;
+}
+static int pendant_code(int y, int x, char *out)
+{
+    tstamp++;
+    return tcode(y, x, x, out);
+}
+
 /* returns -1 if some numbering gives a strictly smaller code (reject),
  * else 0. k = next alt position to process, nxt = next free alt label */
 static int altbfs(int k, int nxt)
@@ -111,7 +156,27 @@ static int altbfs(int k, int nxt)
     static const int perm3[6][3] = {{0,1,2},{0,2,1},{1,0,2},{1,2,0},{2,0,1},{2,1,0}};
     static const int perm2[2][3] = {{0,1,0},{1,0,0}};
     int np = nu == 3 ? 6 : nu == 2 ? 2 : 1;
+    /* twin classes among the children: tw[i] = smallest j with an isomorphic pendant tree */
+    int tw[3] = {0, 1, 2};
+    if (nu >= 2) {
+        char code[3][TBUF];
+        int ok[3];
+        for (int i = 0; i < nu; i++) ok[i] = pendant_code(un[i], x, code[i]) >= 0;
+        for (int i = 1; i < nu; i++)
+            for (int j = 0; j < i; j++)
+                if (tw[i] == i && ok[i] && ok[j] && !strcmp(code[i], code[j])) tw[i] = tw[j];
+    }
     for (int p = 0; p < np; p++) {
+        /* skip orders that put twins out of their original relative order */
+        int skip = 0;
+        if (nu >= 2) {
+            int pos[3];
+            for (int i = 0; i < nu; i++) pos[nu == 3 ? perm3[p][i] : perm2[p][i]] = i;
+            for (int a = 0; a < nu; a++)
+                for (int b = a + 1; b < nu; b++)
+                    if (tw[a] == tw[b] && pos[a] > pos[b]) skip = 1;
+        }
+        if (skip) continue;
         for (int i = 0; i < nu; i++) {
             int j = nu == 3 ? perm3[p][i] : nu == 2 ? perm2[p][i] : 0;
             alab[un[j]] = nxt + i;
@@ -128,9 +193,6 @@ static int is_canonical_prefix(int v)
     curv = v;
     for (int r = 0; r < nv; r++) {
         if (deg[r] < 3) continue;
-        if (r == 0) {
-            /* the identity numbering is one branch of root 0; others too */
-        }
         for (int i = 0; i < nv; i++) alab[i] = -1;
         alab[r] = 0; aq[0] = r;
         if (altbfs(0, 1) < 0) return 0;

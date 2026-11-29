@@ -17,14 +17,12 @@ and 16; the number is 0 throughout, so no cycle-length check beyond 16 is even n
 | Vertices | Cubic graphs with no 4-, 8- or 16-cycle | Search-tree nodes | CPU time | Log |
 | --- | --- | --- | --- | --- |
 | ≤ 30 | 0 | ≤ 10,262 | < 1 s each | selftest |
-| 32 | 0 | 23,172 | 1 s | `logs/n32-42.txt` |
-| 34 | 0 | 51,814 | 3 s | `logs/n32-42.txt` |
-| 36 | 0 | 113,320 | 8 s | `logs/n32-42.txt` |
-| 38 | 0 | 246,164 | 24 s | `logs/n32-42.txt` |
-| 40 | 0 | 523,084 | 57 s | `logs/n32-42.txt` |
-| 42 | 0 | 1,086,518 | 1.7 min | `logs/n32-42.txt` |
-| 44 | 0 | see log | 5.3 min | `logs/n44-shards.txt` |
-| 46 | 0 | see log | 14 min | `logs/n46-shards.txt` |
+| 32 to 42 | 0 | 23,172 to 1,086,518 | 1 s to 1.7 min | `logs/n32-42.txt` |
+| 44 | 0 | 2,422,788 (summed over 256 shards) | 5.3 min | `logs/n44-shards.txt` |
+| 46 | 0 | 4,803,597 (summed) | 14 min | `logs/n46-shards.txt` |
+| 48 | 0 | 10,026,304 (summed) | 28 min | `logs/n48-shards.txt` |
+| 50 | 0 | 21,162,291 (summed) | 73 min | `logs/n50-shards.txt` |
+| 52 | in progress | | about 4 h | `logs/n52-c*.json` |
 
 Larger sizes are being run as helper chunks (see below). Odd vertex counts are impossible for cubic graphs.
 
