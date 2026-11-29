@@ -728,3 +728,9 @@ Words we use:
   3-species limit-cycle map; every other entry is a lower bound. Written proof, not Lean. Internal audit: pass after
   one hypothesis fix. Novelty not established (may be folklore). Proof: PR #429,
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-balanced-no-cycles.md).
+- **2026-11-29, about 1:30 PM ET. LV3-B2: exactly which 3-species food webs can oscillate.** We sorted all 30 kinds
+  of 3-species web (every mix of competition, mutualism, predation or no link, all species self-limited). 12 can
+  never cycle, proved for any strengths and growth rates; the other 18 can, each with a computer-certified limit
+  cycle (five new, including a predator eating one of two competitors). Internal audit: pass. Novelty not
+  established. Proof: PR #438,
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).

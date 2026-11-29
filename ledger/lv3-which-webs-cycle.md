@@ -3,7 +3,7 @@ problem: Which 3-species Lotka–Volterra interaction patterns can oscillate at 
 parent: ledger/lv3-limit-cycles.md
 result_id: LV3-B2
 lean_statement: none
-status: proof and certificates written, awaiting internal audit
+status: internal audit PASS (3bb3c2a)
 numerics: explorer/lv3-limit-cycles/classify.py
 ---
 
