@@ -1508,6 +1508,7 @@ Internal audit, outside review welcome. Reviewed at fff886c. No Lean changes; no
 - The Farkas soundness argument (`check_sound`) is correct. `certs_fst = comps 13 4` covers all 1,820 type patterns.
 - Independent check (own script): the Lean data tables match the `AG(2,3)` base and the stated sizes and inside colours. Our own per-path ILP/LP is infeasible for n = 64, 65, 66 and 67. The control with 63 vertices (one vertex of H removed) is feasible.
 - Notes (applied): ledger status updated; README says the sufficiency direction is brute-force evidence only and is not used by Lean. Not checked against the paper: Liu–Wu's own sizes for n ≥ 118.
+
 ## 2026-11-29 · open-problems-lab PR #147 (Erdős #757 slack annealing n = 26, 27; chains (12, 12) shard 2/8; outside helper RocketSloth) · **pass**
 
 - The chain log has exactly the 512 expected pairs (`pairs[2::8]`), all UNSAT. I reran 8 sampled pairs from scratch (fresh conflicts, CaDiCaL): all UNSAT. In the annealing logs the arithmetic holds and all slack values are ≥ 0 (minimum 5/2 and 6/1). For the best sets, τ = 10 and 10 by my own MaxSAT. Claims are clean.
