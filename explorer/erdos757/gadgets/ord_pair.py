@@ -11,7 +11,8 @@ The single-gadget searches (ord.py) are the special case A = B. They found nothi
 points, but max-plus growth is not additive, so a pair can in principle do better than either gadget alone.
 Targets below 5/9: (nA, nB, G) = (12, 12, 11), (11, 13, 11) -> 11/20;  (13, 13, 12) -> 6/11.
 
-usage: python3 ord_pair.py nA nB G [time_limit_per_port_pair shard nshards PM]
+usage: python3 ord_pair.py nA nB G [time_limit_per_port_pair shard nshards PM] [--pairs results/pairs-nA-nB-G.json]
+(--pairs: run only the mirror-orbit representatives written by pair_filter.py; see that file)
 self-test: python3 ord_pair.py selftest   (must print FOUND and SELFTEST PASS: the 5/9 gadgets, 10/18)
 Each FOUND is a pair of gadgets that are separately (4,5)-sets with the certificate; the chain itself (no
 relations across copies) is then checked by chain_pair() for a few levels by brute force.
@@ -173,8 +174,12 @@ if __name__ == "__main__":
         # known answer: the 5/9 family (two copies of an 11-point gadget, ports at positions 5 and 7), 10/18
         r = search(11, 11, 10, None, pairs=[((5, 7), (5, 7))])
         print("SELFTEST PASS" if r['FOUND'] == 1 else "SELFTEST FAIL"); sys.exit(0)
+    pairs = None
+    if '--pairs' in sys.argv:   # orbit representatives from pair_filter.py (mirror-symmetry reduced list)
+        i = sys.argv.index('--pairs'); fn = sys.argv[i + 1]; del sys.argv[i:i + 2]
+        with open(fn) as f: pairs = [tuple(map(tuple, x)) for x in json.load(f)['pairs']]
     nA, nB, G = map(int, sys.argv[1:4])
     tl = float(sys.argv[4]) if len(sys.argv) > 4 and float(sys.argv[4]) > 0 else None
     sh, nsh = (int(sys.argv[5]), int(sys.argv[6])) if len(sys.argv) > 6 else (0, 1)
     pm = int(sys.argv[7]) if len(sys.argv) > 7 else 6
-    search(nA, nB, G, tl, sh, nsh, pm)
+    search(nA, nB, G, tl, sh, nsh, pm, pairs=None if pairs is None else pairs[sh::nsh])
