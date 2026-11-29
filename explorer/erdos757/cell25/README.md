@@ -1,6 +1,7 @@
 # Erdős #757: the cell (25, 23, 11) is empty, so f(25) = 15
 
-Claim 757-12 (burst seat 3, 2026-11-29). Internal audit pending.
+Claim 757-12 (burst seat 3, 2026-11-29). Internal audit: pass (PR 312, merged). Follow-up 757-13: the outside
+dependency removed by our own verification of I11 for n ≤ 27 (section "Removing dependency 1" below).
 
 **Statement.** No (4,5)-set with 25 points has largest Sidon subset 14. Hence `f(25) = 15` (the upper bound
 comes from the separated union of a 14-point set with `h = 8` and an 11-point set with `h = 7`), and
@@ -11,7 +12,8 @@ Conjecture A (`9τ ≤ 3n + m`, `IDEAS.md` card 1) holds for every (4,5)-set wit
    24 vertices (for the A statement: up to 27). This is an **outside computer proof** (hturcotte1/Erdos-757,
    certificates L007–L013, MIT licence) that **this lab has not audited**. It is used (a) for the reduction below,
    (b) in every recursion step (components have slack ≥ 0), (c) for the degree bound ≤ 4.
-2. Henning–Yeo, `17τ ≤ 5n + 3m` on linear F7-free graphs: Lean-checked in this lab (`Lab/HenningYeo`), used as a guard.
+2. Henning–Yeo: the Lean `theorem6` (`Lab/HenningYeo`) gives `17τ ≤ 4n + 4m + hE` (hE = isolated edges); on a
+   connected member of C this implies the guard `17τ ≤ 5n + 3m` used by the engine (since `m + hE ≤ n` there).
 3. Everything else is our own code, run here: `ext.cpp`, `engine.py` (no outside code was run; outside cell lists
    were read as data for the cross-check only).
 
@@ -54,5 +56,18 @@ So it is a member of `cell(25, 23, 11, 4)`: connected members of C with those pa
 peak memory about 4 GB), then `python3 realise_saturated.py out/cells/cell_25_23_11_D4.txt`.
 Cross-check: `python3 crosscheck.py <dir with the outside cell_*.txt files>`.
 
-**Removing dependency 1.** Re-verifying I11 for `n ≤ 24` with this engine (the negative-slack cells are empty)
-would make the result depend only on our own code. Planned as helper chunks.
+**Removing dependency 1 (claim 757-13, done).** `verify_i11.py` checks I11 on C size by size, n = 3, …, 27: every
+cell with negative slack, `m ≤ n − 2` and the Henning–Yeo guard must be empty. A smallest violator X has slack
+`s ≤ −1`; deleting a vertex of maximum degree `d` leaves total slack `s + 8 − 2d` (if τ drops) or `s − 3 − 2d < 0`
+(if not), so `d ≤ 3` and `D = 3` covers every violator. The recursion inside uses I11 only below the size being
+checked, which earlier sizes of the same run verified. Result (`results/verify_i11_n3_27.log`): **all 54 negative
+cells for n ≤ 27 are empty**, so I11 holds on C for n ≤ 27 by our own computation, and f(25) = 15 and
+"Conjecture A for n ≤ 27" depend only on our code and our Lean Henning–Yeo. Run time: under a minute for n ≤ 25 once
+the (25,23,11) cells exist, about 1 h for n = 26, 27 together. n = 28 is also verified (5 cells,
+`results/verify_i11_n28.log`); since every Conjecture A cell at n = 28 violates B, A holds up to 28 points.
+
+**Notes from the audit.** `results/cells_index.txt` also lists 27 cells that `(25,23,11,4)` does not use (left over
+from the cross-check run in the same directory, e.g. `(23,21,10,4)`); the SHA prefixes hash whole files including the
+INFO line with timings, so compare class counts, not hashes. `realise_saturated.py` prints identical node/prune counts
+for several classes because they are genuinely identical: the search dies inside the same 8-point configuration Q8
+in each class (see `../census/Q8.md`), and the search tree up to that point is the same.

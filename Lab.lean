@@ -108,6 +108,7 @@ import Lab.LovaszRyser.Main
 import Lab.NCI.PG.Lattice
 import Lab.PathPartition.FourColour
 import Lab.PathPartition.Bipartite
+import Lab.BoxFree.Cube12
 import Lab.FasiHigham.Main
 import Lab.CalvertVamanamurthy.Main
 import Lab.Volcic.Main

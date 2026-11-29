@@ -2203,3 +2203,55 @@ Recorded from the second Auditor's messages.
 - (batch 11) PR 541 at 8791ebc: #1186 chunk 3 (#252), seeds 12-15, min 0.1096533552, no hit, seed 14 st0 bit-exact. PASS.
 - (batch 12) PR 543 at ff3457a: #64 n=54 c09-c12 (#377-#380), exact unit coverage, 0 accepted, no hits, 232/7 rerun with identical node count. PASS.
 - (batch 13) PR 544 at 9d9f0c6: tri10 seeds 5-8 (#362), 100/100 starts, best 8/7/8/7, tie with LV3-6. The three order-8 records certify with L8 = -0.1575074278, identical to LV3-6 (likely the same point). PASS.
+
+## 2026-11-29 · open-problems-lab PR #542 (HQ-1: Hayashi's cycle-length conjecture for connected quandles is false, Lean) · **pass**
+
+In-house Auditor, head 3a85e0e (Lab/Hayashi unchanged from bcec579).
+
+- **Statement:** `Conjecture` matches Hayashi's Conjecture 1.1 (`Rack.act'` = R_x; cycleType omits fixed points, harmlessly). `Connected` means the inner group is transitive. `Q` is a genuine conjugation quandle.
+- **CI:** all 10 Lab.Hayashi modules are kernel-replayed; `not_conjecture` uses only the standard axioms. No native_decide.
+- **Independent brute force** from the Lean generator data: |Q| = 1890, connected, R_{c₀} has cycle type 1^2 2^104 60^7 84^5 140^3 210^2 (60 ∤ 210). Every R_x has the same type.
+
+## 2026-11-29 · second Auditor batch 14 (helper logs) · **pass**
+
+Recorded from the second Auditor's message (20:34 UTC).
+
+- #1186: PR 412 at 50cc653 chunk 4 (seeds 16-19) min 0.1096808; PR 547 at 29739f3 chunk 6 (24-27) min 0.1096909; PR 305 at aa9f212 chunk 5 (20-23) min 0.1097961. All v recomputed exactly, no hit.
+- PR 306 at d931652: #757 slack annealing n=31 seeds 1-4 (#495), no HIT. Min transversal of each best brute-forced independently: τ=11, slackA 9/10, slackB 2/4, matching the logs.
+- PR 313 at 3123291: tri13 s9-12, 100 starts, best 7 (s12 st23/st26 certify), tie.
+- PR 316 at f2b7556: path_C_eats seeds 1-4 (#440), best 5. All 57 records of order ≥ 4 certify, including 7 order-5 points (new for this pattern, which had only an order-1 witness; claim pending in the LV thread).
+- PR 549 at 84978d6: path_M_eats seeds 1-4 (#442), best 5, all 53 order-5 records certify (matches LV3-P1).
+- PR 539 at 16b8af2: tri02 s6/s7 partial; order 8 at s6 st16 and s7 st41 (L8 = 0.3917695843, the LV3-23 point), order-7 records certify.
+- PR 551 at 8f573bb: tri02 s5-8 complete, best 7/8/8/7; all 3 order-8 records are the LV3-23 point. Logs mix search.py v1 and v2 (resumed).
+- PR 550 at 37d816c: round 3 #415, tri11/tri07 s9-16 at 4 starts, best 7/5. tri11 s12 st2 order 7 certifies at rad 30/45/70 and with 2 alternate unknown sets, L7 = -9.9948e-10 ± 2e-20. Conflicts: tri11 s9-12 duplicates PR 316's prefixes, and tri07 s9-12 collides with PR 419's v1 files.
+
+## 2026-11-29 · second Auditor batch 15 (helper logs) · **pass**
+
+Recorded from the second Auditor's message (20:51 UTC).
+
+- PR 553 at 5e25f5f: path_M_eaten seeds (#443). s1 st87 and s2 st96 are the same order-6 point (L6 = 432.1782211, certified at rad30/600 and rad45/1000), the point claimed as LV3-P3 in PR 554. Same PR: #64 n=54 c00-c03 (#368-#371), exact units, complete, no hits, 201/3 rerun identical.
+- PR 556 at ecc5c9f: round 3 #416, tri06/tri08/tri13 s9-12 at 4 starts, best 5/3/7, no record; tri13 s11 st2 order 7 certifies (L7 = -9.274e-5). File names collide with PR 419 (tri08) and PR 313 (tri13).
+- PR 311 merged at 317f087, the head passed in batch 10.
+
+## 2026-11-29 · open-problems-lab PR #554 (LV3-P2: path_C_eats order 5; LV3-P3: path_M_eaten order 6) · **pass**
+
+In-house Auditor, head 4f60a0c.
+
+- **P2** (s2 st81): `cert.py` rad30/prec600 gives L5 = −5748.2927, T = 1.54345. Drift exponent 10.84 (500 turns), negative.
+- **P2 mild certificate** (s3 st88): L5 = −1.1505e13 (normalisation; entries 0.145 to 20.6), T = 2.76352. Drift exponent 11.01, negative.
+- **P3** (s1 st87): rad35/prec700 gives L6 = +432.17822, T = 1.82710. Drift exponents 12.90/12.80, positive. All 6 free entries are used.
+- The sign patterns match `patterns.py` exactly (exact zeros), and the table is well formed.
+
+## 2026-11-29 · second Auditor batches 16-20 (helper logs) · **pass**
+
+Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
+
+- PR 313 at e295862: #64 n=54 c08 (#376) and n=56 c01, c02, c32, c33, c34 (#452, #453, #483-#485). Exact unit coverage, complete, 0 accepted, no hits; n=56 shards 236 and 243 reran with identical node counts. The LV3 tri05/tri13 parts are unchanged since 3123291.
+- PR 560 at 7c14c1f: #757 slack anneal n=34 seeds 1-4 (#498), no HIT. Exact τ by CP-SAT = 12 for all, slackA 11/10/12/12 and slackB 4/2/6/6, matching the logs. path_C_eaten seeds 1-4 (#441), 100 starts each, best 4; all 142 order-4 records certify (new certified count for this pattern, which had only an order-1 witness; a claim would go to the LV thread).
+- PR 558 at 1ddbf6e: #757 slack anneal n=32 seeds 1-4 (#496), no HIT; exact τ (CP-SAT) = 12 for all, slackA 7/8/10/8, slackB 2/4/8/4, matching. PASS.
+- PR 559 at 19b114c: round 3 #417, tri03 s21-28 at 4 starts, best 7 (tie with LV3-5); all six order-7 records certify. PASS.
+- PR 547 at 329925b: first #757 T4c chunk, (13,13,12) chunk 31 = shards 124-127 of 128 (#538). PARAMS, slice sha and exact coverage against chunks-13-13-12.json; all 48 pairs UNSAT; pair ((1,3),(2,11)) of shard 126 reran UNSAT. PASS.
+- PR 412 at e00f110: T4c chunks 0-1 (shards 0-7, 104 pairs) all UNSAT, shard 0 pair 0 reran UNSAT. #64 n=54 c04-c07 (#372-#375): exact units, complete, no hits; 226 piece 14 reran identically. PASS.
+- PR 316 at 0fe44c8: #757 slack anneal n=33 seeds 1-4 (#497), no HIT, exact τ=12, slackA 11/10/9/10, slackB 7/5/3/5, matching. PASS.
+- PR 563 at f98f409: #757 T4c (13,13,12) chunks 13 and 21 (#520, #528), shards 52-55 and 84-87, 96 pairs all UNSAT; shard 85 pair 5 reran UNSAT. PASS.
+- PR 313 at 5b6d3f7: #64 n=56 c29-c31 (#480-#482), exact units, complete, no hits; 249/5 reran identically. PASS.
