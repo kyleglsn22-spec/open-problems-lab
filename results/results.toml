@@ -855,3 +855,13 @@ note = "Formula: within 1 to 3 % of simulation for one species, median 4 % over 
 prs = [748]
 links = [["explorer/reintroduction", "explorer/reintroduction/"], ["ledger", "ledger/reintroduction-window.md"]]
 
+[[result]]
+kind = "ours"
+date = "2026-11-29"
+title = "Box-free 14 × 14 × 14 grid (Alm–Miller)"
+line = "A 2-colouring of the 14 × 14 × 14 grid with no monochromatic 2 × 2 × 2 box, so the largest box-free cube has side between 14 and 20; Lean-checked."
+status = ["Lean-checked", "audited"]
+novelty = "new"
+note = "Found by a symmetric-ansatz SAT helper search (#574). Previously known: 11 (Jac0xb, Nov 28), 12 (ours, BF-3)."
+prs = [794]
+links = [["Cube14.lean", "Lab/BoxFree/Cube14.lean"], ["ledger", "ledger/box-free-cubes.md"]]

@@ -52,7 +52,7 @@ cycles around one coexistence equilibrium: 8 in three patterns (including two th
 predation), 7 in four, 6 in three, 5 in three (including omnivory, where 2 was the best published count we found),
 and 3 in the rock--paper--scissors predation loop. The two balanced (mutualist-type) triangles admit no periodic
 orbit at all. We also show which of the 30 patterns can oscillate at all (18 can, 12 cannot), and give certified
-counts of 5 or 6 cycles in three of the four simplest oscillating webs, which have only two links. Each count rests on a
+counts of 4 to 6 cycles in each of the four simplest oscillating webs, which have only two links. Each count rests on a
 ball-arithmetic Krawczyk certificate. All code, certificates and audit logs are public. We also state a conjecture,
 supported by numerics and by two proved centre mechanisms, that 3 is the maximum for the predation loop.
 \end{abstract}
@@ -110,8 +110,8 @@ patterns, 12 never have a periodic orbit of any size, for any parameters, and 18
 parameters (ours; the ``never'' side is proved by hand, the ``can'' side by certificates).
 \item \textbf{Mutualist triangles never cycle} (Theorem~\ref{thm:balanced}). This is a short proof of a statement
 that may well be folklore. We found no source stating it for all growth rates without a dissipativity assumption.
-\item \textbf{The simplest oscillating webs}, with only two links: three of the four carry 5 or 6 small limit
-cycles, and the fourth at least 1 (Table~\ref{tab:paths}; ours, computer-certified).
+\item \textbf{The simplest oscillating webs}, with only two links, carry 6, 5, 5 and 4 small limit cycles
+(Table~\ref{tab:paths}; ours, computer-certified).
 \item \textbf{A ceiling conjecture} for the predation loop (Conjecture~\ref{conj:loop}), with two proved centre
 mechanisms that explain the numerics.
 \end{enumerate}
@@ -369,12 +369,12 @@ Web & Ecology & Cycles & growth rates $r$ & $|A_{ij}|$ range \\
 \texttt{path\_M\_eaten} & two mutualists 1, 2; 3 eats 2 & \textbf{6} & $-1.56,-9.74,-8.75$ & 0.38--18.4 \\
 \texttt{path\_C\_eats} & 1, 2 compete; 2 eats 3 & \textbf{5} & $+1.15,+20.2,+0.85$ & 0.15--20.6 \\
 \texttt{path\_M\_eats} & two mutualists 1, 2; 2 eats 3 & \textbf{5} & $-4.03,-15.4,+30.8$ & 0.094--31 \\
-\texttt{path\_C\_eaten} & 1, 2 compete; 3 eats 2 & $\ge 1$ (4 pending) & $+14.9,+340,+0.13$ & 0.06--339 \\
+\texttt{path\_C\_eaten} & 1, 2 compete; 3 eats 2 & \textbf{4} & $+3.27,+48.8,-32.2$ & 0.075--40.9 \\
 \bottomrule
 \end{tabularx}
 \caption{Two-link webs that can oscillate (all species self-limited). Counts are certified lower bounds. For
-\texttt{path\_C\_eats} the milder of two certified points is shown. For \texttt{path\_C\_eaten} the claimed count is a certified Hopf
-point with $L_1\ne 0$. A certified weak focus of order 4 (so 4 cycles) has been filed and is awaiting internal audit; the row shows the order-1 witness.}
+\texttt{path\_C\_eats} the milder of two certified points is shown. For \texttt{path\_C\_eaten} (certificate \texttt{path\_C\_eaten\_order4}, $L_4=-117.1$) the
+predator is obligate; 400 search starts reached order 4 at best.}
 \label{tab:paths}
 \end{table}
 
@@ -437,7 +437,7 @@ Theorems~\ref{thm:balanced} and~\ref{thm:classify} and Proposition~\ref{prop:cen
 (\texttt{ledger/audits.md}).
 \item \texttt{papers/lv3-catalogue/reproduce.sh}: re-runs every certificate cited in Tables~\ref{tab:certs}
 and~\ref{tab:paths}. It needs only \texttt{pip install python-flint mpmath}. Each certificate prints
-\texttt{"certified": true}. On 29 November 2026 all 25 certificates (the 14 in Table~\ref{tab:certs}, the other three of \cite{WSD2026}, the two order-3 omnivory points, a second \texttt{tri07} point, and the five two-link certificates) certified, in about 45 seconds in total on one core.
+\texttt{"certified": true}. On 29 November 2026 all 26 certificates (the 14 in Table~\ref{tab:certs}, the other three of \cite{WSD2026}, the two order-3 omnivory points, a second \texttt{tri07} point, and six two-link certificates) certified, in about 45 seconds in total on one core.
 \end{itemize}
 A typical command is \texttt{python3 cert.py certs/tri02\_order8.json --rad 50 --prec 1100}. The certificate files
 are plain JSON: the sign pattern, the matrix as decimal strings, the order, and the list of unknown entries.
