@@ -898,3 +898,14 @@ novelty = "unknown"
 note = "Two forward-invariant trapping regions, a Dulac function and comparison bounds; no slow-manifold theory. May follow from known slow-passage (entry-exit) results; not Lean-checked."
 prs = [821]
 links = [["proof", "ledger/reintroduction-window-proof.md"], ["ledger", "ledger/reintroduction-window.md"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "Which 3-species food webs can cycle forever with every species persisting (LV3-V1 to V3)"
+line = "15 of the 18 kinds of 3-species web that can oscillate can have a stable cycle with no species going extinct or exploding (permanence), including the two smallest possible webs; the other 3, where two mutualists meet a third species only through predation, can only oscillate when the mutualism runs away (for tri12, proved for cycles born at a Hopf point)."
+status = ["written proof", "certified numerics", "audited"]
+novelty = "unknown"
+note = "Permanence via Hofbauer/Jansen average-Lyapunov criterion, dissipativity via exact copositivity, Hopf points certified with cert.py. Includes a role table for restoration."
+prs = [801]
+links = [["proof", "ledger/lv3-cycle-forever.md"]]
