@@ -108,8 +108,8 @@ L5 = −0.0112606216 ± 2e−12. The result is the same at rad 40, prec 900. Gro
 both mutualists are obligate, and the prey grows fast on its own. Entries range from 0.09 to 31. Found by a
 helper search (#442, seed 3, start 3).
 
-With 5 parameters on the Hopf surface, this certification method can reach at most order 6 here. A ceiling for
-these webs would therefore have to be 5 or 6. That is why the ceiling attempt moved to the predation loop
+With 5 parameters on the Hopf surface, this certification method cannot certify more than order 6 here. This
+says nothing about non-generic weak foci, so it is not a ceiling. That is why the ceiling attempt moved to the predation loop
 (`lv3-tri15-ceiling.md`).
 
 ## Where this sits
