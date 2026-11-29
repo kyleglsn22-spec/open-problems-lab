@@ -1,0 +1,19 @@
+explorer/lv3-limit-cycles/logs/tri00_s413.jsonl 0 order 4 Lk -254998.73 nu axial 1: 2 invaders
+explorer/lv3-limit-cycles/logs/tri00_s413.jsonl 1 order 2 Lk 0.34411505 nu 1.02585058314
+explorer/lv3-limit-cycles/logs/tri00_s413.jsonl 2 order 3 Lk 0.091854423 nu 1.015866764
+explorer/lv3-limit-cycles/logs/tri00_s413.jsonl 3 order 3 Lk 260.82919 nu 1.10462699631
+explorer/lv3-limit-cycles/logs/tri00_s413.jsonl 5 order 3 Lk -0.39242602 nu 0.99615193862
+explorer/lv3-limit-cycles/logs/tri00_s414.jsonl 0 order 6 Lk -12.65949 nu 0.999346385148
+explorer/lv3-limit-cycles/logs/tri00_s414.jsonl 1 order 4 Lk -315.8316 nu 0.251501196506
+explorer/lv3-limit-cycles/logs/tri00_s414.jsonl 2 order 3 Lk 2.9826496 nu 1.02779722569
+explorer/lv3-limit-cycles/logs/tri00_s414.jsonl 3 order 3 Lk -4355.5374 nu 0.99770233687
+explorer/lv3-limit-cycles/logs/tri00_s414.jsonl 4 order 2 Lk 0.89687046 nu 1.01336377247
+explorer/lv3-limit-cycles/logs/tri00_s414.jsonl 5 order 2 Lk -2.4111621 nu 0.948047121951
+explorer/lv3-limit-cycles/logs/tri00_s415.jsonl 0 order 5 Lk 42.540334 nu 1.04996935862
+explorer/lv3-limit-cycles/logs/tri00_s415.jsonl 1 order 2 Lk 3.8413714 nu 1.02404498989
+explorer/lv3-limit-cycles/logs/tri00_s415.jsonl 4 order 3 Lk 0.33565219 nu 1.00003988387
+explorer/lv3-limit-cycles/logs/tri00_s416.jsonl 0 order 4 Lk -25772.558 nu 0.984816611073
+explorer/lv3-limit-cycles/logs/tri00_s416.jsonl 2 order 4 Lk -9.9310491 nu 0.99611737607
+explorer/lv3-limit-cycles/logs/tri00_s416.jsonl 3 order 6 Lk -6374425.0 nu 0.719976454997
+explorer/lv3-limit-cycles/logs/tri00_s416.jsonl 4 order 4 Lk -1.5999121e+9 nu 0.88198435985
+explorer/lv3-limit-cycles/logs/tri00_s416.jsonl 5 order 5 Lk -4763.944 nu 0.999998982309
