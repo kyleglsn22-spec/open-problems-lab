@@ -657,6 +657,12 @@ Words we use:
   Ball-arithmetic certificate, not Lean. Internal audit: see ledger. Proof:
   [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri06_order4.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-9: five nested cycles for two predators competing for one prey, computer-certified** (2026-11-29, about 12:10 PM ET).
+  In the same web as LV3-7 (two predators sharing one prey and competing directly) we certify a weak focus of order 5,
+  so 5 small limit cycles around one coexistence point, one more than LV3-7. Found by a helper search (#391) and
+  re-certified by the second Auditor at two larger settings. Ball-arithmetic certificate, not Lean. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri06_order5_cand.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-8: six nested cycles in a mutualism-competition-predation web, computer-certified** (2026-11-29, about 11:35 AM ET).
   In the 3-species Lotka–Volterra web where species 1 and 2 are mutualists, 1 eats 3, and 2 and 3 compete, we
   certify a weak focus of order 6, so 6 small limit cycles around one coexistence point. Found by a helper search.
