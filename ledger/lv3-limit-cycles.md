@@ -23,6 +23,8 @@ whom), because the signs of `a_ij` are fixed by the ecology.
 | 3 competitors: 2 limit cycles (class 27) | Hofbauer–So 1994 | no |
 | 3 competitors: 4 limit cycles in each of classes 26–31 | Gyllenberg–Yan 2009; Wang–Huang–Wu 2011; Yu–Han–Xiao 2016; Hu–Lu–Luo 2023 and arXiv:2603.24612 | no |
 | 3 competitors: **8** limit cycles (weak foci of order 5–8, ball-arithmetic proofs) | Wang–Shao–Dai, arXiv:2611.29524 (22 Nov 2026, preprint) | **focus part yes** (LV3-1) |
+| Balanced webs (`tri01`, `tri09`), self-limited: no periodic orbits at all, any growth rates | LV3-B1, proved in-house ([note](lv3-balanced-no-cycles.md)); method of Busenberg–van den Driessche 1993; may be folklore (Liang–Jiang 2002 not read) | internal audit passed |
+| Which of the 30 self-limited 3-species patterns can cycle at all: 12 never (balanced or predation forest), 18 can (certified) | LV3-B2, in-house ([note](lv3-which-webs-cycle.md)) | internal audit passed |
 | Omnivory (intraguild predation): 2 small limit cycles | Qual. Theory Dyn. Syst. 2019, "Hopf bifurcations in a predator–prey model with an omnivore" | not read (paywalled) |
 
 ## Module map (best certified count per interaction pattern)
@@ -39,16 +41,18 @@ These are the most small limit cycles certified around one coexistence point for
 | `tri15` | predation loop: 1 eats 2, 2 eats 3, 3 eats 1 | **3** | LV3-11 | #347, #393 |
 | `tri02` | 1 eats 2; 1 and 3 compete; 2 and 3 compete | **6** | LV3-9 | #342, #394 |
 | `tri04` | 1 and 2 mutualists; 3 eats 1; 2 and 3 compete | **7** | LV3-19 | #344, #395 |
-| `tri07` | 1 eats 2; 1 and 3 compete; 2 eats 3 | open | | #345, #396 |
-| `tri08` | one predator (1), two competing prey | **4** | LV3-12 | #388, #389 |
+| `tri07` | 1 eats 2; 1 and 3 compete; 2 eats 3 | **6** | LV3-22 | #345, #396, #407 |
+| `tri08` | one predator (1), two competing prey | **5** | LV3-21 | #388, #389, PR 419 |
 | `tri11` | 1 and 2 mutualists; both eat 3 | **7** | LV3-20 | #343, #397 |
 | `tri12` | 1 and 2 mutualists; 1 eats 3; 3 eats 2 | **6** | LV3-14 | #349, #398 |
 | `tri13` | 1 eats 2 and 3; 2 and 3 mutualists | **7** | LV3-17 | #341, #399 |
-| `tri01`, `tri09` | balanced (all mutualist, or equivalent after sign flips) | 0 small cycles | no Hopf point (Perron–Frobenius) | done |
+| `tri01`, `tri09` | balanced (all mutualist, or equivalent after sign flips) | **0, exact (no periodic orbit of any size, any growth rates)** | LV3-B1 ([proof](lv3-balanced-no-cycles.md)), internal audit passed; first proved upper bound | done |
 
 ## Claims
 | ID | Claim | Author (person + AI/model) | Status | Evidence |
 | --- | --- | --- | --- | --- |
+| LV3-22 | Pattern `tri07` (1 eats 2, 2 eats 3, and 1 and 3 compete; all self-limited): a weak focus of **order 6**, so **6 small limit cycles**. This was the last of the 16 triangle patterns without a certified count, so every pattern now has one. Moderate entries (1 to 22); all three growth rates positive (+8.84, +19.19, +17.24). L6 is small (3.21e−5) but certified nonzero. Found by a helper search (#407, seed 11 start 40, PR 419); all 8 order-6 records from that chunk certify at rad 25 (helper run) | Kyle + Claude (helper seat, Sonnet 5.5; maintainer Opus 5.5) | audited (internal Auditor PASS at 67393a4; drift exponent 13, positive) | `certs/tri07_order6.json` (`cert.py --rad 35 --prec 700`, L6 = 3.2089e−5, T = 16.081) |
+| LV3-21 | Pattern `tri08` (one predator, 1, eats two competing prey, 2 and 3; all self-limited): a weak focus of **order 5**, so **5 small limit cycles**, superseding LV3-12's 4. A milder point than LV3-12: largest entry about 118, growth rates −121.9 (obligate predator), +39.2, +23.0 (both prey grow on their own). Found in a helper log (PR 419, seed 10 start 94) by the second Auditor, who certified it and two other order-5 points (seed 9 start 93, L5 = −1.034; seed 10 start 6, L5 = −0.2394) | Kyle + Claude (helper seat, Sonnet 5.5; second Auditor; maintainer Opus 5.5) | audited (internal Auditor PASS at 59dddeb; drift exponent 11, negative) | `certs/tri08_order5.json` (`cert.py --rad 30 --prec 600`, L5 = −0.22468, T = 13.867) |
 | LV3-20 | Pattern `tri11` (1 and 2 are mutualists and both eat 3; all self-limited): a weak focus of **order 7**, so **7 small limit cycles**, superseding LV3-18's 6. Reached by the maintainer by continuing from the LV3-18 point. L7 is tiny (−7.87e−10) but certified nonzero. Growth rates −2.56, −12.4, +12.5 (entries 0.03 to 11.8) | Kyle + Claude Opus 5.5 | audited (internal Auditor PASS at 23d1828) | `certs/tri11_order7.json` (`cert.py --rad 40 --prec 900`, also rad 60 / prec 1400; L7 = −7.874971e−10, T = 1.1964) |
 | LV3-19 | Pattern `tri04` (1 and 2 mutualists; 3 eats 1; 2 and 3 compete): a weak focus of **order 7**, so **7 small limit cycles**, superseding LV3-13's 6. Moderate entries (0.018 to 5.7); growth rates −4.44, +4.53, −2.38. Found by a helper search (#395, seed 6 start 0, PR 424). Note: `certs/tri04_order7_s6_0_cert_output.json` from PR 424 is a failed run at rad 25; use the command here | Kyle + Claude (helper seat, Sonnet 5.5) + Claude Opus 5.5 | audited (internal Auditor PASS at 23d1828) | `certs/tri04_order7.json` (`cert.py --rad 45 --prec 900`, L7 = −29.3506, T = 8.5105) |
 | LV3-18 | Pattern `tri11` (1 and 2 are mutualists and both eat 3; all self-limited): a weak focus of **order 6**, so **6 small limit cycles**. L6 is tiny (−9.86e−9) but certified nonzero. Growth rates −3.04, −16.4, +16.9 (entries 0.045 to 14.5). Found by a helper search (#397, seed 5 start 3, PR 422) | Kyle + Claude (helper seat, Sonnet 5.5) + Claude Opus 5.5 | audited (internal Auditor PASS at f524b71) | `certs/tri11_order6.json` (`cert.py --rad 40 --prec 900`, L6 = −9.8647e−9, T = 1.5743) |
@@ -71,6 +75,9 @@ These are the most small limit cycles certified around one coexistence point for
 | LV3-1 | Independent re-certification of the four weak-focus certificates of arXiv:2611.29524 (orders 5, 6, 7, 8: L1..L(k−1) = 0 with a transversal zero, L_k ≠ 0). Our own normal-form code and Krawczyk test, not theirs | Kyle + Claude Opus 5.5 | audited | `explorer/lv3-limit-cycles/certs/wsd2611_order*.json`, `cert.py` |
 
 ## Log
+- 2026-11-29: tri07 order 6 (LV3-22) from helper chunk #407 (PR 419); re-certified by the maintainer. All 16 triangle patterns now have a certified count.
+- 2026-11-29: tri08 order 5 (LV3-21) from helper logs in PR 419, found and certified by the second Auditor, re-certified by the maintainer.
+- 2026-11-29: boundary-cycle check extended: all 112 tri00 search endpoints of order 2 to 7 have sign(ν − 1) = sign(L_k) (no mismatch), consistent with the class-27 conjecture above. Counterexample hunt: #421.
 - 2026-11-29: tri04 order 7 (helper, #395) and tri11 order 7 (maintainer, continuation from LV3-18) certified (LV3-19, LV3-20).
 - 2026-11-29: boundary-cycle check (`hetero.py`) on competitive tri00 points in Zeeman class 27. At generic Hopf points (order 1), 21 of 300 samples have the heteroclinic cycle's stability "mismatched" with the focus (L1 < 0 with ν > 1, or L1 > 0 with ν < 1), which forces an extra large cycle (Hofbauer–So mechanism). But all 70 class-27 search endpoints of order 2 to 7, and all four arXiv:2611.29524 points (orders 5 to 8), are matched, with ν close to 1. **Conjecture (numerical):** in class 27, at a weak focus of order k ≥ 2, ν − 1 has the sign of L_k, so this route cannot add a large cycle to a high-order focus. Hunt for counterexamples: #421.
 - 2026-11-29: PR 404 (helper seat 8) merged tri06 order 5 and omnivory order 5 under the names "LV3-9" and "LV3-10" in ACHIEVEMENTS; in this ledger they are LV3-15 and LV3-16 (LV3-9 and LV3-10 are tri02 and tri13). Helper seat 6 (PR 422): tri13 order 7 and tri11 order 6, certified by the maintainer (LV3-17, LV3-18).

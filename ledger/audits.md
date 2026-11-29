@@ -2046,3 +2046,83 @@ Independent mpmath Taylor drift check, using no PR code:
 - tri11 local exponents 15.13 and 15.28, negative.
 
 Both match the expected 15; the creep comes from the next-order term. The ledger table corruption found at d95cf07 was fixed in 23d1828. The class-27 boundary-cycle entry is a numerical conjecture and was not audited.
+
+
+## 2026-11-29 · open-problems-lab PRs #316, #424, #418 (second-Auditor batch 7) · **pass**
+
+Second in-house Auditor (search logs).
+
+- **#316 at 66b2481: pass.**
+  - C37 degree-5 chunks 1, 2 and 4 (#233, #234, #236): each covers `prime_types()[K::16]` exactly. All are UNKNOWN at the 2700 s limit, as expected.
+  - Path-partition k8 shards 1, 3, 4 and 5 of 6 (#273-#275, #277): 140 units each, 560 of the 840 bases. There are no hits, and unit k8/7 reran identically.
+  - **Caveat:** best is null in all 560 units, because gen.py's 4-path LP relaxation never certifies anything at m = 8. So "no hits" here is not evidence of anything.
+- **#424 at 230e353: pass.** The replaced tri04_order7 cert output is now the passing run (rad 40, prec 1000, L7 = −29.35060485). It matches the second Auditor's rerun.
+- **#418:** re-checked at 7d3760b. All 32 orbit shards are OK.
+
+
+## 2026-11-29 · open-problems-lab PR #429 (LV3-B1: balanced triangles tri01/tri09 have no periodic orbits, any growth rates) · **pass (after a hypothesis fix)**
+
+In-house Auditor; fix found at fd33646, passed at 71c692d. This is a written proof, not Lean. Every step was checked by hand:
+- Kamke comparison (no irreducibility needed); periodic orbits are unordered.
+- Graph over e^⊥.
+- McShane-type extension H with (∇H)_i ≤ 1/3.
+- Normal N = √3(e/3 − ∇H) ≥ 0.
+- Stokes orientation.
+
+The curl identity curl(g×e) = (Dg)e − (tr Dg)e was verified symbolically (sympy) for all 8 sign vectors.
+
+Required fix, now made: Step 6 also needs A_jj ≥ 0. The original (S) allowed a self-promoting species, and the counterexample A = [[−3,−.1,−.1],[−.1,1,−.1],[−.1,−.1,1]] then gives a curl of mixed sign.
+
+The Lipschitz Stokes lemma is accepted as a standard sketch (Federer 4.1). `balanced_check.py` reran with the same output. Novelty is not established, since the result may be folklore (Liang–Jiang 2002 has not been read).
+
+## 2026-11-29 · open-problems-lab PR #432 (RS-2: Lean disproof of the Rønjom–Sandrib Galois-ring lifting conjecture) · **pass**
+
+In-house Auditor, head 1479977. This formalizes a published disproof (Bartoli–Stănică, arXiv:2608.30808, Remark 6.3); the result is not ours.
+
+`Conjecture` matches the 2608.30808 §1 paraphrase and its definition of a coefficientwise lift. The original Rønjom–Sandrib text was not read.
+
+The witness is GR(4,5) = (ZMod 4)[X]/(X^5+X^2+1) with F = X+X^2+X^3+X^9+X^10+X^18+X^24 = R_32((x+x^8+x^16)^3).
+- CI: built, no sorry, standard axioms, leanchecker replayed all modules.
+- Independent Python check: F is bijective on GR(4,5), f is bijective with differential uniformity 2, and the modulus is irreducible.
+
+
+## 2026-11-29 · open-problems-lab PRs #419, #420, #306, #311, #313, #412 (second-Auditor batch 8) · **pass**
+
+Second in-house Auditor (search logs).
+
+- **#419 at 7e0abdd:** LV3 tri08 seeds 9-12, 100/100 starts each, best orders 5/5/3/4.
+  - New: three tri08 order-5 points, rebuilt from theta and certified by `cert.py` at rad 30/prec 600 and rad 45/prec 1000.
+    - s9 st93: L5 = −1.033959003
+    - s10 st6: L5 = −0.2393609344
+    - s10 st94: L5 = −0.2246796167
+  - Max entry is about 129. These are search records until a claim PR adds them.
+- **#420 at 954c983:** C37 chunk 12 (#244) is UNKNOWN, as expected.
+- **Re-passes at current heads:**
+  - 306 at 21b7cd5: adds C37 chunks 10 and 11.
+  - 311 at 21ccd2b: adds C37 chunk 6 (#238).
+  - 313 at da62229: adds C37 chunk 9 (#241).
+- **#412 at c5f5730:** Erdős #1186 chunks 0-1 (#248, #249), 32 starts.
+  - Every v was recomputed exactly from x; the minimum is 0.1097994, so no hit.
+  - A rerun of seed 1 start 0 is bit-identical.
+
+
+## 2026-11-29 · open-problems-lab PR #436 (LV3-21: tri08 order 5) · **pass**
+
+In-house Auditor, head 59dddeb.
+
+- `cert.py` at rad 30/prec 600: certified, L5 = −0.2246796167, T = 13.8665.
+- Independent mpmath Taylor drift check, using no PR code: local exponents 11.01 and 11.01, negative, matching order 5.
+- The pattern and growth rates (−121.9, +39.2, +23.0) match the text, and the ledger tables are well formed.
+
+## 2026-11-29 · open-problems-lab PR #438 (LV3-B2: which of the 30 self-limited 3-species sign patterns can cycle) · **pass**
+
+In-house Auditor, head 3bb3c2a.
+
+- **Classes.** The 30 classes were confirmed by Burnside and by hand (1 + 3 + 10 + 16), and the 12-never list was checked.
+- **Never side.** It uses LV3-B1 (#429) and Volterra's forest Lyapunov function with time averages; the proof was checked.
+- **Can side.**
+  - `classify.py --recert`: 18 of 18 certificates re-certified.
+  - Every selectable certificate has entry signs matching its pattern (exact zeros in the path witnesses), all A_ii > 0, and no zero unknowns.
+  - The 5 new order-1 witnesses certify a transversal trace zero, S > 0, T ≠ 0 and L1 ≠ 0, which gives a Hopf limit cycle in nearby same-pattern systems.
+  - An independent Kuznetsov l1 check gives negative values for all five, matching the certificates.
+- Novelty is not established.

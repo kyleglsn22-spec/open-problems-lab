@@ -702,6 +702,20 @@ Words we use:
   (tri11, reached by continuing from the order-6 point). Ball-arithmetic certificates, not Lean. Internal audit: see
   ledger. Proof: [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-22: six nested cycles in the last unmapped food web; all 16 three-species webs now have a certified count** (2026-11-29, about 1:40 PM ET).
+  In the 3-species Lotka–Volterra web where 1 eats 2, 2 eats 3, and 1 and 3 compete, we certify a weak focus of order 6,
+  so 6 small limit cycles, at moderate parameter values where all three species can grow on their own. This was the
+  last of the 16 interaction patterns without a certified count. Found by a helper search; re-certified by the
+  maintainer. Ball-arithmetic certificate, not Lean. Internal audit: see ledger. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri07_order6.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-21: five nested cycles for one predator eating two competing prey** (2026-11-29, about 1:25 PM ET).
+  In the 3-species Lotka–Volterra web where one predator eats two prey that compete with each other, we certify a
+  weak focus of order 5, so 5 small limit cycles (up from 4), at a milder point than before: an obligate predator,
+  and both prey able to grow on their own. Found in helper logs and certified by the second Auditor; re-certified by
+  the maintainer. Ball-arithmetic certificate, not Lean. Internal audit: see ledger. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri08_order5.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **2026-11-29, 11:45 AM ET.** By exhaustive computer search we showed that no cubic graph with at most 52
   vertices is a counterexample to Erdős problem #64 ($1000 prize): every such graph has a cycle of length 4, 8 or
   16. Earlier searches had reached 34 vertices (published bound: 30). Internal audit: pass with notes (up to 50
@@ -715,3 +729,24 @@ Words we use:
   be the first formal proof. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/FreeGroupCH/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/kourovka-17-32-free-group.md).
+- **2026-11-29, about 1 PM ET. LV3-B1: mutualist food webs never cycle.** We proved that three species which all help
+  each other (or two mutualists that both compete with a third) can never fall into boom–bust cycles of any size when
+  every species is self-limited, whatever the growth rates. This is the first proved upper bound (maximum 0) in our
+  3-species limit-cycle map; every other entry is a lower bound. Written proof, not Lean. Internal audit: pass after
+  one hypothesis fix. Novelty not established (may be folklore). Proof: PR #429,
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-balanced-no-cycles.md).
+- **2026-11-29, about 1 PM ET. RS-2: lifting a "perfect" scrambler to a bigger number system.** Rønjom and Sandrib
+  (Cryptography and Communications, 2026, Conjecture 2) conjectured that an APN permutation of the field with 2^m
+  elements (the most differentially uniform kind of S-box used in block ciphers) can never be lifted to a permutation of
+  the Galois ring GR(2^k, m), k > 1. Bartoli and Stănică (arXiv:2608.30808) disproved this. Lean checks their m = 5
+  example: F = x + x² + x³ + x⁹ + x¹⁰ + x¹⁸ + x²⁴ permutes all 1024 elements of GR(4,5) (checked directly, without the
+  Hensel-type criterion), while its reduction mod 2 is an APN permutation of the 32-element field. Standard axioms
+  only. The only earlier formal check covered just the finite-field form. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/RonjomSandrib/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ronjom-sandrib-galois-lift.md).
+- **2026-11-29, about 1:30 PM ET. LV3-B2: exactly which 3-species food webs can oscillate.** We sorted all 30 kinds
+  of 3-species web (every mix of competition, mutualism, predation or no link, all species self-limited). 12 can
+  never cycle, proved for any strengths and growth rates; the other 18 can, each with a computer-certified limit
+  cycle (five new, including a predator eating one of two competitors). Internal audit: pass. Novelty not
+  established. Proof: PR #438,
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).
