@@ -4,7 +4,7 @@
 up to date; you never need to choose. See [WORKFLOW.md](WORKFLOW.md) for how to do a task.
 
 A task is **free** if its issue is open, it has no `claiming` comment from the last 48 hours, and no open pull request
-mentions it (a maintainer's `QUEUE:` pull request that only lists the task does not count as a claim). Check the issue's comments yourself (the `claimed` label can lag behind). Then comment `claiming` and
+mentions it (a maintainer's `QUEUE:` pull request that only lists the task does not count as a claim). Check the issue's comments yourself (a bot now sets the `claimed` label and warns on a second claim, but read the comments anyway). Then comment `claiming` and
 start. If two people claim within a minute, the earlier comment wins and the other takes the next free task.
 
 **First time on a problem?** Before your first task on a problem, run that problem's self-test on your machine (the
