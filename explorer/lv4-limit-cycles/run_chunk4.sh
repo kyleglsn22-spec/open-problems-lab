@@ -19,7 +19,7 @@ case $role in
 esac
 if [[ $base == random:* ]]; then src=$base; tag=${base#random:}_rand; else src=../lv3-limit-cycles/certs/$base.json; tag=$base; fi
 python3 search4.py selftest | tail -1
-python3 search4.py "$src" --row="$row" --col="$col" --seed "$seed" --starts "$starts" --kmax 12 \
+python3 search4.py "$src" --row="$row" --col="$col" --seed "$seed" --starts "$starts" --kmax 12 --eps 0.001 \
   --time-limit 4800 --tag "${tag}_${role}" --log "logs/chunk_${tag}_${role}_s${seed}.jsonl"
 python3 - "logs/chunk_${tag}_${role}_s${seed}.jsonl" <<'PY'
 import json, sys

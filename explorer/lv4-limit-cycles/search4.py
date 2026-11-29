@@ -239,7 +239,7 @@ if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'selftest':
         import selftest4
         ok = selftest4.main()
-        print('SELFTEST', 'PASS' if ok else 'FAIL', 'search4.py v1')
+        print('SELFTEST', 'PASS' if ok else 'FAIL', 'search4.py v1.1')
         sys.exit(0 if ok else 1)
     import time
     T0 = time.time()
@@ -249,7 +249,7 @@ if __name__ == '__main__':
     ap.add_argument('--col', required=True)
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--starts', type=int, default=4)
-    ap.add_argument('--eps', type=float, default=0.05)
+    ap.add_argument('--eps', type=float, default=0.001)
     ap.add_argument('--prec', type=int, default=500)
     ap.add_argument('--kmax', type=int, default=12)
     ap.add_argument('--steps', type=int, default=6)
@@ -277,7 +277,7 @@ if __name__ == '__main__':
         if st in done:
             continue
         if a.time_limit and time.time() - T0 > a.time_limit:
-            print(json.dumps({'version': 'search4.py v1', 'stopped': 'time_limit', 'next_start': st}), flush=True)
+            print(json.dumps({'version': 'search4.py v1.1', 'stopped': 'time_limit', 'next_start': st}), flush=True)
             break
         rng = random.Random(a.seed * 1000003 + st)
         flint.ctx.prec = a.prec
@@ -291,7 +291,7 @@ if __name__ == '__main__':
         P = Problem(s, a.prec)
         def logfn(k, th, Lk, final=False):
             A = P.build(th)
-            rec = {'version': 'search4.py v1', 'tag': a.tag, 'base': os.path.basename(a.base),
+            rec = {'version': 'search4.py v1.1', 'tag': a.tag, 'base': os.path.basename(a.base),
                    'row': a.row, 'col': a.col, 'seed': a.seed, 'start': st, 'order': k,
                    'pattern': s, 'theta': [x.mid().str(60, radius=False) for x in th],
                    'Lk': Lk.str(10, radius=False), 'final': final}
@@ -306,7 +306,7 @@ if __name__ == '__main__':
         best, k = climb(P, theta, k0, a.kmax, a.steps, log=lambda k, th, Lk: logfn(k, th, Lk),
                         grow_idx=gidx if (a.grow and cert['A'] is not None) else None, grow_target=gtarget)
         if best is None:
-            rec = {'version': 'search4.py v1', 'tag': a.tag, 'seed': a.seed, 'start': st, 'order': 0, 'final': True}
+            rec = {'version': 'search4.py v1.1', 'tag': a.tag, 'seed': a.seed, 'start': st, 'order': 0, 'final': True}
             print(json.dumps(rec), flush=True)
             if a.log:
                 open(a.log, 'a').write(json.dumps(rec) + '\n')
