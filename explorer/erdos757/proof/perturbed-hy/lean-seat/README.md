@@ -1,4 +1,4 @@
-# Lean seat: the 9001/17000 plan (Theorem 6 at weight 4009/3990/983, sorry-free)
+# Lean seat: the 9001/17000 plan (`9001/17000 ≤ sSup`, sorry-free)
 
 Scratch work for `../../seat2-perturbed-hy.md` §7, at weight `17000 τ ≤ 4009 n + 3990 m + 983 h`
 (strict slack 1021). Nothing here is part of `Lab/`.
@@ -61,5 +61,10 @@ patch -p1 < explorer/erdos757/proof/perturbed-hy/lean-seat/theorem6k.patch
   `mkdisp.py`).
 * **Result: `theorem6K` is sorry-free**, with axioms `propext, Classical.choice, Quot.sound`:
   `∀ E, IsL3 E → F7Free E → No3Reg E → ∃ T, IsTransversal E T ∧ 17000 * T.card ≤ wt E`, where
-  `wt E = 4009 n + 3990 m + 983 h`. Still to do: show that real (4,5)-set hypergraphs are in class K,
-  and state `c ≥ 9001/17000` in the shape of `erdos_757_lowerBound`.
+  `wt E = 4009 n + 3990 m + 983 h`.
+* **Final theorem** (`Final.lean`, standard axioms only): `nine001_le_sSup :
+  9001 / 17000 ≤ sSup {c | Erdos757.IsAdmissible c}`, and `erdos_757_lowerBound` with exactly the
+  upstream type. Progression hypergraphs of `(4,5)`-sets are in class K (`apEdges_no3reg`: a
+  3-regular `Q` has `|Q| = |V(Q)|` progressions inside `V(Q)`, against `apEdges_sparse`), and
+  `3990 m + 983 h ≤ 3990 n` (`weight_le_of`: isolated edges use 3 vertices each, the rest spans at
+  most as many progressions as vertices), so `17000 τ ≤ 7999 n`.
