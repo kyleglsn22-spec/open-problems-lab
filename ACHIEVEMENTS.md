@@ -657,6 +657,20 @@ Words we use:
   Ball-arithmetic certificate, not Lean. Internal audit: see ledger. Proof:
   [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri06_order4.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-15 (merged as "LV3-9" in PR 404): five nested cycles for two predators competing for one prey, computer-certified** (2026-11-29, about 12:10 PM ET).
+  In the same web as LV3-7 (two predators sharing one prey and competing directly) we certify a weak focus of order 5,
+  so 5 small limit cycles around one coexistence point, one more than LV3-7. Found by a helper search (#391) and
+  re-certified by the second Auditor at two larger settings. Ball-arithmetic certificate, not Lean. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri06_order5_cand.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-16 (merged as "LV3-10" in PR 404): five nested cycles in the omnivory web, computer-certified** (2026-11-29, about 12:15 PM ET).
+  In the 3-species omnivory web (a resource, a consumer, and an omnivore that eats both) we certify a weak focus of
+  order 5, so 5 small limit cycles around one coexistence point. Our earlier runs stopped at 3 and we had guessed that
+  was the maximum, so this disproves that guess. Caveat: the point is extreme (entries from 0.03 to 1853; both
+  predators are obligate and the resource has a very large growth rate). Found by a helper search (#392) and
+  re-certified by the second Auditor at four settings. Ball-arithmetic certificate, not Lean. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri14_order5_cand.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-8: six nested cycles in a mutualism-competition-predation web, computer-certified** (2026-11-29, about 11:35 AM ET).
   In the 3-species Lotka–Volterra web where species 1 and 2 are mutualists, 1 eats 3, and 2 and 3 compete, we
   certify a weak focus of order 6, so 6 small limit cycles around one coexistence point. Found by a helper search.
@@ -669,12 +683,17 @@ Words we use:
   (tri08); 3 in the intransitive predation loop (tri15). Found by helper searches. Ball-arithmetic certificates, not Lean. Internal audit: see ledger. Proof:
   [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
-- **LV3-13 to LV3-16: omnivory holds five nested cycles, and two more modules mapped** (2026-11-29, about 12:10 PM ET).
-  In the 3-species Lotka–Volterra omnivory web (intraguild predation, both consumers obligate) we certify a weak
-  focus of order 5, so 5 small limit cycles. That corrects our own earlier conjecture that 3 is the maximum for
-  omnivory (the best published count we found is 2). Also certified: 6 cycles in two more mutualism-predation webs
-  (tri04, tri12) and 5 for two predators competing for one prey (tri06, up from 4). Found by helper searches.
-  Ball-arithmetic certificates, not Lean. Internal audit: see ledger. Proof:
+- **LV3-13, LV3-14: six nested cycles in two more mutualism-predation webs, computer-certified** (2026-11-29, about 12:10 PM ET).
+  Certified weak foci of order 6, so 6 small limit cycles, where 1 and 2 are mutualists, 3 eats 1, and 2 and 3
+  compete (tri04), and where 1 and 2 are mutualists, 1 eats 3, and 3 eats 2 (tri12). Both points have moderate
+  parameter values. Found by helper searches. Ball-arithmetic certificates, not Lean. Internal audit: see ledger.
+  Proof: [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-17, LV3-18: seven nested cycles when one predator eats two mutualists, and the tri11 web mapped** (2026-11-29, about 12:20 PM ET).
+  In the 3-species Lotka–Volterra web where one predator eats two prey species that are mutualists of each other, we
+  certify a weak focus of order 7, so 7 small limit cycles, at moderate parameter values (up from 5). In the web
+  where two mutualists both eat a third species we certify order 6. Found by helper searches. Ball-arithmetic
+  certificates, not Lean. Internal audit: see ledger. Proof:
   [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **2026-11-29, 11:45 AM ET.** By exhaustive computer search we showed that no cubic graph with at most 52
