@@ -1,0 +1,15 @@
+{
+ "script": "unstable-asymmetric/shard.py",
+ "version": "1",
+ "backend": "pynauty",
+ "n": 11,
+ "res": 3,
+ "mod": 32,
+ "graphs_read": 34948492,
+ "asymmetric_candidates": 28715667,
+ "asymmetric_stable": 28715667,
+ "asymmetric_unstable": 0,
+ "counterexamples": 0,
+ "hits": [],
+ "seconds": 12001.5
+}
