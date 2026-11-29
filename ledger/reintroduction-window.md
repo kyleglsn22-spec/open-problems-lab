@@ -30,7 +30,7 @@ No closed formula for a critical absence time was found in a 2026 search (2026-1
 ## Claims
 | ID | Claim | Author (person + AI/model) | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| RW-1 | One-species model: release after absence T succeeds iff `integral_{h_s}^{h_T} lambda(h)/h dh >= eps ln(x_s/x0)` (h_s, x_s = rebuild-threshold saddle), to leading order as x0 -> 0. Small-eps form `T* ≈ (1/eps) ln(h*/h_s) - ln(x_s/x0)/lambda(h_s)` | Kyle + Claude Opus 5.5 | conjecture (numerical: within 1 to 3 % of simulation for eps 0.001 to 0.05, release sizes e^-6 to e^-24) | `scalar.py`, `window_formula.py` |
+| RW-1 | One-species model: release after absence T succeeds iff `integral_{h_s}^{h_T} lambda(h)/h dh >= eps ln(x_s/x0)` (h_s, x_s = rebuild-threshold saddle), to leading order as x0 -> 0. Small-eps form `T* ≈ (1/eps) ln(h*/h_s) - ln(x_s/x0)/lambda(h_s)` | Kyle + Claude Opus 5.5 | conjecture (numerical: one species within 1 to 3 % of simulation for eps 0.001 to 0.05, release sizes e^-6 to e^-24; 3-species webs with the residents' settled state, 580 random webs over 20 patterns: median error 4 %, 90th percentile 31 %, versus 116 % median error for the naive break-even rule) | `scalar.py`, `window_formula.py` |
 | RW-2 | Second windows exist: in `path_C_eats` with species 1 removed (weak self-limitation, seed 1, model 19) releases at T = 22.5 and 25 return the community to its prior state while T = 23.5 and 24 fail; same with a 1e-6 quasi-extinction floor | Kyle + Claude Opus 5.5 | draft (numerical, tight tolerances; not interval-certified) | `lv3reintro.py selftest` |
 
 Status is one of: conjecture, draft, Lean-checked, audited, refuted.
