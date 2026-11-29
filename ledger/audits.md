@@ -1414,3 +1414,86 @@ In-house Auditor (independent subagent).
 - Reproduced `g6.py 5` (249 gadgets, 0 compatible) and `g6.py 6` (11,709, 0 compatible); the compatibility test detects `G7`.
 - Wording is evidence only; hygiene clean.
 - Notes (applied): document the 3-parking budget in gadget enumeration; say that `path.py` uses the `mix.py` labelling; point to the helper scripts.
+
+---
+
+## 2026-11-28 · open-problems-lab PR #64 (team workflow: `WORKFLOW.md`, chunk template, sharded searches `explorer/unstable-asymmetric/shard.py`, `explorer/petersen-colouring/shard5.py`) · **pass, conditional on green CI**
+
+Internal audit, outside review welcome. Reviewed at 22fbc79. No Lean changes.
+
+- **Filters:** `shard.py` applies the same chain as `ext.py` (non-bipartite, vertex-determining, asymmetric, unstable iff |Aut(G×K₂)| > 2|Aut G|, odd-k cycle-pair test); connectivity comes from `geng -c`. `shard5.py` applies the same S test, all 120 dangling orders and the same hub bridgelessness stand-in as `rand5.py`; poles with no P-colouring are now reported as hits (conservative).
+- **Independent runs:** both self-tests pass in a clean worktree (|S| = 1740, |Col F| = 1380, disjoint); k = 5 and k = 7 logs regenerated from the networkx atlas match (4 and 22 five-poles, no hit); n = 9..11 connected-graph totals match OEIS A001349.
+- **Scope:** README correctly says empty Petersen results rule out only the one-F-replacement family and do not raise the general lower bound of 40; hits need `verify.py`.
+- **Privacy:** nothing private in WORKFLOW.md, the template or README edits.
+- **Nits:** optional `is_connected` guard in `shard.py`; the Auditor will rerun about 1 in 10 shards and every hit as WORKFLOW.md says.
+
+---
+
+## 2026-11-28 · open-problems-lab PR #81 (Erdős #757 idea-seat pass: `explorer/erdos757/IDEAS.md`, gluing tests, `gadgets/ord_pair.py`) · **pass with notes**
+
+Internal audit, outside review welcome. Reviewed at fff886c. No Lean changes; no new bound on c is claimed.
+
+- **17τ ≤ 8n − 8 (n ≥ 4), f(20) = 12, f(22) = 13, nothing below 5/9 under 29 points:** correct. From `theorem6` (17τ ≤ 4n_H + 4m + i) and m ≤ n − 2; isolated progressions handled by deleting them (17τ ≤ 8n − 8 − 7i when n − 3i ≥ 2, small cases direct). Upper bounds from separated unions, e.g. f(14) + f(3) + f(3) and f(10) + f(12). First admissible sizes below 5/9: (29,16), (31,17), (33,18), (35,19), each needing m = n − 2 (own enumeration).
+- **Conjectures A and B:** labelled as conjectures; tightness, thresholds, c ≥ 6/11 under B, first open cells (A-violators allowed by Henning–Yeo up to n = 27; next (28,23,12)), (25,23,11) as the first A/B disagreement, 47 points under B, smallest chain periods (11,5), (20,9): all confirmed by own enumeration.
+- **Gluing tests:** `glue_edge.py` rerun (15,840 gluings, none with τ ≥ 11; the abstract test covers every embedding of the ten block types). `glue23.py` logic checked, not rerun; it is a sample.
+- **`ord_pair.py`:** certificate telescopes correctly, encoding checked, self-test rerun (FOUND (11,11,10) = 5/9, PASS).
+- **Notes:** (1) spell out the isolated-progression step and name the unions used for f(20), f(22); (2) "Conjecture A is a theorem for n ≤ 17" → "holds for n ≤ 17, given Salavatov's (unaudited, external) computation"; (3) mention component additivity for the isolated-progression term in the n ≤ 15 step; (4) card 3: the targets are the smallest periods reachable by two-gadget alternation, not the smallest B allows (p = 11); (5) `glue23.py` dedupes by WL hash, so say "one representative per WL-hash class (39,758 classes)".
+
+## 2026-11-28 · open-problems-lab PR #88 (helper queue results: Mizzi n = 10 shards, Petersen five-pole chunks) · **pass**
+
+- **Mizzi asymmetric unstable graphs, n = 10:** the four shard logs add up to 11,716,571 asymmetric connected graphs. I reran shard 1/4 independently with nauty CLI tools and my own canonical-double-cover builder (`geng -cq 10 1/4 | pickg -a1`, build G×K₂, `countg --a`): 1,747,187 asymmetric connected graphs, 150 bipartite (excluded), 1,747,037 candidates, every |Aut(G×K₂)| = 2, so 0 unstable. This matches the log. The checker was first validated on C6 plus a pendant vertex (group 16) and on Petersen (240).
+- **Petersen colouring five-poles:** reran k = 9 (166/166/163) and k = 11 (1492/1492/1457), no hits, both identical to the logs. The geng k = 5 and 7 logs match the earlier atlas logs.
+- **Note:** the scripts (`shard5.py` etc.) come from PR #64. Merge PR #64 first so the results can be reproduced from main.
+
+## 2026-11-29 · open-problems-lab PR #80 (Mizzi n = 9 validation log, outside helper RocketSloth, chunk #68) · **pass**
+
+- **Counts:** independent rerun with nauty CLI tools and my own canonical-double-cover builder: `geng -cq 9` gives 261,080 connected graphs (OEIS A001349(9), = `graphs_read`); 131,452 asymmetric (OEIS A124059(9)); 74 bipartite excluded, 131,378 candidates (= `asymmetric_candidates`); every |Aut(G×K₂)| = 2, so 0 unstable (= log). Agrees with the earlier `ext.py` n = 9 result (0).
+- **Note:** the script that wrote the log (`shard.py`) comes from PR #64. Merge PR #64 first.
+
+## 2026-11-29 · open-problems-lab PR #90 (Petersen k = 13 shard logs, chunks #76/#77; ledger rows: Mizzi needs ≥ 11 vertices, 5-pole family empty on ≤ 48 vertices) · **pass**
+
+- **Counts:** `geng -cq -D3 13 17:17 r/4` gives 3,306 / 5,626 / 3,608 / 3,233 (total 15,773), identical to each log's `graphs_read` and `five_poles`.
+- **Rerun:** shard 3/4 reran with `shard5.py`: 3,233 / 3,233 / 3,148, no hits, identical to the log.
+- **Ledger rows:** pole counts 4, 22, 166, 1,492, 15,773 match the audited logs; 35 + k ≤ 48 for k ≤ 13; the scope caveat is correct. Mizzi n = 10 rests on the PR #88 audit (11,716,571 = OEIS A001349(10)).
+
+## 2026-11-29 · open-problems-lab PR #100 (QUEUE.md next batch, docs only) · **pass**
+
+- Issue links #83–#86, #91, #92–#99 match their issues. Commands are correct (k = 15 uses 20 edges; the n = 11 total 1,006,700,565 = OEIS A001349(11)). The "done so far, no hits" line matches audited results.
+
+## 2026-11-29 · open-problems-lab PR #102 (Erdős #757 slack search n = 20 and 23, seed 1, outside helper RocketSloth, chunk #86) · **pass**
+
+- **Reproduced:** a full rerun of n = 20 seed 1 is identical line for line (except seconds); the self-test passes; the logs come from `anneal_slack 1` (PR #81).
+- **Checked:** slackA/slackB arithmetic holds on every row, all ≥ 0 (best slackA 2 / 3, slackB 0 / 0). For the best sets, τ = 8 and 9 by my own MaxSAT. Claims: n = 23 was claimed by RocketSloth only, so there's no double count. Heuristic evidence only, not a proof.
+- **Update (head 7059456):** adds n = 24 (arithmetic holds, all slack values ≥ 0, best slackA 5 / slackB 1, MaxSAT τ = 9) and the (12, 12) chain shard 1/8, whose log was recovered from `/proc/<pid>/fd/1`. The recovered log has exactly the 512 expected pairs in order. I reran all 512 pairs independently (fresh conflicts, CaDiCaL): 512 UNSAT. The log is accepted. Pass at this head.
+- **Update (head bd6d2e8):** adds n = 25 (RocketSloth's claim only; arithmetic holds, all slack values ≥ 0, best slackA 6 / slackB 0, m = 12, MaxSAT τ = 9). Pass at this head.
+
+## 2026-11-29 · open-problems-lab PR #112 (QUEUE.md: Mizzi n = 11 shards 8–15, issues #104–#111, docs only) · **pass**
+
+- Issues #104–#111 follow the #92 command pattern with the correct shard/res/mod/log names, and the queue rows link correctly. The done line ("Petersen k = 5 to 13") is correct with PR #90 on main.
+
+## 2026-11-29 · open-problems-lab PR #114 (Mizzi n = 11, shards 0–3 of 32, chunks #92–#95) · **pass**
+
+- `geng -cu 11 r/32` counts match every shard's `graphs_read` (total 123,869,439). I reran shard 2 independently with nauty CLI tools and my own CDC builder: 21,843,500 asymmetric, 95 bipartite, 21,843,405 candidates (= log), all |Aut(G×K₂)| = 2, 0 unstable. 4 of 32 shards are done.
+
+## 2026-11-29 · open-problems-lab PR #115 (Erdős #757 chains (12, 12) shard 0/8, chunk #83; slack annealing n = 18, 19, 21, 22, chunk #86) · **pass**
+
+- The chain log has exactly the 512 expected pairs (`pairs[0::8]`) in order, all UNSAT. I reran 8 sampled pairs from scratch (fresh conflicts, CaDiCaL): all UNSAT.
+- In the annealing logs, the slack arithmetic holds on every row and all values are ≥ 0. Minimum slackA / slackB: 3/1, 4/0, 4/1, 5/0. For the best sets, τ = 7, 7, 8, 8 by my own MaxSAT. Heuristic evidence only.
+
+## 2026-11-29 · open-problems-lab PR #116 (Petersen k = 15, shard 0/24, chunk #91) · **pass**
+
+- `geng -cu -D3 15 20:20 0/24` gives 2,439 (= log). A full rerun with `shard5.py` (split three ways) gave 2,439 / 2,439 / 2,384 with no hits, identical to the log.
+
+## 2026-11-29 · open-problems-lab PR #140 (QUEUE.md: Petersen k = 15 shards 1–23, issues #117–#139, docs only) · **pass** (after fixes)
+
+- Issue numbers (#116 + K) and commands match #91, and the #86 claims are correct. The first version said "about 45 minutes each", but geng shard sizes range from 937 to 24,749 poles (193,699 in total; shard 6 about 7.5 h). Fixed: each issue now gives its own pole count and estimate. #83 moved to done.
+
+## 2026-11-29 · open-problems-lab PR #142 (Erdős #757 chains (11, 13), timing shard 0/128, chunk #85) · **pass**
+
+- The log has exactly the 62 expected pairs (`pairs[0::128]` of 7,920; #85's "77" was off), all UNSAT, no timeouts (max 714 s of 900). I reran 6 sampled pairs from scratch (fresh conflicts, CaDiCaL): all UNSAT. About 5.3 min per pair, so the full (11, 13) search is about 700 CPU-hours.
+
+## 2026-11-29 · open-problems-lab PR #143 (Erdős #757 chains: mirror-symmetry reduction `gadgets/pair_filter.py`, `ord_pair.py --pairs`) · **pass at v2** (v1 changed)
+
+- **v1 issue:** besides the valid maps (swap pa, r pb) and (r pa, swap pb), it used (r pa, r pb), justified as "reflecting the line". The real whole-line reflection is (r∘swap, r∘swap), the composition of the two valid maps. (r, r) row-permutes both transfer tables by 01↔10 and has no proof. v2 drops it.
+- **Checked:** the two valid maps give literally the same point set (B ↦ mirror B). Exhaustive small cases with mixed answers, (8,8,7), plus (8,8,6), (8,9,7), (9,8,7), (9,9,7), (9,9,8), (9,10,8) and (10,10,8), show zero disagreements within orbits. The v2 lists have 1,938 open orbits for (11,13,11) and 306 for (12,12,11), matching my recount. The representatives are distinct and unsolved, and together with the solved orbits they cover all pairs.
+- **Note:** for nA = nB the A↔B swap (from PR #81) is exact for the cycle mean; the PM-capped encoding is only symmetric up to a potential shift.
