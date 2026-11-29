@@ -825,6 +825,14 @@ links = [["certificate", "explorer/lv3-limit-cycles/certs/path_M_eaten_order6.js
 [[result]]
 kind = "ecology"
 date = "2026-11-29"
+title = "4 limit cycles in the fourth two-link 3-species web (LV3-P4)"
+line = "Two competitors, one of which is eaten by a third species (only two links, all species self-limited), can have 4 small limit cycles: a certified weak focus of order 4. All four two-link webs that can oscillate now have certified counts (6, 5, 5, 4)."
+status = ["certified numerics", "audited"]
+novelty = "unknown"
+note = "Ball-arithmetic Krawczyk certificate (cert.py), L4 = -117.135 at rad 30 / prec 600 and rad 40 / prec 900. A lower bound only; 400 search starts never passed order 4. Found by a helper search (#441, PR 560)."
+prs = [709]
+links = [["certificate", "explorer/lv3-limit-cycles/certs/path_C_eaten_order4.json"], ["ledger", "ledger/lv3-which-webs-cycle.md"]]
+
 title = "9 limit cycles in a 4-species food web (LV4-2)"
 line = "Two competing prey, a consumer that eats one of them, and a top predator eating all three (all self-limited, all able to grow on their own) can have 9 small limit cycles around one coexistence point, one more than the best known for any 3-species web (8)."
 status = ["certified numerics", "audited"]
