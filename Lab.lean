@@ -114,5 +114,6 @@ import Lab.Volcic.Main
 import Lab.Mouchet.Main
 import Lab.BerndtStraub.Main
 import Lab.Becker.Main
+import Lab.LinWimmer.Main
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/
