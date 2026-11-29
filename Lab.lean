@@ -94,5 +94,8 @@ import Lab.MatrixYoung.Main
 import Lab.DruryPermanent.Main
 import Lab.DppStep.Main
 import Lab.NCI.Lattice
+import Lab.ZeroForcing.Main
+import Lab.KochNarayan.Main
+import Lab.Solubilizer.Main
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/

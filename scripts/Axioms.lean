@@ -142,3 +142,8 @@ Add a `#print axioms` line for every theorem the ledger marks as checked.
 #print axioms Lab.NCI.not_NCIConjecture
 #print axioms Lab.NCI.not_NCIConjectureLeftLinear
 #print axioms Lab.NCI.no_winning_plane_tree
+#print axioms OpenProblemsLab.ZeroForcing.not_davilaConjecture9
+#print axioms OpenProblemsLab.KochNarayan.not_kochNarayan_literal
+#print axioms OpenProblemsLab.KochNarayan.not_kochNarayan_corrected
+#print axioms OpenProblemsLab.Solubilizer.not_conjectureA1
+#print axioms OpenProblemsLab.Solubilizer.not_conjectureA1AllPairs
