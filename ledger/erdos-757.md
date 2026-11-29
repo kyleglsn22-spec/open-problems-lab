@@ -122,3 +122,9 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
 - 2026-11-29: Claim 757-5 (burst seat 6, Lean): `17τ ≤ 8n − 8` and `f(20) = 12`, `f(22) = 13` in Lean
   (`Lab/Erdos757/EightN.lean`, `Lab/Erdos757/ExactValues.lean`). Both values were already known outside
   (hturcotte1/Erdos-757, Salavatov); the Lean proof is new. Pending internal audit.
+- 2026-11-29: Conjecture A scaffolding in Lean (`Lab/Erdos757/ConjectureA.lean`): class `C`, `ConjectureA`
+  (open, stated as a `Prop`), the progression hypergraph of every (4,5)-set lies in `C` (`apEdges_inC`), and
+  `ConjectureA → sSup = 5/9` (`sSup_eq_five_ninths_of_conjectureA`). Smallest-counterexample reductions from the
+  proof notes (`explorer/erdos757/proof/README.md` §2) in `Lab/Erdos757/MinCounterexample.lean`: deletion
+  (Lemma 0), removal (Lemma 0'), every vertex in a minimum transversal, degree ≤ 5, consequence 4, leaves.
+  These are reductions, not progress on A itself. Pending internal audit.

@@ -544,3 +544,10 @@ Words we use:
   month from n = 60; we split each of their 5-vertex blocks into 3 + 1 vertices with swapped colours, so 4
   vertices per block are enough. Internal audit passed. This appears to be first. Proof: PR #251,
   [Bipartite.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/PathPartition/Bipartite.lean).
+
+- **2026-11-29, about 8 AM ET.** We proved in Lean the exact values f(20) = 12 and f(22) = 13 for Erdős
+  problem #757: every 20-point (4,5)-set has a Sidon subset of 12 points (22 points: 13), and these numbers
+  cannot be improved. These two values were already found by others with computer searches (hturcotte1/Erdos-757,
+  Salavatov); our proof is a short different argument from the Henning–Yeo theorem, and it is the first Lean
+  proof we know of. Internal audit passed. Proof: PR #276,
+  [ExactValues.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Erdos757/ExactValues.lean).
