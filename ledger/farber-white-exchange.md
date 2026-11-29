@@ -2,7 +2,7 @@
 problem: Farber's conjecture = White's Conjecture 12(2) for two bases (symmetric exchanges connect any two pairs of bases with the same multiset union)
 source: https://arxiv.org/abs/2607.02208 (M. Larson, "Counterexamples to two conjectures about matroids", July 2026, Example 1.4 and Theorem 1.5; found with ChatGPT 5.5 Pro, proof by hand); conjecture: N. White, "A unique exchange property for bases", Linear Algebra Appl. 31 (1980), Conjecture 12
 lean_statement: Lab/Farber/Defs.lean (`SymmExchStep`, `SameMultisetUnion`, `FarberProperty`, `FarberConjecture`, `vecMatroid`); proof Lab/Farber/Main.lean, kernel checks in Lab/Farber/Circuits.lean and Check0.lean ... Check7.lean
-status: disproved (formalized), internal audit pending
+status: disproved (formalized), internal audit pass (2026-11-29)
 ---
 
 # Farber / White: symmetric exchanges between pairs of bases
@@ -23,7 +23,7 @@ symmetric exchange binomials.
 ## Claims
 | ID | Claim | Author (person + AI) | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| FB-1 | Lean: `¬ FarberConjecture`. For Larson's binary matroid `larsonMatroid` (columns of a 9 × 18 matrix over `ZMod 2`), the complementary base pairs `{B3, B3ᶜ}` (splits 3 of the pairs `{2k, 2k+1}`) and `{B7, B7ᶜ}` (splits 7) have the same multiset union but are not connected by symmetric exchanges | Kyle + Claude (Opus 5.5), 2026-11-29 (mathematics: Larson) | proved, internal audit pending | `not_farberConjecture`, `not_farberProperty` in `Lab/Farber/Main.lean`; Python cross-check `explorer/farber-larson/check.py` |
+| FB-1 | Lean: `¬ FarberConjecture`. For Larson's binary matroid `larsonMatroid` (columns of a 9 × 18 matrix over `ZMod 2`), the complementary base pairs `{B3, B3ᶜ}` (splits 3 of the pairs `{2k, 2k+1}`) and `{B7, B7ᶜ}` (splits 7) have the same multiset union but are not connected by symmetric exchanges | Kyle + Claude (Opus 5.5), 2026-11-29 (mathematics: Larson) | proved, internal audit pass (2026-11-29, PR 712 review) | `not_farberConjecture`, `not_farberProperty` in `Lab/Farber/Main.lean`; Python cross-check `explorer/farber-larson/check.py` |
 
 Statement notes for the Auditor:
 - Mathlib has no representable matroids, so `Defs.lean` builds `vecMatroid K v` from `IndepMatroid.ofFinite` with
