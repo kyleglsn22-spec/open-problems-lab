@@ -3,8 +3,8 @@
 By step 1 (sliceE_cad.py) l1 >= 0 on R, so every zero of l1 in R is a local minimum:
 l1 = d l1/dq = d l1/dp = d l1/db = 0 there.  Hence its (b,p) lies on
   disc_q(l1) = 0     (= const b^2 (b-p+2)^2 (b^2+2p)^2 (bp+4)^6 D48(b,p)),
-  Res_q(l1, d l1/dp) = 0  (= const b^8 (b-p+2)^2 (b^2+2p)^2 (bp+4)^6 R54(b,p)),
-  Res_q(l1, d l1/db) = 0  (= const p (b-p+2)^2 (b^2+2p)^2 b^3 (bp+4)^6 R55(b,p)).
+  Res_q(l1, d l1/dp) = 0  (= const (b-2) b^7 (b-p+2)^2 (b^2+2p)^2 (bp+4)^6 R54(b,p)),
+  Res_q(l1, d l1/db) = 0  (= const p b^3 (b-p+2)^2 (b^2+2p)^2 (bp+4)^6 R55(b,p), R55 of degrees (55,36)).
 (a) On the line p = 2 + b:  l1(b, 2+b, q) = (q-2-b)^2 * M(b,q) with M > 0 for b, q > 0
     (exact check below), so the only zero there is the symmetric point q = 2 + b.
 (b) Off the line, (b,p) is a common zero of D48, R54, R55.  gcd(D48,R54) = gcd(D48,R55) = 1,
@@ -50,6 +50,13 @@ def main():
     D = big(two(l1.discriminant('q')))
     R54 = big(two(l1.resultant(l1.derivative('p'), 'q')))
     R55 = big(two(l1.resultant(l1.derivative('b'), 'q')))
+    # the factors dropped by big() must be exactly these (audit request)
+    allowed = {str(f) for f in (B, P, B - 2, B - P + 2, B**2 + 2 * P, B * P + 4)}
+    for full, kept in ((l1.discriminant('q'), D), (l1.resultant(l1.derivative('p'), 'q'), R54),
+                       (l1.resultant(l1.derivative('b'), 'q'), R55)):
+        for f, e in two(full).factor()[1]:
+            if f != kept and f != -kept:
+                assert str(f) in allowed or str(-f) in allowed, ("unexpected dropped factor", f)
     print("degrees D48, R54, R55:", D.degrees(), R54.degrees(), R55.degrees())
     assert D.gcd(R54).total_degree() == 0 and D.gcd(R55).total_degree() == 0
     U = lambda f: uni(f.compose(Z, c1.constant(0), ctx=c1))
@@ -59,6 +66,9 @@ def main():
     print("Res_p(D48,R55) degree", r3.degree(), " %.0fs" % (time.time() - t0), flush=True)
     g = r2.gcd(r3)
     bstars = [x for x in real_roots(g) if x.upper() > 0]
+    # b = 2 is a dropped factor of Res_q(l1, d l1/dp); it must be among the candidates so that
+    # every positive root p* of D48(2, .) is checked (audit request)
+    assert any(x.contains(2) for x in bstars), "b = 2 must be a candidate"
     print("candidate b values:", [x.mid().str(12, radius=False) for x in bstars])
     Q = lambda v: mp.mpf(int(v.p)) / int(v.q)
     Dd = D.to_dict()

@@ -793,10 +793,10 @@ links = [["proof", "ledger/lv3-balanced-no-cycles.md"], ["numerics", "explorer/l
 kind = "ecology"
 date = "2026-11-29"
 title = "At most 1 small cycle in balanced predation loops (LV3-C2)"
-line = "Proved that in the rock-paper-scissors food web (1 eats 2, 2 eats 3, 3 eats 1) with equal self-limitation and equal conversion efficiency, every Hopf bifurcation is supercritical except at the perfectly symmetric web: at most one small limit cycle is born, and it is stable. The first proved cycle cap for a web family that can oscillate."
-status = ["computer proof", "not audited"]
+line = "Proved that in the rock-paper-scissors food web (1 eats 2, 2 eats 3, 3 eats 1) with equal self-limitation and either equal conversion efficiency or equal predation pressure, every Hopf bifurcation is supercritical except at the perfectly symmetric web: at most one small limit cycle is born, and it is stable. The first proved cycle cap for a web family that can oscillate."
+status = ["computer proof", "audited with notes"]
 novelty = "unknown"
-note = "Local result (small cycles at the equilibrium); 3-parameter family inside tri15. Exact L1 (degree 11), sign via a 2-level cylindrical decomposition with certified root isolation, zeros via resultants; the last location check uses 200-digit numerics. The full tri15 cap of 3 (LV3-C1) remains a conjecture."
+note = "Local result (small cycles at the equilibrium); two 3-parameter families inside tri15. Exact L1 (degree 11), sign via a 2-level cylindrical decomposition with certified root isolation, zeros via resultants; the last location check uses 200-digit numerics. The full tri15 cap of 3 (LV3-C1) remains a conjecture. Internal audit passed for the equal-efficiency family (keeping the 200-digit qualifier); the equal-pressure family audit is pending."
 prs = [818]
 links = [["proof", "ledger/lv3-tri15-slice-cap.md"], ["code", "explorer/lv3-limit-cycles/sliceE_cad.py"]]
 

@@ -158,7 +158,7 @@ def main():
     else:
         projfacs = [f for f, e in D.discriminant('p').factor()[1]]
     degp = int(D.degrees()[1])
-    lc = sum((c2.from_dict({k: v}) for k, v in D.to_dict().items() if int(k[1]) == degp), c2.constant(0))
+    lc = sum((c2.from_dict({(int(k[0]), 0): v}) for k, v in D.to_dict().items() if int(k[1]) == degp), c2.constant(0))
     projfacs += [lc, D.compose(B, 2 + B), D.compose(B, c2.constant(0))]
     broots = []
     for f in projfacs:

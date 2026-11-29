@@ -3,11 +3,14 @@ problem: Proved cap on small limit cycles for a 3-parameter family of predation 
 parent: ledger/lv3-tri15-ceiling.md
 result_id: LV3-C2 (proposed id; the food-web thread owns LV3 numbering)
 lean_statement: none
-status: proved (exact computer algebra + certified root isolation; one step uses 200-digit numerics, see Step 2); internal audit pending
-code: explorer/lv3-limit-cycles/exact_focus.py, slice_E.py, sliceE_l1.py, sliceE_cad.py, sliceE_zeros.py
+status: proved (exact computer algebra + certified root isolation; one step uses 200-digit numerics, see Step 2); internal audit: slice E PASS (with this qualifier), slice P pending
+code: explorer/lv3-limit-cycles/exact_focus.py, slice_E.py, sliceE_l1.py, sliceE_cad.py, sliceE_zeros.py, sliceP_l1.py, sliceP_cad.py, sliceP_zeros.py
 ---
 
-# Predation loops with equal self-limitation and equal conversion: at most 1 small cycle
+# Balanced predation loops: at most 1 small cycle
+
+(Two families: equal self-limitation plus either equal conversion efficiency (slice E) or equal
+predation pressure (slice P).)
 
 ## In plain terms
 
@@ -120,12 +123,38 @@ arithmetic. The final location check in 2(b) uses 200-digit floating point (mpma
 large margins, and is not yet a ball-arithmetic certificate. Upgrading it, e.g. by Krawczyk on the
 system `l1 = ∂_q l1 = 0` at each candidate, is a small follow-up. ∎
 
+
+## Second family: equal predation pressure (slice P), also proved
+
+    A = [[ 1, -u,  c ],
+         [ c,  1, -v ],
+         [-w,  c,  1 ]],      u, v, w, c > 0,
+
+so all three predators remove prey at the same per-capita rate `c`, and the conversion efficiencies
+`u, v, w` are free. The Hopf condition is `w (uv + 2c) = c^3 - 2c(u + v) - 8`, so the Hopf points
+are `RP = {c, v > 0, 0 < u < U(c,v)}` with `U = (c^3 - 8 - 2cv)/(2c)`.
+
+**Theorem (part of LV3-C2).** `L1 ≤ 0` on RP, and `L1 = 0` only on the symmetric line
+`u = v = w = c - 2`. That line is again a circulant matrix (equal growth rates), so it is a centre.
+Every other Hopf point is supercritical, and at most 1 small cycle is born.
+
+**Proof.** Same three steps.
+- `sliceP_l1.py`: `L1 = -(positive on RP) · l1P`. The polynomial `l1P` is slice E's in disguise:
+  `l1P(c, v, u) = -l1E(-c, -v, -u)`. This is checked exactly, but the region is different, so the
+  sign proof has to be redone.
+- `sliceP_cad.py`: a decomposition of the `(c, v)` base with respect to the discriminant, the
+  leading coefficient, `l1P` at both fibre ends `u = 0` and `u = U`, and the boundary
+  `c^3 = 8 + 2cv`. Every open base cell has no root in the fibre `(0, U)`, and `l1P > 0` at the
+  fibre midpoint.
+- `sliceP_zeros.py`: zeros are local minima. On the line `v = c - 2` the only zero is the symmetric
+  web; this is a one-level exact check. Off the line, the candidates are the negative roots `b* = -c`
+  of the same gcd as in slice E. Each is checked at 200 digits; none lands in RP.
+
+The same rigor note as for slice E applies to the last check.
+
 ## Evidence beyond the proof
 
 - 92,401 random points of R (log-uniform over 10^±3): `l1 > 0` at every one.
-- A second family, equal self-limitation and **equal predation pressure** (conversions free), also
-  gives `L1 < 0` at 3,000 of 3,000 random Hopf points. Its `l1` again has degree 11 and 157 terms.
-  Not yet proved; the same pipeline should apply.
 - Equal self-limitation alone, with all six off-diagonal strengths free, gives both signs of `L1`.
   So the cap of 1 really depends on the second symmetry, and the cap for full `tri15` stays the open
   conjecture LV3-C1 (≤ 3).
@@ -138,5 +167,6 @@ system `l1 = ∂_q l1 = 0` at each candidate, is a small follow-up. ∎
     python3 sliceE_l1.py      # step 0, writes sliceE_l1.txt
     python3 sliceE_cad.py     # step 1
     python3 sliceE_zeros.py   # step 2
+    python3 sliceP_l1.py && python3 sliceP_cad.py && python3 sliceP_zeros.py   # slice P
 
 Requires `python-flint` 0.9 and `mpmath`.
