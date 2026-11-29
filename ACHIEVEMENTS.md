@@ -464,6 +464,36 @@ Words we use:
   Proof: [Lattice.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/NCI/Lattice.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/nci.md).
 
+- **2026-11-28, about 8:15 PM ET.** We Lean-checked **the counterexample to TxGraffiti–Davila Conjecture 9 on
+  zero forcing and domination** (conjecture: Davila, arXiv:2406.19231v2, §4; counterexample: Demonstrandum,
+  artifacts repository, 2026). Zero forcing is a "spreading" game: start with some blue vertices; a blue vertex
+  with exactly one non-blue neighbour turns that neighbour blue. The conjecture said that for connected cubic
+  diamond-free graphs, the fewest starting vertices needed is at most the domination number plus 2. A 14-vertex
+  graph (two `K₃,₃`'s with a subdivided edge each, joined by a bridge) needs 7 but has domination number 4. Lean
+  proves this, using "forts" (vertex sets the spreading can never enter unless one starts there). Standard axioms
+  only, kernel re-check passed. This appears to be the first formal proof. Internal audit: pass with notes (notes
+  applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/ZeroForcing/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/davila-conj9-zero-forcing.md).
+
+- **2026-11-28, about 8:45 PM ET.** We Lean-checked **the counterexample to Koch and Narayan's 2025 edge bound
+  for bipartite graphs with a unique minimum dominating set** (conjecture: arXiv:2511.01719v1, Conjecture 1;
+  counterexample: Demonstrandum, artifacts repository, 2026). A dominating set is a set of vertices that touches
+  every other vertex; the conjecture gave a formula for the most edges such a graph can have when the smallest
+  dominating set is unique. A 13-vertex bipartite graph has a unique smallest dominating set of size 4 and 22
+  edges, one more than the formula's 21. Lean proves this under both readings of a likely typo in the formula.
+  Standard axioms only, kernel re-check passed. This appears to be the first formal proof. Internal audit: pass
+  with notes (notes applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/KochNarayan/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/koch-narayan-unique-domination.md).
+
+- **2026-11-28, about 9:15 PM ET.** We Lean-checked **the counterexample to Solubilizer Conjecture A.1**, an
+  AI-generated group theory conjecture (arXiv:2412.16177v1, NeurIPS 2024 MATH-AI workshop; counterexample:
+  Demonstrandum, artifacts repository, 2026). It fails already in the 60-element group A₅. Honest weight: this
+  follows quickly from known results about simple groups, so the new part is only the machine-checked proof.
+  Standard axioms only, kernel re-check passed. Internal audit: pass with notes (notes applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Solubilizer/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/solubilizer.md).
 - **2026-11-28, evening ET.** We shrank our counterexample to the Non-Cancelling Intersections conjecture from
   505,523 to **238,331 elements**, fully Lean-checked (in Wilhelm's lattice form, as before). The new lattice, a variant of Wilhelm's, is built on a finite projective plane with
   3,783 points instead of a flat grid, and the proof uses a sharper count that looks at two pieces of the tree at

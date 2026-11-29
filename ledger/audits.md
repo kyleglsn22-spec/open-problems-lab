@@ -1182,6 +1182,112 @@ In-house Auditor (independent subagent).
 - Notes (fixed in this PR): ACHIEVEMENTS now says "in Wilhelm's lattice form"; Lattice.lean and the NCI-3 row state
   `w = 13` instead of Wilhelm's 14. The unused-tactic linter warnings in `le_trans` are cosmetic and were left as is.
 
+## 2026-11-29 · Claim TXG-9 (Lean: TxGraffiti–Davila Conjecture 9 is false, via G14) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement read against arXiv:2406.19231v2 §1.1 and §4 (frozen copy in the Demonstrandum repo):
+  - `Blue` is the inductive closure of the paper's colour-change rule (a blue vertex whose other neighbours are
+    all blue forces its last neighbour); `IsZeroForcingSet` = everything blue; `IsDominatingSet` is verbatim.
+  - The paper calls a diamond "a subgraph isomorphic to K4 minus an edge" but defines F-free as induced-free.
+    `DiamondFree` forbids any diamond subgraph, the strongest hypothesis, so the Lean conjecture is weaker than
+    the paper's under either reading. Vertex type `Fin n` covers all finite simple graphs; the "sharp" clause is
+    dropped, which only weakens what is refuted.
+  - Not vacuous: `Finset.univ` is a zero forcing set, so `le_csInf` applies; `γ ≤ 4` has the witness
+    `{0, 3, 7, 10}`; connected, cubic and triangle-free are proved for `G14`.
+  - `G14`'s 21 edges are identical, label for label, to Demonstrandum's `certificate_g14.json` and
+    `chain_indep_k2.edges`.
+- Trust:
+  - `lake build Lab.ZeroForcing.Main` succeeds with no warnings; `leanchecker` replays cleanly.
+  - `#print axioms` for `not_davilaConjecture9`, `not_blue_of_fort` and `hit_card` shows only propext,
+    Classical.choice, Quot.sound.
+  - No sorry, admit, axiom, unsafe, implemented_by or native_decide; `check_no_sorry.sh` passes.
+- Proof spot-checked:
+  - `not_blue_of_fort` (force step gives `N(v) ∩ F = {w}`);
+  - `meets_forts` and `card_ge_of_zf` (the clause list must match `forts` for `h hm` to typecheck), with
+    `vec_eq` and `sum_card`;
+  - the four-way `b6`/`b13` split of `hit_card`, and the final `omega` step.
+- Own computation: `G14` has 2592 forts, exactly 28 minimal, equal to the Lean list. `audit/zero_forcing_check.py`
+  gives γ = 4, Z = 7 by brute force over all subsets, independent of forts.
+- Novelty: AFTD KB has no Davila, TxGraffiti or 2406.19231 entry (its zero forcing items are about forcing
+  polynomials). The Demonstrandum repo has Lean only for Borsuk and Elizalde–Luo; its Conjecture 9 result is
+  graded dual-checker (Python plus Rust). This appears to be the first formal proof.
+- Hygiene clean.
+- Notes (applied): the Main.lean docstring now says Lean proves `γ ≤ 4`, `Z ≥ 7`; claim row status updated and
+  ACHIEVEMENTS entry added; the check script notes its edge list matches the certificate; the shortlist diff also
+  marks rows 11–13 as PR 87 (correct, unrelated bookkeeping).
+
+## 2026-11-29 · Claim KN-1 (Lean: Koch–Narayan Conjecture 1 is false under both readings of Φ, via G13) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement read against arXiv:2511.01719v1, Conjecture 1 (frozen `PaperDraft.tex` lines 145–148 in the Demonstrandum repo):
+  - Bipartite is `G.Colorable 2`; no isolated vertices is `∀ v, ∃ w, G.Adj v w`; `IsDominatingSet` is closed-neighbourhood
+    domination; `dominationNumber` is the `sInf` of dominating-set sizes; uniqueness is
+    `∃! D, IsDominatingSet G D ∧ D.card = γ`; size is `G.edgeFinset.card`; `2 ≤ γ` and `3γ ≤ n` as printed.
+  - `mCore` is the printed formula over ℤ with ⌈γ/2⌉ = (γ+1)/2, ⌊γ/2⌋ = γ/2, the min and the sum over `Icc 1 Φ`
+    with ⌈i/2⌉ = (i+1)/2. `phiLiteral` is Φ as printed; `phiCorrected` is max(0, n − 3γ − (2⌈γ/2⌉ − ⌊γ/2⌋ + 1)).
+    My own transcription reproduces the paper's m(6,2) = 6, m(7,2) = 9, m(10,3) = 15 and the γ = 2 closed forms.
+  - By hand, m(13,4) = 8 + 8 + min(1, 3)·5 = 21, with Φ = max(0, −4) = 0 (literal) and max(0, −2) = 0 (corrected).
+  - The Lean conjecture is the paper's statement restricted to vertex type `Fin n` with a fixed Φ, so it is implied
+    by the paper's statement. Not vacuous: `G13` is proved to meet every hypothesis, with γ = 4 exactly.
+  - `G13`'s 22 edges are identical, label for label, to Demonstrandum's `certificate_13_4.json` and its graph6
+    `L??CA?oBDwN_~?` (decoded independently).
+- Trust:
+  - `lake build Lab.KochNarayan.Main` succeeds (also re-elaborated from source with `lake env lean`); `leanchecker`
+    replays cleanly.
+  - `#print axioms` for `not_kochNarayan_literal`, `not_kochNarayan_corrected`, `gamma_eq`, `unique_mds` and
+    `G13_size` shows only propext, Classical.choice, Quot.sound.
+  - No sorry, admit, axiom, unsafe, implemented_by or native_decide; `check_no_sorry.sh` passes.
+- Proof spot-checked:
+  - `dom_facts` (the kernel-checked `nbr_i` lemmas turn domination into the 13 clauses of `search`, which must
+    match for `h h0 … h12` to typecheck), with `vec_eq` and `sum_card`;
+  - the four-way `b10`/`b12` split of `search`;
+  - `gamma_eq` (`le_csInf`, nonempty via `D0_dom`), `unique_mds`, `G13_size` via the handshake lemma, and the final
+    `omega` step.
+- `audit/koch_narayan_check.py` gives γ = 4 and the single minimum dominating set {0, 1, 8, 9} by brute force,
+  with 22 > 21 under both readings.
+- Novelty: AFTD KB has no Koch–Narayan or 2511.01719 entry. The Demonstrandum repo has no Lean for this problem;
+  its §11 result is graded dual-checker (two Python checkers plus a C sweep filter). arXiv is still v1 (checked
+  2026-11-29). This appears to be the first formal proof.
+- Hygiene clean.
+- Notes (applied): claim row status updated and ACHIEVEMENTS entry added; shortlist row 15 says the source has
+  Python checkers and a C sweep filter; the "unique smallest counterexample" claim is marked as resting on
+  Demonstrandum's single-implementation `geng` sweep. (Demonstrandum's WRITEUP prints the literal Φ(13,4) as
+  max(0, −2) where it is max(0, −4); both are 0.)
+
+## 2026-11-29 · Claim SOL-1 (Lean: Solubilizer Conjecture A.1 of 2412.16177v1 is false, via A₅, x a 5-cycle, y = x²) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement read against arXiv:2412.16177v1, Conjecture A.1 (frozen `src/main.tex` lines 445–447 in the Demonstrandum
+  repo, appendix "Additional Examples → Claude"):
+  - `Sol x` is `{y | Group.IsSolvable (Subgroup.closure {x, y})}`; groups are `G : Type` with `[Finite G]`, as the
+    paper defines `Sol_G` only for finite `G` (main.tex line 99). "Contains a non-trivial normal subgroup of G" is
+    `N.Normal ∧ N ≠ ⊥ ∧ ↑N ⊆ Sol x ∩ Sol y` (normal in `G`, as printed).
+  - Both readings of "any two elements" are refuted: `ConjectureA1` (with `x ≠ y`) and `ConjectureA1AllPairs`, linked by
+    `allPairs_imp`. The Lean statements are special cases of the paper's, so refuting them refutes it. Not vacuous:
+    `x ≠ y` is proved, and non-emptiness holds because `1 ∈ Sol z` for every `z` (true in the paper too).
+- Trust:
+  - `lake build Lab.Solubilizer.Main` succeeds with no warnings; `leanchecker` replays cleanly.
+  - `#print axioms` for `not_conjectureA1`, `not_conjectureA1AllPairs`, `closure_x_g` and `one_mem_Sol` shows only
+    propext, Classical.choice, Quot.sound.
+  - No sorry, admit, axiom, unsafe, implemented_by or native_decide; `check_no_sorry.sh` passes.
+- Proof spot-checked:
+  - `c5`, `c5sq`, `inv2` evaluate to (0 1 2 3 4), (0 2 4 1 3), (1 2)(3 4), as documented; with Mathlib's
+    `(p * q) i = p (q i)`, `x * g` is the 3-cycle (0 1 3).
+  - `closure_x_g`: orders 5, 2, 3 via `orderOf_eq_prime`, so `30 ∣ |H|`; index 2 gives normality
+    (`normal_of_index_eq_two`), ruled out by simplicity, and otherwise `eq_top_of_card_eq`.
+  - `not_solvable_A5` (`IsSimpleGroup.comm_iff_isSolvable`, with `x`, `g` not commuting), `one_mem_Sol`
+    (closure {z, 1} = zpowers z), `g_not_mem` (via `topEquiv`) and the final `eq_bot_or_eq_top` split.
+- Own computation: Sol_{A₅}((0 1 2 3 4)) has 10 elements and equals N_{A₅}(⟨x⟩) (= D₁₀); every non-identity element of
+  A₅ has Sol ≠ A₅. `audit/solubilizer_check.py` passes.
+- Novelty: AFTD KB has no 2412.16177 or solubilizer entry. The Demonstrandum repo has no Lean for this problem; its §7
+  result is graded dual-checker. arXiv is still v1 (checked 2026-11-29). This appears to be the first formal proof.
+  The result is mathematically trivial: besides the disclosed Sol_{A₅}(5-cycle) = D₁₀ (implicit in 2309.09104), the
+  characterisation R(G) = {x : Sol_G(x) = G} (Guralnick–Kunyavskii–Plotkin–Shalev 2006) refutes A.1 in every non-abelian
+  simple group for every x ≠ 1.
+- Hygiene clean.
+- Notes (applied): claim row status updated and ACHIEVEMENTS entry added; ledger states the triviality and that the
+  "normal in the intersection" variant is not refuted; GAP-search wording softened; the Python script now asserts
+  Sol(x) = N(⟨x⟩).
 ## 2026-11-28 · Claim NCI-4 (Lean: the NCI conjecture is false, via the 238,331-element lattice over PG(2,61)) · **pass with notes**
 
 In-house Auditor (independent subagent).
