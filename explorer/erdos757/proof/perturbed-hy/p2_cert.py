@@ -5,6 +5,7 @@ identifications, Delta <= 3, linear), the drop of deleting X is at least drop_lb
 import itertools, sys
 F7L=[(0,1,2),(0,3,4),(0,5,6),(1,3,5),(2,4,6)]
 A,B,C,P=4009,3990,983,17000
+DIV=3   # outside isolated edges: each has >= DIV vertices that lost an incidence (3 if H leafless, 2 by Claim 2)
 def gadget(l,a,b):
     E=[frozenset(F7L[i]) for i in range(5) if i!=l]; L=F7L[l]
     E+=[frozenset({7,8,9}),frozenset({8}|(set(L)-{b})),frozenset({9}|(set(L)-{a}))]; return E
@@ -42,7 +43,7 @@ def drop_lb(Ledges, outdeg, X):
     for b in bd-Xs:
         lost = (degL[b] < sum(b in e for e in Ledges)) or may_lose_some(b)
         if lost and (degL[b] + outdeg[b] <= 2 or may_lose_some(b)): N+=1
-    hO=N//3
+    hO=N//DIV
     return A*dn+B*(dmL+Rlb)-C*(hL+hO)-P*len(Xs)
 def best(Ledges,outdeg,kmax=6):
     V=sorted(set().union(*Ledges)); bestv=None

@@ -4,6 +4,7 @@ non-centre lines 135, 246. x = 10, v1 = 11, v2 = 12, z = 13 (the fourth vertex o
 outdeg = number of edges outside the listed ones at a boundary vertex (only M' = 246 and z can have them)."""
 import itertools
 import p2_cert as c
+c.DIV=2
 x,v1,v2,z=10,11,12,13
 def run(name,base,S0,closed_ok):
     cfgs=[]
