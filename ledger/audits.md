@@ -1085,6 +1085,51 @@ In-house Auditor (independent subagent).
   Classical.choice, Quot.sound only; leanchecker exit 0.
 - Notes (fixed in this PR): credit Kielhorn's earlier disproof in the module docstring and ledger frontmatter;
   mention that `RealRootedNonpos` also forces `f_0 > 0`.
+
+## 2026-11-28 · Claim LY-1 (Lin's multivariable matrix Young conjecture, Pang's m = 4 counterexample) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statements: `absM X = CFC.sqrt (Xᴴ X)`; `(A i) ^ (p i)` elaborates to `CFC.instPowReal` (`CFC.rpow`, not a
+  monoid power); `≤` is the Loewner order (`Matrix.le_iff`); `List.ofFn A` multiplies `A₁A₂A₃A₄` in order;
+  `U ∈ unitaryGroup`; quantifiers ∀ n m A p, ∃ U. Not vacuous; `p_j > 0` vs `p_j > 1` is immaterial for `m ≥ 2`.
+- Own computation (numerical, from scratch): `A₁A₂A₃A₄ = [[0, 3√3/8],[0,0]]`, `|X| = 0.6495·A₄`, RHS
+  `[[1/2, √3/20],[√3/20, 1/2]]` with `λ_max ≈ 0.5866`; `(3/5)I − RHS` has eigenvalues 0.0134, 0.1866.
+  `audit/matrix_young_check.py` (exact `ℚ(√3)`) passes.
+- Logic: `rpow_of_idem`, `absM_eq`, `gap_psd`, `not_linConjecture` sound; no sorry/axiom/native_decide; axioms
+  propext, Classical.choice, Quot.sound only; leanchecker exit 0.
+- Notes (applied): Lin's original text (LAA 2024) was not reachable, so `p_j > 0` and complex `M_n` rest on
+  Pang's quote; ledger says so. Pang's tex numbers it "Conjecture 1"; Theorem 1 (m ≥ 4) and Theorem 2 (m = 3).
+
+## 2026-11-28 · Claim DR-1 (Drury permanent conjecture, real case; Chalmers' 8 × 8 counterexample) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement: `RealDruryConjecture` matches Conjecture 1.1 of Chalmers (Zhang 2016, Eq. (20)) restricted to real
+  PSD matrices; index 0 is the paper's index 1, `B_{k-1,k-1}` paired with `a_1k` for `k = j + 2`; order `n + 2`
+  restriction harmless (counterexample uses `n = 6`). Not vacuous.
+- Logic: `perRec_eq` (induction from `permanent_succ_column_zero`, proved from `Finset.univ_perm_fin_succ`),
+  `Az_eq` (`decide`), `A_posSemidef` sound; no sorry/admit/native_decide; axioms propext, Classical.choice,
+  Quot.sound only.
+- Own computation (subset DP + Glynn's formula, from scratch): `per A = 1204741248`, `per B = 1193136480`,
+  `per B_jj`, minors and `LHS − RHS = 1261300962276352` all agree with the paper, the Lean values and
+  `audit/drury_check.py`.
+- Notes (applied): the ledger claimed a lower bound 5 for the minimal order; the paper gives only "at most 8".
+  Added the every-order-`n ≥ 8` remark.
+
+## 2026-11-28 · Claim DPP-1 (Mariet–Sra feasible-step ascent conjecture for DPP learning) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement: objective, `Δ`, `U_i` and step (2.7) match Mariet–Sra (arXiv:1508.00792); `loglik` is `m` times
+  their normalized `φ`. "Feasible = new iterate positive definite" is the right reading (Appendix A states the PD
+  condition and optimizes it "to find the largest feasible value of `a`"; Prop. A.1 is only sufficient).
+- Logic: no sorry/admit/native_decide; axioms propext, Classical.choice, Quot.sound only; `L₀` and observations
+  match the source.
+- Own computation (sympy, from scratch): `Δ(L₀)` equals the Lean literal, `L₁` equals the source certificate,
+  `L₁` PD, log-likelihood −3.9111 → −4.1707. The step stays PD up to `a ≈ 5.4`; at `a ≤ 4` the likelihood rises,
+  so under the Prop. A.1 reading (bound ≈ 1.90) this example says nothing.
+- Notes (applied): disclose that the source's case file states the Prop. A.1 reading (inconsistent with its own
+  `a = 5`) and that the conjecture stays open under it; note "(2.5)" read as (2.7); shortlist says
+  "PD-feasibility reading"; "Thm A.10" confirmed against Table 1 of 2608.29595.
+
 ## 2026-11-28 · Claim NCI-3 (Lean: the NCI conjecture is false, via P_{79,𝔪}) · **pass with notes**
 
 In-house Auditor (independent subagent).

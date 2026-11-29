@@ -136,6 +136,9 @@ Add a `#print axioms` line for every theorem the ledger marks as checked.
 #print axioms OpenProblemsLab.Nystrom.not_strictSDDDiminishingReturnsNonempty
 #print axioms OpenProblemsLab.OneTwoDomination.not_ervesTepehConjecture
 #print axioms OpenProblemsLab.Karp.not_karpConjecture
+#print axioms OpenProblemsLab.MatrixYoung.not_linConjecture
+#print axioms OpenProblemsLab.DruryPermanent.not_realDruryConjecture
+#print axioms OpenProblemsLab.DppStep.not_marietSraConjecture
 #print axioms Lab.NCI.not_NCIConjecture
 #print axioms Lab.NCI.not_NCIConjectureLeftLinear
 #print axioms Lab.NCI.no_winning_plane_tree
