@@ -3,7 +3,7 @@ problem: Is 3 the most small limit cycles in the 3-species predation loop (tri15
 parent: ledger/lv3-limit-cycles.md
 result_id: LV3-C1 (conjecture) with two proved centre mechanisms
 lean_statement: none
-status: conjecture; centre mechanisms proved in this note (awaiting audit)
+status: conjecture; centre mechanisms (a), (b) internal audit PASS (eacfa86)
 numerics: explorer/lv3-limit-cycles/tri15_centres.py
 ---
 
@@ -54,14 +54,15 @@ filling a punctured disc.
 
 Over each `γ_c` the cone `{s·y : s > 0, y ∈ γ_c}` is invariant. On it, σ obeys the scalar periodic equation
 `σ' = σ(ρ − σ q(t))`, where `q = y·A y` is evaluated along `γ_c` (in rescaled time). Near ŷ, q is close to
-`ŷ·Aŷ = ρ/Σp`, which has the sign of ρ. So `ρ/q > 0`, and this equation has exactly one positive periodic solution,
-which attracts all positive solutions. This yields one periodic orbit of the 3D system on each cone. Together these
+`ŷ·Aŷ = ρ/Σp`, which has the sign of ρ. In the time `ds = σ dt` this is the *linear* periodic equation
+`dσ/ds = ρ − q(s) σ`, which has exactly one periodic solution, and it is positive (it tends to Σp as `γ_c → ŷ`).
+It attracts when ρ > 0 and repels when ρ < 0. Only its existence is needed. This yields one periodic orbit of the 3D system on each cone. Together these
 form a continuum of periodic orbits accumulating at p, so p is a centre. ∎
 
 *Proof of (b).* Π is an invariant 2-plane through p, so its tangent plane at p is a real 2-dimensional invariant
 subspace of the Jacobian. With eigenvalues `±iω, −τ` and τ ≠ 0, the only such subspace is the centre eigenspace.
 On Π, substitute `x_3 = K_3 (1 − x_1/K_1 − x_2/K_2)`. The restricted flow is
-`x_i' = x_i (r_i − Σ_j A_ij x_j)` for i = 1, 2, with affine per-capita rates, which is a 2D Lotka–Volterra system.
+`x_i' = x_i (r_i − Σ_j A_ij x_j)` for i = 1, 2, with `x_3` substituted, with affine per-capita rates, which is a 2D Lotka–Volterra system.
 Its rest point p has eigenvalues `±iω`. As in (a), a 2D Lotka–Volterra system at such a point is a centre, and its
 periodic orbits lie in Π. So p is a centre. ∎
 
