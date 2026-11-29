@@ -1408,6 +1408,13 @@ In-house Auditor (independent subagent).
   `n ≤ 3` attribution is split (`n = 1` classical, `n = 2, 3` de Bondt); the JC_3 row notes the Isabelle AFP
   formalization; claim status updated.
 
+## 2026-11-29 · open-problems-lab PR #141 (Happy Edge Conjecture notes, `explorer/happy-edge/`) · **pass with notes**
+- Notes only, no claim. Reviewed `flip.cpp`: flip move, mode 1 (common edges never removed), admissible bound (missing target edges) and transposition table are sound; `flipb` resets state per instance.
+- Reproduced: `inst30.py` trees are plane spanning trees (13 common, 16 missing); d = 19 (none at 16–18); with happy edges kept, none up to 19 (62.4M nodes); replayed a 19-flip path step by step.
+- Reproduced `g6.py 5` (249 gadgets, 0 compatible) and `g6.py 6` (11,709, 0 compatible); the compatibility test detects `G7`.
+- Wording is evidence only; hygiene clean.
+- Notes (applied): document the 3-parking budget in gadget enumeration; say that `path.py` uses the `mix.py` labelling; point to the helper scripts.
+
 ---
 
 ## 2026-11-28 · open-problems-lab PR #64 (team workflow: `WORKFLOW.md`, chunk template, sharded searches `explorer/unstable-asymmetric/shard.py`, `explorer/petersen-colouring/shard5.py`) · **pass, conditional on green CI**
@@ -1484,3 +1491,9 @@ Internal audit, outside review welcome. Reviewed at fff886c. No Lean changes; no
 ## 2026-11-29 · open-problems-lab PR #142 (Erdős #757 chains (11, 13), timing shard 0/128, chunk #85) · **pass**
 
 - The log has exactly the 62 expected pairs (`pairs[0::128]` of 7,920; #85's "77" was off), all UNSAT, no timeouts (max 714 s of 900). I reran 6 sampled pairs from scratch (fresh conflicts, CaDiCaL): all UNSAT. About 5.3 min per pair, so the full (11, 13) search is about 700 CPU-hours.
+
+## 2026-11-29 · open-problems-lab PR #143 (Erdős #757 chains: mirror-symmetry reduction `gadgets/pair_filter.py`, `ord_pair.py --pairs`) · **pass at v2** (v1 changed)
+
+- **v1 issue:** besides the valid maps (swap pa, r pb) and (r pa, swap pb), it used (r pa, r pb), justified as "reflecting the line". The real whole-line reflection is (r∘swap, r∘swap), the composition of the two valid maps. (r, r) row-permutes both transfer tables by 01↔10 and has no proof. v2 drops it.
+- **Checked:** the two valid maps give literally the same point set (B ↦ mirror B). Exhaustive small cases with mixed answers, (8,8,7), plus (8,8,6), (8,9,7), (9,8,7), (9,9,7), (9,9,8), (9,10,8) and (10,10,8), show zero disagreements within orbits. The v2 lists have 1,938 open orbits for (11,13,11) and 306 for (12,12,11), matching my recount. The representatives are distinct and unsolved, and together with the solved orbits they cover all pairs.
+- **Note:** for nA = nB the A↔B swap (from PR #81) is exact for the cycle mean; the PM-capped encoding is only symmetric up to a potential shift.
