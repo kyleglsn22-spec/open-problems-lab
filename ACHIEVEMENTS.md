@@ -750,6 +750,11 @@ Words we use:
   cycle (five new, including a predator eating one of two competitors). Internal audit: pass. Novelty not
   established. Proof: PR #438,
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).
+- **2026-11-29, about 3:00 PM ET. LV3-P1: 5 limit cycles in a web with only two links.** Two mutualists, one of
+  which eats a third species (all self-limited), can have a weak focus of order 5, so 5 small limit cycles. These
+  are the simplest webs that can oscillate at all. Computer-certified (ball arithmetic), internal audit: pass.
+  Proof: PR #546, [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/path_M_eats_order5.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).
 
 
 - **2026-11-29, 1:59 PM ET.** We raised the best proved lower bound for Erdős problem #757 from 9/17 ≈ 0.52941

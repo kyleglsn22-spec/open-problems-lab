@@ -96,6 +96,22 @@ The full table is printed by the script. The 12 never-cycle patterns are:
 - the predation paths: a chain, one predator on two prey, two predators on one prey;
 - the balanced triangles tri09 (MMM) and tri01 (MCC).
 
+## Two-link webs: how many cycles (LV3-P1)
+
+The four two-link webs that can cycle have only 6 free entries, which is 5 on the Hopf surface. They are the
+simplest webs that oscillate. Helper chunks #440–443 (parent #439) search them.
+
+**LV3-P1.** In `path_M_eats` (1 and 2 are mutualists; 2 eats 3; all self-limited) there is a weak focus of
+**order 5**, so **5 small limit cycles** occur in a web with only two links. Certificate:
+`certs/path_M_eats_order5.json`. Running `cert.py --rad 30 --prec 600` gives `certified: true` with
+L5 = −0.0112606216 ± 2e−12. The result is the same at rad 40, prec 900. Growth rates are −4.03, −15.4 and +30.8:
+both mutualists are obligate, and the prey grows fast on its own. Entries range from 0.09 to 31. Found by a
+helper search (#442, seed 3, start 3).
+
+With 5 parameters on the Hopf surface, this certification method cannot certify more than order 6 here. This
+says nothing about non-generic weak foci, so it is not a ceiling. That is why the ceiling attempt moved to the predation loop
+(`lv3-tri15-ceiling.md`).
+
 ## Where this sits
 
 - Hopf-type questions for sign patterns ("which sign patterns allow purely imaginary eigenvalues") have a matrix

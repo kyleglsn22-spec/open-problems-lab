@@ -788,3 +788,14 @@ novelty = "unknown"
 note = "Never side: LV3-B1 for balanced webs and Volterra's Lyapunov function for predation chains. Can side: ball-arithmetic certificates of weak foci. Rule: a web can cycle exactly when it has predation and is not a pure predation tree, or has no predation and an odd number of competitive links in its triangle. Not a bound on how many cycles."
 prs = [438]
 links = [["proof", "ledger/lv3-which-webs-cycle.md"], ["script", "explorer/lv3-limit-cycles/classify.py"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "5 limit cycles in a two-link 3-species web (LV3-P1)"
+line = "Two mutualists, one of which also eats a third species (only two links, all species self-limited), can have 5 small limit cycles: a certified weak focus of order 5 in the simplest kind of web that can oscillate at all."
+status = ["certified numerics", "audited"]
+novelty = "unknown"
+note = "Ball-arithmetic Krawczyk certificate (cert.py), L5 = -0.0112606 at rad 30 / prec 600 and rad 40 / prec 900. A lower bound only. Found by a helper search."
+prs = [546]
+links = [["certificate", "explorer/lv3-limit-cycles/certs/path_M_eats_order5.json"], ["ledger", "ledger/lv3-which-webs-cycle.md"]]
