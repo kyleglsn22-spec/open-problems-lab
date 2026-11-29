@@ -195,10 +195,13 @@ what else breaks.
 Setting (`FCfg`): leaf `x`, edge `{x, v₁, v₂}`, `v₁ ∈ e₁`, `v₂ ∈ e₂`, `S = (e₁ ∪ e₂) ∖ {v₁, v₂}`, `S₀ ⊆ S` a line `ln g l`
 of an F₇ copy `R` in `H₃ = (H − {v₁, v₂}) + S₀`, centre `r = g 0` (lines `012, 034, 056` through it, non-centre
 lines `135, 246`). The step deletes `r` from `H₃` (`k = 2`). If `r ∉ S₀` the drop is `4A + 5B − C·h(H₃ − r) =
-35986 − 983h`, against `2·17000 + S = 35021`, so it fails only when `h(H₃ − r) ≥ 1` (if `r ∈ S₀` the count is
-better). Facts: `deg_{H₃} r = 3` forces `r`'s edges to be the three centre lines; an edge isolated in `H₃ − r` must be
+35986 − 983h`, against `2·17000 + S = 35021`, so it fails only when `h(H₃ − r) ≥ 1`; the count is the same if
+`r ∈ S₀`. Facts: `deg_{H₃} r = 3` forces `r`'s edges to be the three centre lines; an edge isolated in `H₃ − r` must be
 a non-centre line `M` whose three vertices have degree 2 in `H₃` (a vertex off `R` cannot lose an edge, and
-`h(H − {v₁, v₂}) = 0` by Claim 4.2). Since `r ∉ S₀`, `S₀ ∈ {M, M'}` (`M'` = the other non-centre line).
+`h(H − {v₁, v₂}) = 0` by Claim 4.2). Either `S₀` is a centre line, or `S₀ ∈ {M, M'}` (`M'` = the other non-centre line).
+
+* **`S₀` a centre line** (`hr_case3.py`): if the structure is closed it is an `H₁₀` and Claim 4.5 applies; otherwise
+  the conservative drop is at least **2025** above `3·17000`, so ≥ S.
 
 * **Both non-centre lines isolated** (`h = 2`): every vertex of `R` other than `r` has degree 2 in `H₃`, so `R` with
   `x, v₁, v₂, e₁, e₂` is closed, `H` is that 10-vertex graph, and Claim 4.5 (`H` is `H₁₀`/`H₁₀'`) applies.
