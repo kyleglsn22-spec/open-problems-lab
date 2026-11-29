@@ -19,7 +19,7 @@ Over `ℤⁿ` the Cayley–Hamilton theorem shows that if `v, Av, …, Aⁿv` sp
 ## Claims
 | ID | Claim | Author (person + AI) | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| KN-1732 | Lean: `KourovkaQuestion` (the "yes" answer, for all `n`, `w`, `φ ∈ MulAut (FreeGroup (Fin n))`) is false. `φ` is built from `FreeGroup.lift` with an explicit inverse (`x ↦ y`, `y ↦ xy⁻¹`); `x, y ∈ ⟨w, φw, φ²w⟩` by `group`; `⟨w, φw⟩ ≤ π⁻¹(Stab(2))`, which misses `x` | Kyle + Claude, 2026-11-29 | proved, awaiting internal audit | `not_kourovkaQuestion`, `closure_three`, `closure_two_ne_top` in `Lab/FreeGroupCH/Main.lean`; independent check `audit/free_group_ch_check.py` |
+| KN-1732 | Lean: `KourovkaQuestion` (the "yes" answer, for all `n`, `w`, `φ ∈ MulAut (FreeGroup (Fin n))`) is false. `φ` is built from `FreeGroup.lift` with an explicit inverse (`x ↦ y`, `y ↦ xy⁻¹`); `x, y ∈ ⟨w, φw, φ²w⟩` by `group`; `⟨w, φw⟩ ≤ π⁻¹(Stab(2))`, which misses `x` | Kyle + Claude, 2026-11-29 | proved, internal audit pass (2026-11-29) | `not_kourovkaQuestion`, `closure_three`, `closure_two_ne_top` in `Lab/FreeGroupCH/Main.lean`; independent check `audit/free_group_ch_check.py` |
 
 Statement notes for the Auditor:
 - `F_n` is `FreeGroup (Fin n)`; `Aut(F_n)` is `MulAut`, with `(φ ^ i) w` the `i`-th iterate; "generate" is

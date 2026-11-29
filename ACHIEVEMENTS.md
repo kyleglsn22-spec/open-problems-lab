@@ -646,3 +646,11 @@ Words we use:
   16. Earlier searches had reached 34 vertices (published bound: 30). Internal audit: pass with notes (up to 50
   vertices; 52 used the same audited code). This appears to be first. Proof: PR #318,
   [search and logs](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos64/README.md).
+- **KN-1732: Kourovka Notebook Problem 17.32 answered "no", checked in Lean** (2026-11-29, about 11:35 AM ET). The
+  question asked whether a Cayley–Hamilton-style rule holds in free groups: if w, φ(w), …, φⁿ(w) generate the free group
+  on n letters, do the first n of them already suffice? Ionin and Semidetnov (arXiv:2608.29219, August 2026) showed it
+  fails for n = 2 with w = xy, φ(x) = yx, φ(y) = x. Lean checks that the three words generate and that the first two do
+  not (they all land in a small subgroup after mapping to the 6-element group S₃). Standard axioms only. This appears to
+  be the first formal proof. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/FreeGroupCH/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/kourovka-17-32-free-group.md).
