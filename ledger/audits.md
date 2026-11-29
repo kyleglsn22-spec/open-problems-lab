@@ -1458,6 +1458,7 @@ Internal audit, outside review welcome. Reviewed at fff886c. No Lean changes; no
 - **Reproduced:** a full rerun of n = 20 seed 1 is identical line for line (except seconds); the self-test passes; the logs come from `anneal_slack 1` (PR #81).
 - **Checked:** slackA/slackB arithmetic holds on every row, all ≥ 0 (best slackA 2 / 3, slackB 0 / 0). For the best sets, τ = 8 and 9 by my own MaxSAT. Claims: n = 23 was claimed by RocketSloth only, so there's no double count. Heuristic evidence only, not a proof.
 - **Update (head 7059456):** adds n = 24 (arithmetic holds, all slack values ≥ 0, best slackA 5 / slackB 1, MaxSAT τ = 9) and the (12, 12) chain shard 1/8, whose log was recovered from `/proc/<pid>/fd/1`. The recovered log has exactly the 512 expected pairs in order. I reran all 512 pairs independently (fresh conflicts, CaDiCaL): 512 UNSAT. The log is accepted. Pass at this head.
+- **Update (head bd6d2e8):** adds n = 25 (RocketSloth's claim only; arithmetic holds, all slack values ≥ 0, best slackA 6 / slackB 0, m = 12, MaxSAT τ = 9). Pass at this head.
 
 ## 2026-11-29 · open-problems-lab PR #112 (QUEUE.md: Mizzi n = 11 shards 8–15, issues #104–#111, docs only) · **pass**
 
