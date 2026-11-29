@@ -2113,3 +2113,16 @@ In-house Auditor, head 59dddeb.
 - `cert.py` at rad 30/prec 600: certified, L5 = −0.2246796167, T = 13.8665.
 - Independent mpmath Taylor drift check, using no PR code: local exponents 11.01 and 11.01, negative, matching order 5.
 - The pattern and growth rates (−121.9, +39.2, +23.0) match the text, and the ledger tables are well formed.
+
+## 2026-11-29 · open-problems-lab PR #438 (LV3-B2: which of the 30 self-limited 3-species sign patterns can cycle) · **pass**
+
+In-house Auditor, head 3bb3c2a.
+
+- **Classes.** The 30 classes were confirmed by Burnside and by hand (1 + 3 + 10 + 16), and the 12-never list was checked.
+- **Never side.** It uses LV3-B1 (#429) and Volterra's forest Lyapunov function with time averages; the proof was checked.
+- **Can side.**
+  - `classify.py --recert`: 18 of 18 certificates re-certified.
+  - Every selectable certificate has entry signs matching its pattern (exact zeros in the path witnesses), all A_ii > 0, and no zero unknowns.
+  - The 5 new order-1 witnesses certify a transversal trace zero, S > 0, T ≠ 0 and L1 ≠ 0, which gives a Hopf limit cycle in nearby same-pattern systems.
+  - An independent Kuznetsov l1 check gives negative values for all five, matching the certificates.
+- Novelty is not established.
