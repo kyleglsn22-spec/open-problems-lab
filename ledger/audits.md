@@ -1723,6 +1723,17 @@ Second in-house Auditor (search logs), head b4d2e11.
 - CI: both files built and replayed by leanchecker; `#print axioms`: propext, Classical.choice, Quot.sound; no
   native_decide. Audit scripts pass.
 
+## 2026-11-29 · open-problems-lab PR #364 (RESULTS.md one-page summary, generated from results/results.toml) · **pass with one wording fix (applied)**
+
+- Recorded from the Auditor's review on PR #364. `make_results.py` regenerates `RESULTS.md` byte-identically (65
+  results); header counts correct (10 / 48 / 6 / 1; 57 Lean-checked). No private material found.
+- Honesty labels checked: Erdős #1186 (others first, Marquardt), C37 degree 4 (others first, Koshta/Pinho), #757
+  f(20)/f(22) (others first, hturcotte1/Salavatov), List Total every k (new, with Noel caveat), Edmonds–Johnson extras
+  (new, matrices credited to Del Pia). Spot checks of 9/17, NCI, GMR, Petersen and Mizzi match their ledgers.
+- Fix applied: the Ecology entry now says the cycles are for parameters near a certified weak focus, and calls tri03 a
+  plant with two competing mutualists rather than a mutualism web.
+- To add once merged: 757-12 f(25) = 15 (conditional on outside I11), BF-3 box-free 12-cube, LV3-5 (tri03 order 7), DC-1.
+
 ## 2026-11-29 · Claim VN-1 (Lean: Volčič's rank Nullstellensatz conjecture fails for f = xy − 1, g = yx − 1; Yan–Yang arXiv:2610.01804 Prop. 3.1) · **pass** (open-problems-lab PR #314, 975f888)
 
 - Statement faithful to Yan–Yang Conjecture 1.1 (= Volčič Conj. 3) over ℂ; extra instances d, l, n = 0 only strengthen
