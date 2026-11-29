@@ -31,23 +31,28 @@ jobs:
               try { await github.rest.issues.removeLabel({ ...context.repo, issue_number, name: remove }); } catch (e) {}
               await github.rest.issues.addLabels({ ...context.repo, issue_number, labels: [add] });
             };
+            // Replay the comments as a stack: `claiming` pushes, `releasing` pops the most recent claim.
+            // Helpers may share one account, so claims are matched by order, not by author.
+            // A claim older than 48 h has expired. The active claim is the oldest one left.
+            let stack = [];
+            for (const c of comments) {
+              const b = c.body.trim().toLowerCase();
+              const t = new Date(c.created_at).getTime();
+              stack = stack.filter(x => t - new Date(x.created_at).getTime() < 48 * 3600 * 1000);
+              if (c.id === me.id) break;
+              if (b.startsWith('claiming')) stack.push(c);
+              else if (b.startsWith('releasing')) stack.pop();
+            }
             if (body.startsWith('claiming')) {
-              // An earlier claim is active if it is under 48 h old and no `releasing:` comment came after it.
-              const cutoff = new Date(me.created_at).getTime() - 48 * 3600 * 1000;
-              let active = null;
-              for (const c of comments) {
-                if (c.id === me.id) break;
-                const b = c.body.trim().toLowerCase();
-                if (b.startsWith('claiming') && new Date(c.created_at).getTime() > cutoff && !active) active = c;
-                else if (b.startsWith('releasing') && active && !/earlier claim|duplicate/.test(b)) active = null;
-              }
-              if (active) {
+              if (stack.length) {
+                const active = stack[0];
                 await github.rest.issues.createComment({ ...context.repo, issue_number,
                   body: `**This task is already claimed** (${active.html_url}, ${active.created_at}). ` +
                         `Please stop, comment \`releasing: earlier claim\`, and take the next free task in QUEUE.md.` });
               } else {
                 await label('claimed', 'ready');
               }
-            } else if (!/earlier claim|duplicate/.test(body)) {
-              await label('ready', 'claimed');
+            } else {
+              stack.pop();
+              if (!stack.length) await label('ready', 'claimed');
             }
