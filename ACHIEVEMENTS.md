@@ -528,3 +528,12 @@ Words we use:
   at 118 vertices; we got down to 64 using their building block with new sizes. Internal audit passed.
   This appears to be first. Proof: PR #161,
   [FourColour.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/PathPartition/FourColour.lean).
+- **GMM-1: the Gravier–Maffray–Mohar clique-partition conjecture (2003) is false, checked in Lean** (2026-11-29). The
+  conjecture predicted the best way to hand out colour lists on a graph so that colourings use as few different sets
+  of colours as possible: split the graph into groups of mutually linked points and give each group its own colours.
+  A 2026 paper (arXiv:2611.07924) found a 20-point graph (five groups of four, arranged in a ring) where overlapping
+  lists do better: at most 47,129,212,243,960 colour sets, against at least 76,882,596,160,500 for every group split.
+  Lean checks both bounds. Standard axioms only. This appears to be the first formal proof. Internal audit: pass with
+  notes (notes applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/CliquePartition/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/clique-partition.md).

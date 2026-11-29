@@ -99,6 +99,7 @@ import Lab.KochNarayan.Main
 import Lab.Solubilizer.Main
 import Lab.AlonCoupon.Main
 import Lab.Hessian.Main
+import Lab.CliquePartition.Main
 import Lab.NCI.PG.Lattice
 import Lab.PathPartition.FourColour
 
