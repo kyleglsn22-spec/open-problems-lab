@@ -5,6 +5,8 @@ import Lab.Erdos757.FourSevenths
 import Lab.Erdos757.LowerBound
 import Lab.Erdos757.FiveNinths
 import Lab.Erdos757.Unconditional
+import Lab.Erdos757.EightN
+import Lab.Erdos757.ExactValues
 import Lab.HenningYeo.Basic
 import Lab.HenningYeo.Theorem7
 import Lab.HenningYeo.Framework
@@ -99,7 +101,9 @@ import Lab.KochNarayan.Main
 import Lab.Solubilizer.Main
 import Lab.AlonCoupon.Main
 import Lab.Hessian.Main
+import Lab.CliquePartition.Main
 import Lab.NCI.PG.Lattice
 import Lab.PathPartition.FourColour
+import Lab.PathPartition.Bipartite
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/

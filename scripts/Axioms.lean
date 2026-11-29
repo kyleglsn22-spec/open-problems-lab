@@ -22,6 +22,9 @@ Add a `#print axioms` line for every theorem the ledger marks as checked.
 #print axioms OpenProblemsLab.HY.theorem6
 #print axioms OpenProblemsLab.E757.LowerBound.nine_seventeenths_le_sSup_unconditional
 #print axioms OpenProblemsLab.E757.LowerBound.erdos_757_lowerBound
+#print axioms OpenProblemsLab.E757.EightN.exists_sidon_eightN
+#print axioms OpenProblemsLab.E757.ExactValues.f_twenty
+#print axioms OpenProblemsLab.E757.ExactValues.f_twentytwo
 #print axioms OpenProblemsLab.C44.exists_degLE_all_relevant
 #print axioms OpenProblemsLab.C44.three_halves_le
 #print axioms OpenProblemsLab.Davenport.zeroSumFree_S
@@ -152,4 +155,6 @@ Add a `#print axioms` line for every theorem the ledger marks as checked.
 #print axioms Lab.NCI.PG.E.card_eq
 #print axioms OpenProblemsLab.AlonCoupon.not_alonConjecture
 #print axioms OpenProblemsLab.Hessian.not_hessianConjecture
+#print axioms OpenProblemsLab.CliquePartition.not_cliquePartitionConjecture
 #print axioms Lab.PathPartition.four_colours_five_paths
+#print axioms Lab.PathPartition.Bipartite.four_colours_eight_paths
