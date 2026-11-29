@@ -22,7 +22,7 @@ Becker's conjecture (Shapiro's formulation): if `d > 2` and `char F ∤ d!`, the
 ## Claims
 | ID | Claim | Author (person + AI) | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| BK-1 | Lean: `BeckerConjecture` is false. Over `ℚ`, with `P = S₃(X) S₃(Y)/6` (3 + 3 variables), `(P−1)³ + (P+1)³ + (−P)³ + (−P)³ = S₃(X) S₃(Y)`, and the four summands are nonzero (value at the all-ones point is `1/2, 5/2, −3/2, −3/2`), so a composition of size `[3, 3, 4]` exists with `4 < 9` | Kyle + Claude, 2026-11-29 | proved, awaiting internal audit | `not_beckerConjecture`, `sum_zp`, `zp_ne_zero` in `Lab/Becker/Main.lean`; independent check `audit/becker_check.py` |
+| BK-1 | Lean: `BeckerConjecture` is false. Over `ℚ`, with `P = S₃(X) S₃(Y)/6` (3 + 3 variables), `(P−1)³ + (P+1)³ + (−P)³ + (−P)³ = S₃(X) S₃(Y)`, and the four summands are nonzero (value at the all-ones point is `1/2, 5/2, −3/2, −3/2`), so a composition of size `[3, 3, 4]` exists with `4 < 9` | Kyle + Claude, 2026-11-29 | proved, internal audit pass (2026-11-29) | `not_beckerConjecture`, `sum_zp`, `zp_ne_zero` in `Lab/Becker/Main.lean`; independent check `audit/becker_check.py` |
 
 Statement notes for the Auditor:
 - `F(X, Y)` is `FractionRing (MvPolynomial (Fin r ⊕ Fin s) F)`; `S_d(X) S_d(Y)` is mapped into it with `algebraMap`.

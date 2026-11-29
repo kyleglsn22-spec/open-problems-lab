@@ -23,7 +23,7 @@ For a Dirichlet character `χ` mod `L`, `B_{j,χ} = L^{j−1} ∑_{a=1}^{L} χ(a
 ## Claims
 | ID | Claim | Author (person + AI) | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| BS-1 | Lean: `BerndtStraubConjecture` is false. For `χ₁₆₃ = (·/163)` (Mathlib `quadraticChar (ZMod 163)` with values in `ℚ`), the kernel computes `B_{j,χ₁₆₃}` for `j = 0..6` (`0, −1, 0, 13890, 0, −213225610, 0`) from the finite formula; `S₆` evaluates to `(21322561z⁴ + 64310700z² + 21322561)/12`; `z = i√r` with `r = (b + √(b² − 4a²))/(2a) > 1` is a zero with `‖z‖ = √r > 1` | Kyle + Claude, 2026-11-29 | proved, awaiting internal audit | `not_berndtStraubConjecture`, `gbSum_vals`, `aeval_S6`, `χ163_ne_one` in `Lab/BerndtStraub/Main.lean`; independent check `audit/berndt_straub_check.py` (B numbers from the generating function) |
+| BS-1 | Lean: `BerndtStraubConjecture` is false. For `χ₁₆₃ = (·/163)` (Mathlib `quadraticChar (ZMod 163)` with values in `ℚ`), the kernel computes `B_{j,χ₁₆₃}` for `j = 0..6` (`0, −1, 0, 13890, 0, −213225610, 0`) from the finite formula; `S₆` evaluates to `(21322561z⁴ + 64310700z² + 21322561)/12`; `z = i√r` with `r = (b + √(b² − 4a²))/(2a) > 1` is a zero with `‖z‖ = √r > 1` | Kyle + Claude, 2026-11-29 | proved, internal audit pass (2026-11-29) | `not_berndtStraubConjecture`, `gbSum_vals`, `aeval_S6`, `χ163_ne_one` in `Lab/BerndtStraub/Main.lean`; independent check `audit/berndt_straub_check.py` (B numbers from the generating function) |
 
 Statement notes for the Auditor:
 - "Real character" is formalized as `χ : DirichletCharacter ℚ L` (a real character takes values in `{0, ±1}`, so
