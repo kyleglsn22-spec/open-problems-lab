@@ -4,6 +4,14 @@ Goal of the pass: new angles on the upper bound `c ≤ 5/9`, after the gadget se
 hypergraph-first search (`hyper/`) found nothing below 5/9. Everything here is either a small checked fact, a
 **conjecture** (clearly marked), or a task. Nothing here is a new bound on `c`.
 
+> **Update 2026-11-29 (literature pass, see `LITERATURE.md`).** Three statements below are superseded:
+> - `f(20) = 12` and `f(22) = 13` are **not new values**: both appear in `hturcotte1/Erdos-757` (2026-10-17) and in
+>   Salavatov's v1.1. The short derivation from Theorem 6 here is still a different proof.
+> - Conjecture B is the outside conjecture "I11", proved there on the abstract class (linear, `F₇`-free,
+>   `e(S) ≤ |S| − 2`) for `n ≤ 27` (outside, computer-assisted, not audited by this lab).
+> - The cell `(18, 16, 8)` is closed outside. Given those results, Conjecture A holds for `n ≤ 27` except for the
+>   single cell **`(25, 23, 11)`**, which is now the first open cell. Task T3 should start there.
+
 Notation. `A` is a (4,5)-set with `n` points and `m` three-term progressions; `h` is its largest Sidon subset and
 `τ = n − h` (the fewest points that meet every progression). Known: `m ≤ n − 2`, and Henning–Yeo Theorem 6
 (`Lab/HenningYeo/Theorem6.lean`) gives `17τ ≤ 4n + 4m + (number of isolated progressions)`.

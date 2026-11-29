@@ -119,3 +119,11 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   - New search class: chains alternating two different gadgets (`gadgets/ord_pair.py`), not covered by the
     single-gadget results. Pilot only so far.
 
+- 2026-11-29: Literature pass (`explorer/erdos757/LITERATURE.md`). No new bound on `c`.
+  - Conjecture B is the outside conjecture I11 (`hturcotte1/Erdos-757`, 2026-10-17), proved there for `n ≤ 27` on
+    the abstract class. `f(20) = 12` and `f(22) = 13` were already obtained there and by Salavatov, so they are
+    not new values; `f(23) = 14`, `f(27) = 16` (same repo) and `f(30) = 17` (Gill, Zenodo 10.5281/zenodo.24521013)
+    are also known. None of this is audited by this lab.
+  - Conjecture A was not found stated or refuted anywhere. Given the outside results it holds for `n ≤ 27` except
+    possibly at `(n, m, τ) = (25, 23, 11)`, the new first open cell (`(18, 16, 8)` is closed). A holds for
+    maximum degree 2 by Henning–Yeo (Electron. J. Combin. 2017), and follows from B whenever `7m ≤ 6n`.
