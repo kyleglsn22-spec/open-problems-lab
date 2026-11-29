@@ -3,7 +3,8 @@
 Two species remain, linked by some interaction (or none). A third species joins: it may have any interaction with
 each of them. For every choice we report what the resulting 3-species Lotka-Volterra web (all self-limited) can do:
   NEVER     no periodic orbit for any strengths (LV3-B2)
-  RUNAWAY   can cycle, but only with runaway mutualism, so never with all species bounded and persisting (LV3-V2)
+  RUNAWAY   can cycle, but only with runaway mutualism, so never with all species bounded (LV3-V2;
+            for tri12 entries only Hopf-born cycles are covered)
   FOREVER   can cycle forever with every species persisting: certified supercritical Hopf + permanence (LV3-V1)
 
     python3 roles.py

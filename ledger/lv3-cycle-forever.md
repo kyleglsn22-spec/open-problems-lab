@@ -3,7 +3,7 @@ problem: Which 3-species Lotka–Volterra webs can cycle forever with every spec
 parent: ledger/lv3-which-webs-cycle.md
 result_id: LV3-V1, LV3-V2, LV3-V3 (role table)
 lean_statement: none
-status: awaiting internal audit
+status: internal audit PASS after V2 wording fix (PR 801 review)
 numerics: explorer/lv3-limit-cycles/viable.py, sim_viable.py, roles.py
 ---
 
@@ -23,8 +23,8 @@ community returns to after a disturbance, with no species able to go extinct and
 - **LV3-V2. The other 3 cannot do it in the way nature usually does it.** They are the webs where two mutualists
   are joined to a third species only through predation (`path_M_eats`, `path_M_eaten`, `tri12`). In these, the
   equilibrium can only lose stability when the mutualism is so strong that the two mutualists, on their own, would
-  grow without bound (May's "orgy of mutual benefit"). For the two two-link ones we prove the full statement: they
-  **never** have a cycle together with bounded populations. For `tri12` we prove it for cycles born at a Hopf point.
+  grow without bound (May's "orgy of mutual benefit"). For the two two-link ones we prove that they **never** have a
+  cycle together with bounded populations (dissipativity). For `tri12` we prove it for cycles born at a Hopf point.
 - **LV3-V3. A "role table" for restoration.** For each kind of remaining pair (no link, competitors, mutualists,
   predator and prey) and each way a newcomer could link to the two of them, the table says whether the 3-species web
   can cycle forever, can only cycle with runaway mutualism, or can never cycle.
@@ -118,12 +118,19 @@ So if `m ≥ 0` then `ST − D > 0`: **no Hopf point exists unless m < 0.**
 bounded set: pick `a/b < α < (a+c)/(b+e) < β < c/e`. For `x_1` large the band `α x_1 ≤ x_2 ≤ β x_1` is forward
 invariant (on its edges `d/dt log(x_2/x_1)` points inward) and inside it both per-capita rates exceed
 `(min(bα − a, c − eβ)) x_1 + const > 0`. By continuity of the flow, interior orbits starting near such an orbit also
-reach any given size. Hence the system is **not dissipative and not permanent**.
+reach any given size. Hence the system is **not dissipative**: no compact set absorbs every orbit.
 
-**Theorem LV3-V2.**
+*Remark (permanence).* Non-dissipativity alone does not rule out permanence in the Hofbauer–Sigmund sense, since
+large transients are allowed. For `path_M_eats` we do get non-permanence: species 3 is only eaten, so
+`x_3(t) ≤ max(x_3(0), r_3/h)`, and species 3 only raises the rate of species 2. The extra term `f x_3` in
+`d/dt log(x_2/x_1)` is bounded, so the band (times any bounded `x_3`) is still forward invariant for large `x_1`, and
+interior orbits starting in it grow without bound. For `path_M_eaten` and `tri12`, where a predator eats a
+mutualist, we have not shown that interior orbits escape (internal audit, PR 801).
+
+**Theorem LV3-V2.** (Read "bounded" as dissipative, the property LV3-V1 proves alongside permanence.)
 (a) In `path_M_eats` and `path_M_eaten`, no parameters give a nonconstant periodic orbit in the open orthant together
-with permanence (indeed together with dissipativity).
-(b) In `tri12`, no parameters give a Hopf-born cycle together with permanence.
+with dissipativity. In `path_M_eats`, none give one together with permanence either (remark above).
+(b) In `tri12`, no parameters give a Hopf-born cycle together with dissipativity.
 
 **Proof.** (b) is the two lemmas. For (a) we also rule out cycles not born at a Hopf point. If `m < 0`, the second
 lemma applies. If `m ≥ 0`, take `d_1 = c`, `d_2 = b`, and choose `d_3` so the predation pair cancels
@@ -162,13 +169,16 @@ Some readings:
 - **Two species that do not interact**: the newcomer must compete with one and have a predator–prey link with the
   other. If instead it is a mutualist of one, cycles need runaway mutualism.
 
+Footnote: for the RUNAWAY entries that come from `tri12`, only Hopf-born cycles are covered by LV3-V2(b)
+("What stays open" above). The other RUNAWAY entries come from the two path webs and are fully proved.
+
 This table is about *possibility* (some strengths work). Which strengths work, and how wide the window is, is the
 natural next question.
 
 ## Where this sits
 
-- Permanence criteria and Hopf bifurcation in 3-species LV systems are classical (Hofbauer–Sigmund 1998, Ch. 13;
-  Zeeman 1993 for competitors, where permanent cycles in classes 26–31 are known). The pattern-by-pattern table for
+- Permanence criteria and Hopf bifurcation in 3-species LV systems are classical (Hofbauer–Sigmund 1998, Ch. 13). The
+  competitive row (`tri00`) is classical: Zeeman 1993 already has permanent Hopf cycles for three competitors. The pattern-by-pattern table for
   all 30 webs, and LV3-V2, we have not seen stated. **Novelty: not established.**
 - LV3-V1 is an existence statement near a Hopf point (small cycles). The simulations show larger cycles that stay
   well away from extinction, but that part is numerical.
