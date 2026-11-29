@@ -1520,3 +1520,7 @@ Internal audit, outside review welcome. Reviewed at fff886c. No Lean changes; no
 ## 2026-11-29 · open-problems-lab PR #158 (QUEUE.md: Mizzi n = 11 shards 16–23, issues #150–#157, docs only) · **pass**
 
 - Shard K = issue #134 + K; the #92 command pattern was spot-checked on #150, #154 and #157. Petersen k = 15 shard 0 is correctly moved to done.
+
+## 2026-11-29 · open-problems-lab PR #160 (Mizzi n = 11, shards 8–11 of 32, merged from 16 sub-runs each) · **pass**
+
+- The sub-logs sum exactly to the merged logs. Sub-run j takes the 1-based geng lines ≡ j (mod 16), and all 64 per-sub counts match geng, so the 16 sub-runs partition each shard. Shard totals equal `geng -cu`. My independent rerun of the whole of shard 9 (nauty CLI tools plus my own CDC builder) gave 21,861,742 candidates (= log) and 0 unstable. 16 of 32 shards are done.
