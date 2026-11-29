@@ -774,6 +774,12 @@ Words we use:
   (independent rerun identical for n ≤ 27; independent Q8 checker agrees). Proof: PR #351,
   [cell25/README.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/cell25/README.md),
   [Q8.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/census/Q8.md).
+- **2026-11-29, about 5:30 PM ET. LV3-P4: 4 limit cycles in the last two-link web.** Two competitors, one of which
+  is eaten by a third species (all self-limited), can have a weak focus of order 4, so 4 small limit cycles. With this,
+  all four two-link webs that can oscillate have certified counts (6, 5, 5, 4). Found by a helper search.
+  Computer-certified (ball arithmetic); internal audit: see ledger. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/path_C_eaten_order4.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).
 - **2026-11-29, about 3:50 PM ET. LV3-P3: 6 limit cycles in a web with only two links.** Two mutualists, one of
   which is eaten by a third species (all self-limited), can have a weak focus of order 6, so 6 small limit cycles: the
   most our certification method can reach in a two-link web. Caveat: all three species are obligate (none grows on
@@ -819,3 +825,12 @@ Words we use:
   pass. Proof:
   [Cube12.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube12.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+- **FB-1: swapping elements between two "bases" can get stuck, checked in Lean** (2026-11-29, about 5:50 PM ET). A
+  matroid abstracts "independent sets of vectors"; its bases are the maximal ones. White (1980) and Farber
+  conjectured that any two pairs of bases using the same elements overall can be turned into each other by
+  swapping one element at a time between the two bases (a "symmetric exchange"). Larson (arXiv:2607.02208, July 2026)
+  found a counterexample: a matroid of 18 vectors over the two-element field. Lean now checks it: the pairs split
+  into two groups that swaps never connect (a count `s` of split pairs stays at 3 and can never reach 7). Kernel
+  check over all 2^18 subsets, standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Farber/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/farber-white-exchange.md).

@@ -821,3 +821,25 @@ novelty = "unknown"
 note = "Ball-arithmetic Krawczyk certificate (cert.py), L6 = 432.178 at rad 35 / prec 700 and rad 45 / prec 1000. A lower bound only. Found by a helper search (#443)."
 prs = [554]
 links = [["certificate", "explorer/lv3-limit-cycles/certs/path_M_eaten_order6.json"], ["ledger", "ledger/lv3-which-webs-cycle.md"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "4 limit cycles in the fourth two-link 3-species web (LV3-P4)"
+line = "Two competitors, one of which is eaten by a third species (only two links, all species self-limited), can have 4 small limit cycles: a certified weak focus of order 4. All four two-link webs that can oscillate now have certified counts (6, 5, 5, 4)."
+status = ["certified numerics", "audited"]
+novelty = "unknown"
+note = "Ball-arithmetic Krawczyk certificate (cert.py), L4 = -117.135 at rad 30 / prec 600 and rad 40 / prec 900. A lower bound only; 400 search starts never passed order 4. Found by a helper search (#441, PR 560)."
+prs = [709]
+links = [["certificate", "explorer/lv3-limit-cycles/certs/path_C_eaten_order4.json"], ["ledger", "ledger/lv3-which-webs-cycle.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-29"
+title = "Farber's conjecture / White's conjecture 12(2) on symmetric basis exchanges"
+line = "False: in Larson's rank-9 binary matroid on 18 elements, two pairs of complementary bases cannot be joined by symmetric exchanges."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Larson, arXiv:2607.02208, Theorem 1.5."
+prs = [712]
+links = [["Main.lean", "Lab/Farber/Main.lean"], ["ledger", "ledger/farber-white-exchange.md"]]
