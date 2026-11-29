@@ -29,7 +29,7 @@ with inside colours `3, 2, 1, 3, 3, 3, 3, 3, 4`.
 2. Liu–Wu inequality (1): if class `X` has inside colour different from `c`, a colour-`c` path has at most
    (number of its vertices outside `X`) + 1 vertices in `X`.
 3. For blow-ups (complete multipartite graphs with some parts made cliques), 1 and 2 are also sufficient for a
-   path to exist. Checked by brute force in `hamtest.py`. So whether `k` paths suffice is exactly an integer
+   path to exist (checked by brute force in `hamtest.py`; the Lean proof does not need this direction). So whether `k` paths suffice is exactly an integer
    program (`pp.py`).
 4. For the family above, the linear relaxation is already infeasible for every choice of path types. The Lean
    proof uses one Farkas certificate per type pattern: 1,820 patterns, each at most 10 constraints, every

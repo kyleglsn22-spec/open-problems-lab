@@ -521,3 +521,10 @@ Words we use:
   Internal audit: pass with notes (notes applied). Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Hessian/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/hessian-conjecture.md).
+
+- **2026-11-29, about 4 AM ET.** We proved, with a computer-checked Lean proof, that four colours can
+  force five single-colour paths on every complete graph with 64 or more vertices. This disproves
+  Gyárfás's 1989 path-partition conjecture for four colours. Liu and Wu disproved it this month starting
+  at 118 vertices; we got down to 64 using their building block with new sizes. Internal audit passed.
+  This appears to be first. Proof: PR #161,
+  [FourColour.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/PathPartition/FourColour.lean).

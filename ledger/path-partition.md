@@ -24,7 +24,7 @@ Web search 2026-11-29: no later improvement of the 118.
 ## Claims
 | ID | Claim | Author (person + AI/model) | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| PP-1 | For every `n ≥ 64` there is a 4-edge-colouring of `K_n` with no partition into 4 monochromatic paths. It is the same `AG(2,3)` base as Liu–Wu, with class sizes `4, 17+w+e, 4, 1, 1, 4, 1, 22+w, 10` and inside colours `1,1,2,3,4,2,2,3,4`. This improves Liu–Wu's 118 to 64. | Kyle + Claude (Opus 5.5), 2026-11-29 | **Lean-checked** (standard axioms); internal audit pending | `Lab/PathPartition/FourColour.lean`, `explorer/path-partition/` |
+| PP-1 | For every `n ≥ 64` there is a 4-edge-colouring of `K_n` with no partition into 4 monochromatic paths. It is the same `AG(2,3)` base as Liu–Wu, with class sizes `4, 17+w+e, 4, 1, 1, 4, 1, 22+w, 10` and inside colours `1,1,2,3,4,2,2,3,4`. This improves Liu–Wu's 118 to 64. | Kyle + Claude (Opus 5.5), 2026-11-29 | **Lean-checked** (standard axioms); internal audit pass with notes | `Lab/PathPartition/FourColour.lean`, `explorer/path-partition/` |
 
 ## Dead ends and open questions
 - No inside-colour pattern of `AG(2,3)` (682 up to symmetry) gave a blow-up below 64 in local search. Allowing empty

@@ -1501,3 +1501,10 @@ Internal audit, outside review welcome. Reviewed at fff886c. No Lean changes; no
 ## 2026-11-29 · open-problems-lab PR #145 (QUEUE.md + issue #144: remaining (12, 12, 11) orbits via `ord_pair.py --pairs`, docs only) · **pass**
 
 - The #144 command parses correctly against the merged code: time limit 0 means CaDiCaL with no limit, `[K::4]` slices cover the representative list, and PM = 6. The orbit-log names and their `"PM": 6` SUMMARY lines are picked up by `pair_filter.py`. The 306-orbit list is complete without #84 shard 2. The self-test strings match.
+
+## 2026-11-29 · Claim PP-1 (Lean: four colours need five monochromatic paths on every K_n, n ≥ 64; open-problems-lab PR #161) · **pass with notes**
+- Statement `four_colours_five_paths` is faithful: a symmetric colouring of `Fin n` with no 4 (possibly empty) `Nodup` monochromatic lists covering every vertex exactly once. Allowing empty lists and freely coloured singletons is exactly "no partition into ≤ 4 monochromatic paths". The diagonal of the colouring is irrelevant because of `Nodup`.
+- No sorry, native_decide or extra axioms. `#print axioms` gives propext, Classical.choice and Quot.sound. `lake build` passes and `leanchecker` passes (55 s). Peak elaboration RSS is about 7.9 GB.
+- The Farkas soundness argument (`check_sound`) is correct. `certs_fst = comps 13 4` covers all 1,820 type patterns.
+- Independent check (own script): the Lean data tables match the `AG(2,3)` base and the stated sizes and inside colours. Our own per-path ILP/LP is infeasible for n = 64, 65, 66 and 67. The control with 63 vertices (one vertex of H removed) is feasible.
+- Notes (applied): ledger status updated; README says the sufficiency direction is brute-force evidence only and is not used by Lean. Not checked against the paper: Liu–Wu's own sizes for n ≥ 118.
