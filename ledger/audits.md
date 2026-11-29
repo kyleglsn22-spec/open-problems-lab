@@ -1910,7 +1910,7 @@ In-house Auditor (independent subagent, not the author), one core, on a copy of 
 
 ## 2026-11-29 · open-problems-lab PRs #333, #335, #353, #355, #356 (helper logs: Mizzi n = 11 shards 25, 29, 30, 31; (11, 13, 11) shards 84-87, 156-159; LV3 search logs) · **pass**
 
-Second in-house Auditor (search logs). Heads: 333 8052e3e, 335 6548c21, 353 60e671d, 355 18da1b4, 356 766cc5a.
+Second in-house Auditor (search logs). Heads: 333 8052e3e, 335 6548c21, 353 aabf640 (adds tri05 s1-s4 logs; the second Auditor re-certified tri05 seed 2 start 3 at order 6 with cert.py at rad 30/prec 600 and rad 45/prec 1000: L6 = 872.2176337 ± 2.2e-8, T = 4.971153815), 355 18da1b4, 356 766cc5a.
 - Mizzi: graphs_read = `geng -cu`; asymmetric_candidates = independent `pickg -a1 | pickg -~b` counts (25: 24,784,489; 29: 31,149,281;
   30: 33,221,224; 31: 26,036,611); 16 part files sum to the totals; one fresh part rerun per shard (25/9, 29/6, 30/12, 31/3) identical.
 - Orbit logs: exact slice coverage and slice_sha, all UNSAT; fresh reruns of shards 86 and 158 UNSAT.
