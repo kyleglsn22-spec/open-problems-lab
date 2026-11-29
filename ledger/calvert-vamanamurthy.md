@@ -1,6 +1,6 @@
 ---
 problem: Calvert–Vamanamurthy local-to-global question — if a real polynomial's only critical point is a local minimum, is it a global minimum? (open for quartics in ≥ 3 variables and cubics in ≥ 4 variables)
-source: https://arxiv.org/abs/2611.02068 (H. Aduén et al., "The local-to-global minimum problem of Calvert and Vamanamurthy: a quartic counterexample in three variables and the cubic case in all dimensions", v1, Nov 2026, Thm 2.1; question: B. Calvert, M. K. Vamanamurthy, 1980)
+source: https://arxiv.org/abs/2611.02068 (H. Aduén, "The local-to-global minimum problem of Calvert and Vamanamurthy: a quartic counterexample in three variables and the cubic case in all dimensions", v1, Nov 2026, Thm 2.1; question: B. Calvert, M. K. Vamanamurthy, 1980)
 lean_statement: Lab/CalvertVamanamurthy/Main.lean (all definitions stated by us)
 status: quartic case in 3 variables answered NO (formalized); cubic case (answer yes, Thm 3.1) not formalized
 ---
