@@ -1,0 +1,2 @@
+{"spec": "n=13,q=13,shift=1,tflip=0,H=9,rot=0,neg=none", "result": "UNSAT", "vars": 57, "clauses": 12168, "secs": 757.2, "version": "box-free/ansatz.py v2", "chunk": 1}
+{"spec": "n=13,q=13,shift=1,tflip=0,H=12,rot=0,neg=none", "result": "TIMEOUT", "secs": 2250.1, "version": "box-free/ansatz.py v2", "chunk": 1}
