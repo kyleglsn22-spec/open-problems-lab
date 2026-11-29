@@ -769,6 +769,15 @@ Words we use:
   species able to grow on their own. Found by a helper search. Computer-certified (ball arithmetic); internal audit:
   see ledger. Proof: [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/path_C_eats_order5.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).
+- **2026-11-29, about 3 PM ET. HQ-1: a "self-similar" structure where cycle lengths don't line up.** A quandle is a
+  set with an operation that behaves like conjugation (it models knot colourings). Hayashi (Comm. Algebra 2013,
+  Conjecture 1.1) conjectured that in every finite connected quandle, each cycle length of the map R_x divides the
+  longest one. E. Graham (arXiv:2611.00856, Nov 2026, AI-assisted, unrefereed) proposed a connected quandle of order
+  1890 with cycle lengths 60, 84, 140, 210. Lean now proves it is a counterexample (60 does not divide the longest
+  length 210), without enumerating the 1890 points: an induction over the generating group plus small kernel checks.
+  Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Hayashi/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/hayashi-quandle-profile.md).
 - **2026-11-29, about 3:00 PM ET. LV3-P1: 5 limit cycles in a web with only two links.** Two mutualists, one of
   which eats a third species (all self-limited), can have a weak focus of order 5, so 5 small limit cycles. These
   are the simplest webs that can oscillate at all. Computer-certified (ball arithmetic), internal audit: pass.
