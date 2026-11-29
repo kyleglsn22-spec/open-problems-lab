@@ -754,6 +754,17 @@ note = "Exhaustive orderly generation with 4/8/16-cycle pruning, cross-checked a
 prs = [318]
 links = [["explorer/erdos64", "explorer/erdos64/README.md"], ["ledger", "ledger/erdos-64.md"]]
 
+[[result]]
+kind = "ruled-out"
+date = "2026-11-29"
+title = "Erdős #64 ($1000): no counterexample among the 1.94 million cubic Cayley graphs up to 5,000 vertices"
+line = "Every one of the 1,939,864 cubic Cayley graphs with at most 5,000 vertices (Potočnik's census) has a cycle of length 4, 8, 16 or 32; 19,556 of them need the 32-cycle and none needs 64."
+status = ["computer search", "not audited"]
+novelty = "new"
+note = "Vertex-transitive graphs only need cycles through one vertex. We found no earlier sweep of this census; the vertex-transitive census up to 1,280 and Conder's symmetric census had already been swept by others, and our re-run agrees with them."
+prs = []
+links = [["explorer/erdos64", "explorer/erdos64/README.md"], ["ledger", "ledger/erdos-64.md"]]
+
 # ---------------------------------------------------------------- ecology
 
 [[result]]
