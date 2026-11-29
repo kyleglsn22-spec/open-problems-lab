@@ -671,6 +671,20 @@ Words we use:
   re-certified by the second Auditor at four settings. Ball-arithmetic certificate, not Lean. Proof:
   [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri14_order5_cand.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-11: seven nested cycles when one predator eats two mutualists, computer-certified** (2026-11-29, about 12:25 PM ET).
+  In the 3-species Lotka–Volterra web where species 1 eats species 2 and 3 and those two help each other, we certify a
+  weak focus of order 7, so 7 small limit cycles around one coexistence point (our earlier best for this web was 5).
+  Found by a helper search (#399) and re-certified by the second Auditor at two settings. Ball-arithmetic certificate,
+  not Lean. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri13_order7.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-12: six nested cycles in a two-mutualists-eat-one-prey web, computer-certified** (2026-11-29, about 12:25 PM ET).
+  In the 3-species web where species 1 and 2 help each other and both eat species 3, we certify a weak focus of order 6,
+  so 6 small limit cycles around one coexistence point. The leading coefficient is tiny, which hints that an order-7 point
+  is nearby. Found by a helper search (#397) and re-certified by the second Auditor at two settings. Ball-arithmetic
+  certificate, not Lean. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri11_order6.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-8: six nested cycles in a mutualism-competition-predation web, computer-certified** (2026-11-29, about 11:35 AM ET).
   In the 3-species Lotka–Volterra web where species 1 and 2 are mutualists, 1 eats 3, and 2 and 3 compete, we
   certify a weak focus of order 6, so 6 small limit cycles around one coexistence point. Found by a helper search.
