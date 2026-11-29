@@ -136,7 +136,9 @@ that is the leaf of a pendant `H₁₀` in `H − x`, the strict tier is no long
 So the repair fails exactly for `H₁₀`'s that hang off a centre line. Whether such a configuration really occurs in
 a minimal counterexample, and whether the global inequality fails there, is open: small gluings tried by hand
 (two gadgets sharing the centre line, with and without extra edges at the leaves) have large slack (≥ 30012).
-Any fix has to look outside the gadget, which is the case for a potential that counts pendant `H₁₀`'s.
+The census seat realised all 24 in their smallest form (gadget, leaf edge `{7, x, w}`, two more edges at `x`, one
+outside edge at each vertex of `f`, all outside points new: 22 points, 13 progressions; `census/glue_h10.py`), so
+they cannot be excluded on realisability grounds. Any fix has to look outside the gadget, which is the case for a potential that counts pendant `H₁₀`'s.
 
 Files: `perturbed-hy/` (scripts, failure lists). Reproduce: from the repository root,
 `explorer/erdos757/proof/perturbed-hy/mkcopy.sh 4009 3990 983 1021 && python3 explorer/erdos757/proof/perturbed-hy/fixes.py && python3 explorer/erdos757/proof/perturbed-hy/sorryloop.py Lab.HYd.Theorem6`
