@@ -21,7 +21,7 @@ whom), because the signs of `a_ij` are fixed by the ecology.
 | 2D Lotka–Volterra: no limit cycles | classical | – |
 | Food chains (no loop in the interaction graph, predation only) are globally stable, so no cycles | Volterra's Lyapunov function | – |
 | 3 competitors: 2 limit cycles (class 27) | Hofbauer–So 1994 | no |
-| 3 competitors: 4 limit cycles in each of classes 26–31 | Gyllenberg–Yan 2009; Wang–Huang–Wu 2011; Yu–Han–Xiao 2016; Hu–Lu–Luo 2023 and arXiv:2603.24612 | no |
+| 3 competitors: 4 limit cycles in classes 26, 27, 28 and 29 (26: Yu–Han–Xiao 2016; 27: Gyllenberg–Yan 2009; 28: arXiv:2603.24612; 29: Wang–Huang–Wu 2011). Classes 30 and 31 are open: arXiv:2603.24612 calls them future work, although the earlier preprint arXiv:2301.06809 claimed them | Gyllenberg–Yan 2009; Wang–Huang–Wu 2011; Yu–Han–Xiao 2016; arXiv:2603.24612; arXiv:2301.06809 | no |
 | 3 competitors: **8** limit cycles (weak foci of order 5–8, ball-arithmetic proofs) | Wang–Shao–Dai, arXiv:2611.29524 (22 Nov 2026, preprint) | **focus part yes** (LV3-1) |
 | Balanced webs (`tri01`, `tri09`), self-limited: no periodic orbits at all, any growth rates | LV3-B1, proved in-house ([note](lv3-balanced-no-cycles.md)); method of Busenberg–van den Driessche 1993; may be folklore (Liang–Jiang 2002 not read) | internal audit passed |
 | Which of the 30 self-limited 3-species patterns can cycle at all: 12 never (balanced or predation forest), 18 can (certified) | LV3-B2, in-house ([note](lv3-which-webs-cycle.md)) | internal audit passed |
