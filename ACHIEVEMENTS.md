@@ -591,3 +591,35 @@ Words we use:
   the paper's example. Standard axioms only. This appears to be the first formal proof. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Mouchet/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/mouchet-eight-point.md).
+- **BS-1: a Berndt–Straub conjecture about roots of "Ramanujan polynomials" is false, checked in Lean** (2026-11-29,
+  about 10:30 AM ET). Berndt and Straub conjectured that certain polynomials built from Bernoulli numbers twisted by a
+  real Dirichlet character always have their nonzero roots on the unit circle. Pathak (arXiv:2610.18065, October 2026)
+  showed that for the quadratic character mod 163, S₆ = (21322561 x⁴ + 64310700 x² + 21322561)/12 has a root of size
+  about 1.62. Lean computes the twisted Bernoulli numbers from scratch and checks the root. Standard axioms only. This
+  appears to be the first formal proof. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BerndtStraub/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/berndt-straub-zeros.md).
+- **BK-1: Becker's conjecture on products of sums of cubes fails as stated, checked in Lean** (2026-11-29, about
+  10:30 AM ET). The conjecture (as recorded by Shapiro) says that writing (x₁³ + x₂³ + x₃³)(y₁³ + y₂³ + y₃³) as a sum of
+  cubes of rational functions needs at least 3 × 3 = 9 cubes. Huang, Liu, Lu and Tang (arXiv:2611.11750, November 2026)
+  noticed that 4 cubes are enough, from (P − 1)³ + (P + 1)³ − 2P³ = 6P. Lean checks the identity. Elementary; the
+  "real numbers" spirit of the question is untouched (see ledger). Standard axioms only. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Becker/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/becker-diagonal-compositions.md).
+- **LW-1: Lin–Wimmer's rank conjecture for Roth's similarity theorem is false, checked in Lean** (2026-11-29, about
+  10:50 AM ET). Lin and Wimmer (2011) guessed that two ways of measuring how far the matrix equation AX − XB = C is
+  from being solvable always give the same number. Shi, Zhang and Zhang (arXiv:2609.07113, September 2026) found 3 × 3
+  matrices where one measure is 2 and the other is 1. Lean checks both halves over the rationals. Standard axioms
+  only. This appears to be the first formal proof. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/LinWimmer/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lin-wimmer-rank.md).
+- **LV3: three, and five, nested boom-bust cycles in small food webs, computer-certified** (2026-11-29, about 11 AM
+  ET). We study how many limit cycles (self-sustained population oscillations) a 3-species Lotka–Volterra community
+  can have around one coexistence point, separately for each ecological interaction pattern. In an omnivory web
+  (consumer eats resource, omnivore eats both), we certify a weak focus of order 3, which means 3 small nested cycles;
+  the best published count for omnivory we found is 2. In a web where one species has two mutualist partners that
+  compete with each other, we certify order 5, which means 5 cycles. Ball-arithmetic certificates (Krawczyk test).
+  Not Lean. We also independently re-certified the four weak-focus certificates of the 8-cycle competitive preprint
+  arXiv:2611.29524. Internal audit: pass. Proof:
+  [certificates and code](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
