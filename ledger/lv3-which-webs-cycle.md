@@ -96,7 +96,7 @@ The full table is printed by the script. The 12 never-cycle patterns are:
 - the predation paths: a chain, one predator on two prey, two predators on one prey;
 - the balanced triangles tri09 (MMM) and tri01 (MCC).
 
-## Two-link webs: how many cycles (LV3-P1)
+## Two-link webs: how many cycles (LV3-P1, LV3-P2)
 
 The four two-link webs that can cycle have only 6 free entries, which is 5 on the Hopf surface. They are the
 simplest webs that oscillate. Helper chunks #440–443 (parent #439) search them.
@@ -107,6 +107,26 @@ simplest webs that oscillate. Helper chunks #440–443 (parent #439) search them
 L5 = −0.0112606216 ± 2e−12. The result is the same at rad 40, prec 900. Growth rates are −4.03, −15.4 and +30.8:
 both mutualists are obligate, and the prey grows fast on its own. Entries range from 0.09 to 31. Found by a
 helper search (#442, seed 3, start 3).
+
+**LV3-P2.** In `path_C_eats` (1 and 2 compete; 2 eats 3; all self-limited) there is also a weak focus of
+**order 5**, so **5 small limit cycles**: a predator that competes with another species. Certificate:
+`certs/path_C_eats_order5.json`. `cert.py --rad 30 --prec 600` gives `certified: true` with
+L5 = −1.150505727e13 ± 3e3 (large only because of the normalisation; the sign is what matters). The result is the
+same at rad 40, prec 900. All growth rates are positive (1.15, 20.2, 0.85), and entries range from 0.15 to 20.6.
+Found by a helper search (#440, seed 3, start 88; logs `logs/path_C_eats_s1..s4.jsonl`, PR 316). The same 400
+starts gave six more order-5 points, and all seven re-certify at rad 30, prec 600:
+
+| seed, start | L5 | entries |
+| --- | --- | --- |
+| s1, 26 | −6737.67 | 0.20 to 293 |
+| s1, 37 | −10077.1 | 0.20 to 265 |
+| s2, 81 | −5748.29 | 0.20 to 307 |
+| s3, 88 | −1.15e13 | 0.15 to 20.6 (filed) |
+| s4, 25 | −2914.61 | 0.20 to 385 |
+| s4, 70 | −3350.84 | 0.20 to 365 |
+| s4, 73 | −718.193 | 0.21 to 774 |
+
+All seven have L5 < 0, and none of the 400 starts reached order 6.
 
 With 5 parameters on the Hopf surface, this certification method cannot certify more than order 6 here. This
 says nothing about non-generic weak foci, so it is not a ceiling. That is why the ceiling attempt moved to the predation loop

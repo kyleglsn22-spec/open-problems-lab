@@ -763,6 +763,11 @@ Words we use:
   are the simplest webs that can oscillate at all. Computer-certified (ball arithmetic), internal audit: pass.
   Proof: PR #546, [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/path_M_eats_order5.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).
+- **2026-11-29, about 3:45 PM ET. LV3-P2: 5 limit cycles in a second two-link web.** A predator that also competes
+  with another species (two links, all species self-limited, all growth rates positive) can have a weak focus of
+  order 5, so 5 small limit cycles. Seven separate order-5 points, all computer-certified (ball arithmetic).
+  Proof: PR (this one), [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/path_C_eats_order5.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).
 
 
 - **2026-11-29, 1:59 PM ET.** We raised the best proved lower bound for Erdős problem #757 from 9/17 ≈ 0.52941

@@ -799,3 +799,14 @@ novelty = "unknown"
 note = "Ball-arithmetic Krawczyk certificate (cert.py), L5 = -0.0112606 at rad 30 / prec 600 and rad 40 / prec 900. A lower bound only. Found by a helper search."
 prs = [546]
 links = [["certificate", "explorer/lv3-limit-cycles/certs/path_M_eats_order5.json"], ["ledger", "ledger/lv3-which-webs-cycle.md"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "5 limit cycles in a second two-link 3-species web (LV3-P2)"
+line = "A predator that also competes with another species (only two links, all species self-limited, all growth rates positive) can have 5 small limit cycles: seven separate certified weak foci of order 5."
+status = ["certified numerics"]
+novelty = "unknown"
+note = "Ball-arithmetic Krawczyk certificates (cert.py) at rad 30 / prec 600; the filed point also at rad 40 / prec 900. A lower bound only. Found by a helper search (#440)."
+prs = []
+links = [["certificate", "explorer/lv3-limit-cycles/certs/path_C_eats_order5.json"], ["ledger", "ledger/lv3-which-webs-cycle.md"]]
