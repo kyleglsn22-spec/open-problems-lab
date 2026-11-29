@@ -26,8 +26,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    env:
-      DEPS_KEY: lab-deps-${{ hashFiles('lakefile.toml', 'lake-manifest.json', 'lean-toolchain') }}
     steps:
       - uses: actions/checkout@v4
       - name: Install elan
@@ -38,13 +36,13 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/packages
-          key: ${{ env.DEPS_KEY }}
+          key: lab-deps-${{ hashFiles('lakefile.toml', 'lake-manifest.json', 'lean-toolchain') }}
       - name: Restore our build outputs and kernel-replay records
         uses: actions/cache/restore@v4
         with:
           path: .lake/build
-          key: ${{ env.DEPS_KEY }}-build-${{ github.run_id }}
-          restore-keys: ${{ env.DEPS_KEY }}-build-
+          key: lab-deps-${{ hashFiles('lakefile.toml', 'lake-manifest.json', 'lean-toolchain') }}-build-${{ github.run_id }}
+          restore-keys: lab-deps-${{ hashFiles('lakefile.toml', 'lake-manifest.json', 'lean-toolchain') }}-build-
       - name: Fetch dependencies and mathlib cache
         run: |
           lake update
@@ -66,4 +64,4 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .lake/build
-          key: ${{ env.DEPS_KEY }}-build-${{ github.run_id }}
+          key: lab-deps-${{ hashFiles('lakefile.toml', 'lake-manifest.json', 'lean-toolchain') }}-build-${{ github.run_id }}
