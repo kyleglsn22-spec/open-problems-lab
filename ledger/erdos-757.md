@@ -92,3 +92,30 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
 - 2026-11-26: Claim 757-4: the Henning–Yeo Theorem 6 bound formalized (about 7,700 lines under
   `Lab/HenningYeo/`), so Ma–Tang's lower bound `9/17` is now Lean-checked with no assumption.
   Both best known bounds for #757 (9/17 ≤ c ≤ 5/9 by our own upper bound) are formal.
+- 2026-11-27: New search method, attempted as a hard item, with no improvement on 5/9.
+  - Method: hypergraph first. A generic point of the linear space cut out by the 3-AP relations of an
+    abstract hypergraph H is a (4,5)-set whose 3-AP hypergraph is exactly H, provided no extra difference
+    coincidence is forced. That is a fast exact test with no ordering or SAT (`explorer/erdos757/hyper/hsearch.py`).
+    - It rediscovers f(12) = 7 in seconds, and accepts Ma–Tang's 14-point set.
+  - Periodic class (`periodic.py`): vertices (period k, class i), with a fixed list of 3-AP patterns. This is
+    strictly larger than the self-similar chains of PR 13: copies need not be affine images.
+    - The reader's 5/9 family sits in it (w = 9, offsets {−1, 0}). Window estimates give 5/9 for it, as they should.
+  - Annealing results:
+    - Unseeded (w ≤ 9): ≥ 0.60.
+    - Seeded from the 5/9 pattern with 10–12 classes (offsets ≤ 1, about 2 h): best 0.59.
+    - Free hypergraph search, n = 20–32: ≥ 0.60.
+  - Nothing below 5/9. The annealer is weak (it does not rediscover 5/9 from scratch). A stronger search,
+    for example SAT over pattern choices with the realizability test as a CEGAR oracle, is the obvious next
+    step. Parked.
+- 2026-11-28: Idea-seat pass on the upper bound (`explorer/erdos757/IDEAS.md`). No new bound on `c`.
+  - Sharper finite bound from Theorem 6 used directly: `17τ ≤ 8n − 8` for `n ≥ 4`, hence `f(20) = 12` and
+    `f(22) = 13` (upper bounds from separated unions of known sets), and no (4,5)-set below 29 points has ratio
+    below 5/9. Paper argument, not yet in Lean. Internal audit 2026-11-28: pass with notes (applied).
+  - Two conjectures that fit all known data: **A** `9τ ≤ 3n + m` (would give `c = 5/9` exactly; tight on the 14-point
+    record sets and on the 5/9 chain; holds for `n ≤ 17` given Henning–Yeo and Salavatov's computation, which we have not audited) and **B** `11τ ≤ 3n + 2m`
+    (would give `c ≥ 6/11`). First open cells: `(n, m, τ) = (18, 16, 8)`, and `(25, 23, 11)`, where A and B disagree.
+  - Negative tests: gluing two of the ten known 14-point blocks along a progression never gives `τ = 11`
+    (15,840 gluings); gluing a 14-point and a 12-point block never gives `τ = 10` (39,758 hash classes, a partial sample).
+  - New search class: chains alternating two different gadgets (`gadgets/ord_pair.py`), not covered by the
+    single-gadget results. Pilot only so far.
+

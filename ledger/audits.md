@@ -147,6 +147,367 @@ progressions could only lower the true h. After the fix, the PR says this and no
 
 ---
 
+## 2026-11-28 · open-problems-lab PR #49 (slow Fibonacci walks: D₃ = U₃ [FW-2] and D₇ ≠ U₇ [FW-3], `Lab/FibWalk/Three/`, `Lab/FibWalk/Seven/`) · **pass (both), conditional on green `build` at a9493e8 and ACHIEVEMENTS.md entries**
+
+Internal audit, outside review welcome. Reviewed at a9493e8.
+
+- **Statement (FW-2):** `gapSet_three` matches Mao–Zhao (arXiv:2608.19886 v1) Theorem 1.2, D₃ = U₃ = {3,4,5,6,7,8,10,11,13}, with 0-indexed `Nat.nth` = their 1-indexed enumeration. As at FW-1, `IsDown`/`IsUp` equal the paper's D/U via the CGS uniqueness theorem (the proof itself uses no uniqueness).
+- **Statement (FW-3):** `gapSet_seven_ne` (17 ∈ D₇ \ U₇), same definitions. Novelty: Mao–Zhao treat ℓ = 3, 4 only; Aliabadi (2609.04473) proves ℓ = 4 and asks about larger ℓ; arXiv search finds no other slow-Fibonacci-walk paper. "As far as we know new" is justified.
+- **Independent recheck:** own Python, exhaustive CGS representations to 2·10⁶: uniqueness holds; D₃ = U₃ = S3; D₇ \ U₇ = {17}, U₇ \ D₇ = ∅.
+- **Trust base:** only `linter.*` set_options in generated pattern files; no sorry/axiom/native_decide/implemented_by/custom syntax; `shift_up` and top-level assembly read; generated window lemmas rely on the kernel check.
+- **Wording:** ledger and `differences.md` do not overclaim (certified differences beyond ℓ = 7 labelled floating-point evidence; FW-2 presented as our proof of a known result). Nit: shortlist rows 7–8 still "In progress".
+- **Required changes:** ACHIEVEMENTS.md entries for FW-2 and FW-3.
+
+---
+
+## 2026-11-28 · open-problems-lab PR #46 (Hinrichs–Vybíral positive-definite-function conjecture disproof [HV-1], `Lab/HinrichsVybiral/Basic.lean`) · **pass, conditional on green `build` at 82e8ef0 and an ACHIEVEMENTS.md entry**
+
+Internal audit, outside review welcome. Reviewed at 82e8ef0.
+
+- **Statement:** `IsPosDef` (complex Hermitian form, equivalent to the paper's Σ c̄_j c_k convention) and `HinrichsVybiralConjecture` (continuous, bounded, nonnegative, positive definite, f(0) = 1 ⇒ (Σc)²/n ≤ Σ c_j c_k f(x_j − x_k)) match Conjecture 2 of Hinrichs–Vybíral (2011) as quoted in Vybíral, arXiv:2609.21733 v1 (only version), §1; the real-coefficient conclusion is implied by the matrix inequality, so its refutation refutes the conjecture. The 2011 original was not read directly (quoted by its co-author).
+- **Proof:** read in full (feature expansion for PD; multiaffinity plus 128 sign vectors for f ≥ 0; integer identity for the form).
+- **Independent recheck:** own Python (exact rationals): f(0) = 1; min of 280·P on sign vectors is 0; form 22/5 vs 9/2 (violation −1/10, paper eq. (2.3)); random Gram matrices PSD, random min f ≥ 0.
+- **Trust base:** no sorry/axiom/native_decide/set_option; `decide +kernel` only; `#print axioms` added.
+- **Ledger wording:** claims nothing beyond the Lean statement. Nit: shortlist row 6 still says "In progress".
+- **Required changes:** add the HV-1 entry to ACHIEVEMENTS.md.
+
+---
+
+## 2026-11-28 · open-problems-lab PR #43 (Bougard–Joret conjecture, first regime, disproof at (7,3,4) [BJ-1], `Lab/BougardJoret/Basic.lean`) · **pass, conditional on green `build` at 64bd260 and an ACHIEVEMENTS.md entry**
+
+Internal audit, outside review welcome. Reviewed at 64bd260.
+
+- **Statement:** checked against the original Conjecture 1 (Bougard–Joret, J. Graph Theory 58 (2008), Section 6, author-hosted preprint): hypotheses n ≥ 2α, n ≥ α+k, α ≥ 2, k ≥ 3 and f = ⌈nk/2⌉ for n ≤ kα match `BougardJoretFirstRegime` (attainment plus lower bound). `KConnected` is standard; `indepNum` is the stability number. No amendment found (Das–Gupta 2608.18828 v1 only; Wang–Wu 2022 and Liu–Ning 2026 restate it unchanged).
+- **Proof:** read in full (min degree ≥ k; 14 edges force 4-regular; independent triple complete to the rest; G − T is a perfect matching, disconnected).
+- **Independent recheck:** exhaustive Python over labelled 7-vertex graphs: no 4-connected graph with α = 3 has 14 edges (465 with min degree ≥ 4 checked); 490 such graphs with 15 edges, so f(7,3,4) = 15.
+- **Trust base:** no sorry/axiom/native_decide/decide/set_option; `#print axioms` added.
+- **Required changes:** add the BJ-1 entry to ACHIEVEMENTS.md.
+
+---
+
+## 2026-11-28 · open-problems-lab PR #42 (Mizzi unstable-graph cycle conjecture disproof [UG-1], `Lab/Unstable/Mizzi.lean`) · **pass for the Lean content, conditional on green `build` at c628475 and documentation changes**
+
+Internal audit, outside review welcome. Reviewed at c628475.
+
+- **Statement:** `cdc`, `IsUnstable` (an automorphism of G × K₂ outside Aut(G) × ℤ₂), `IsVertexDetermining`, connected, non-bipartite and `HasCycleOfLength` (cycle subgraph) faithfully state the conjecture in the abstract of **v1/v2** of arXiv:2603.27559 ("every unstable graph contains C_k and C_2k for some odd k"). The both-in-G reading is the only non-trivial one (C_2k in the CDC is automatic for non-bipartite G).
+- **Version issue:** v3/v4 (current, 16 Nov 2026) restrict the conjecture to **asymmetric** unstable graphs; v4 §7 discusses Srivastava's graph, notes |Aut(G)| = 2, and gives a smaller 7-vertex counterexample (C_6 plus a pin) to the old statement. The current conjecture is not refuted.
+- **Edge list:** matches Srivastava (arXiv:2608.15281) eq. (2) and the list in Mizzi v4 §7.
+- **Independent recheck:** own Python/networkx: connected, non-bipartite, vertex-determining; |Aut(G)| = 2, |Aut(CDC)| = 8 > 4; cycle lengths 5, 5, 6.
+- **Trust base:** no sorry/axiom/native_decide/set_option; `#print axioms` added.
+- **Required changes:** docs, ledger and ACHIEVEMENTS must say the refuted statement is the v1/v2 conjecture, since amended to asymmetric graphs (not refuted); drop or fix the "holds for ≤ 9 vertices" row and don't call the graph smallest.
+- **Follow-up (792008d):** all required changes made (renamed to `MizziConjectureV1`, docs cite v1/v2 and the amendment, row dropped). Verdict now: pass, conditional only on green `build`.
+
+---
+
+## 2026-11-28 · open-problems-lab PR #41 (Goemans single-source unsplittable-flow conjecture disproof [GUF-1], `Lab/Goemans/Unsplittable.lean`) · **pass, conditional on green `build` at 8eee6b4 and an ACHIEVEMENTS.md entry**
+
+Internal audit, outside review welcome. Reviewed at 8eee6b4.
+
+- **Statement:** `IsFlow`, `fracLoad`/`unsplitLoad`, `totalCost`, `maxDemand` and `GoemansConjecture` match Ge–Xie–Li–Li (arXiv:2611.23244) Def. 2.1 (path flows over directed simple s–t_i paths), eq. (2.2)–(2.3) (arc loads, cost), Def. 2.2 with λ = 1 and Conjecture 2.4. Loads and admissibility over all pairs are equivalent to over arcs. The Lean conjecture quantifies over slightly more instances (terminals need not be distinct or ≠ s), but the counterexample is a valid instance of the paper's setting, so the refutation applies to the paper's conjecture.
+- **Instance:** arcs, costs, demands (15,10,15) and path flows match §2.2.2 (Rybin's example).
+- **Independent recheck:** own Python: 2 simple paths per terminal; fractional loads (10,6,24,14,10,5,9,4,5) as in eq. (2.6), cost 58; over all 8 unsplittable choices the 1-admissible ones cost 60, 90, 60, 60, so minimum 60.
+- **Trust base:** no sorry/axiom/native_decide/set_option; small `decide` only; `#print axioms` added.
+- **Required changes:** add the GUF-1 entry to ACHIEVEMENTS.md.
+
+---
+
+## 2026-11-27 · open-problems-lab PR #38 (Albertson–Berman conjecture disproof via G29 [AB-1], `Lab/AlbertsonBerman/`) · **pass, conditional on green `build` at f991235 and an ACHIEVEMENTS.md entry**
+
+Internal audit, outside review welcome. Reviewed at f991235.
+
+- **Statement:** `AlbertsonBermanConjecture` (every straight-line planar graph on n vertices has S with `(H.induce S).IsAcyclic` and n ≤ 2|S|) is the conjecture c_P ≥ 1/2 of Cames van Batenburg–Goedgebeur–Jooken (arXiv:2608.23260, Conj. 1.1) restricted to straight-line drawable graphs, so its negation refutes the original. `StraightLinePlanar` (injective map to ℝ², distinct edges' segments meet only at images of common endpoints) is a faithful straight-line plane drawing; the integer-orientation proof is sound.
+- **Edge list:** parsed from the arXiv TikZ of the G29 figure (labels v0..v28): the 80 solid edges equal `Basic.lean` `edges` exactly; the dashed G'29 edge is correctly excluded.
+- **Independent recheck:** own Python: planar, connectivity 2, {27,28} separates sides of size 12 and 15; exact integer check of the Lean coordinates (no crossings or touchings); CP-SAT with lazy cycle cuts gives a(G29) = 14.
+- **Trust base:** no sorry/axiom/native_decide/set_option; `decide +kernel` facts only; `allSub_sound` read; `#print axioms` added for the three main theorems.
+- **Required changes:** add the AB-1 entry to ACHIEVEMENTS.md.
+
+---
+
+## 2026-11-27 · open-problems-lab PR #34 (Chen–van der Holst–Luo–Ma odd-fold cover conjecture disproof [OFC-1], `Lab/OddFoldCovers/Petersen.lean`) · **pass, conditional on green `build` at f19dd94 and the merge time being filled in**
+
+Internal audit, outside review welcome. Reviewed at f19dd94.
+
+- **Statement:** faithful to Wang, arXiv:2611.13394, Conjecture 1.1: loopless G, odd ℓ ≥ 3, s_ℓ(G) = L_ℓ(G). `cover`, `sCyc` (sInf over voltages α : E → ℤ/ℓ), `L` (max of Δ and ⌈2ℓ|E(G[S])|/(ℓ|S|−1)⌉ over odd S, |S| ≥ 3), `IsProper` and `chromaticIndex` match the paper's definitions. F is Wang's F_ℓ(P) at ℓ = 3 (p = 4 parallel edges per triangle side, connecting edges a matching).
+- **Proof:** read in full; follows Lemma 3.1 (every colour meets each lifted block's 9 leaving edges once) and the Section 4 spoke count (each class ≡ 1 mod 4 spokes, 9 classes vs total 15).
+- **Independent recheck:** own Python/networkx: Petersen isomorphism, F has 30 vertices, 135 edges, 9-regular; min odd cut of P is 3 (all odd subsets) and of F is 3 (Padberg–Rao via Gomory–Hu), so L_3(F) = 9; P has 6 perfect matchings with 1 or 5 spokes.
+- **Trust base:** no sorry/axiom/native_decide/set_option; small `decide`/`decide +kernel` facts only; `#print axioms` added for `not_conjecture`, `F_L`, `F_sCyc`.
+- **Scope:** only ℓ = 3 and the lower bound s_3 ≥ 10 (sufficient to refute); general ℓ, G_ℓ and s_3 = 10 not formalized.
+- **Required changes:** none beyond filling in the merge time.
+
+---
+
+## 2026-11-27 · open-problems-lab PR #32 (Bencs–Csikvári spanning-forest conjecture false, K_{a,b}, Wu–Lu–Dong [SF-1], `Lab/SpanningForests/Counterexample.lean`) · **pass, conditional on CI green + merge time filled in**
+
+Internal audit, outside review welcome. Reviewed at 6a243b2.
+
+- **Statement.** `numSpanningForests` counts the acyclic edge subsets on all of V, which is the paper's 𝓕(G). `Conjecture` is Conjecture 1.1 word for word: δ ≥ 3 implies F(G) ≤ ∏ deg, with no connectivity assumption.
+- **Proof.** Star forests are acyclic and injective, so (a+1)^b ≤ F(K_{a,b}), which is the paper's argument. `prod_degree` gives b^a a^b.
+- **Independent recheck.**
+  - Exact integers show 4^38 > 38³·3³⁸, and the inequality fails at b = 37.
+  - Brute force gives F(K_{3,3}) = 328 and F(K_{3,4}) = 1856, which agree with the Auditor's own block-decomposition count.
+  - That count shows K_{3,14} is the smallest a = 3 counterexample (F = 13,186,891,776 > 13,124,466,936).
+- **Trust base.** Grep clean, with no `decide` or `set_option`. Axiom lines added. Not built locally.
+- **Note.** The K_{3,14} / Stark remark was not found in the arXiv text the Auditor read. The number is correct, so if the paper does not state it, attribute it to our own computation.
+
+---
+
+## 2026-11-27 · open-problems-lab PR #30 (sunflowers S_n disprove the Lalou–Mbarek–Skender–Togni bipanchromatic conjecture, Novaković–Jojić [BP-1], `Lab/Bipanchromatic/Sunflower.lean`) · **pass, conditional on CI green**
+
+Internal audit, outside review welcome. Reviewed at a981afe.
+
+- **Statement.**
+  - `IsPanchromatic`, `uniqueVerts`, `chiP` and `chiB` (via `sSup`), `alphaK` (via `sInf`) and `alpha = alphaK chiP` match the paper's Definitions 1–3 and its `α = α_{χ_P}`.
+  - For S_n every set is nonempty and bounded, so each value is a genuine max or min.
+  - `Conjecture` adds the hypotheses |V| ≥ 2, E ≠ ∅ and hyperedges of size ≥ 2. These only shrink the class of hypergraphs, so the negation is stronger.
+- **Proof.**
+  - Re-derived by hand: injectivity on each hyperedge forces all s_i to be unique and all p_i to share a colour.
+  - The colouring {s_i, p_i} ↦ i is bipanchromatic, and χ_B ≤ |V|/2.
+- **Independent recheck.** Brute force over all colourings gives:
+  - S₃: χ_P = 4, α = 3, χ_B = 3, against a conjectured 2.
+  - S₄: χ_P = 5, α = 4, χ_B = 4, against a conjectured 3.
+- **Trust base.** Grep clean, with no `decide` and no `set_option`; the axiom lines are added. Not built locally.
+- **Nit.** arXiv calls this Theorem 1, while the docstring says Theorem 3.1.
+
+---
+
+## 2026-11-27 · open-problems-lab PR #28 (Aliabadi's 9 ∈ U₄ \ D₄, Chung–Graham–Spiro gap-set conjecture false [FW-1], `Lab/FibWalk/`) · **pass, conditional on CI green + merge time filled in**
+
+Internal audit, outside review welcome. Reviewed at a443b66.
+
+- **Statement.**
+  - `IsDown` / `IsUp` are defined as "the CGS representation parameter t is even / odd". This is Aliabadi's working definition, from the CGS characterisation; slow walks themselves are not formalized.
+  - The `∃` definitions agree with CGS's D and U because the representation is unique (CGS). The Auditor checked uniqueness by brute force for n < 20,000. Suggested ledger wording: say this explicitly.
+  - `gapSet` via `Nat.nth`, with both sets proved infinite, is the increasing enumeration.
+- **Proof.**
+  - `shift` is a correct generalisation of the forward-8 and backward-5 lemmas (new representation `(a + f_r, b − f_{r+1})`).
+  - `core` is closed real arithmetic (`linarith`, 10 × 2⁸ cases). `maxHeartbeats` is a resource limit only.
+  - `downB` is proved correct below 377, and `decide` covers the windows with n ≤ 104.
+- **Independent recheck.**
+  - The up-integers begin 3, 4, 6, 8, 11, 14, 16, 17.
+  - For n < 200,000: D₄ = {5,6,7,8,10,11,13,16,18} and U₄ = D₄ ∪ {9}.
+  - A direct slow-walk computation for n < 250 agrees with t-parity in all 216 unambiguous cases.
+- **Trust base.** Grep clean apart from `maxHeartbeats`; no `native_decide`; axiom lines added. No local build.
+- **Required.** Fill in the ACHIEVEMENTS merge time.
+
+---
+
+## 2026-11-27 · open-problems-lab PR #27 (T₃ = Cat(8,7,25) has χ_la = 43, Brondani–França Thm 4.1 [LA-2], `Lab/LocalAntimagic/T3.lean`) · **pass, conditional on CI green + merge time filled in**
+
+Internal audit, outside review welcome. Reviewed at 785f65f.
+
+- **Statement.**
+  - `Cat d3` with degrees (9, 9, 26) is exactly Cat(8, 7, 25).
+  - `T3` proves the following: it is a tree with 43 vertices, 40 leaves and chiLA = 43.
+  - Both directions of the `sInf` are proved (nonempty set, and every local antimagic labelling has 43 weights).
+- **Existence (replaces the Haslegrave citation).**
+  - Only `a–b` is not separated by the degree bounds (leaves ≤ 42 < 45; U(9) = 342 < 351 = L(26)).
+  - If `wt a = wt b`, swapping the labels x ≠ y of a leaf edge at `a` and one at `b` separates them by 2|x − y|.
+  - The Auditor checked this by hand.
+- **Independent recheck.** 19,855 of 20,000 random bijections are local antimagic, and all of them have exactly 43 distinct weights. The paper's intervals [45, 342] and [351, 767] were confirmed.
+- **Trust base.** Grep clean; axiom lines added. No local build.
+- **Required.** Fill in the ACHIEVEMENTS merge time.
+
+---
+
+## 2026-11-27 · open-problems-lab PR #24 (Lean disproof of the local antimagic leaf conjecture, Brondani–França Thm 5.2 (r ≥ 2) + Cor 5.3 [LA-1], `Lab/LocalAntimagic/`) · **pass, conditional on CI green + merge time filled in**
+
+Internal audit, outside review welcome. Reviewed at f5c817d.
+
+- **Statement.**
+  - Labelling `G.edgeSet ≃ Fin m` with label `f e + 1`, so labels are exactly 1..m. `wt` sums over incident edges only.
+  - `chiLA` is an `sInf`: an empty set would give 0, which only weakens the conjecture, so the disproof is safe. Here the set is nonempty.
+  - `LeafConjecture` is Conjecture 2.2 exactly: trees with ≥ 3 vertices, arbitrary decidability instances.
+  - `Separated` is the paper's degree separation, specialised to increasing degrees.
+- **Independent recheck.**
+  - Lean's `Separated` holds numerically for H_{r,t}, r = 2..5, t = 1..5. H_{3,1} has m = 20734, and its intervals match the paper.
+  - 20,000 random bijections on the small separated caterpillar (6, 14) gave all-distinct weights.
+  - The arithmetic (4)–(8) was re-derived by hand.
+- **Trust base.** Grep clean across the three files; axiom lines added. No local build.
+- **Notes.** The non-isomorphism clause of Thm 5.2 is not stated (it follows from the vertex count). r = 1, T₃ and T₄ are not covered, as the ledger says. **Required:** fill in the ACHIEVEMENTS merge time.
+
+---
+
+## 2026-11-27 · open-problems-lab PR #23 (Lauri's whole family G_{d,k}: gap χ_= − L unbounded on connected block graphs [BEQ-2], `Lab/BlockEquitable/Family.lean`) · **pass, conditional on CI green + merge time filled in**
+
+Internal audit, outside review welcome. Reviewed at e9b1396.
+
+- **Statement.**
+  - `lauri_family` (d ≥ 2, k ≥ 4d − 1): connected block graph with L = k and χ_= = k + d.
+  - `gap_unbounded C`: L + C < χ_= for some connected block graph.
+  - Both use the BEQ-1 definitions (audited, PR #19). `adjR` matches the paper's construction, and `card_V` gives 4(k + d − 1).
+- **Independent recheck.**
+  - The Lean colouring `f`/`col`, ported verbatim, is proper and equitable for all d = 2..8 and k = 4d−1..4d+24 (168 cases).
+  - On the Auditor's own graph built from the paper, for (d, k) = (2,7), (2,8), (2,10), (3,11), (3,12), (4,15):
+    - networkx: blocks are all cliques, ω = k, α_min = 4, L = k.
+    - CP-SAT: no equitable (k+d−1)-colouring; an equitable (k+d)-colouring exists.
+- **Trust base.** Grep clean. The arguments are general (no `decide` over d, k). Axiom lines added. No local build.
+- **Suggested.** arXiv v1 numbers the result Theorem 2 and the colouring Lemma 8, while the PR says Theorem 1.1 and Lemma 7; please align. **Required.** Fill in the ACHIEVEMENTS merge time.
+
+---
+
+## 2026-11-27 · open-problems-lab PR #21 (List Total Colouring fails for every k ≥ 4, generalised Noel graph [LTC-2], `Lab/ListTotal/General.lean`) · **pass, conditional on CI green**
+
+Internal audit, outside review welcome. Reviewed at d39192b.
+
+- **Statement.** `exists_counterexample k` (k ≥ 4) gives a finite simple graph with all degrees ≤ k − 1, `totalChromaticNumber = k`, not
+  `TotalChoosable k`, using the LTC-1 definitions. The `d + 1` dummy vertices `(i, inr i)` are isolated (checked in `gAdj`) and get nonempty
+  lists, so they affect neither χ'', nor choosability, nor degree. The `Sym2.lift` edge lists are well defined (`eL_symm`), and `degree_le`
+  counts true neighbours.
+- **Proof (re-derived by hand).**
+  - `priv_eq`: an injective map from d − 1 private vertices to d − 2 terminals is impossible.
+  - `block`: a cross edge has colour in {i, s_i}.
+  - `star`: pairwise-meeting 2-sets over ≥ 4 indices form a star.
+  - The `om` table covers every colour t with an edge {p, q} where t ∉ {p, q}.
+- **Independent recheck.** The Auditor's own CP-SAT script, built from the docstring, covers d = 3, 4, 5 (20, 35, 54 vertices, d-regular):
+  - no total d-colouring;
+  - a total (d+1)-colouring exists;
+  - the bad lists are infeasible.
+- **Trust base.** Grep clean; axiom lines added. No local build (no Lean toolchain in the Auditor's container).
+- **Docs.** Novelty is hedged appropriately. The PLC closure fact (k, ℓ) → (k, mℓ) was checked.
+- **Required changes.** None.
+
+---
+
+## 2026-11-27 · open-problems-lab PR #19 (Lean disproof of the DFM gap-one conjecture for equitable colouring of block graphs [BEQ-1], `Lab/BlockEquitable/Counterexample.lean`) · **pass, conditional on CI green + 1 fix**
+
+Internal audit, outside review welcome. Reviewed at c734344.
+
+- **Statement.**
+  - `IsBlockGraph` says every 2-connected induced subgraph is complete (∅, singletons and 2-sets are handled correctly), which is equivalent to "every block is a clique".
+  - `αAt`, `αmin`, `L` (ceiling as `(n+1+α)/(α+1)`) and `IsEquitableColoring` (every class of `Fin q` has size between ⌊n/q⌋ and ⌈n/q⌉) match Lauri, arXiv:2608.14517, word for word.
+  - `GapOneConjecture` is restricted to connected block graphs, so its negation is stronger than the original (every block graph).
+- **Independent recheck.**
+  - The Auditor built the graph from the paper's description; its edge set equals the Lean `adjR`.
+  - networkx: connected; blocks of sizes [2, 7, 7, 7, 7, 7], all cliques; ω = 7; α_min = 4; L = 7.
+  - CP-SAT: equitable q-colourings are infeasible for q = 7 and 8 and feasible for q = 9, so χ_= = 9.
+- **Trust base.** The grep is clean. `decide` / `decide +kernel` only. The axiom lines were added. There was no local build (no Lean toolchain in the Auditor's container).
+- **Required change.** ACHIEVEMENTS "(merge time TBD)" must become the real time. Suggested: "smallest one" → "smallest graph in his family".
+
+---
+
+## 2026-11-27 · open-problems-lab PR #17 (Partial List Colouring Conjecture fails for every k ≥ 3 with ℓ = k − 1 [PLC-3], `Lab/PartialList/General.lean`) · **pass, conditional on CI green**
+
+Internal audit, outside review welcome. Reviewed at f5f9723.
+
+- **Statement.** `not_partialListColouringConjecture_general k` (k ≥ 3) gives a finite graph with `listChromaticNumber = k` (formal-conjectures'
+  definition) and (k−1)-lists such that every proper partial colouring has |S|·k < n·(k−1). That is exactly "fewer than n(k−1)/k vertices can be coloured".
+  `not_conjecture_of` feeds it into the PLC-1 definition of `PartialListColouringConjecture`. `Gk 2` is Noel's graph.
+- **Proof (re-derived by hand).**
+  - Upper bound: each clique has a common m-list. If all terminals are coloured, their colours spell out S_f for one f, which blocks vertices 0 and 1 of
+    clique f. So |S|·k ≤ n·m − 1.
+  - Choosability: if two terminal lists meet, Hall's condition holds per clique. Otherwise a clique blocks at most ∏|L(t_i) ∩ L(v₁)| ≤ 2 choices,
+    and 2·m^m < (m+1)^m.
+- **Independent recheck.** The Auditor's own CP-SAT script finds exact optima of 9/14, 83/111 and 1027/1284 for k = 3, 4, 5, equal to m^k + m − 1.
+  Random k-lists were all colourable (300, 300 and 40 trials).
+- **Trust base.** A grep of `General.lean` is clean. Axioms are listed in `scripts/Axioms.lean`. There was no local build (no Lean toolchain in the
+  Auditor's container), so the verdict relies on CI.
+- **Novelty.** "To our knowledge, no case other than Noel's (3, 2) had been settled" is fair. Noel calls (3, 2) the first non-trivial case. The known
+  positive results (ℓ | k; Iradmusa's half of the ℓ values per graph; Janssen's Δ ≤ k) do not cover ℓ = k − 1, and the Auditor's web search found
+  no follow-up.
+- **Required changes.** None.
+
+---
+
+## 2026-11-27 · open-problems-lab PR #16 (connected Partial List Colouring counterexamples with gap n/42 [PLC-2], `Lab/PartialList/Connected.lean`) · **pass, conditional on CI green + 1 wording fix**
+
+Internal audit, outside review welcome. Reviewed at 3b5d815.
+
+- **Statement.** For every t ≥ 1, `connected_gap` gives a graph on 14t vertices that is `Connected`, has `listChromaticNumber = 3`
+  (formal-conjectures' definition), and has 2-lists such that every proper partial colouring has |S| ≤ 9t and 2n ≥ |S|·χ_ℓ + t. That is exactly
+  a gap nℓ/k − |S| ≥ n/42.
+- **Proof.**
+  - The bound of 9 per copy holds by restriction.
+  - `colour_avoid` carries Noel's 8 < 9 pair count, because the first triangle's bad pairs lie in one set of at most 3 colours (`bad_cases`, `bad_sub`).
+  - The copies are coloured in order, and the link edge (j+1,3)–(j,2) gives connectivity.
+- **Independent recheck.** The Auditor's own script finds the chains for t = 1 and t = 2 connected, with maximum partial colourings of exactly 9 and 18. Random
+  3-list sanity checks also passed: the t = 3 chain, and Noel's graph with vertex 3 avoiding a colour.
+- **Trust base.** It is clean, and the axiom audit covers all four theorems.
+- **Novelty and wording.** An arXiv search finds nothing after Noel. The Chappell cap (2n/21) is right. Noel's remark is a suggestion, not a formal open
+  problem, so ACHIEVEMENTS should soften "answered an open question" to "answered a question raised in Noel's paper (no published answer known to us)".
+
+---
+
+## 2026-11-27 · open-problems-lab PR #14 (second minimal claw-free Schur counterexample [CF-2], `Lab/ClawFree2/`) · **pass, conditional on CI green + 2 wording fixes**
+
+Internal audit, outside review welcome. Reviewed at 0112e2c.
+
+- **Graph.** The paper's graph6 ``K?`CR@`bAbRB`` (Prajapati Prop. 4) decodes, label for label, to `edgesG` (21 edges). `adjBits` matches. The graph is
+  claw-free and is the line graph of a graph with 10 vertices and 12 edges. It is Wang–Zhang–Zhao's G₂.
+- **Independent recheck.** The Auditor's own script gives:
+  - 7,680 proper 4-colourings;
+  - monomial coefficients 5322: 24, 4422: 176, 4332: 440 and 3333: 1056, and no other non-increasing contents (so `antiOK` holds);
+  - a Kostka matrix equal to K00–K33;
+  - after a full triangular solve, Schur coefficients 24, 152, 240 and **−40**.
+- **Proof structure.** It is CF-1's audited inversion with four shapes, and the shared definitions are unchanged. The `gen4` split is a kernel `decide`.
+- **Trust base.** No sorry, native_decide, custom axioms or unsafe code. The axiom audit covers the three main theorems.
+- **Fixes.** (1) The ACHIEVEMENTS date should be 2026-11-27, not 11-26. (2) Both the census ("exactly two") and the WZZ minimality claim are published computer
+  results that we have not re-checked, so the text should say so.
+
+---
+
+## 2026-11-27 · open-problems-lab PR #12 (GMR smaller-group search, round 2: notes and scripts only) · **pass with notes (2 wording fixes)**
+
+Internal audit, outside review welcome. Reviewed at 3fe6134.
+
+- **§1 lemma is correct.** With commuting background, |H| ≥ ∏(l_i+1) and |J| ≥ ∏(k_i+1). The Auditor checked each step: HyzJ = H(z⁻¹yz)J,
+  F_i = C_H(⋃_{j≠i}Y_j) ⊇ Z_i, and injectivity of R_1×⋯×R_m by successive conjugation.
+- **The ratio formula and the floor table reproduce.** Under free rare double cosets with all rare labels distinct, the ratio is
+  L³/(R₁R₄r₂r₃) and |G| ≥ L∏(k+1)(l+1). The Auditor's own enumeration gives the same floors: 60,025, 66,096,
+  91,200, 107,604 and 114,688.
+- **§2 is correct.** In a class-two 𝔽₂ group with a 3-regular 9×9 pattern, each row forces the even-weight vectors into
+  rowspace(Z), so dim V1 ≥ 9 − #components ≥ 6. The same holds for V2, and dim W ≥ 5, so the order is at least 2¹⁷.
+- **Fixes requested.**
+  - (1) The floor covers commuting-background *block* designs, not the whole family. Elsholtz's 2²³ circulant is not a block design.
+  - (2) "A non-free double coset only lowers the ratio" is unproved; state it as an assumption. In a model check (per-block size |H||J|/t,
+    t ≤ 4), no design gets below 60,025.
+- **Not checked.** The CP-SAT and GAP sweeps were not re-run; the timeouts are honestly listed. The affine one-liner was not checked.
+
+---
+
+## 2026-11-27 · open-problems-lab PR #10 (Partial List Colouring Conjecture is false [PLC-1], `Lab/PartialList/Counterexample.lean`) · **pass, conditional on CI green**
+
+Internal audit, outside review welcome. Reviewed at 5dda71d.
+
+- **Definitions are standard.** `IsKChoosable` and `listChromaticNumber` are formal-conjectures' definitions, checked at the pin 9097e2f:
+  lists of exactly k colours from ℕ, and the χ_ℓ is the sInf over k. This is the standard Erdős–Rubin–Taylor notion; "exactly k" is equivalent to "≥ k".
+- **The statement matches AGH 2000 as stated by Noel.** For finite G with 1 ≤ ℓ < χ_ℓ and lists of exactly ℓ colours, it asks for
+  a set S, properly coloured from the lists, with n·ℓ ≤ |S|·χ_ℓ. That is the bound |S| ≥ nℓ/k written without division.
+- **The graph and lists match Noel §2.** The terminals 0 and 1 are non-adjacent. Triangle i is {3i+2 (private), 3i+3, 3i+4}. The terminals are
+  joined to the non-private vertices only (28 edges). The triangle lists are {1,3}, {1,4}, {2,3} and {2,4}, with L(s₁) = {1,2} and L(s₂) = {3,4}.
+- **Independent recheck.** The Auditor's own exhaustive search finds a maximum partial colouring of 9 (< 28/3), and the graph is not 2-colourable. As a
+  sanity check, 200,000 random 3-list assignments (palettes of 3–7 colours) were all colourable. The proof of 3-choosability itself is Lean's.
+- **Trust base is clean.** No sorry, native_decide, custom axioms or unsafe code. The axiom audit covers all four theorems.
+
+---
+
+## 2026-11-27 · claw-free Schur-positivity conjecture is false [CF-1], `Lab/ClawFree/` · **pass, conditional on CI green + 1 wording fix (fix applied)**
+
+Internal audit, outside review welcome. Reviewed on the private draft before the lab moved to this repository
+(same Lean files); the requested wording fix has since been applied.
+
+- **Definitions are faithful.**
+  - `IsClawFree` means no induced K₁,₃.
+  - `chromSym G n` is X_G with x_k = 0 for k ≥ n.
+  - `IsSSYT`/`schurPoly` give the standard semistandard fillings (Mathlib cells are (row, col)).
+  - The finite-variable restriction is a ring map that keeps ℕ-coefficients, so the classical conjecture implies
+    `ClawFreeSchurPositivity`, and refuting it at n = 4 refutes the classical one.
+  - `SchurPositive` allows any finite set of diagrams, so it is at least as weak as the standard notion. The proof
+    handles five-row shapes (they vanish) and shapes of other sizes.
+- **The graph matches Prajapati Thm 1.** L(H), built from the paper's description, is isomorphic to the paper's
+  graph6 ``K?`CRAWWUXIM`` (networkx). So is the Lean `adjN` graph, and `adjBits` matches. It has 12 vertices and
+  22 edges and is claw-free.
+- **The counter is verified.** `mem_gen`, `nodup_gen` and `card_filter_eq` are Lean proofs, and the 84-prefix split is
+  sound (`gen4`, `gen_add`). All counts use `decide +kernel`.
+- **Independent recheck.** The Auditor's own backtracking, SSYT Kostka numbers and full triangular solve over partitions
+  of 12 with ≤ 4 parts give 5,376 colourings, monomials 4422: 128, 4332: 320 and 3333: 768, and Schur coefficients
+  128, 192 and **−64**.
+- **Trust base is clean.** No sorry, native_decide, custom axioms or unsafe code. The axiom audit covers the
+  three main theorems.
+- **Fix requested.** The claim "12 vertices is the minimum" is the paper's computer census (Prop. 4), not re-run by
+  us. ACHIEVEMENTS and the ledger Log must say so. (Done.)
+
+---
+
 ## 2026-11-26 · PR #43 (non-abelian GMR inequality false in a group of order 2^17 [GMR-1], `Lab/GMR/Counterexample.lean`) · **pass, conditional on CI green + 3 wording fixes**
 
 Internal audit, outside review welcome. Reviewed at 3d318f7. This is a new result, so fidelity and novelty were checked against the primary sources.
@@ -503,3 +864,258 @@ In-house Auditor (independent subagent).
 - Notes (fixed in this PR): ledger said "Theorem 6 in full"; only the bound (first half) is proved,
   the strict part in the corrected weaker form; status line updated after this audit.
 
+## 2026-11-28 · Claim IDC-1 (Henning–Yeo identifying vertex cover conjecture, Wang's `H_{t,r}`, PR 51) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement fidelity: `IsIdCover` (covers every edge, equal traces force equal edges) and `idCoverNumber` (sInf over a
+  nonempty set, `isIdCover_univ`) match Henning–Yeo; `HenningYeoConjecture` is the full bound over all finite graphs in ℚ.
+  `adjB`/`H` match Wang's `H_{t,r}` (non-edges checked by `decide`). Main theorems also give connectivity and `Δ = t + r`.
+- Trust surface: no sorry/axiom/native_decide/implemented_by/extern/unsafe/opaque. `#print axioms`: propext,
+  Classical.choice, Quot.sound only. `leanchecker` passed.
+- Own brute force: `τ_D = n − 1` and excess `(t−1)(r−1)/(Δ²+1)` for six `(t, r)`; `t = 1` or `r = 1` give equality.
+- Notes (fixed in this PR): ACHIEVEMENTS wording (the excess is fractional, 7 vs ≈ 6.94), "Internal audit" line,
+  ledger margin wording and status.
+
+## 2026-11-28 · Claim SAT-1 (TxGraffiti μ* ≤ H, friendship graphs, Gupta Thm 1) · **pass**
+
+In-house Auditor (independent subagent).
+- Statement fidelity: `IsMatching`/`IsMaximalMatching` standard; `saturationNumber` is `sInf` over sizes (every finite
+  graph has a maximal matching, so a true minimum); `harmonicIndex` sums `2/(d(u)+d(v))` over `edgeFinset` in ℚ;
+  `TxGraffitiConjecture` = connected with ≥ 2 vertices. `F`/`adjB` is exactly `F_k`.
+- Trust surface clean; `#print axioms` on the four main theorems: propext, Classical.choice, Quot.sound only.
+- Own brute force `k = 1..6` (exact fractions): μ* = k, H = 2k/(k+1) + k/2, counterexample iff k ≥ 4.
+- Optional note: the 9-vertex minimality is Gupta's computation, not proved in Lean (docstring attributes it).
+
+## 2026-11-28 · Claim BOND-1 (Teschner's bondage-number conjecture, Yavari's 18-vertex graph) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement fidelity: `IsDominating`, `dominationNumber`, `bondageNumber` (strict increase of γ), `TeschnerConjecture`
+  (nonempty edge set, ℚ comparison with `maxDegree`) faithful; the `sInf` sets are shown nonempty, so nothing rests on
+  `sInf ∅ = 0`. Edge list matches the paper; `nb` checked by `mem_nb`; certificate data `Ls` re-validated by `validL_eq`.
+- Logic of `isDominating_of_survB`, `dominationNumber_delete_le` (repeated sorted indices cover |F| < 4),
+  `seven_le_dominationNumber_F5`, `bondageNumber_eq` checked.
+- Trust surface clean; axioms propext, Classical.choice, Quot.sound only; leanchecker exit 0 on sampled modules.
+- Own brute force: cubic, connected, bipartite; γ = 6 (297 minimum sets); γ(G − F) ≤ 6 for all 17,550 four-edge F;
+  γ(G − F5) = 7.
+- Notes (fixed in this PR): comment explaining `GPart0`'s import of `QPart19` (single import chain for CI memory);
+  `explorer/bondage/gen_quads.py` committed with the Lean files.
+
+## 2026-11-28 · open-problems-lab PR #53 (FW-4: `D_8 ≠ U_8`, `D_9 ≠ U_9`, `Lab/FibWalk/UpOnly/`) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statements: `gapSet_ne_uo8/uo9 : gapSet IsDown ℓ ≠ gapSet IsUp ℓ` (ℓ = 8, 9) use the unchanged FW-1 definitions.
+  `up_only_mem_up8/9` (17 ∈ U_8, 25 ∈ U_9) come from a `decide +kernel` witness via the audited `isUp_iff_ut`.
+  `up_only_not_mem_down8/9` cover all k: a kernel table for d_k < 105, and a generated case tree with window
+  lemmas for d_k ≥ 105.
+- Independent recomputation (exact integers, n ≤ 10^6): the representation is unique; up-integers 25…42 are 9
+  consecutive (span 17) and 30…55 are 10 consecutive (span 25); no 9 (resp. 10) consecutive down-integers span 17
+  (resp. 25). Side observation: ℓ = 8 also has 27 ∈ D_8 \ U_8.
+- Trust: no sorry, admit, axiom, native_decide, implemented_by or unsafe in the new files. Axioms are propext,
+  Classical.choice, Quot.sound. `leanchecker` passes on L8Main, L9Main, Shift13 and all five Patterns modules.
+- Shift13: θ₇ = (17φ−26)/5 satisfies θ₇√5φ⁶ = φ⁵+1 (checked by proof and numerically). `shift'` applies with
+  j = 7 because down N ≥ 105 has t ≥ 8 (`eight_le_of_rep`).
+- Notes (fixed in this PR): (a) "n down iff {φn} < c(n)" was called exact; it is now marked heuristic and checked
+  numerically only. check_rule.py checks only the per-family rule, and the "families tile without gaps" sentence was
+  wrong as written. (b) "max D_ℓ = max U_ℓ for every ℓ checked" fails from ℓ = 115 at the cutoff; now restricted.
+  (c) The list of Lean-proved ℓ in valleys.md now includes 9. check_rule.py is now described as "high-precision".
+- No claim that infinitely many ℓ is proved; the ℓ = 12…300 differences are marked as evidence.
+
+
+## 2026-11-28 · Claim TH-1 (all-n exact codegree conjecture for tight Hamiltonian cycles, Ferudun's H_k, k = 3, 4, 5) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement fidelity: `codegree`, `window` (indices mod `n`), `HasTightHamiltonCycle` (bijection `Fin n → V`),
+  `CodegreeConjecture` (k ≥ 3, n ≥ k + 1, k-uniform, bound `(n − k + 3)/2` in ℕ: no truncation since n ≥ k + 1)
+  faithful to RRS 2011 Conj. 1.1; `Dface` is Ferudun's D′ shifted by one; `E k` is exactly `H_k`. Not vacuous.
+- Logic of `no_tight_cycle`, `codegree_E_eq`, `forced5` (cases 7–8 vacuous), `H_counterexample` checked. The kernel
+  checks the conclusion of Lemma 2.4 over every apex position set, independent of the paper's gap-vector proof.
+- Trust surface clean; axioms propext, Classical.choice, Quot.sound only; all 8 files compile from source.
+- Own brute force: k = 3, 4, 5 give 25, 50, 96 edges, min codegree 3 = bound, 0 tight Hamiltonian cycles.
+- Notes (fixed in this PR): minimality of `H₃` attributed to Ferudun's search; "modeled on Lemma 2.4" wording; Zhang
+  citation clarified; "Internal audit" line.
+
+## 2026-11-28 · Claim GHT-1 (Goddard–Henning Conjecture 32, Kwon–Park–Sano's 36-vertex triangulation) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement fidelity: planar triangulation = straight-line planar drawing (AB-1's `StraightLinePlanar`) plus exactly
+  `3n − 6` edges, `n ≥ 4`; conclusion in the partition form, implied by the original colouring form. Not vacuous.
+- Graph: rebuilt `B` from the paper's TikZ edge list of `G₁₄` and the Section 3 gluing; identical to `edges`
+  (36 vertices, 102 edges). The integer drawing re-checked exactly (no crossings or overlaps).
+- Logic of `partnerColoring_of_partition`, `lemma31` (hypotheses parsed: exactly the 36 edges of `G₁₄`, `N(v₃)`,
+  `N(v₅)`, `N(v₉)`, partner edge `v₀v₂`), `nbr_i_j`, `no_partner_coloring_B`, `triangle`, drawing proof,
+  `card_edgeFinset_B` checked. `set_option synthInstance.*` in Lemma.lean only raises instance-search limits.
+- Trust surface clean; axioms propext, Classical.choice, Quot.sound only.
+- Own brute force: Lemma 3.1 over all 4^14 colourings of `G₁₄`; `B` has 41,472 proper 4-colourings, 0 partner
+  colourings, and 0 colourings in partition form (tested directly).
+- Notes (fixed in this PR): ACHIEVEMENTS says only `n = 36` is formalized, "Internal audit" line, clearer wording;
+  audit script docstring corrected.
+
+## 2026-11-28 · Claim LR-1 (Chow–Rimanić lonely runner conjecture over function fields, Hu's 13 polynomials) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement fidelity: `fracCoeff` (coefficient of `T^{-m}` in `αf` is `∑ f_j α_{m+j}`), `lonelyNorm` (`2^{-m₀}`,
+  `m₀` least with nonzero coefficient), `delta` (`sSup` of a nonempty bounded set, so a true supremum; the proof
+  only uses `csSup_le`). Checked against the original (arXiv:1711.01207v2): `1 ≤ |F| < (q^{k+1}−1)/(q−1)` implies
+  `δ(F) ≥ q^{-k}`; `q = 2`, `k ≥ 1` only weaken the formal statement.
+- `tbl` is exactly the paper's `F*`. Logic of `coeff_poly`, `fracCoeff_poly`, `cover`, `exists_small` (index
+  shift), `delta_Fstar_le` checked.
+- Trust surface clean; axioms propext, Classical.choice, Quot.sound only.
+- Own brute force (Laurent multiplication): max over `α` of `min_f ‖αf‖` is exactly `2^{-4}`; multiplicity table
+  {1: 83, 2: 26, 3: 15, 4: 2, 7: 1, 13: 1} reproduced; `α = T^{-4}` attains `2^{-4}`.
+- Notes (fixed in this PR): ACHIEVEMENTS wording (speeds over any finite field; "in one case"), "Internal audit"
+  line; ledger nonemptiness note; audit script simplified.
+
+## 2026-11-28 · open-problems-lab PR #57 (EJ-1..4: Edmonds–Johnson, `A₆`, `A₆⁺`, `A₇`, `Lab/EdmondsJohnson/`) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statements: `poly`, `chvatalClosure` (all `w ∈ ℤⁿ`, all real valid `δ`), `integerHull`, `HasEJProperty` match
+  Del Pia §1; `IsTHM` matches the paper's definition. `A6`, `A6plus`, `A7` match §1/§6 entry for entry; `A₆`'s
+  data match (3). Nothing vacuous.
+- Logic: `mem_chvatalClosure_of_witness`, `mem_chvatalClosure_of_int` (`3k ≤ w·y + 2 ⇔ k ≤ ⌈w·y/3⌉`),
+  `integerHull_le` and `isTHM_of_certs` (`Tuple.sort`, `inv_submatrix_equiv`, kernel vector ⇒ det 0,
+  `SN = 2I ⇒ S⁻¹ = N/2`) are correct; table sizes right (791 for `A₇`).
+- Trust: no sorry, admit, axiom, native_decide, implemented_by or unsafe; axioms propext, Classical.choice,
+  Quot.sound; leanchecker exit 0 on sampled modules.
+- Own recomputation: `z ∈ P`, `z ∉ P_I` (LP over integer points), no violated `{0,½}`-cut, no violated CG cut for
+  `w ∈ [-3,3]⁶` / `[-2,2]⁷`, THM by exact inverses, minor closures 3,387 / 4,873 / 5,155 (without the empty
+  matrix), no `A₃`/`A₄`, none of the three a minor of another.
+- Notes (fixed in this PR): PR title no longer says "counterexamples in Lean" (no-minor clause is not Lean);
+  EJ-3 credits the claims to Del Pia §6 (our proofs and data, not new results); `<` → `≤` and a softened
+  generality sentence in the ledger; EJ-4 counts say they include the empty matrix; Axioms re-run after merging
+  main.
+
+## 2026-11-28 · Claim QC-1 (Sra's quantum coupon-collector conjecture, Count ex Machina's n = 6 witness) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement fidelity: `couponMatrix` is the alternating sum over nonempty `S ⊆ Fin n` with sign `(-1)^(|S|+1)`,
+  the same as the MathOverflow form; `SraConjecture` quantifies over all `d` and `n ≥ 1`, with Mathlib's
+  `Matrix.PosDef` (symmetric, `xᵀMx > 0`) as hypothesis and conclusion. Every subset sum is positive definite, so
+  `Matrix.inv` is the true inverse. Not weakened, not vacuous.
+- Witness data (`u`, `w`, `ε = 1/100`, `v = (4,1,3)`) matches the paper's source exactly.
+- Logic of `sol_spec`, `qval_neg`, `X_eq`, `X_posDef`, `sum_X`, `inv_mulVec`, `quadratic_form_eq`,
+  `counterexample`, `not_sraConjecture` checked.
+- Trust surface clean; axioms propext, Classical.choice, Quot.sound only; kernel re-check passed.
+- Own exact computation (separate Gaussian elimination): `vᵀQ₆v ≈ −95.0957`, agreeing with
+  `audit/quantum_coupon_check.py`.
+- Notes (fixed in this PR): ledger says "facet-averaging argument" for `n ≤ 5`, and that the formal statement is
+  quantified exactly as posed.
+
+## 2026-11-28 · Claim NY-1 (Simons workshop Problem 4.6(b), Colbrook's SDD Nyström counterexamples) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statements: `nuclearNorm` (`tr √(AᴴA)` via `CFC.sqrt`), `nystrom` (subtype submatrices, `Matrix.inv`; `0` for
+  `S = ∅`), `nystromError` with `K = (L+γI)⁻¹`, `IsSDD` and `DiminishingReturns` match Colbrook's definitions and
+  (5); `SDDDiminishingReturns` quantifies over all `n`, positive definite SDD `L`, `γ > 0`. Not vacuous.
+- Problem wording (arXiv:2602.05394 §4.1.5) is only "submodularity of the nuclear Nyström error"; read as
+  diminishing returns (as Colbrook and the report's later update do). Its "excludes the empty set" remark allows a
+  stricter nonempty-base reading, which the `A = ∅` witness alone does not cover.
+- Logic of `nuclearNorm_of_posSemidef` through `not_sddDiminishingReturns` checked; trust surface clean; axioms
+  propext, Classical.choice, Quot.sound only; leanchecker exit 0.
+- Own computation (exact Gauss–Jordan and singular-value sums): `47/51, 9/16, 9/16, 1/5`, difference `−7/2040`;
+  Colbrook's `L₄`, `A = {3}`: `−7/20400`.
+- Notes (fixed in this PR): ledger explains both readings; we then also formalized Colbrook's strictly SDD `L₄`
+  with nonempty base `A = {3}` (`not_strictSDDDiminishingReturnsNonempty`, same certificate method), so both
+  readings are now covered. The Auditor re-checked the extension (data equal to Colbrook's `L₄`, proofs, axioms,
+  leanchecker): pass.
+
+## 2026-11-28 · open-problems-lab PR #61 (Edmonds–Johnson Question 6.1 attempt, notes only) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- `gsearch.zsearch` is sound for THM matrices: Lemma 3.2 extends to slack `1/t` (an odd tight set has ≥ 3 sides, so
+  slack sum ≥ 3/t ≥ 1 for t = 2, 3); data construction gives every other side slack ≥ 1 with integral data.
+  Exact re-check of the `A₆⁺` and `A₇` witnesses against all `{0,½}`-cuts. `ej.py` enumerates the whole mod-2 kernel,
+  so its closure is exactly `P'`.
+- `matrix_from_graph` encodes `E(X)` by the weighted graph; 273 random outputs all THM.
+- Spot-check: `minortest.py A6p 0 50` (97 classes) finds no failure; class counts 3,364 / 4,850 / 5,146 match.
+- Notes say "evidence, not proof" throughout. Hygiene clean (no private paths, links or emails).
+- Notes (fixed in this PR): an empty integer hull now counts as a failure and no longer ends the search; a
+  closure-limit result prints as undetermined (none occurred in the logged runs); dead code and duplicate imports
+  removed; run-location, floating-point LP and t = 2 extension stated; the control is described as ruling out false
+  positives only; Lean-scoping counts marked as estimates.
+
+## 2026-11-28 · Claim OT-1 (Erveš–Tepeh conjecture on (1,2)-domination, graph H(1) of Knor–Sedlar–Škrekovski) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statements: `IsOneTwoDominating`, `gammaOneTwo` (`sInf`, nonempty by the witness `S0`), `IsInducedTwoRegular`,
+  `cInd` (sup over all sets) match the paper's definitions; `n + 4 ≤ 2 * cInd G` is `c_ind ≥ n/2 + 2`; the added
+  `Connected` hypothesis only weakens the conjecture. Not vacuous: `H` is connected (BFS tree), cubic, `2·12 = 20 + 4`.
+- Graph: own builder from the paper's definition of `H(k)` (k = 1, different vertex order) gives exactly the 30 Lean edges.
+- Own computation (brute force over 2^20 sets): `γ₁,₂ = 13` (84 minimum sets), `c_ind = 12` (26 maximum sets).
+- Logic: the `γ₁,₂` search split covers all 2^5 branches on `b0..b4`; bridging lemmas `domCond_of`/`indCond_of`
+  checked; no sorry/axiom/native_decide; axioms propext, Classical.choice, Quot.sound only; leanchecker exit 0.
+- Note (fixed in this PR): the paper numbers theorems with one global counter, so the target is Conjecture 2, the
+  trilobite conjecture is Conjecture 3 and `H(k)` is Definition 5; ledger, docstrings and scripts corrected.
+
+## 2026-11-28 · Claims NCI-1, NCI-2 (explicit small counterexample to the NCI conjecture) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Paper (2608.27416v2, §§2–8) read in full. Lemma 5.1 holds for any lattice. The proof of Lemma 6.1 uses only the
+  leaf-label types, `μ(b) = 0`, level 3, `L` = line and `M = 𝔪(ℓ)`, never `w`. The construction needs
+  `C(w,2) ≥ p−1` (pairs distinct and covering `𝔪(ℓ)`) and `w ≤ p−2` (Remark 3.4). `w = 13`, `p = 79` meets both,
+  with all 78 marked pairs used.
+- Own brute force of `P_{p,𝔪}` with the explicit marking rule at `p = 7, w = 4` and `p = 11, w = 5` (all pairs
+  used, as at `p = 79`): lattice, levels, `μ` (a: −1, c: +1, b: 0, `μ(⊥)` matches the formula), gadget
+  `L` = line and `M = 𝔪(ℓ)`, every element a meet of level-1 elements.
+- Marking: `|𝔪(ℓ)| = 13` on all 6,320 lines; point degrees 13 (5,214 points) and 14 (1,027), so `d = 14`.
+  For `p = 67`: `d = 13`.
+- Window lemma for any `2 ≤ k ≤ p²` (including the `−` case), secant injectivity, the quadratic inequality and the
+  summed identity all checked by hand; Step 3 also checked on random `T` in `AG(2,79)`.
+- Exact integers: every `s ∈ [161, 320]` is excluded (`t` = 3/4/5). With the paper's `w = 14` the window fails, so
+  `w = 13` is essential. `p = 67`: forbidden sizes exactly 158..231. The left-linear step holds because Lemma 6.1
+  keeps the tree shape and sends c, ⊥ and ∅ leaves to ∅. Element counts 505,523 and 309,743.
+- arXiv search (2026-11-28): no later work; v2 is current; Walz's proof is tower-type and probabilistic. "First
+  explicit" is supported, with a date qualifier.
+- Hygiene clean. Checker: `audit/nci_check.py`.
+- Notes (fixed in this PR): conditions on `w` named instead of "never the value of `|𝔪(ℓ)|`"; "first explicit"
+  qualified; the paper's bound given as "about 10¹⁵"; left-spine sentence added to the NCI-2 argument; LP-dual remark
+  softened (floating point, not part of the proof); `lattice.py` described as using random markings; Python
+  dependencies listed; `__pycache__` not committed; audit status recorded in `ledger/nci.md`.
+
+## 2026-11-28 · Claim KR-1 (Karp's Conjecture 6, Koide's (1+z)^6(1+18z)^3 counterexample) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statements: `asc`, `F`, `D` (entry `(i,j)` = `F(x+j-i)`), `P = n!·[zⁿ]D` match Karp's §4 (arXiv:1203.1482); the `n!`
+  does not move zeros. `RealRootedNonpos` implies `PF_∞` (Aissen–Schoenberg–Whitney, stated by Karp in §5), the
+  direction a disproof needs; extra hypotheses (f ≥ 0, support in `0..n`, `P ≢ 0`) only weaken the conjecture.
+  Not vacuous: Koide's `f` meets all hypotheses and `P(0) ≠ 0`.
+- Own computation (separate exact Leibniz-determinant script): agrees with `1451520 (x+2) q(x)` at 25 rational
+  points (degree ≤ 9, so the identity holds); `disc q = −10054115528626434151`. `audit/karp_check.py` passes,
+  including Kielhorn's `C(11,k)` example.
+- Logic: `P_eq`, `exists_nonreal_root`, `not_karpConjecture` sound; no sorry/axiom/native_decide; axioms propext,
+  Classical.choice, Quot.sound only; leanchecker exit 0.
+- Notes (fixed in this PR): credit Kielhorn's earlier disproof in the module docstring and ledger frontmatter;
+  mention that `RealRootedNonpos` also forces `f_0 > 0`.
+## 2026-11-28 · Claim NCI-3 (Lean: the NCI conjecture is false, via P_{79,𝔪}) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement read against arXiv:2608.27416v2 §2–3:
+  - `mobius` satisfies μ(⊤)=1 and μ(v)=−∑_{u>v} μ(u) (`mobius_eq`); `S v = ↓v`.
+  - Leaves are ∅ or `v ≠ ⊤ ∧ μ v ≠ 0`; `+` requires disjoint children and `−` a subset; winning means root `P ∖ {⊤}`.
+    This is exactly Definition 3.1.
+  - The instances quantified in `NCIConjecture` are subsingletons or forced by the lattice, and `Type` only weakens
+    the ∀. Not vacuous: `Fin 2` has a winning tree (checked).
+  - Lattice form only. The link to the set-family form (Remark 3.4) is not in Lean, and `ledger/nci.md` says so.
+- Lattice `E`:
+  - Order as in P_{p,𝔪} with 13 marked points and all 78 = p−1 pairs per line. Meets proved case by case; joins are
+    infs of upper bounds.
+  - The instance's `≤` and `⊤` agree with `E.Le` and `E.top` by `rfl`. Marking matches `explorer/nci`
+    (spot-checked by `decide`). `card_eq` = 505,523.
+  - μ(atom) = −1, μ(cc) = 1, μ(bb) = 0 proved.
+- Trust:
+  - `lake build Lab.NCI.Lattice` succeeds. `#print axioms` for `not_NCIConjecture`, `not_NCIConjectureLeftLinear` and
+    `no_winning_plane_tree` shows only propext, Classical.choice, Quot.sound.
+  - `leanchecker` replays Plane, DATree and Lattice cleanly.
+  - No sorry, admit, axiom, unsafe, implemented_by or native_decide. `maxRecDepth` only limits elaboration and is
+    harmless.
+- Proof spot-checked:
+  - window lemma (including the `−` case);
+  - secant bound (at most 14 marking lines per point);
+  - incidence identities and the per-line quadratic inequality, with t = 3, 4, 5 covering 161..320;
+  - `gadget` via Lemma 5.3 at atom, cc and bb;
+  - `toP`, `state_toP`, `valid_toP`, `allAdm_toP`.
+- Novelty: no formal NCI refutation found in the AFTD KB (2026-11-28), GitHub code search or web search. The only Lean
+  NCI item is an open set-family statement with `sorry` (open-math-agents, mo-467258). The paper's "Claude was used
+  to formalize the proofs" refers to the write-up, not Lean.
+- Hygiene clean; `check_no_sorry.sh` passes.
+- Notes (fixed in this PR): ACHIEVEMENTS now says "in Wilhelm's lattice form"; Lattice.lean and the NCI-3 row state
+  `w = 13` instead of Wilhelm's 14. The unused-tactic linter warnings in `le_trans` are cosmetic and were left as is.
