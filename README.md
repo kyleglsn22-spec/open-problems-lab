@@ -6,6 +6,8 @@
 Machine-checked proofs, in [Lean 4](https://lean-lang.org) with [mathlib](https://github.com/leanprover-community/mathlib4),
 of results on lesser-known open problems in combinatorics and Boolean function analysis.
 
+**[See everything this lab has done on one page: RESULTS.md](RESULTS.md)** (new results, first formal proofs, searches that ruled things out, and ecology, each with its status and proof link).
+
 Every theorem listed below builds in this repository's CI with **no `sorry`**, depends only on
 Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`; no `native_decide`),
 and is re-checked by the independent kernel checker `leanchecker`. Where a statement exists in
@@ -70,6 +72,7 @@ The same steps run on every pull request and push; see the [Actions tab](https:/
 | [`explorer/`](explorer/) | Computer searches, certificates and their exact checkers (Python/C) |
 | [`audit/`](audit/) | Independent re-implementations used to cross-check computations |
 | [`scripts/`](scripts/) | CI checks: no `sorry`, axiom audit, kernel replay |
+| [`RESULTS.md`](RESULTS.md) | One-page summary of all results, generated from [`results/results.toml`](results/results.toml) by `scripts/make_results.py` |
 | [`ACHIEVEMENTS.md`](ACHIEVEMENTS.md) | Dated log of results |
 
 ## How this was made

@@ -4,6 +4,9 @@ A plain log of what we have done. One line per win: what we did, when, and where
 The detailed math lives in [ledger/](ledger/). Times are when the work was merged into the
 main branch, in US Eastern time.
 
+When you add an entry here, also add one to [results/results.toml](results/results.toml) and run
+`python3 scripts/make_results.py`; that regenerates the one-page summary [RESULTS.md](RESULTS.md).
+
 Words we use:
 - **Lean-checked**: a computer proof checker (Lean) verified every step. No human trust needed for the logic.
 - **Internal audit**: our own Auditor, who did not write the work, checked it. Outside review is still welcome.
