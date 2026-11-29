@@ -887,3 +887,14 @@ novelty = "unknown"
 note = "Ball-arithmetic Krawczyk certificate (cert4.py), L9 = 146281.6 at rad 40 / prec 1000 and rad 60 / prec 1400; the Auditor's independent Poincare-map simulation gives drift exponent tending to 19 = 2*9+1. Both other eigenvalues stable. A lower bound only."
 prs = [729]
 links = [["certificate", "explorer/lv4-limit-cycles/certs/tri02_top_order9.json"], ["ledger", "ledger/lv4-limit-cycles.md"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "Reintroduction deadline theorem, one species (RW-1a)"
+line = "Proved that for a species maintaining its own slowly decaying habitat, a release of exp(-theta/eps) individuals at habitat level h succeeds for all small eps exactly when h is above the rebuild threshold h_s and a ln(h/h_s) + b (h - h_s) > theta, which gives the critical absence time to leading order."
+status = ["written proof", "audited"]
+novelty = "unknown"
+note = "Two forward-invariant trapping regions, a Dulac function and comparison bounds; no slow-manifold theory. May follow from known slow-passage (entry-exit) results; not Lean-checked."
+prs = [821]
+links = [["proof", "ledger/reintroduction-window-proof.md"], ["ledger", "ledger/reintroduction-window.md"]]

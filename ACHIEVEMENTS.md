@@ -870,3 +870,10 @@ Words we use:
   known for any 3-species web (8). Rigorous ball-arithmetic certificate, internally audited (including an
   independent simulation check): PR #729,
   [ledger](ledger/lv4-limit-cycles.md) (LV4-2).
+- **RW-1a: the reintroduction deadline formula, proved for one species** (2026-11-29, about 6:40 PM ET). For a
+  species that keeps up its own slowly decaying habitat, we proved when a small release succeeds: exactly when the
+  founding group can grow enough before the habitat slides past the "rebuild threshold". So the critical absence time
+  has an explicit formula in the slow-habitat limit. The proof locks in the outcome once the population enters one of
+  two trapping zones (guaranteed recovery or guaranteed collapse). Written proof, not Lean. Internal audit: pass.
+  Proof: [reintroduction-window-proof.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/reintroduction-window-proof.md),
+  [PR #821](https://github.com/kyleglsn22-spec/open-problems-lab/pull/821).
