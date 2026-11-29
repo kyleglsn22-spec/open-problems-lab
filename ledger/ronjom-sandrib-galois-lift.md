@@ -2,7 +2,7 @@
 problem: Rønjom–Sandrib Galois-ring lifting conjecture — an APN permutation polynomial over F_{2^m} cannot be lifted (coefficientwise) to a permutation polynomial of the Galois ring GR(2^k, m) for k > 1
 source: https://arxiv.org/abs/2608.30808 (D. Bartoli, P. Stănică, "Reduced APN permutations and a disproof of the Galois-ring lifting conjecture", v3, Oct 2026, Thm 2.3, Remark 6.3, Thm 5.1; conjecture: S. Rønjom, A. Sandrib, Cryptogr. Commun. 18 (2026), Conjecture 2, doi:10.1007/s12095-026-00895-x, as paraphrased in 2608.30808)
 lean_statement: Lab/RonjomSandrib/Basic.lean (statement `Conjecture`, all definitions stated by us); proof Lab/RonjomSandrib/Main.lean, certificates in Lab/RonjomSandrib/Table4.lean, Cert4_*.lean, Apn_*.lean
-status: disproved (formalized)
+status: disproved (formalized), internal audit pass (2026-11-29)
 ---
 
 # Rønjom–Sandrib: lifting APN permutations to Galois rings
@@ -23,7 +23,7 @@ polynomial over `F_{2^m}` cannot be lifted to a permutation polynomial over `GR(
 ## Claims
 | ID | Claim | Author (person + AI) | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| RS-2 | Lean: `Conjecture` is false. With `h = X^5 + X^2 + 1` and `F = X + X^2 + X^3 + X^9 + X^10 + X^18 + X^24` (the reduced form of `(x + x^8 + x^16)^3`, 2608.30808 Remark 6.3): `h mod 2` is irreducible, the reduction `f` of `F` is a permutation and APN on `F_32`, and `F` itself permutes all `1024` elements of `GR(4,5) = (ZMod 4)[X]/(h)`. The Galois-ring permutation is checked directly (inverse table), not via the Hensel-type criterion | Kyle + Claude, 2026-11-29 | proved | `not_conjecture` in `Lab/RonjomSandrib/Main.lean` (statement in `Basic.lean`); independent brute force `audit/ronjom_sandrib_check.py` (also `k = 3`) |
+| RS-2 | Lean: `Conjecture` is false. With `h = X^5 + X^2 + 1` and `F = X + X^2 + X^3 + X^9 + X^10 + X^18 + X^24` (the reduced form of `(x + x^8 + x^16)^3`, 2608.30808 Remark 6.3): `h mod 2` is irreducible, the reduction `f` of `F` is a permutation and APN on `F_32`, and `F` itself permutes all `1024` elements of `GR(4,5) = (ZMod 4)[X]/(h)`. The Galois-ring permutation is checked directly (inverse table), not via the Hensel-type criterion | Kyle + Claude, 2026-11-29 | proved, internal audit pass (2026-11-29) | `not_conjecture` in `Lab/RonjomSandrib/Main.lean` (statement in `Basic.lean`); independent brute force `audit/ronjom_sandrib_check.py` (also `k = 3`) |
 
 Statement notes for the Auditor:
 - The original Rønjom–Sandrib PDF was not reachable (ePrint 403); the wording is the paraphrase in 2608.30808 §1.
