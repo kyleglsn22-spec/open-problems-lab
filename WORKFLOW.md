@@ -91,3 +91,11 @@ If a chunk looks too big, you may propose splitting it into 2 to 4 smaller chunk
 - `geng` can split its output into shards by itself: `geng ... 7/40` prints only part 7 of 40. That is how chunks are
   numbered, so two people never search the same graphs.
 - Lean chunks need about 10 GB of disk and sometimes 16 to 32 GB of memory; the issue will say.
+
+## CI
+
+CI runs on GitHub Actions, free for this public repository (`.github/workflows/lean.yml`). Pull requests reuse
+cached mathlib and build outputs, so only changed modules are rebuilt, and `leanchecker` replays every module that
+is new or changed (or imports something that changed); `scripts/check_kernel.sh` skips a module only if that exact
+build already passed on `main`. A newer push cancels the older PR run. Every push to `main` replays all modules from
+scratch, and only those runs write the caches, so a PR can never plant records that its own later runs would trust.

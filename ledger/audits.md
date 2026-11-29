@@ -9,6 +9,23 @@ certificate to check).
 
 ---
 
+## 2026-11-29 · PR #7 (cached CI, incremental kernel replay on PRs) · **pass with notes**
+
+Auditor: separate in-house Claude session (Opus 5.5), not the PR author.
+- The skip key holds up. A module skips leanchecker only if Lake's depHash (source, transitive
+  imports, toolchain, options) and its .olean SHA-256 both match a record written after a passing
+  replay. A missing trace means a full replay and no record. Script failures stop CI (fail-safe).
+- `KERNEL_REPLAY` gives incremental for PRs and for a manual run with full_replay off, and full for
+  pushes to main and a manual run with full_replay on.
+- Finding (fixed in this PR): PR runs used to save caches, so a PR could plant replay records that
+  its own later runs would trust. Now only pushes to main save caches, and only after a passing full
+  replay.
+- Note: a PR can still change the workflow file itself, as with any CI. Reviewers must read changes
+  to `.github/` and `scripts/` by hand. Every push to main replays all modules from scratch, so main
+  stays fully checked.
+
+---
+
 ## 2026-11-25 · Claim 757-1 (Erdős #757 upper bound, PR #4, main 013420f) · **pass with notes**
 
 **Statement fidelity.**
