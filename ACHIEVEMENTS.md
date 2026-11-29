@@ -751,3 +751,9 @@ Words we use:
   project exactly); it used the outside inequality I11 (hturcotte1/Erdos-757), which we re-verify ourselves in a
   follow-up. Internal audit: pass (including a full rerun and an independent realisability check).
   Proof: PR #312, [cell25/README.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/cell25/README.md).
+- **2026-11-29, about 1:30 PM ET. LV3-B2: exactly which 3-species food webs can oscillate.** We sorted all 30 kinds
+  of 3-species web (every mix of competition, mutualism, predation or no link, all species self-limited). 12 can
+  never cycle, proved for any strengths and growth rates; the other 18 can, each with a computer-certified limit
+  cycle (five new, including a predator eating one of two competitors). Internal audit: pass. Novelty not
+  established. Proof: PR #438,
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).
