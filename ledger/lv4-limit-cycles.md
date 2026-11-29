@@ -13,8 +13,8 @@ Four species with Lotka–Volterra dynamics `x_i' = x_i (r_i − Σ_j a_ij x_j)`
 of small amplitude) can surround a single coexistence equilibrium? Four-species systems can be chaotic, so we only ask
 the local question, counted through the weak-focus order (see `explorer/lv4-limit-cycles/README.md`).
 
-The 3-species map gives at most 8 per pattern so far, and 8 is the most a single weak focus can give with 3 species
-(7 free parameters on the Hopf surface). A fully linked 4-species web has 14 free parameters on the Hopf surface, so the
+The 3-species map gives at most 8 per pattern so far, and with 3 species 8 is the most the parameter count allows generically
+from a single weak focus (7 free parameters on the Hopf surface; a heuristic, not a theorem). A fully linked 4-species web has 14 free parameters on the Hopf surface, so the
 parameter count no longer caps the order at 8. **Main question: can adding a 4th species push one coexistence point
 past 8 small cycles?**
 
@@ -44,4 +44,4 @@ We found no published count of more than a few small cycles around one interior 
 
 ## Search status
 Helper chunks: 4th species of a given ecological role attached to the richest 3-species modules (`run_chunk4.sh`). A hit
-is order 9 or more. See the parent issue linked in QUEUE.md.
+is order 10 or more (LV4-2 is an audited 9). See the parent issue linked in QUEUE.md.

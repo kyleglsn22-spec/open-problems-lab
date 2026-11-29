@@ -27,5 +27,5 @@ import os
 recs = [json.loads(l) for l in open(sys.argv[1]) if l.strip()] if os.path.exists(sys.argv[1]) else []
 fin = [r for r in recs if r.get('final')]
 best = max([r.get('order', 0) for r in recs] + [0])
-print('SUMMARY starts finished:', len(fin), ' best order:', best, ' HIT (order >= 9)' if best >= 9 else '')
+print('SUMMARY starts finished:', len(fin), ' best order:', best, ' HIT (order >= 10)' if best >= 10 else (' (order 9: matches LV4-2, mention it in the PR)' if best == 9 else ''))
 PY
