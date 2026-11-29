@@ -1372,6 +1372,7 @@ In-house Auditor (independent subagent).
   components"; ledger cites Alon, Discrete Math. 308 (2008); claim row says `cc` is the first-step recursion;
   `cc` docstring notes the junk value with isolated vertices.
 
+<<<<<<< HEAD
 ---
 
 ## 2026-11-28 · open-problems-lab PR #64 (team workflow: `WORKFLOW.md`, chunk template, sharded searches `explorer/unstable-asymmetric/shard.py`, `explorer/petersen-colouring/shard5.py`) · **pass, conditional on green CI**
@@ -1421,7 +1422,54 @@ Internal audit, outside review welcome. Reviewed at fff886c. No Lean changes; no
 
 - **Reproduced:** a full rerun of n = 20 seed 1 is identical line for line (except seconds); the self-test passes; the logs come from `anneal_slack 1` (PR #81).
 - **Checked:** slackA/slackB arithmetic holds on every row, all ≥ 0 (best slackA 2 / 3, slackB 0 / 0). For the best sets, τ = 8 and 9 by my own MaxSAT. Claims: n = 23 was claimed by RocketSloth only, so there's no double count. Heuristic evidence only, not a proof.
+- **Update (head 7059456):** adds n = 24 (arithmetic holds, all slack values ≥ 0, best slackA 5 / slackB 1, MaxSAT τ = 9) and the (12, 12) chain shard 1/8, whose log was recovered from `/proc/<pid>/fd/1`. The recovered log has exactly the 512 expected pairs in order. I reran all 512 pairs independently (fresh conflicts, CaDiCaL): 512 UNSAT. The log is accepted. Pass at this head.
 
 ## 2026-11-29 · open-problems-lab PR #112 (QUEUE.md: Mizzi n = 11 shards 8–15, issues #104–#111, docs only) · **pass**
 
 - Issues #104–#111 follow the #92 command pattern with the correct shard/res/mod/log names, and the queue rows link correctly. The done line ("Petersen k = 5 to 13") is correct with PR #90 on main.
+=======
+## 2026-11-29 · Claim HC-5 (Lean: the Hessian conjecture fails in five variables, via the Meng–Yang polynomial Ψ) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement: `OpenProblemsLab.Hessian.not_hessianConjectureDim_five : ¬ HessianConjectureDim 5` and
+  `not_hessianConjecture` (`Lab/Hessian/Main.lean`). `HessianConjectureDim n`: for every `φ ∈ ℚ[X₀,…,X_{n−1}]`, if
+  `det (hess φ) = C c` with `c ≠ 0`, then `gradMap φ` is injective on `ℚⁿ`. `hess φ i j = pderiv i (pderiv j φ)` and
+  `gradMap φ x i = eval x (pderiv i φ)` are the honest Mathlib notions, so there is no junk value; the Hessian
+  determinant is an identity of polynomials. The paper's HC_n (Conj. 2.1) asks that the formal Legendre transform
+  `φ^L` be a polynomial; its Lemma 2.4 (`φ^L` polynomial ⇒ `∇φ^L` is a global inverse of `∇φ` ⇒ `∇φ` injective) shows
+  HC_n over ℚ implies `HessianConjectureDim n`, so `¬ HessianConjectureDim 5` refutes HC_5, exactly as the paper
+  argues. The hypothesis is not vacuous (Ψ satisfies it).
+- Fidelity to 2607.22198v2, §6 / Thm 6.1: variables `(x₁,x₂,y₁,y₂,y₃) = X 0..X 4`; `F1 = (u³, 3x₁u², −x₁³)`,
+  `u = 1 + x₁x₂`; `F0` is the paper's `B` coefficients expanded (checked by hand); `Psi = A² + 13A + 2B`;
+  `Pplus/Pminus = (±1, ∓3/2, 0,0,0)`; `det Hess Ψ = 128`; common gradient `(0,0,−1/2,0,0)`. All match.
+- Proof: `key_det` is an abstract 5×5 identity over any commutative ring (cofactor expansion and `ring`). `hess_eq`
+  checks all 25 entries of `hess Psi` against the block form (upper-left block is `hess Psi` itself, legitimate since
+  `key_det` does not depend on it). `det_q` reduces to `jac` (Alpöge's Jacobian `−2` at `x₃ = A + 13/2`).
+  `det_hess_Psi` is `32·(−2)·(−2) = 128`; `grad_collision` evaluates the gradient directly. This direct block
+  computation differs slightly from the paper's bordered-matrix argument and is correct.
+- Own check: `python3 -I audit/hessian_check.py` passes (about 2.5 min): degree 14, 42 monomials, integer
+  coefficients, Alpöge's Jacobian `−2`, the full symbolic 5×5 Hessian determinant (Berkowitz, no block identity)
+  equals 128, and both gradients are `[0,0,−1/2,0,0]`.
+- Trust: `lake build Lab.Hessian.Main` succeeds (about 21 s); `lake env leanchecker Lab.Hessian.Main` exits 0;
+  `#print axioms` (scratch file outside the repo) for `not_hessianConjecture`, `not_hessianConjectureDim_five`,
+  `det_hess_Psi`, `grad_collision`: propext, Classical.choice, Quot.sound only; `check_axioms.sh` (after
+  `lake build Lab`) and `check_no_sorry.sh` pass. No sorry/admit/axiom/native_decide/unsafe/implemented_by.
+- Novelty: nothing in AFTD; the paper's verification is a hand proof plus SymPy scripts
+  (github.com/malyang/hc5-counterexample). No Lean or other proof-assistant formalization of HC_5 found, and
+  formal_conjectures has no Hessian conjecture. Alpöge's JC_3 map is already formalized (Isabelle AFP
+  `Jacobian_Counterexample`), but the Hessian counterexample appears to be new to formal verification.
+- Hygiene clean (no claude.ai links, emails, model names or private material in the new files).
+- Notes (applied): module doc now says the paper's proof is by hand with SymPy scripts; the `HessianConjectureDim`
+  docstring names the Legendre form and Lemma 2.4; ledger status says "HC_5 refuted (formalized); HC_4 open"; the
+  `n ≤ 3` attribution is split (`n = 1` classical, `n = 2, 3` de Bondt); the JC_3 row notes the Isabelle AFP
+  formalization; claim status updated.
+>>>>>>> origin/main
+
+## 2026-11-29 · open-problems-lab PR #114 (Mizzi n = 11, shards 0–3 of 32, chunks #92–#95) · **pass**
+
+- `geng -cu 11 r/32` counts match every shard's `graphs_read` (total 123,869,439). I reran shard 2 independently with nauty CLI tools and my own CDC builder: 21,843,500 asymmetric, 95 bipartite, 21,843,405 candidates (= log), all |Aut(G×K₂)| = 2, 0 unstable. 4 of 32 shards are done.
+
+## 2026-11-29 · open-problems-lab PR #115 (Erdős #757 chains (12, 12) shard 0/8, chunk #83; slack annealing n = 18, 19, 21, 22, chunk #86) · **pass**
+
+- The chain log has exactly the 512 expected pairs (`pairs[0::8]`) in order, all UNSAT. I reran 8 sampled pairs from scratch (fresh conflicts, CaDiCaL): all UNSAT.
+- In the annealing logs, the slack arithmetic holds on every row and all values are ≥ 0. Minimum slackA / slackB: 3/1, 4/0, 4/1, 5/0. For the best sets, τ = 7, 7, 8, 8 by my own MaxSAT. Heuristic evidence only.
