@@ -626,6 +626,14 @@ Words we use:
   arXiv:2611.29524. Internal audit: pass. Proof:
   [certificates and code](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **DC-1: Deaconescu's "half the elements" conjecture is false, checked in Lean** (2026-11-29, about 11:15 AM ET).
+  Deaconescu (Kourovka Notebook 21.43) guessed that a finite group in which at least half of the elements share the
+  same order must be soluble (built from abelian layers). McCulloch and Lee (arXiv:2602.19340, 2026) showed this fails
+  for order 6. Our Lean proof uses the explicit group S₅ × C₆³: 13482 of its 25920 elements have order exactly 6, yet
+  it contains the non-soluble group S₅. Standard axioms only. This appears to be the first formal proof. Internal
+  audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Deaconescu/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/deaconescu-same-order.md).
 - **LV3-5: seven nested boom-bust cycles in a plant–two-mutualists web, computer-certified** (2026-11-29, about
   11:10 AM ET). In the 3-species Lotka–Volterra web where a plant depends on two mutualist partners that compete with
   each other, we certify a weak focus of order 7, so 7 small limit cycles around one coexistence point. The best known
