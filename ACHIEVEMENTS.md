@@ -758,6 +758,11 @@ Words we use:
   cycle (five new, including a predator eating one of two competitors). Internal audit: pass. Novelty not
   established. Proof: PR #438,
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).
+- **2026-11-29, about 3:45 PM ET. LV3-P2: 5 limit cycles in a second two-link web.** Two competing species, one of
+  which also eats a third (all self-limited), can have a weak focus of order 5, so 5 small limit cycles, with all three
+  species able to grow on their own. Found by a helper search. Computer-certified (ball arithmetic); internal audit:
+  see ledger. Proof: [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/path_C_eats_order5.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).
 - **2026-11-29, about 3:00 PM ET. LV3-P1: 5 limit cycles in a web with only two links.** Two mutualists, one of
   which eats a third species (all self-limited), can have a weak focus of order 5, so 5 small limit cycles. These
   are the simplest webs that can oscillate at all. Computer-certified (ball arithmetic), internal audit: pass.
