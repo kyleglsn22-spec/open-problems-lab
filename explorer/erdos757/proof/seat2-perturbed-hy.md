@@ -190,6 +190,51 @@ the new `HasExc` (it must now also exclude pendant leaves in `H − {v₁, v₂}
 is the Lean experiment: change `HasExc` in the scratch copy, state (P2) with `sorry`, and let `sorryloop.py` list
 what else breaks.
 
+**(P2) conservative check** (`p2_cert.py 2,3 <l>`, one run per removed line `l`). The local structure is the gadget,
+its attaching line, and the three edges at `x`. The vertices `w, p, s` range over a new vertex, a degree-2 inner vertex, or
+a vertex of the attaching line with room. New vertices have degree 2 or 3. Everything outside is arbitrary, counted as in
+§8 (`drop_lb`). Result: 168,192 configurations, every one with a deletion of drop at least **1004** above
+`17000·|X|`; P2 only needs ≥ 0, since `H` is a leafless minimal counterexample. With the other vertices of `x`'s edges also allowed
+inside the gadget (`p2_cert_x.py 2,3 <l> x`): 420,960 more configurations, least drop again **1004**. Here the outside
+isolated-edge bound uses `⌊N/3⌋`, which is sound because `H` is leafless (Claim 4 comes before Claim 6).
+
+## 8. Claim 4.6 `Hr` under the new `HasExc`: the case split
+
+Setting (`FCfg`): leaf `x`, edge `{x, v₁, v₂}`, `v₁ ∈ e₁`, `v₂ ∈ e₂`, `S = (e₁ ∪ e₂) ∖ {v₁, v₂}`, `S₀ ⊆ S` a line `ln g l`
+of an F₇ copy `R` in `H₃ = (H − {v₁, v₂}) + S₀`, centre `r = g 0` (lines `012, 034, 056` through it, non-centre
+lines `135, 246`). The step deletes `r` from `H₃` (`k = 2`). If `r ∉ S₀` the drop is `4A + 5B − C·h(H₃ − r) =
+35986 − 983h`, against `2·17000 + S = 35021`, so it fails only when `h(H₃ − r) ≥ 1`; the count is the same if
+`r ∈ S₀`. Facts: `deg_{H₃} r = 3` forces `r`'s edges to be the three centre lines; an edge isolated in `H₃ − r` must be
+a non-centre line `M` whose three vertices have degree 2 in `H₃` (a vertex off `R` cannot lose an edge, and
+`h(H − {v₁, v₂}) = 0` by Claim 4.2). Either `S₀` is a centre line, or `S₀ ∈ {M, M'}` (`M'` = the other non-centre line).
+
+* **`S₀` a centre line** (`hr_case3.py`): if the structure is closed it is an `H₁₀` and Claim 4.5 applies; otherwise
+  the conservative drop is at least **2025** under `⌊N/3⌋` (**1042** under the sound `⌊N/2⌋` rule below) above `17000·|X|`, so ≥ S.
+
+* **Both non-centre lines isolated** (`h = 2`): every vertex of `R` other than `r` has degree 2 in `H₃`, so `R` with
+  `x, v₁, v₂, e₁, e₂` is closed, `H` is that 10-vertex graph, and Claim 4.5 (`H` is `H₁₀`/`H₁₀'`) applies.
+* **`S₀ = M`, `|S| = 3`**: the vertices `x, v₁, v₂, r` and those of `M` meet only the edges `{x, v₁, v₂}, e₁, e₂` and
+  the centre lines, which with `M'` form a gadget (F₇ minus the line `M`, plus leaf edge and `e₁, e₂` through `M`).
+  So `H` has a **pendant gadget** attached through `M'` with inner leaf `x`: `HasExc E` holds, Strict is not
+  needed, and Good follows from the same deletion (`35003 ≥ 34000`), or directly from P0.
+* **`S₀ = M`, `|S| = 4`** (`S = M ∪ {z}`): `X = {r, v₁, z}` or `{r, v₁, 6}`-type deletions; conservative drop
+  (any outside, `hr_case2.py` with `p2_cert.drop_lb`) at least **7036** (`⌊N/3⌋`; 6053 under `⌊N/2⌋`) above `17000·|X|`, so ≥ S.
+  The full list of configurations of (c)–(e), including `z` a vertex of `R`, with a deletion set for each, is
+  `perturbed-hy/hr_table.txt` (`hr_table.py`): 480 lines; every non-closed one has drop ≥ 1042 under `⌊N/2⌋`, and every closed one
+  (32) is a 10-vertex, 7-edge graph with `τ = 3`, slack 17020.
+* **`S₀ = M'`**: `M` is an edge of `H` whose vertices have degree 2 in `H₃`. If `|S| = 3` the structure is closed,
+  so again Claim 4.5. If `|S| = 4` and `z ∈ M`, it is closed: a 10-vertex, 7-edge graph with `τ = 3`, slack 17020
+  ≥ S (`hr_case.py`). Otherwise the conservative drop is at least **1042** (under `⌊N/2⌋`) above `17000·|X|`.
+
+So in the new setting Claim 4.6 `Hr` needs one structure lemma (the `|S| = 3`, `S₀ = M` case is a pendant) and
+three explicit deletions. `p2_cert.py` is the conservative counter used here: outside the listed edges anything is
+allowed (identifications included); outside edges at a deleted vertex are counted at least `⌈Σ/c⌉` times (`c` = the
+largest set of deleted boundary vertices that are pairwise non-adjacent); isolated edges created outside are at most
+`⌊N/2⌋`, where `N` bounds the vertices that can lose an incidence: by Claim 2 (no edge has two vertices of degree 1 in a
+minimal counterexample), a new isolated edge has at least two vertices that lost an incidence. Under this rule the `Hr` table
+(`hr_table.txt`) has least margin **1042** ≥ 1021. (Inside Claim 4, `H` may have other leaves, so `⌊N/3⌋` would not
+be sound there; the Lean seat caught this.)
+
 Files: `perturbed-hy/` (scripts, failure lists). Reproduce: from the repository root,
 `explorer/erdos757/proof/perturbed-hy/mkcopy.sh 4009 3990 983 1021 && python3 explorer/erdos757/proof/perturbed-hy/fixes.py && python3 explorer/erdos757/proof/perturbed-hy/sorryloop.py Lab.HYd.Theorem6`
 (about 15 minutes with the Mathlib cache; delete `Lab/HYd` afterwards).
