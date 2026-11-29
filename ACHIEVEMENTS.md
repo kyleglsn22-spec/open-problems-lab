@@ -709,3 +709,9 @@ Words we use:
   be the first formal proof. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/FreeGroupCH/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/kourovka-17-32-free-group.md).
+- **2026-11-29, about 1 PM ET. LV3-B1: mutualist food webs never cycle.** We proved that three species which all help
+  each other (or two mutualists that both compete with a third) can never fall into boom–bust cycles of any size when
+  every species is self-limited, whatever the growth rates. This is the first proved upper bound (maximum 0) in our
+  3-species limit-cycle map; every other entry is a lower bound. Written proof, not Lean. Internal audit: pass after
+  one hypothesis fix. Novelty not established (may be folklore). Proof: PR #429,
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-balanced-no-cycles.md).
