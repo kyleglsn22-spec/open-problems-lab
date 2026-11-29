@@ -623,3 +623,10 @@ Words we use:
   arXiv:2611.29524. Internal audit: pass. Proof:
   [certificates and code](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-5: seven nested boom-bust cycles in a plant–two-mutualists web, computer-certified** (2026-11-29, about
+  11:10 AM ET). In the 3-species Lotka–Volterra web where a plant depends on two mutualist partners that compete with
+  each other, we certify a weak focus of order 7, so 7 small limit cycles around one coexistence point. The best known
+  for three competitors is 8 (arXiv:2611.29524). A helper search independently found another order-7 point.
+  Ball-arithmetic certificate, not Lean. Internal audit: pass, including an independent simulation of the flow. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri03_order7.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
