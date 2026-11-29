@@ -1154,3 +1154,13 @@ Internal audit, outside review welcome. Reviewed at fff886c. No Lean changes; no
 
 - **Counts:** independent rerun with nauty CLI tools and my own canonical-double-cover builder: `geng -cq 9` gives 261,080 connected graphs (OEIS A001349(9), = `graphs_read`); 131,452 asymmetric (OEIS A124059(9)); 74 bipartite excluded, 131,378 candidates (= `asymmetric_candidates`); every |Aut(G×K₂)| = 2, so 0 unstable (= log). Agrees with the earlier `ext.py` n = 9 result (0).
 - **Note:** the script that wrote the log (`shard.py`) comes from PR #64. Merge PR #64 first.
+
+## 2026-11-29 · open-problems-lab PR #90 (Petersen k = 13 shard logs, chunks #76/#77; ledger rows: Mizzi needs ≥ 11 vertices, 5-pole family empty on ≤ 48 vertices) · **pass**
+
+- **Counts:** `geng -cq -D3 13 17:17 r/4` gives 3,306 / 5,626 / 3,608 / 3,233 (total 15,773), identical to each log's `graphs_read` and `five_poles`.
+- **Rerun:** shard 3/4 reran with `shard5.py`: 3,233 / 3,233 / 3,148, no hits, identical to the log.
+- **Ledger rows:** pole counts 4, 22, 166, 1,492, 15,773 match the audited logs; 35 + k ≤ 48 for k ≤ 13; the scope caveat is correct. Mizzi n = 10 rests on the PR #88 audit (11,716,571 = OEIS A001349(10)).
+
+## 2026-11-29 · open-problems-lab PR #100 (QUEUE.md next batch, docs only) · **pass**
+
+- Issue links #83–#86, #91, #92–#99 match their issues. Commands are correct (k = 15 uses 20 edges; the n = 11 total 1,006,700,565 = OEIS A001349(11)). The "done so far, no hits" line matches audited results.
