@@ -702,7 +702,7 @@ Words we use:
   (tri11, reached by continuing from the order-6 point). Ball-arithmetic certificates, not Lean. Internal audit: see
   ledger. Proof: [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
-- **LV3-24: eight nested cycles in a mutualism, predation and competition web, at the mildest values yet** (2026-11-29, about 5:50 PM ET).
+- **LV3-24: eight nested cycles in a mutualism, predation and competition web, the mildest of our 8s** (2026-11-29, about 5:50 PM ET).
   In the 3-species Lotka–Volterra web where 1 and 2 are mutualists, 3 eats 1, and 2 and 3 compete, we certify a weak
   focus of order 8, so 8 small limit cycles (up from 7). Every interaction strength is between 0.27 and 1.97 and all
   three species can grow on their own. Four of the 16 three-species webs now reach 8. Found by a helper search;
