@@ -1680,3 +1680,13 @@ In-house Auditor (independent subagent).
 
 - Issue mapping and status lines correct; the #289 resume loop (skip on final line, `.tmp` then `mv`, ≤ 4 jobs,
   `NR%16==j`) is sound. Suggested: check the 16 `graphs_read` sum against `geng -cu`, since there is no `pipefail`.
+
+## 2026-11-29 · open-problems-lab PR #286 (Erdős #757 seat 2 notes §6–§7: pendant-H₁₀ potential, proof plan for 9001/17000) · **pass as notes** (19a4517, re-checked at a2de24f)
+
+- Arithmetic at (A, B) = (4009, 3990): 8A + 9B − 68000 = −18, 7A + 6B = 52003 ≥ 51000, 15·7999 − 7·17000 = 985;
+  δ formula 9β − 8α = 68000 − 8A − 9B = 18.
+- Reran `center_nonlocal.py` (1949 exactly in the 9 degree patterns stated, −18 otherwise), `combo.py` (5013, 985),
+  `combo2.py` (985, 4010), `p2_general_f.py` (6192 configurations, least drop 2970), `p2_general.py` (worst −18) and
+  `p2_ident.py` seeds 0–3 × 400 (least 6960): all as stated.
+- A plan, not a proof: everything is in general position (fresh outside vertices are never deleted and are never leaves),
+  and Claim 4 must be re-checked with the new `HasExc`.
