@@ -1407,3 +1407,10 @@ In-house Auditor (independent subagent).
   docstring names the Legendre form and Lemma 2.4; ledger status says "HC_5 refuted (formalized); HC_4 open"; the
   `n ≤ 3` attribution is split (`n = 1` classical, `n = 2, 3` de Bondt); the JC_3 row notes the Isabelle AFP
   formalization; claim status updated.
+
+## 2026-11-29 · open-problems-lab PR #141 (Happy Edge Conjecture notes, `explorer/happy-edge/`) · **pass with notes**
+- Notes only, no claim. Reviewed `flip.cpp`: flip move, mode 1 (common edges never removed), admissible bound (missing target edges) and transposition table are sound; `flipb` resets state per instance.
+- Reproduced: `inst30.py` trees are plane spanning trees (13 common, 16 missing); d = 19 (none at 16–18); with happy edges kept, none up to 19 (62.4M nodes); replayed a 19-flip path step by step.
+- Reproduced `g6.py 5` (249 gadgets, 0 compatible) and `g6.py 6` (11,709, 0 compatible); the compatibility test detects `G7`.
+- Wording is evidence only; hygiene clean.
+- Notes (applied): document the 3-parking budget in gadget enumeration; say that `path.py` uses the `mix.py` labelling; point to the helper scripts.
