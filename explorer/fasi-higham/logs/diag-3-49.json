@@ -1,0 +1,25 @@
+{"version": "fasi-higham-scan 1.1", "mode": "diag", "mmin": 3, "mmax": 49, "kmax": 200, "nfactor": 60}
+{"mode": "diag", "m": 3, "k": 3, "N": 380, "status": "positive", "index": 380, "seconds": 0.0}
+{"mode": "diag", "m": 5, "k": 5, "N": 500, "status": "positive", "index": 500, "seconds": 0.01}
+{"mode": "diag", "m": 7, "k": 7, "N": 620, "status": "positive", "index": 620, "seconds": 0.05}
+{"mode": "diag", "m": 9, "k": 9, "N": 740, "status": "positive", "index": 740, "seconds": 0.1}
+{"mode": "diag", "m": 11, "k": 11, "N": 860, "status": "positive", "index": 860, "seconds": 0.16}
+{"mode": "diag", "m": 13, "k": 13, "N": 980, "status": "positive", "index": 980, "seconds": 0.4}
+{"mode": "diag", "m": 15, "k": 15, "N": 1100, "status": "positive", "index": 1100, "seconds": 0.61}
+{"mode": "diag", "m": 17, "k": 17, "N": 1220, "status": "positive", "index": 1220, "seconds": 0.93}
+{"mode": "diag", "m": 19, "k": 19, "N": 1340, "status": "positive", "index": 1340, "seconds": 1.62}
+{"mode": "diag", "m": 21, "k": 21, "N": 1460, "status": "positive", "index": 1460, "seconds": 2.63}
+{"mode": "diag", "m": 23, "k": 23, "N": 1580, "status": "positive", "index": 1580, "seconds": 3.27}
+{"mode": "diag", "m": 25, "k": 25, "N": 1700, "status": "positive", "index": 1700, "seconds": 5.4}
+{"mode": "diag", "m": 27, "k": 27, "N": 1820, "status": "positive", "index": 1820, "seconds": 7.93}
+{"mode": "diag", "m": 29, "k": 29, "N": 1940, "status": "positive", "index": 1940, "seconds": 8.11}
+{"mode": "diag", "m": 31, "k": 31, "N": 2060, "status": "positive", "index": 2060, "seconds": 14.82}
+{"mode": "diag", "m": 33, "k": 33, "N": 2180, "status": "positive", "index": 2180, "seconds": 13.48}
+{"mode": "diag", "m": 35, "k": 35, "N": 2300, "status": "positive", "index": 2300, "seconds": 18.65}
+{"mode": "diag", "m": 37, "k": 37, "N": 2420, "status": "positive", "index": 2420, "seconds": 30.19}
+{"mode": "diag", "m": 39, "k": 39, "N": 2540, "status": "positive", "index": 2540, "seconds": 30.25}
+{"mode": "diag", "m": 41, "k": 41, "N": 2660, "status": "positive", "index": 2660, "seconds": 40.06}
+{"mode": "diag", "m": 43, "k": 43, "N": 2780, "status": "positive", "index": 2780, "seconds": 50.54}
+{"mode": "diag", "m": 45, "k": 45, "N": 2900, "status": "positive", "index": 2900, "seconds": 66.61}
+{"mode": "diag", "m": 47, "k": 47, "N": 3020, "status": "positive", "index": 3020, "seconds": 69.07}
+{"mode": "diag", "m": 49, "k": 49, "N": 3140, "status": "positive", "index": 3140, "seconds": 90.39}

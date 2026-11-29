@@ -108,6 +108,15 @@ import Lab.LovaszRyser.Main
 import Lab.NCI.PG.Lattice
 import Lab.PathPartition.FourColour
 import Lab.PathPartition.Bipartite
+import Lab.FasiHigham.Main
+import Lab.CalvertVamanamurthy.Main
+import Lab.Volcic.Main
+import Lab.Mouchet.Main
+import Lab.BerndtStraub.Main
+import Lab.Becker.Main
+import Lab.LinWimmer.Main
+import Lab.Deaconescu.Main
+import Lab.FreeGroupCH.Main
 import Lab.HenningYeoK.Theorem6
 import Lab.Erdos757.LowerBoundK
 
