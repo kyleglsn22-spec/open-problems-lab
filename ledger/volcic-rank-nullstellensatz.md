@@ -21,7 +21,7 @@ equivalent: (i) there is `C ∈ ℕ` with `rank g(X) ≤ C · max_i rank f_i(X)`
 ## Claims
 | ID | Claim | Author (person + AI) | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| VN-1 | Lean (over `ℂ`): `VolcicConjecture` is false. `rank (1 − XY) = rank (1 − YX)` for all `n × n` complex matrices (injective map `v ↦ Yv` between kernels both ways, then rank–nullity), so (i) holds with `C = 1`; `yx − 1 ∉ TwoSidedIdeal.span {xy − 1}` because `FreeAlgebra.lift` to `ℕ →₀ ℂ` sending `x, y` to the left/right shifts kills `xy − 1` but not `yx − 1` | Kyle + Claude, 2026-11-29 | proved, awaiting internal audit | `not_volcicConjecture`, `rank_one_sub_mul_comm`, `rank_g_eq_rank_f`, `g_not_mem` in `Lab/Volcic/Main.lean`; independent check `audit/volcic_check.py` |
+| VN-1 | Lean (over `ℂ`): `VolcicConjecture` is false. `rank (1 − XY) = rank (1 − YX)` for all `n × n` complex matrices (injective map `v ↦ Yv` between kernels both ways, then rank–nullity), so (i) holds with `C = 1`; `yx − 1 ∉ TwoSidedIdeal.span {xy − 1}` because `FreeAlgebra.lift` to `ℕ →₀ ℂ` sending `x, y` to the left/right shifts kills `xy − 1` but not `yx − 1` | Kyle + Claude, 2026-11-29 | proved, internal audit pass (2026-11-29) | `not_volcicConjecture`, `rank_one_sub_mul_comm`, `rank_g_eq_rank_f`, `g_not_mem` in `Lab/Volcic/Main.lean`; independent check `audit/volcic_check.py` |
 
 Statement notes for the Auditor:
 - Evaluation is `FreeAlgebra.lift ℂ X` (an algebra map, so `1 ↦ I_n`). Ranks are `Matrix.rank`. The max over
