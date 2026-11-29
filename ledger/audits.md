@@ -1497,3 +1497,7 @@ Internal audit, outside review welcome. Reviewed at fff886c. No Lean changes; no
 - **v1 issue:** besides the valid maps (swap pa, r pb) and (r pa, swap pb), it used (r pa, r pb), justified as "reflecting the line". The real whole-line reflection is (r∘swap, r∘swap), the composition of the two valid maps. (r, r) row-permutes both transfer tables by 01↔10 and has no proof. v2 drops it.
 - **Checked:** the two valid maps give literally the same point set (B ↦ mirror B). Exhaustive small cases with mixed answers, (8,8,7), plus (8,8,6), (8,9,7), (9,8,7), (9,9,7), (9,9,8), (9,10,8) and (10,10,8), show zero disagreements within orbits. The v2 lists have 1,938 open orbits for (11,13,11) and 306 for (12,12,11), matching my recount. The representatives are distinct and unsolved, and together with the solved orbits they cover all pairs.
 - **Note:** for nA = nB the A↔B swap (from PR #81) is exact for the cycle mean; the PM-capped encoding is only symmetric up to a potential shift.
+
+## 2026-11-29 · open-problems-lab PR #145 (QUEUE.md + issue #144: remaining (12, 12, 11) orbits via `ord_pair.py --pairs`, docs only) · **pass**
+
+- The #144 command parses correctly against the merged code: time limit 0 means CaDiCaL with no limit, `[K::4]` slices cover the representative list, and PM = 6. The orbit-log names and their `"PM": 6` SUMMARY lines are picked up by `pair_filter.py`. The 306-orbit list is complete without #84 shard 2. The self-test strings match.
