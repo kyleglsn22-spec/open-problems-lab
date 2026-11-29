@@ -4,6 +4,9 @@ A plain log of what we have done. One line per win: what we did, when, and where
 The detailed math lives in [ledger/](ledger/). Times are when the work was merged into the
 main branch, in US Eastern time.
 
+When you add an entry here, also add one to [results/results.toml](results/results.toml) and run
+`python3 scripts/make_results.py`; that regenerates the one-page summary [RESULTS.md](RESULTS.md).
+
 Words we use:
 - **Lean-checked**: a computer proof checker (Lean) verified every step. No human trust needed for the logic.
 - **Internal audit**: our own Auditor, who did not write the work, checked it. Outside review is still welcome.
@@ -631,3 +634,10 @@ Words we use:
   audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Deaconescu/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/deaconescu-same-order.md).
+- **LV3-5: seven nested boom-bust cycles in a plant–two-mutualists web, computer-certified** (2026-11-29, about
+  11:10 AM ET). In the 3-species Lotka–Volterra web where a plant depends on two mutualist partners that compete with
+  each other, we certify a weak focus of order 7, so 7 small limit cycles around one coexistence point. The best known
+  for three competitors is 8 (arXiv:2611.29524). A helper search independently found another order-7 point.
+  Ball-arithmetic certificate, not Lean. Internal audit: pass, including an independent simulation of the flow. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri03_order7.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
