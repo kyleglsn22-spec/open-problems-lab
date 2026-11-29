@@ -42,7 +42,10 @@ def integrate(z0, t1, A, r, k, beta, hstar, eps, kappa, mode, rtol, atol, tailfr
     tstart = (1.0 - tailfrac) * t1
     rhs(z, A, r, k, beta, hstar, eps, kappa, mode, k1, floor)
     nstep = 0
-    while t < t1 and nstep < 50000000:
+    while t < t1:
+        if nstep >= 3000000:
+            z[:] = np.nan
+            break
         if t + h > t1: h = t1 - t
         for i in range(4): y[i] = z[i] + h * a21 * k1[i]
         rhs(y, A, r, k, beta, hstar, eps, kappa, mode, k2, floor)

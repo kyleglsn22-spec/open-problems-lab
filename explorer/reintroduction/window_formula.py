@@ -46,8 +46,10 @@ def main(files, weak=False):
             d = json.loads(line)
             if 'seq' not in d or re.sub(r'(.)\1+', r'\1', d['seq']) != 'RF':
                 continue
-            rng = np.random.default_rng([seed, d['idx'], k, sum(map(ord, pat))])
-            m = L.random_model(pat, k, rng)
+            m = d.get('m')
+            if m is None:
+                rng = np.random.default_rng([seed, d['idx'], k, sum(map(ord, pat)), 0])
+                m = L.random_model(pat, k, rng)
             w = window(m)
             if w is None or w['T_star'] == 0:
                 continue

@@ -23,7 +23,7 @@ from scipy.integrate import solve_ivp
 from scipy.optimize import brentq
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-VERSION = 'lv3reintro v4'
+VERSION = 'lv3reintro v5'
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'lv3-limit-cycles'))
 from patterns import PATTERNS  # noqa: E402
@@ -43,7 +43,7 @@ def simulate(model, T, rtol=1e-9, atol=1e-11, keep=False, floor=LOGDEAD):
     out = classify(zf, np.vstack([tmin, tmax]).T, k, hstar)
     ext = 0
     # long transients: keep going while the community is still heading somewhere (up to 8 more t_end)
-    while out['o'] == 'A' and ext < 8:
+    while out['o'] == 'A' and ext < 4:
         zf2, tmin, tmax = integrate(zf.copy(), model['tend'], A, r, k, beta, hstar, eps, kappa, 1, rtol, atol, 0.1, floor)
         moved = np.max(np.abs(zf2 - zf))
         zf = zf2; ext += 1
@@ -55,6 +55,8 @@ def simulate(model, T, rtol=1e-9, atol=1e-11, keep=False, floor=LOGDEAD):
     return out
 
 def classify(zf, tail, k, hstar):
+    if not np.all(np.isfinite(zf)):
+        return {'o': 'X', 'present': None}  # integrator step cap hit: unknown
     xmax = np.exp(tail[:3].max(axis=1)); xmin = np.exp(tail[:3].min(axis=1))
     present = [bool(xmax[i] > 1e-6) for i in range(3)]
     if not present[k]:
@@ -120,7 +122,7 @@ def scan_T(m, nT=120, Tmax_factor=2.0):
 
 def is_hit(seq):
     s = ''.join(seq)
-    succ = ''.join('S' if c in 'RA' else 'F' for c in s)
+    succ = ''.join('S' if c in 'RA' else ('F' if c == 'F' else '?') for c in s)
     second_window = 'SF' in succ and 'FS' in succ[succ.index('SF'):]
     rar = False
     if 'R' in s:
@@ -178,7 +180,9 @@ def run(pattern, k, seed, n, log, weak=False, max_sec=1e9):
             else:
                 Ts, seq = scan_T(m)
                 sw, rar = is_hit(seq)
-                rec = {'idx': idx, 'seq': ''.join(seq), 'T0': m['T0'], 'eps': m['eps'], 'x0': m['x0']}
+                rec = {'idx': idx, 'seq': ''.join(seq), 'T0': m['T0'], 'eps': m['eps'], 'x0': m['x0'],
+                       'm': {key: (np.asarray(v).tolist() if isinstance(v, np.ndarray) else (float(v) if isinstance(v, np.floating) else v))
+                             for key, v in m.items()}}
                 # one-species slow-passage prediction (scalar.py) using the residents' settled state
                 hc = m['rho'] * m['hstar']
                 th = m['eps'] * math.log(m['kappa'] / m['x0']) / (m['beta'] * hc)

@@ -82,6 +82,6 @@ release that lands in a bad phase of that cycle stalls while the habitat keeps d
 ## Reproduce
 
     pip install numpy scipy numba
-    python3 lv3reintro.py selftest      # SELFTEST PASS lv3reintro v4 ... known second window -> RFR
+    python3 lv3reintro.py selftest      # SELFTEST PASS lv3reintro v5 ... known second window -> RFR
     python3 scalar.py                   # simulated vs predicted critical absence times
     bash run_chunk.sh path_C_eats weak 101 600
