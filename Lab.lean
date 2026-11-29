@@ -97,6 +97,7 @@ import Lab.NCI.Lattice
 import Lab.ZeroForcing.Main
 import Lab.KochNarayan.Main
 import Lab.Solubilizer.Main
+import Lab.AlonCoupon.Main
 import Lab.NCI.PG.Lattice
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/

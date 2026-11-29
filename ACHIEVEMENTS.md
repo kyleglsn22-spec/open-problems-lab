@@ -501,3 +501,14 @@ Words we use:
   smallest known explicit counterexample. Internal audit: pass with notes (notes applied).
   Proof: [PG/Lattice.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/NCI/PG/Lattice.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/nci.md).
+
+- **2026-11-28, about 10:30 PM ET.** We Lean-checked **the counterexample to Noga Alon's 2008 graph
+  coupon-collector conjecture** (conjecture: Alon, Discrete Math. 308 (2008), §6 Remark 3; counterexample: Deng
+  and Wang, arXiv:2611.11345, eq. (21)). In this game, each step picks a random vertex, which then "collects" one
+  of its uncollected neighbours at random; the question is how long collecting everything takes on average. Alon
+  guessed that, among graphs where every vertex has the same number of neighbours, groups of triangles take the
+  longest. Lean computes both averages exactly: three triangles take 11167019/705600 ≈ 15.83 steps, but a 4-cycle
+  plus a 5-cycle takes ≈ 16.12. Standard axioms only, kernel re-check passed. This appears to be the first formal
+  proof. Internal audit: pass with notes (notes applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/AlonCoupon/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/alon-coupon-collector.md).

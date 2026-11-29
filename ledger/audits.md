@@ -1332,3 +1332,42 @@ In-house Auditor (independent subagent).
      closure at `q = 59`, `d = 12` (`pg_lp.py`); suggest "the method fails at `q = 59`" (as the ledger says).
   4. `ledger/nci.md:73` "Next steps: a Lean formalization looks feasible ..." is stale (pre-existing, since NCI-3).
   5. `ledger/nci.md:32` still says "audit pending"; update to "internal audit pass with notes".
+
+## 2026-11-29 · Claim ALON-1 (Lean: Alon's graph coupon-collector conjecture is false, via cc(C₄ ⊔ C₅) > cc(3K₃)) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement: `OpenProblemsLab.AlonCoupon.not_alonConjecture : ¬ AlonConjecture` (`Lab/AlonCoupon/Basic.lean`).
+  `cc` is defined by first-step analysis, not on a probability space. From covered set `S ≠ V`, the chain stays
+  put with probability `1 − |A(S)|/n` and moves to `S ∪ {u}` with probability `1/(n·|N(v)\S|)` for each
+  `v ∈ A(S)`, `u ∈ N(v)\S`. Dividing out the self-loop gives exactly `step`'s `(n + ΣΣ E(S∪u)/|N(v)\S|)/|A(S)|`,
+  `E(V) = 0`. Whether the sampled vertex is itself covered is ignored, as in the paper. Each call is on a
+  strictly larger set, so the fixed point is unique and equals the expected absorption time; `ccFrom k S` is exact
+  for `k ≥ n − |S|`, so `cc G = ccFrom G n ∅` is exact. With an isolated vertex (e.g. `d = 0`) the true value is
+  ∞ but Lean's division by 0 makes `cc` = 0; `AlonConjecture`'s `1 ≤ d` excludes this, since a `d ≥ 1` regular
+  graph has `A(S) ≠ ∅` for `S ≠ V`. Alon [2] already takes `d, n` positive, so the Lean statement is equivalent
+  (the extra `n = 0` case is trivial). `cliqueUnion 9 2` has blocks {0,1,2},{3,4,5},{6,7,8} = 3K₃; `C45` has
+  edges 0-1-2-3-0 and 4-5-6-7-8-4, and `C45_regular` (degree 2) is checked by the kernel. Defining `cc` by the
+  recursion is an acceptable, standard formalization, and it is disclosed in `Basic.lean` and the ledger.
+- Proof: `ccFrom_eq_of_fixed` (induction on `k`; base case `S = univ` from the card bound; successor case
+  unfolds `step` and uses `card (insert u S) = card S + 1` for `u ∉ S`) is correct. Two 512-entry tables are
+  checked by the kernel to be fixed points of `step`, split 8 ways on vertices 0, 1, 2 (`by_cases`,
+  exhaustive). `cc_eq_of_fixed` reads off entry 0; the final step is `norm_num` on
+  1083500084269/67212633600 ≤ 11167019/705600.
+- Own computation (separate DP, self-loop kept, not divided out): cc(3K₃) = 11167019/705600 ≈ 15.826 and
+  cc(C₄ ⊔ C₅) = 1083500084269/67212633600 ≈ 16.120 (difference ≈ 0.294); all 512 entries of both Lean tables
+  match. The paper gives no numbers for (21), but the same recursion reproduces its (24)
+  cc(3C₄) = 390968681/16200000 and (25) cc(4K₃) = 222738867019/9685021500 exactly, confirming the convention.
+  `audit/alon_coupon_check.py` (full chain `(I − P)E = 1` plus Monte Carlo) passes.
+- Trust: `lake build Lab.AlonCoupon.Main` and `lake build Lab` succeed; `lake env leanchecker` on
+  `Lab.AlonCoupon.Basic`, `.C45`, `.K3`, `.Main`, one at a time, exits 0; `#print axioms` (scratch file outside
+  the repo) for `not_alonConjecture`, `cc_C45`, `cc_3K3`, `C45_regular`: propext, Classical.choice, Quot.sound
+  only; `check_axioms.sh` and `check_no_sorry.sh` pass. No sorry/admit/axiom/native_decide/unsafe/implemented_by.
+- Source: Deng–Wang arXiv:2611.11345v1, eq. (21). Reference [2] is N. Alon, "Problems and results in extremal
+  combinatorics—II", Discrete Math. 308 (2008), 4460–4472, Section 6, Remark 3, which matches `Basic.lean`.
+- Novelty: AFTD has only the follow-up open problems OP-1376/OP-1377 (source 2611.11345) and the
+  AFTD-proposed OP-1437, not the conjecture. No coupon-collector content in Mathlib or formal_conjectures; no
+  relevant Lean code found on GitHub. This appears to be the first formal proof.
+- Hygiene clean (no claude.ai links, emails, model names or private material in the new files).
+- Fixes (applied): claim status updated; the Known-results row now says "all but at most six vertices in C₄
+  components"; ledger cites Alon, Discrete Math. 308 (2008); claim row says `cc` is the first-step recursion;
+  `cc` docstring notes the junk value with isolated vertices.
