@@ -704,7 +704,7 @@ Words we use:
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-23: eight nested cycles when a predator and its prey both compete with a third species** (2026-11-29, about 2:15 PM ET).
   In the 3-species Lotka–Volterra web where 1 eats 2 and species 3 competes with both, we certify a weak focus of
-  order 8, so 8 small limit cycles (up from 6), the generic maximum for one weak focus. As far as we can find, this is
+  order 8, so 8 small limit cycles (up from 6), as many as the free parameters can tune. As far as we can find, this is
   the first 8 in a web that mixes predation with competition, and it sits at mild parameter values (all interaction
   strengths between 0.31 and 4, all species able to grow on their own). Found by a helper search; re-certified by the
   maintainer. Ball-arithmetic certificate, not Lean. Internal audit: see ledger. Proof:
