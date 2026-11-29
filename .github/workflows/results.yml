@@ -1,0 +1,20 @@
+# Checks that RESULTS.md matches results/results.toml (and that every link target exists).
+# Fix a failure with: python3 scripts/make_results.py, then commit RESULTS.md.
+name: Results page
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: RESULTS.md is up to date
+        run: python3 scripts/make_results.py --check
