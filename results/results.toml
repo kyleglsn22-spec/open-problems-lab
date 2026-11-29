@@ -863,5 +863,5 @@ line = "False: deleting the edge uv from a 3-vertex multigraph lowers a/τ from 
 status = ["Lean-checked"]
 novelty = "first-formal"
 note = "Chen, hexagonmath 2610.00431 (AI-assisted, unrefereed); conjecture: Ok's PhD thesis, Conjecture 7.2.1."
-prs = [0]
+prs = [814]
 links = [["Main.lean", "Lab/OkTutte/Main.lean"], ["ledger", "ledger/ok-tutte-deletion.md"]]
