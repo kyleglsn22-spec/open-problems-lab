@@ -2288,3 +2288,9 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 - PR 801 re-check at 9591639: V2 restated as non-dissipativity, path_M_eats non-permanence remark correct, tri12 footnote. PASS.
 - PR 797 re-check at a913c7e: pinned free-tasks note only. PASS (#521 already in PR 796).
 - BF-5, PR 799 at 0b83c09: box-free 16-cube (and 15) Lean, PASS (own count 0 boxes for 16 and 15; rows==txt; doubling of f8 verified; f8 has 0 affine boxes; doubling lemma checked). Required: add #print axioms lines for cube16_boxFree / exists_boxFree_15.
+
+## 2026-11-29 · open-problems-lab PR #729 (LV4-1 order 8, LV4-2 order 9 in 4-species webs) · **pass**
+- Internal Auditor review on PR 729 (GitHub review, 2026-11-29 5:43 PM ET). selftest4.py PASS; check_l1.py agrees with Kuznetsov to 1e-14.
+- LV4-2: cert4.py certified at rad 40/prec 1000 and rad 60/prec 1400, L9 = +146281.6124. Independent check without focusn.py (mpmath Taylor integration, Poincaré return map): drift exponents 19.11, 19.18, 19.32, 19.55, tending to 19, positive. Control (A44 shifted by 1e-15) shows linear drift.
+- LV4-1: certified at rad 40/prec 900, L8 = +0.2047; drift exponent 16.8, positive.
+- Wording fix requested (predator entries read the wrong way round in the ledger); fixed by the claim owner before merge.
