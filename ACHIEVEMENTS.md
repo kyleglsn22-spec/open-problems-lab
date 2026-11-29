@@ -758,6 +758,17 @@ Words we use:
   cycle (five new, including a predator eating one of two competitors). Internal audit: pass. Novelty not
   established. Proof: PR #438,
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).
+- **2026-11-29, about 3:50 PM ET. LV3-P3: 6 limit cycles in a web with only two links.** Two mutualists, one of
+  which is eaten by a third species (all self-limited), can have a weak focus of order 6, so 6 small limit cycles: the
+  most our certification method can reach in a two-link web. Caveat: all three species are obligate (none grows on
+  its own). Found by a helper search. Computer-certified (ball
+  arithmetic); internal audit: see ledger. Proof: [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/path_M_eaten_order6.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).
+- **2026-11-29, about 3:45 PM ET. LV3-P2: 5 limit cycles in a second two-link web.** Two competing species, one of
+  which also eats a third (all self-limited), can have a weak focus of order 5, so 5 small limit cycles, with all three
+  species able to grow on their own. Found by a helper search. Computer-certified (ball arithmetic); internal audit:
+  see ledger. Proof: [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/path_C_eats_order5.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).
 - **2026-11-29, about 3 PM ET. HQ-1: a "self-similar" structure where cycle lengths don't line up.** A quandle is a
   set with an operation that behaves like conjugation (it models knot colourings). Hayashi (Comm. Algebra 2013,
   Conjecture 1.1) conjectured that in every finite connected quandle, each cycle length of the map R_x divides the
