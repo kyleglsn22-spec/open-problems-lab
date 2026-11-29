@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Symmetric-ansatz SAT search for box-free 2-colourings of the n-cube (helper chunks). Version 1.
+"""Symmetric-ansatz SAT search for box-free 2-colourings of the n-cube (helper chunks). Version 2.
 
 A spec names a symmetry group; the colouring must be invariant under it (or swap colours, for generators with
 flip = 1).  Labels 0..q-1 form Z_q, labels q..n-1 are fixed points.  Spec fields (comma separated):
@@ -17,12 +17,12 @@ TIMEOUT (wall-clock cap reached; a real result too, report it).
   python3 ansatz.py chunk --id 3 --log logs/chunk-3.jsonl [--cap 4500]
   python3 ansatz.py spec "n=12,q=12,shift=1,tflip=0,H=1,rot=0,neg=none" --cap 600
 
-A chunk is a fixed list of specs (CHUNKS below).  Re-running a chunk skips specs already in its log.
+A chunk is a fixed list of specs (chunks.json).  Re-running a chunk skips specs already in its log.
 """
 import sys, os, json, time, argparse, multiprocessing as mp
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gsat import solve, check
-VERSION = 'box-free/ansatz.py v1'
+VERSION = 'box-free/ansatz.py v2'
 
 
 def parse(spec):
@@ -75,17 +75,10 @@ def S(**k):
     base = dict(shift=1, tflip=0, H='1', rot=0, neg='none'); base.update(k)
     return ','.join(f'{a}={base[a]}' for a in ('n', 'q', 'shift', 'tflip', 'H', 'rot', 'neg'))
 
-# Chunks: specs that did not finish within a few minutes on our 4-core machine (or were not run).
-CHUNKS = {
-    0: [S(n=12, q=12), S(n=12, q=12, neg='fix0')],
-    1: [S(n=12, q=12, tflip=1), S(n=12, q=12, tflip=1, neg='free1')],
-    2: [S(n=12, q=11), S(n=12, q=11, H='10')],
-    3: [S(n=12, q=10, rot=0), S(n=12, q=10, H='3', rot=1)],
-    4: [S(n=12, q=12, shift=2, rot=1), S(n=12, q=12, shift=2, H='5', rot=1)],
-    5: [S(n=12, q=12, shift=3, rot=1), S(n=12, q=12, shift=2, H='7', rot=1)],
-    6: [S(n=13, q=13), S(n=13, q=13, neg='fix0')],
-    7: [S(n=13, q=13, H='12'), S(n=13, q=13, H='3+9', rot=0, neg='fix0')],
-}
+# Chunks (v2): chunks.json. v1's hard-coded chunks were replaced: several v1 specs turned out quick or SAT
+# (the 12-cube was found with n=12,q=12,shift=2,rot=1), see README.md and logs/.
+CHUNKS = {i: c for i, c in enumerate(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                         'chunks.json')))['chunks'])}
 
 
 def selftest():
