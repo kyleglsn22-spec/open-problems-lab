@@ -1,0 +1,12 @@
+{"spec": "n=13,q=12,shift=1,tflip=0,H=1,rot=0,neg=none", "result": "TIMEOUT", "secs": 375.1, "version": "box-free/ansatz.py v2", "chunk": 3}
+{"spec": "n=13,q=12,shift=2,tflip=0,H=1,rot=0,neg=none", "result": "TIMEOUT", "secs": 375.1, "version": "box-free/ansatz.py v2", "chunk": 3}
+{"spec": "n=13,q=12,shift=2,tflip=0,H=11,rot=0,neg=none", "result": "TIMEOUT", "secs": 375.1, "version": "box-free/ansatz.py v2", "chunk": 3}
+{"spec": "n=13,q=12,shift=2,tflip=1,H=11,rot=0,neg=none", "result": "INCONSISTENT", "vars": 0, "clauses": 0, "secs": 0.0, "version": "box-free/ansatz.py v2", "chunk": 3}
+{"spec": "n=13,q=12,shift=3,tflip=0,H=1,rot=1,neg=none", "result": "TIMEOUT", "secs": 375.1, "version": "box-free/ansatz.py v2", "chunk": 3}
+{"spec": "n=13,q=12,shift=3,tflip=1,H=1,rot=1,neg=none", "result": "INCONSISTENT", "vars": 0, "clauses": 0, "secs": 0.0, "version": "box-free/ansatz.py v2", "chunk": 3}
+{"spec": "n=13,q=12,shift=3,tflip=0,H=5,rot=1,neg=none", "result": "UNSAT", "vars": 99, "clauses": 18998, "secs": 1.2, "version": "box-free/ansatz.py v2", "chunk": 3}
+{"spec": "n=13,q=12,shift=3,tflip=1,H=5,rot=1,neg=none", "result": "INCONSISTENT", "vars": 0, "clauses": 0, "secs": 0.0, "version": "box-free/ansatz.py v2", "chunk": 3}
+{"spec": "n=13,q=12,shift=3,tflip=0,H=7,rot=1,neg=none", "result": "UNSAT", "vars": 123, "clauses": 19404, "secs": 1.1, "version": "box-free/ansatz.py v2", "chunk": 3}
+{"spec": "n=13,q=12,shift=3,tflip=1,H=7,rot=1,neg=none", "result": "INCONSISTENT", "vars": 0, "clauses": 0, "secs": 0.0, "version": "box-free/ansatz.py v2", "chunk": 3}
+{"spec": "n=13,q=12,shift=3,tflip=0,H=11,rot=1,neg=none", "result": "UNSAT", "vars": 96, "clauses": 18811, "secs": 1.3, "version": "box-free/ansatz.py v2", "chunk": 3}
+{"spec": "n=13,q=12,shift=3,tflip=1,H=11,rot=1,neg=none", "result": "INCONSISTENT", "vars": 0, "clauses": 0, "secs": 0.0, "version": "box-free/ansatz.py v2", "chunk": 3}
