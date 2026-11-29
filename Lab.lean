@@ -5,6 +5,8 @@ import Lab.Erdos757.FourSevenths
 import Lab.Erdos757.LowerBound
 import Lab.Erdos757.FiveNinths
 import Lab.Erdos757.Unconditional
+import Lab.Erdos757.EightN
+import Lab.Erdos757.ExactValues
 import Lab.HenningYeo.Basic
 import Lab.HenningYeo.Theorem7
 import Lab.HenningYeo.Framework
