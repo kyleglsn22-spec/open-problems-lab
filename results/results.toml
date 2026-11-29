@@ -854,3 +854,14 @@ novelty = "new"
 note = "Found by a symmetric-ansatz SAT helper search (#574). Previously known: 11 (Jac0xb, Nov 28), 12 (ours, BF-3)."
 prs = [794]
 links = [["Cube14.lean", "Lab/BoxFree/Cube14.lean"], ["ledger", "ledger/box-free-cubes.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-29"
+title = "Ok's deletion-ratio conjecture (acyclic orientations vs spanning trees)"
+line = "False: deleting the edge uv from a 3-vertex multigraph lowers a/τ from 6/29 to 4/20."
+status = ["Lean-checked"]
+novelty = "first-formal"
+note = "Chen, hexagonmath 2610.00431 (AI-assisted, unrefereed); conjecture: Ok's PhD thesis, Conjecture 7.2.1."
+prs = [0]
+links = [["Main.lean", "Lab/OkTutte/Main.lean"], ["ledger", "ledger/ok-tutte-deletion.md"]]

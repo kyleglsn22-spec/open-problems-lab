@@ -841,3 +841,11 @@ Words we use:
   20 (and 13-cubes exist too). Lean checks every box; standard axioms only. Internal audit: pass. Proof:
   [Cube14.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube14.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+- **OK-1: removing a redundant link can make a network relatively *less* rich in acyclic orientations, checked in
+  Lean** (2026-11-29, about 6:45 PM ET). Ok (PhD thesis, DTU 2015, Conjecture 7.2.1) conjectured that deleting a
+  non-bridge edge from a connected graph never lowers the ratio (acyclic orientations) / (spanning trees). Chen
+  (hexagonmath 2610.00431, Oct 2026) gave a tiny counterexample: three vertices, one edge uv, four parallel edges uw
+  and five parallel edges vw; the ratio drops from 6/29 to 4/20. Lean now counts all four numbers from the
+  definitions; standard axioms only. First formal check we know of. Internal audit: pending. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/OkTutte/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ok-tutte-deletion.md).
