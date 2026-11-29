@@ -1929,3 +1929,200 @@ Independent mpmath Taylor drift check, using no PR code:
 - tri05 local exponents 12.92 and 12.84, positive (expected 13).
 
 Sign patterns and growth rates match the stated webs. The extreme-point caveat for tri06 is stated. Novelty claims were not checked. The second Auditor also reran both certs at rad 30 and 45.
+
+
+## 2026-11-29 · open-problems-lab PRs #304, #305, #306, #311, #313, #316 (helper logs, re-reviewed at final heads) · **pass**
+
+Second in-house Auditor (search logs). Heads:
+
+| PR | Head |
+|---|---|
+| 304 | bcfecb1 |
+| 305 | 2663ca4 |
+| 306 | ef96fc9 |
+| 311 | 1e5205b |
+| 313 | a85e653 |
+| 316 | 235c236 |
+
+- (11, 13, 11) orbit shards 112-115, 120-123 and 152-155: slice coverage is exact and slice_sha matches; all are UNSAT. Fresh reruns of shards 113, 122 and 154 are also UNSAT.
+- Mizzi n = 11 shards 24, 26 and 28:
+  - graphs_read matches the geng counts.
+  - candidates matches the pickg counts (23,602,320; 24,423,154; 24,213,682).
+  - The part files sum to the totals.
+  - Part reruns 24/14, 26/8 and 28/1 are identical.
+- C37 degree-5 chunks 1, 2, 3, 4, 7, 8 and 11: each covers exactly `prime_types()[K::16]`. Every one is UNKNOWN at 2700 s with missing 0, as #230 expects.
+
+
+## 2026-11-29 · open-problems-lab PRs #402, #403, #404 (LV3 logs; C37 chunks 0 and 15) · **pass**
+
+Second in-house Auditor (search logs). Heads: 402 6d7c509, 403 84f3f3a, 404 3a5de2d.
+
+The logs cover tri02, tri04, tri07, tri11, tri12 and tri13 seeds 1-4, tri08 seeds 1-4, and tri05 and tri06 seeds 5-8. They are well formed.
+
+Independent `cert.py` reruns certify each of the following at rad 30/prec 600 and rad 45/prec 1000:
+- tri02 order 6 (s4 st0)
+- tri04 order 6, five records (s2 st1, s3 st3, s4 st0/2/3)
+- tri12 order 6 (s3 st0, L6 ≈ 1.08e9)
+- tri13 order 5 (s1 st0)
+- tri06 order 5 (s6 st0, L5 = −23485.60007)
+- tri05 order 6 (s7 st2), plus five tri05 order-5 records
+- tri08 order 4 (s7 st3)
+
+These are search records only, until a claim PR adds them to the ledger. C37 chunks 0 (13+1, 2⁷) and 15 (2⁶+1²) are UNKNOWN, as expected.
+
+
+## 2026-11-29 · open-problems-lab PRs #418, #419, #423, #304 (helper logs) · **pass**
+
+Second in-house Auditor (search logs). Heads: 418 7d3760b, 419 733b489, 423 635effa, 304 9159c94.
+
+- **418:** (11, 13, 11) shards 44-47, 164-171 and 176-195. All 288 of 288 are UNSAT, with exact slice coverage. Fresh reruns of shards 46, 168, 181 and 193 are also UNSAT.
+- **419:** path-partition kn-split extra 1-4 (#265-#268). Every unit has best 64 and no hit. A fresh rerun of extra 3 seed 5 is identical. The other 98 files are byte-identical to main.
+- **423 and 304:** C37 degree-5 chunks 13, 14 and 5. Each covers exactly `prime_types()[K::16]`. All are UNKNOWN at 2700 s, as #230 expects.
+
+
+## 2026-11-29 · open-problems-lab PRs #404, #422, #424 (LV3 logs and candidates) · **pass (logs)**
+
+Second in-house Auditor (search logs). Heads: 404 5aad8b7, 422 9429d64, 424 66b7cec.
+
+Each record was rebuilt with mkcand.py and certified by `cert.py` at rad 30/prec 600 and rad 45/prec 1000:
+- tri14 order 5 (s6 st3), L5 = −0.6950530240. Also certified at rad 60/1500 and 80/2500, and with 3 alternative unknown sets. The Kuznetsov ℓ1 check gives 4e−63 here, against −1.9e−9 at a nearby generic Hopf point.
+- tri13 order 7 (s8 st2).
+- tri04 order 7 (s6 st0), L7 = −29.35060485. The committed cert output is the failing rad-25 run and needs replacing.
+- tri11 order 6 (s5 st3).
+- tri04 order 6 (s7 st0, s7 st1).
+- Order-5 records in tri04, tri07, tri11 and tri12.
+
+404's copies of the 402/403 logs are byte-identical. The claims themselves are audited separately (see #401).
+
+
+## 2026-11-29 · open-problems-lab PR #401 (LV3-9 to LV3-18: ten weak-focus certificates in 3-species webs) · **pass**
+
+In-house Auditor, head f524b71.
+
+`cert.py` reruns certify all ten at their stated rad/prec. The certs:
+- tri02 order 6
+- tri13 order 5 and order 7
+- tri15 order 3
+- tri08 order 4
+- tri04 order 6
+- tri12 order 6
+- tri06 order 5
+- tri14 omnivory order 5
+- tri11 order 6
+
+Independent mpmath Taylor drift check (no PR code), using the refined midpoints:
+
+| Cert | Local exponents |
+|---|---|
+| tri02 | 12.97, 12.94 |
+| tri13 order 5 | 10.90-10.79 |
+| tri15 | 7.02, 7.04 |
+| tri08 | 9.02, 9.03 |
+| tri04 | 13.00, 12.99 |
+| tri12 | 12.99, 12.99 |
+| tri06 | 10.98, 10.95 |
+| tri14 | 10.92 |
+| tri13 order 7 | 14.89, 14.79 |
+| tri11 | 13.11, 13.23 |
+
+Each matches 2k+1, and every sign matches L_k.
+- tri11's L6 = −9.9e−9 is tiny, so the next term shows.
+- tri08 and tri14 needed 450 turns because of the slow transient.
+
+Patterns and growth rates match the text. The extreme-point caveats (tri08, tri14) are stated. The ledger table corruption is fixed at this head. Omnivory order 5 refutes our earlier max-3 conjecture. Novelty claims were not checked.
+
+Process note: PR 404 merged ACHIEVEMENTS entries for tri06 order 5 and omnivory order 5 before this audit.
+
+## 2026-11-29 · open-problems-lab PR #427 (LV3-19 tri04 order 7; LV3-20 tri11 order 7) · **pass**
+
+In-house Auditor, head 23d1828 (the certs are unchanged from d95cf07).
+
+`cert.py` reruns:
+- tri04 at rad 45/prec 900: L7 = −29.35060485.
+- tri11 at rad 40/prec 900: L7 = −7.874971200e−10 ± 3.9e−20.
+
+Independent mpmath Taylor drift check, using no PR code:
+- tri04 local exponents 15.12 and 15.25, negative.
+- tri11 local exponents 15.13 and 15.28, negative.
+
+Both match the expected 15; the creep comes from the next-order term. The ledger table corruption found at d95cf07 was fixed in 23d1828. The class-27 boundary-cycle entry is a numerical conjecture and was not audited.
+
+
+## 2026-11-29 · open-problems-lab PRs #316, #424, #418 (second-Auditor batch 7) · **pass**
+
+Second in-house Auditor (search logs).
+
+- **#316 at 66b2481: pass.**
+  - C37 degree-5 chunks 1, 2 and 4 (#233, #234, #236): each covers `prime_types()[K::16]` exactly. All are UNKNOWN at the 2700 s limit, as expected.
+  - Path-partition k8 shards 1, 3, 4 and 5 of 6 (#273-#275, #277): 140 units each, 560 of the 840 bases. There are no hits, and unit k8/7 reran identically.
+  - **Caveat:** best is null in all 560 units, because gen.py's 4-path LP relaxation never certifies anything at m = 8. So "no hits" here is not evidence of anything.
+- **#424 at 230e353: pass.** The replaced tri04_order7 cert output is now the passing run (rad 40, prec 1000, L7 = −29.35060485). It matches the second Auditor's rerun.
+- **#418:** re-checked at 7d3760b. All 32 orbit shards are OK.
+
+
+## 2026-11-29 · open-problems-lab PR #429 (LV3-B1: balanced triangles tri01/tri09 have no periodic orbits, any growth rates) · **pass (after a hypothesis fix)**
+
+In-house Auditor; fix found at fd33646, passed at 71c692d. This is a written proof, not Lean. Every step was checked by hand:
+- Kamke comparison (no irreducibility needed); periodic orbits are unordered.
+- Graph over e^⊥.
+- McShane-type extension H with (∇H)_i ≤ 1/3.
+- Normal N = √3(e/3 − ∇H) ≥ 0.
+- Stokes orientation.
+
+The curl identity curl(g×e) = (Dg)e − (tr Dg)e was verified symbolically (sympy) for all 8 sign vectors.
+
+Required fix, now made: Step 6 also needs A_jj ≥ 0. The original (S) allowed a self-promoting species, and the counterexample A = [[−3,−.1,−.1],[−.1,1,−.1],[−.1,−.1,1]] then gives a curl of mixed sign.
+
+The Lipschitz Stokes lemma is accepted as a standard sketch (Federer 4.1). `balanced_check.py` reran with the same output. Novelty is not established, since the result may be folklore (Liang–Jiang 2002 has not been read).
+
+## 2026-11-29 · open-problems-lab PR #432 (RS-2: Lean disproof of the Rønjom–Sandrib Galois-ring lifting conjecture) · **pass**
+
+In-house Auditor, head 1479977. This formalizes a published disproof (Bartoli–Stănică, arXiv:2608.30808, Remark 6.3); the result is not ours.
+
+`Conjecture` matches the 2608.30808 §1 paraphrase and its definition of a coefficientwise lift. The original Rønjom–Sandrib text was not read.
+
+The witness is GR(4,5) = (ZMod 4)[X]/(X^5+X^2+1) with F = X+X^2+X^3+X^9+X^10+X^18+X^24 = R_32((x+x^8+x^16)^3).
+- CI: built, no sorry, standard axioms, leanchecker replayed all modules.
+- Independent Python check: F is bijective on GR(4,5), f is bijective with differential uniformity 2, and the modulus is irreducible.
+
+
+## 2026-11-29 · open-problems-lab PRs #419, #420, #306, #311, #313, #412 (second-Auditor batch 8) · **pass**
+
+Second in-house Auditor (search logs).
+
+- **#419 at 7e0abdd:** LV3 tri08 seeds 9-12, 100/100 starts each, best orders 5/5/3/4.
+  - New: three tri08 order-5 points, rebuilt from theta and certified by `cert.py` at rad 30/prec 600 and rad 45/prec 1000.
+    - s9 st93: L5 = −1.033959003
+    - s10 st6: L5 = −0.2393609344
+    - s10 st94: L5 = −0.2246796167
+  - Max entry is about 129. These are search records until a claim PR adds them.
+- **#420 at 954c983:** C37 chunk 12 (#244) is UNKNOWN, as expected.
+- **Re-passes at current heads:**
+  - 306 at 21b7cd5: adds C37 chunks 10 and 11.
+  - 311 at 21ccd2b: adds C37 chunk 6 (#238).
+  - 313 at da62229: adds C37 chunk 9 (#241).
+- **#412 at c5f5730:** Erdős #1186 chunks 0-1 (#248, #249), 32 starts.
+  - Every v was recomputed exactly from x; the minimum is 0.1097994, so no hit.
+  - A rerun of seed 1 start 0 is bit-identical.
+
+
+## 2026-11-29 · open-problems-lab PR #436 (LV3-21: tri08 order 5) · **pass**
+
+In-house Auditor, head 59dddeb.
+
+- `cert.py` at rad 30/prec 600: certified, L5 = −0.2246796167, T = 13.8665.
+- Independent mpmath Taylor drift check, using no PR code: local exponents 11.01 and 11.01, negative, matching order 5.
+- The pattern and growth rates (−121.9, +39.2, +23.0) match the text, and the ledger tables are well formed.
+
+## 2026-11-29 · open-problems-lab PR #438 (LV3-B2: which of the 30 self-limited 3-species sign patterns can cycle) · **pass**
+
+In-house Auditor, head 3bb3c2a.
+
+- **Classes.** The 30 classes were confirmed by Burnside and by hand (1 + 3 + 10 + 16), and the 12-never list was checked.
+- **Never side.** It uses LV3-B1 (#429) and Volterra's forest Lyapunov function with time averages; the proof was checked.
+- **Can side.**
+  - `classify.py --recert`: 18 of 18 certificates re-certified.
+  - Every selectable certificate has entry signs matching its pattern (exact zeros in the path witnesses), all A_ii > 0, and no zero unknowns.
+  - The 5 new order-1 witnesses certify a transversal trace zero, S > 0, T ≠ 0 and L1 ≠ 0, which gives a Hopf limit cycle in nearby same-pattern systems.
+  - An independent Kuznetsov l1 check gives negative values for all five, matching the certificates.
+- Novelty is not established.

@@ -66,3 +66,5 @@ Search chunks are listed in [QUEUE.md](../../QUEUE.md). One chunk is one pattern
         --log explorer/lv3-limit-cycles/logs/<pattern>_s<S>.jsonl
 
 A record with `"order": k` means a candidate weak focus of order k. It is not a result until `cert.py` certifies it.
+
+**Claims are owned by the food-web thread.** Helper PRs carry only logs and certificate files. Put each hit's candidate JSON in the shared lv3 folder and comment on the issue. Do not edit the ledger, ACHIEVEMENTS, RESULTS or claim IDs; the maintainer files claims and routes them to the internal audit.
