@@ -55,7 +55,7 @@ def best(Ledges,outdeg,kmax=6):
 if __name__=='__main__':
     worst=None; cnt=0
     degs=[int(t) for t in sys.argv[1].split(',')] if len(sys.argv)>1 else [3]
-    for l in range(5):
+    for l in ([int(sys.argv[2])] if len(sys.argv)>2 else range(5)):
      for a in F7L[l]:
       for b in F7L[l]:
        if a==b: continue

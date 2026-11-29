@@ -190,6 +190,13 @@ the new `HasExc` (it must now also exclude pendant leaves in `H − {v₁, v₂}
 is the Lean experiment: change `HasExc` in the scratch copy, state (P2) with `sorry`, and let `sorryloop.py` list
 what else breaks.
 
+**(P2) conservative check** (`p2_cert.py 2,3 <l>`, one run per removed line `l`). The local structure is the gadget,
+its attaching line, and the three edges at `x`. The vertices `w, p, s` range over a new vertex, a degree-2 inner vertex, or
+a vertex of the attaching line with room. New vertices have degree 2 or 3. Everything outside is arbitrary, counted as in
+§8 (`drop_lb`). Result: 168,192 configurations, every one with a deletion of drop at least **1004** above
+`17000·|X|`; P2 only needs ≥ 0, since `H` is a leafless minimal counterexample. The same count with the remaining
+two vertices of `x`'s edges also inside the gadget is `p2_cert_x.py` (running).
+
 ## 8. Claim 4.6 `Hr` under the new `HasExc`: the case split
 
 Setting (`FCfg`): leaf `x`, edge `{x, v₁, v₂}`, `v₁ ∈ e₁`, `v₂ ∈ e₂`, `S = (e₁ ∪ e₂) ∖ {v₁, v₂}`, `S₀ ⊆ S` a line `ln g l`
