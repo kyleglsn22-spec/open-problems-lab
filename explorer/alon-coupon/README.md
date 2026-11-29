@@ -20,9 +20,10 @@ values for `3K₃` and `C₄ ⊔ C₅` and the paper's eqs. (24) `cc(3C₄)` and
 | 12 | 3C4 (24.1339) | C3+C4+C5 | `logs/n09-13.json` |
 | 13 | C4+C4+C5 (26.2239) | C3+C4+C6 = 3C3+C4 | `logs/n09-13.json` |
 
-Ties such as `C4+C6 = C3+C3+C4` agree to all printed digits; the exact fractions are in the log.
+Ties such as `C4+C6 = C3+C3+C4` are exact (the log has the fractions for n ≤ 14). For n ≥ 15 the script
+uses floats only, so report a tie there as "equal to float precision".
 
 ## Cost
-Pure Python, one core: n = 16 takes about 5 s; each step up in `n` costs roughly 2.2–2.5 times more. n = 20 is
-minutes, n = 22 under an hour; n ≥ 23 needs a faster implementation (C, or using the symmetry of each cycle).
+Pure Python, one core: n = 16 takes about 5 s; each step up in `n` costs roughly 2.7–3 times more. n = 20 is about
+6 minutes, n = 22 about 45–60 minutes; n ≥ 23 needs a faster implementation (C, or using the symmetry of each cycle).
 Memory is one float per covered set (n = 22: about 4 million entries, well under 1 GB).
