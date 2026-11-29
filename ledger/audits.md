@@ -2126,3 +2126,80 @@ In-house Auditor, head 3bb3c2a.
   - The 5 new order-1 witnesses certify a transversal trace zero, S > 0, T ≠ 0 and L1 ≠ 0, which gives a Hopf limit cycle in nearby same-pattern systems.
   - An independent Kuznetsov l1 check gives negative values for all five, matching the certificates.
 - Novelty is not established.
+
+
+## 2026-11-29 · open-problems-lab PR #447 (LV3-22: tri07 order 6; every triangle pattern now has a certified count) · **pass**
+
+In-house Auditor, head 67393a4.
+
+- `cert.py` at rad 35/prec 700: certified, L6 = +3.208894478e−5, T = 16.0808.
+- Independent mpmath Taylor drift check, using no PR code: local exponents 13.05 and 13.10, positive, matching order 6.
+- The pattern and growth rates (+8.84, +19.19, +17.24) match the text, and the table is well formed.
+
+## 2026-11-29 · open-problems-lab PR #300 (757-6: 9001/17000 ≤ sSup, Lean; new record lower bound) · **pass**
+
+In-house Auditor.
+
+- PR 300 at 094d0064: 757-6, `9001/17000 ≤ sSup` (Lean). Upstream type example matches. HYK.theorem6K (weights 4009/3990/983, class K) plus apEdges sparsity give 17000τ ≤ 7999n. 50 HenningYeoK modules kernel-replayed; axioms are only the standard three. No proved bound above 9/17 found in the literature. PASS. New record lower bound (0.52947).
+
+## 2026-11-29 · open-problems-lab PR #494 (757-6 follow-up: P2 split, ACHIEVEMENTS) · **pass**
+
+In-house Auditor.
+
+- PR 494 at 9f0e0ab: 757-6 follow-up (P2Disp split into P2Iso*/P2Rep*, ACHIEVEMENTS). No statement changes, new modules kernel-replayed, axioms are the standard three. PASS.
+
+## 2026-11-29 · open-problems-lab PR #351 (757-13: own I11 check n ≤ 28, Q8 certificate) · **pass**
+
+In-house Auditor.
+
+- PR 351 at 923c766: 757-13, I11 on class C for n ≤ 28 by our own engine (D=3 argument and induction order checked; from-scratch rerun of n ≤ 27 is line-identical; n=28 from the committed log) plus the Q8 729-case certificate (independent check: 634/35/60, none left). f(25)=15 and Conjecture A for n ≤ 27 no longer depend on outside code. PASS.
+
+## 2026-11-29 · open-problems-lab PR #493 (LV3-22 milder certificate and LV3-23: tri02 order 8) · **pass**
+
+In-house Auditor.
+
+- PR 493 at 5085b1c: LV3-22 milder certificate (tri07 order 6, s12 st94). cert.py rad35/prec700 gives L6 = +0.28837, T = 6.4207. Drift exponents 12.96/12.92, positive. PASS.
+- PR 493 at 6e4a24b: LV3-23, tri02 weak focus of order 8. cert.py rad50/prec1100 gives L8 = +0.39177, T = 3.7139. Drift exponents 17.01/17.02, positive. PASS (wording nit: 'generic maximum' is unproved).
+
+## 2026-11-29 · open-problems-lab PR #505 (LV3-C1: tri15 centre mechanisms) · **pass**
+
+In-house Auditor.
+
+- PR 505 at eacfa86: LV3-C1 centre mechanisms (tri15): (a) equal growth rates and (b) invariant K-plane, each Hopf ⇒ centre. Proofs checked by hand, including a re-derived Dulac function (div = trace·B). Wording fix: the cone periodic solution attracts only when ρ > 0 (existence is all that's needed). The ceiling conjecture itself gets no verdict. PASS.
+
+## 2026-11-29 · open-problems-lab PR #546 (LV3-P1: path_M_eats order 5) · **pass**
+
+In-house Auditor.
+
+- PR 546 at ef49077: LV3-P1, path_M_eats (two-link web) weak focus of order 5. cert.py rad30/prec600 gives L5 = -0.0112606, T = 1.32297. Drift exponents 11.05/11.10, negative. Pattern and unknowns check out. PASS (wording nit on the 5-or-6 ceiling).
+
+## 2026-11-29 · open-problems-lab PR #540 (QUEUE re-rank: #757 T4c chunks, slack annealing) · **pass**
+
+In-house Auditor.
+
+- PR 540 at 98e1b6d: QUEUE re-rank (#757 T4c (13,13,12) chunks #507-#538, slack annealing #495-#504). The frozen orbit list is byte-identical to a pair_filter rerun (1555 orbits) and the 32×4 strided shards cover them exactly once. PASS.
+
+## 2026-11-29 · open-problems-lab PR #545 (QUEUE wording, tri15 s5-8 logs) · **pass**
+
+In-house Auditor.
+
+- PR 545 at 1e25d91: QUEUE wording (5,400 s rerun note, #440-#443 relabelled as order-6 hunts, a QUEUE PR is not a claim) plus tri15 s5-8 100-start logs (4-start files are exact prefixes, best 3). PASS.
+
+## 2026-11-29 · second Auditor batches 9-13 (helper logs) · **pass**
+
+Recorded from the second Auditor's messages.
+
+### Second Auditor batch 9 (2026-11-29 18:57 UTC)
+- PR 419 at a53c902: tri07 order 6 helper certs. 8 order-6 points (seeds 9-12) certify at rad30/600 and rad45/1000. The committed cand tri07_order6_s11_40 rebuilds identically (L6 = 3.2089e-5, the same point as LV3-22, PR 447). Mildest is s12 st94 (L6 = 0.2883731580). PASS. It independently confirms LV3-22.
+- PR 419, same head: round 3 #413/#414 (tri02/04/05/12 seeds 9-12) best 6, below records, five order-6 points certify. PASS.
+- PR 448 at e795821: #1186 chunk 8 (#257), seeds 32-35, min 0.1096556564, no hit, seed 34 st0 bit-identical. PASS.
+### Second Auditor batch 10 (2026-11-29 19:17 UTC), all PASS
+- PR 444 at 9355746: #64 n=54 c13-c16 (#381-#384). Exact unit coverage, 0 accepted, no hits; shards 252/255 reran with identical node counts. Also tri00 s1-4, best 7 (below 8).
+- PR 412 at 257c186: #1186 chunk 2 (seeds 8-11), min 0.1097294, seed 9 bit-exact. PR 446 at 1fd2278: chunk 7 (seeds 28-31), min 0.1097250. PR 449 at 5c63fec: chunk 9 (seeds 36-39), min 0.1114045, seed 37 bit-exact. No hits.
+- PR 305 at 373bee9: path partition bip-below m=4/m=5 (#269, #270), all best 48, m5 s9 rerun identical. k8 shards 0 and 2 are vacuous (withdrawn rows).
+- PR 311 at 317f087: Mizzi shard 27 (#292). geng/pickg counts match; sub 5/16 rerun, no hits.
+- PR 306 at d2cd494: tri12 s9-12 best 6 (tie). PR 313 at edac69e: tri05 s9-12 best 6 (tie). PR 435 at ebf1809: 418 orbit logs plus tri15 s5-8 best 3 (tie). On conflicts, keep the 100-start files (the 4-start files are identical prefixes).
+- PR 316 at 1b0f129: tri11 s9-12 (#408), all 8 order-7 points certify (L7 about -1e-9), tie with LV3-20. PASS WITH NOTE: 276 of 400 starts (timeout), so #408 is not complete.
+- (batch 11) PR 541 at 8791ebc: #1186 chunk 3 (#252), seeds 12-15, min 0.1096533552, no hit, seed 14 st0 bit-exact. PASS.
+- (batch 12) PR 543 at ff3457a: #64 n=54 c09-c12 (#377-#380), exact unit coverage, 0 accepted, no hits, 232/7 rerun with identical node count. PASS.
+- (batch 13) PR 544 at 9d9f0c6: tri10 seeds 5-8 (#362), 100/100 starts, best 8/7/8/7, tie with LV3-6. The three order-8 records certify with L8 = -0.1575074278, identical to LV3-6 (likely the same point). PASS.
