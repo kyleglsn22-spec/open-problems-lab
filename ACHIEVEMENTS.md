@@ -702,6 +702,14 @@ Words we use:
   (tri11, reached by continuing from the order-6 point). Ball-arithmetic certificates, not Lean. Internal audit: see
   ledger. Proof: [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-23: eight nested cycles when a predator and its prey both compete with a third species** (2026-11-29, about 2:15 PM ET).
+  In the 3-species Lotka–Volterra web where 1 eats 2 and species 3 competes with both, we certify a weak focus of
+  order 8, so 8 small limit cycles (up from 6), as many as the free parameters can tune. As far as we can find, this is
+  the first 8 in a web that mixes predation with competition, and it sits at mild parameter values (all interaction
+  strengths between 0.31 and 4, all species able to grow on their own). Found by a helper search; re-certified by the
+  maintainer. Ball-arithmetic certificate, not Lean. Internal audit: see ledger. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri02_order8.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-22: six nested cycles in the last unmapped food web; all 16 three-species webs now have a certified count** (2026-11-29, about 1:40 PM ET).
   In the 3-species Lotka–Volterra web where 1 eats 2, 2 eats 3, and 1 and 3 compete, we certify a weak focus of order 6,
   so 6 small limit cycles, at moderate parameter values where all three species can grow on their own. This was the
