@@ -728,3 +728,12 @@ Words we use:
   3-species limit-cycle map; every other entry is a lower bound. Written proof, not Lean. Internal audit: pass after
   one hypothesis fix. Novelty not established (may be folklore). Proof: PR #429,
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-balanced-no-cycles.md).
+- **2026-11-29, about 1 PM ET. RS-2: lifting a "perfect" scrambler to a bigger number system.** Rønjom and Sandrib
+  (Cryptography and Communications, 2026, Conjecture 2) conjectured that an APN permutation of the field with 2^m
+  elements (the most differentially uniform kind of S-box used in block ciphers) can never be lifted to a permutation of
+  the Galois ring GR(2^k, m), k > 1. Bartoli and Stănică (arXiv:2608.30808) disproved this. Lean checks their m = 5
+  example: F = x + x² + x³ + x⁹ + x¹⁰ + x¹⁸ + x²⁴ permutes all 1024 elements of GR(4,5) (checked directly, without the
+  Hensel-type criterion), while its reduction mod 2 is an APN permutation of the 32-element field. Standard axioms
+  only. The only earlier formal check covered just the finite-field form. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/RonjomSandrib/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ronjom-sandrib-galois-lift.md).
