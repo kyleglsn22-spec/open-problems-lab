@@ -1,8 +1,8 @@
 ---
 problem: Ok's Conjecture 7.2.1 (deleting a non-bridge edge never lowers acyclic orientations / spanning trees)
-source: S. Ok, "Aspects of the Tutte polynomial", PhD thesis, DTU Compute PHD-2015 no. 384 (2016), Conjecture 7.2.1 (p. 89 and §7.2); disproof: J. Chen, "Counterexamples to Three Conjectures of Ok on Tutte-Polynomial Deletion Ratios", hexagonmath 2610.00431 (Oct 2026, AI-assisted, unrefereed), §1
+source: S. Ok, "Aspects of the Tutte polynomial", PhD thesis, DTU Compute PHD-2015 no. 384 (2016), Conjecture 7.2.1 (printed p. 92, §7.2); disproof: J. Chen, "Counterexamples to Three Conjectures of Ok on Tutte-Polynomial Deletion Ratios", hexagonmath 2610.00431 (Oct 2026, AI-assisted, unrefereed), §1
 lean_statement: Lab/OkTutte/Defs.lean (`acyc`, `tau`, `Connected`, `Loopless`, `Conjecture721`; our own definitions); proof Lab/OkTutte/Main.lean, kernel counts in AcycG, AcycGDel, TauG, TauGDel, Conn
-status: disproved (formalized), internal audit pending
+status: disproved (formalized), internal audit pass (2026-11-29, PR 814 review)
 ---
 
 # Ok: acyclic orientations versus spanning trees under edge deletion
@@ -22,7 +22,7 @@ trees. Equivalently `a(G)/t(G) ≤ a(G − e)/t(G − e)`.
 ## Claims
 | ID | Claim | Author (person + AI) | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| OK-1 | Lean: `¬ Conjecture721`, via Chen's 3-vertex multigraph (`a(G) t(G−e) = 120 > 116 = a(G−e) t(G)`) | Kyle + Claude (Opus 5.5), 2026-11-29 (mathematics: Chen) | proved, internal audit pending | `not_conjecture721` in `Lab/OkTutte/Main.lean`; Python brute force `explorer/ok-tutte/check.py` |
+| OK-1 | Lean: `¬ Conjecture721`, via Chen's 3-vertex multigraph (`a(G) t(G−e) = 120 > 116 = a(G−e) t(G)`) | Kyle + Claude (Opus 5.5), 2026-11-29 (mathematics: Chen) | proved, internal audit pass (2026-11-29, PR 814 review) | `not_conjecture721` in `Lab/OkTutte/Main.lean`; Python brute force `explorer/ok-tutte/check.py` |
 
 Statement notes for the Auditor:
 - A multigraph on `Fin n` is a list of vertex pairs; list entries are distinct edges, so parallel edges count
