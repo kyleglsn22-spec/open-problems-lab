@@ -34,6 +34,8 @@ patch -p1 < explorer/erdos757/proof/perturbed-hy/lean-seat/class-k.patch
   `No3Reg.insert_of_deg` (each vertex of `S₀` has degree 2 after adding it). The final step is
   now three lines: Claim 10 makes a minimal counterexample 3-regular, which `K` forbids, so
   Claims 11–15 (and the gaps Claim11b:109, Claim13:143) are no longer used.
-  New stub `Leaf.H3_K` (Claim 4's `H₃` is in `K`) is open.
-* **Gaps `theorem6K` still depends on** (computed by walking its dependencies): `MinCex.p2`,
-  `Leaf.H3_K`, `FCfg.claim46` (the Hr step, Claim46:318). Nothing else.
+  `Leaf.H3_K` (Claim 4's `H₃` is in `K`) is **proved**: a 3-regular `Q ⊆ H₃` contains `S₀`;
+  delete `s ∈ S₀` from `H − {v₁, v₂}`; the two other `Q`-edges at `s` keep their vertices off
+  isolated edges, so `h ≤ 2(c − 2)` and the drop is `≥ 35986 ≥ 35021`.
+* **Gaps `theorem6K` still depends on** (computed by walking its dependencies): `MinCex.p2`
+  and `FCfg.claim46` (the Hr step, Claim46:318). Nothing else.
