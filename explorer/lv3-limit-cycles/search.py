@@ -51,7 +51,7 @@ def make_F(s, k, R, tau, v, pin):
     return F
 
 def newton(theta, F, iters=40, tol=None):
-    tol = tol or mpmath.mpf(10)**(-(mpmath.mp.dps*2)//3)
+    tol = tol or mpmath.mpf(10)**(-(mpmath.mp.dps*3)//5)
     theta = [mpmath.mpf(x) for x in theta]
     n = len(theta)
     for it in range(iters):
@@ -126,7 +126,7 @@ def stage(theta, s, k, R, steps, pin_mode):
         theta = th
     return theta
 
-def climb(s, R, rng, kmax=8, steps=6, verbose=False, theta=None):
+def climb(s, R, rng, kmax=8, steps=6, verbose=False, theta=None, kstart=2):
     if theta is None:
         theta = init_hopf(s, rng)
         if theta is None:
@@ -135,7 +135,7 @@ def climb(s, R, rng, kmax=8, steps=6, verbose=False, theta=None):
         if theta is None:
             return None
     best = None
-    for k in range(2, kmax + 1):
+    for k in range(kstart, kmax + 1):
         scale = max(abs(x) for x in evalLs(theta, s, k, R)[1])
         got = None
         for pin_mode in (False, True):
@@ -161,6 +161,30 @@ def climb(s, R, rng, kmax=8, steps=6, verbose=False, theta=None):
 
 from patterns import PATTERNS
 
+def hybrid(s, R, rng, kmax, verbose=False):
+    """Fast double-precision climb to order <= 4, then continue in mpmath."""
+    import fast
+    sub = random.Random(rng.random())
+    out = fast.climb(s, sub, kmax=min(4, kmax))
+    if not out:
+        return None
+    top = out[-1]
+    if verbose:
+        print('  fast reached order', top['order'], flush=True)
+    theta = [mpmath.mpf(x) for x in top['theta']]
+    k0 = top['order']
+    # polish in high precision at order k0
+    L = evalLs(theta, s, k0, R)[1]
+    th = newton(theta, make_F(s, k0, R, 0, L[k0-2], None)) if k0 >= 2 else None
+    if th is None:
+        return (k0, [mpmath.nstr(x, 30) for x in theta], mpmath.nstr(L[k0-1], 8))
+    theta = th
+    res = climb(s, R, rng, kmax, verbose=verbose, theta=theta, kstart=k0 + 1)
+    if res is None:
+        L = evalLs(theta, s, k0, R)[1]
+        return (k0, [mpmath.nstr(x, 40) for x in theta], mpmath.nstr(L[k0-1], 8))
+    return res
+
 def selftest():
     """Known answers: (1) the order-5 point of arXiv:2611.29524 has L1..L4 = 0, L5 != 0;
     (2) a fixed seed reaches order >= 3 for the competitive pattern."""
@@ -181,6 +205,7 @@ if __name__ == '__main__':
     ap.add_argument('--dps', type=int, default=50)
     ap.add_argument('--kmax', type=int, default=8)
     ap.add_argument('--log', default=None)
+    ap.add_argument('--verbose', action='store_true')
     a = ap.parse_args()
     if a.pattern == 'selftest':
         ok = selftest()
@@ -195,9 +220,9 @@ if __name__ == '__main__':
             r = json.loads(line)
             done.add(r['start'])
     for st in range(a.starts):
-        b_ = climb(s, R, rng, a.kmax, verbose=False) if st not in done else 'skip'
-        if b_ == 'skip':
-            continue
+        if st in done:
+            rng.random(); continue
+        b_ = hybrid(s, R, rng, a.kmax, a.verbose)
         rec = {'version': 'search.py v1', 'pattern': a.pattern, 'seed': a.seed, 'start': st,
                'order': b_[0] if b_ else 0, 'theta': b_[1] if b_ else None, 'Lk': b_[2] if b_ else None}
         print(json.dumps(rec), flush=True)
