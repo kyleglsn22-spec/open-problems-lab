@@ -702,6 +702,13 @@ Words we use:
   (tri11, reached by continuing from the order-6 point). Ball-arithmetic certificates, not Lean. Internal audit: see
   ledger. Proof: [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-22: six nested cycles in the last unmapped food web; all 16 three-species webs now have a certified count** (2026-11-29, about 1:40 PM ET).
+  In the 3-species Lotka–Volterra web where 1 eats 2, 2 eats 3, and 1 and 3 compete, we certify a weak focus of order 6,
+  so 6 small limit cycles, at moderate parameter values where all three species can grow on their own. This was the
+  last of the 16 interaction patterns without a certified count. Found by a helper search; re-certified by the
+  maintainer. Ball-arithmetic certificate, not Lean. Internal audit: see ledger. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri07_order6.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-21: five nested cycles for one predator eating two competing prey** (2026-11-29, about 1:25 PM ET).
   In the 3-species Lotka–Volterra web where one predator eats two prey that compete with each other, we certify a
   weak focus of order 5, so 5 small limit cycles (up from 4), at a milder point than before: an obligate predator,
@@ -737,3 +744,9 @@ Words we use:
   only. The only earlier formal check covered just the finite-field form. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/RonjomSandrib/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ronjom-sandrib-galois-lift.md).
+- **2026-11-29, about 1:30 PM ET. LV3-B2: exactly which 3-species food webs can oscillate.** We sorted all 30 kinds
+  of 3-species web (every mix of competition, mutualism, predation or no link, all species self-limited). 12 can
+  never cycle, proved for any strengths and growth rates; the other 18 can, each with a computer-certified limit
+  cycle (five new, including a predator eating one of two competitors). Internal audit: pass. Novelty not
+  established. Proof: PR #438,
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).

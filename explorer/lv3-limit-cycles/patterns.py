@@ -64,6 +64,14 @@ PATTERNS = {
     'cyclic-predation': {'A': [[1, 1, -1], [-1, 1, 1], [1, -1, 1]],
                          'eco': '2 eats 1, 3 eats 2, 1 eats 3 (intransitive loop)'},
 }
+# Two-link webs (species 1 and 3 do not interact) that mix predation with competition or mutualism.
+# These are the simplest webs that can cycle (ledger/lv3-which-webs-cycle.md); long-shot ceiling target.
+PATTERNS.update({
+    'path_C_eats': {'A': [[1, 1, 0], [1, 1, -1], [0, 1, 1]], 'eco': '1,2 compete; 2 eats 3'},
+    'path_C_eaten': {'A': [[1, 1, 0], [1, 1, 1], [0, -1, 1]], 'eco': '1,2 compete; 3 eats 2'},
+    'path_M_eats': {'A': [[1, -1, 0], [-1, 1, -1], [0, 1, 1]], 'eco': '1,2 mutualists; 2 eats 3'},
+    'path_M_eaten': {'A': [[1, -1, 0], [-1, 1, 1], [0, -1, 1]], 'eco': '1,2 mutualists; 3 eats 2'},
+})
 for n, A in enumerate(all_triangles()):
     PATTERNS[f'tri{n:02d}'] = {'A': A, 'eco': describe(A)}
 
