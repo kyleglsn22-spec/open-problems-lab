@@ -9,10 +9,12 @@ DIV=3   # outside isolated edges: each has >= DIV vertices that lost an incidenc
 def gadget(l,a,b):
     E=[frozenset(F7L[i]) for i in range(5) if i!=l]; L=F7L[l]
     E+=[frozenset({7,8,9}),frozenset({8}|(set(L)-{b})),frozenset({9}|(set(L)-{a}))]; return E
+MAY=set()   # vertices that may or may not have outside edges (worst case: none, but never counted as dying)
 def drop_lb(Ledges, outdeg, X):
     Xs=set(X)
     V=set().union(*Ledges)
-    bd={v for v in V if outdeg.get(v,0)>0}
+    bd={v for v in V if outdeg.get(v,0)>0}|(MAY&V)
+    outdeg=dict(outdeg); [outdeg.setdefault(v,0) for v in bd]
     remL=[e for e in Ledges if not e&Xs]
     dmL=len(Ledges)-len(remL)
     degL={v:0 for v in V}
