@@ -852,5 +852,5 @@ line = "A 2-colouring of the 14 × 14 × 14 grid with no monochromatic 2 × 2 ×
 status = ["Lean-checked"]
 novelty = "new"
 note = "Found by a symmetric-ansatz SAT helper search (#574). Previously known: 11 (Jac0xb, Nov 28), 12 (ours, BF-3)."
-prs = [0]
+prs = [794]
 links = [["Cube14.lean", "Lab/BoxFree/Cube14.lean"], ["ledger", "ledger/box-free-cubes.md"]]
