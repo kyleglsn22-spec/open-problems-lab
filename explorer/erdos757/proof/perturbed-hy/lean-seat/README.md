@@ -1,4 +1,4 @@
-# Lean seat: P0 and P1 for the 9001/17000 plan
+# Lean seat: the 9001/17000 plan (Theorem 6 at weight 4009/3990/983, sorry-free)
 
 Scratch work for `../../seat2-perturbed-hy.md` §7, at weight `17000 τ ≤ 4009 n + 3990 m + 983 h`
 (strict slack 1021). Nothing here is part of `Lab/`.
@@ -11,7 +11,7 @@ python3 explorer/erdos757/proof/perturbed-hy/fixes.py
 python3 explorer/erdos757/proof/perturbed-hy/lean-seat/apply_p0p1.py
 python3 explorer/erdos757/proof/perturbed-hy/lean-seat/apply_hs.py
 python3 explorer/erdos757/proof/perturbed-hy/sorryloop.py Lab.HYd.Theorem6
-patch -p1 < explorer/erdos757/proof/perturbed-hy/lean-seat/class-k-hr.patch
+patch -p1 < explorer/erdos757/proof/perturbed-hy/lean-seat/theorem6k.patch
 ```
 
 * **P0, proved** (`Pendant.lean`, `MinCex.no_pendant`, standard axioms only): a minimal
@@ -27,7 +27,7 @@ patch -p1 < explorer/erdos757/proof/perturbed-hy/lean-seat/class-k-hr.patch
 * **Claim46:465 Hs, closed** (`apply_hs.py`): the step only needed the paper's count
   `h(Hs) ≤ 2(c − 3)`, which `card_nbr_sdiff_le` already gives; the stated bound is now
   `983 h + 11005 ≤ 3990 c`. Remaining: Claim46:318 Hr, Claim11b:109, Claim13:143, stub `p2`.
-* **Class K** (`class-k-hr.patch`, which also carries the Hr closure below): the induction runs over linear, `F₇`-free hypergraphs with no
+* **Class K** (`theorem6k.patch`, which also carries the Hr and P2 closures below): the induction runs over linear, `F₇`-free hypergraphs with no
   nonempty 3-regular sub-hypergraph (`No3Reg`; for real sets it follows from sparsity). `MinCex`
   gets a field `K`, every reduction lemma takes `No3Reg E'`. Subset reductions use
   `No3Reg.mono`; Claim 4.3's `H₂` uses `No3Reg.insert_fresh`; Claim 7.6 uses
@@ -46,4 +46,20 @@ patch -p1 < explorer/erdos757/proof/perturbed-hy/lean-seat/class-k-hr.patch
   enumerations inside Lean (`HrT0..2.lean`, 84 lemmas, one per `(k, l, |S|, A₁)`, each over all
   `A₂` and `pos`; dispatcher `HrDisp.lean`), with witness deletions from `hr-gen/`. Cost: about
   45 min of kernel time and ~11 GB peak per file, so far too heavy for CI as is.
-* **Gaps `theorem6K` still depends on** (walking its dependencies): only `MinCex.p2`.
+* **P2, closed** (`P2Bridge.lean`, `p2_main`): a leafless minimal counterexample has no pendant
+  gadget with an inner leaf `z` next to a degree-3 vertex `x` with `h(H − x) = 0`. Not seat 2's
+  `drop_lb` model but a stricter local lemma, `LocPicW.no_localW` (`LocalDelW.lean`): leafless (so
+  each vertex of an isolated edge of `H − X` lost an incidence, `3h ≤ …`), no strict slack
+  (`good_del`), and `x`'s three edges are known outside edges with exact traces. Labels: the gadget,
+  `x`, and the third vertex `w` of the edge `{x, z, w}`. The check is evaluated on bitmasks
+  (`BitCheck.lean`: `checkB`, with `checkB_sound` proved), about 1000× faster in the kernel than
+  `decide` on `Finset`s. Every pendant gadget is mapped to one of 12 classes (`iso_rep`, which
+  includes attaching lines through 8 or 9, which seat 2's table skipped). The tables `P2D0..11.lean`
+  (one exhaustive `decide +kernel` per class and choice of `w`, over all pairs of traces of the two
+  other `x`-edges, with a split over which attaching-line vertices have unknown edges when needed)
+  take about 75 s per class. Generators: `p2-gen/` (`gen.py`, `gen_extra.py`, `mklean.py`,
+  `mkdisp.py`).
+* **Result: `theorem6K` is sorry-free**, with axioms `propext, Classical.choice, Quot.sound`:
+  `∀ E, IsL3 E → F7Free E → No3Reg E → ∃ T, IsTransversal E T ∧ 17000 * T.card ≤ wt E`, where
+  `wt E = 4009 n + 3990 m + 983 h`. Still to do: show that real (4,5)-set hypergraphs are in class K,
+  and state `c ≥ 9001/17000` in the shape of `erdos_757_lowerBound`.
