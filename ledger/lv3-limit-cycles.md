@@ -34,8 +34,9 @@ These are the most small limit cycles certified around one coexistence point for
 | `tri10` | 1 mutualist of 2 and 3; 2 eats 3 | **8** | LV3-6 | #339, #362 |
 | `tri03` | 1 mutualist of 2 and 3; 2 and 3 compete | **7** | LV3-5 | #337, #359 |
 | `tri05` | 1 and 2 mutualists; 1 eats 3; 2 and 3 compete | **6** | LV3-8 | #340, #390 |
-| `tri06` | two predators (1, 3) share prey 2 and compete | **5** | LV3-9 | #348, #391 |
-| `tri14` | omnivory: 1 eats 2 and 3; 2 eats 3 | **3** (conjectured maximum) | LV3-2, LV3-3 | #346, #392 |
+| `tri06` | two predators (1, 3) share prey 2 and compete | **5** | LV3-10 | Omnivory (`tri14`): a weak focus of **order 5** (L5 = −0.695), so **5 small limit cycles**, refuting the earlier "order 3 is the maximum" guess. Found by helper seat 8 (#392, seed 6 start 3). Caveat: extreme point, entries 0.03 to 1853; both predators are obligate (growth rates −0.86, −0.53) and the basal species has growth rate +3079 | Kyle + Claude (helper seat 8, Sonnet 5.5) | audited (second Auditor: `cert.py` at four settings up to rad 80/prec 2500, other free-entry choices, independent Lyapunov-coefficient check; PR 404) | `certs/tri14_order5_cand.json` (`cert.py --rad 25 --prec 500`, output in `certs/tri14_order5_cert_output.json`) |
+| LV3-9 | #348, #391 |
+| `tri14` | omnivory: 1 eats 2 and 3; 2 eats 3 | **5** (was 3) | LV3-10 | #346, #392 |
 | `tri15` | predation loop: 1 eats 2, 2 eats 3, 3 eats 1 | 3 (numerical, not yet certified) | helper logs | #347, #393 |
 | `tri02` | 1 eats 2; 1 and 3 compete; 2 and 3 compete | open | | #342, #394 |
 | `tri04` | 1 and 2 mutualists; 3 eats 1; 2 and 3 compete | open | | #344, #395 |
@@ -60,6 +61,7 @@ These are the most small limit cycles certified around one coexistence point for
 | LV3-2 | Omnivory module (resource 1, consumer 2 eats 1, omnivore 3 eats 1 and 2; all self-limited): a weak focus of order 3, so **3 small limit cycles** around one coexistence equilibrium | Kyle + Claude Opus 5.5 | audited | `certs/omnivory_order3.json`, `cert.py` |
 
 ## Log
+- 2026-11-29: helper seat 8 reached order 5 for omnivory tri14 (#392), up from 3 (LV3-10), refuting the order-3-maximum guess. Extreme-point caveat as in the row.
 - 2026-11-29: helper seat 8 reached order 5 for tri06 (#391), up from 4 (LV3-9); also tri05 seeds 5-8 (#390) best 6, no gain. Certified by seat 8 and the second Auditor.
 - 2026-11-29: helper seat 10's tri05 log (#340) has an order-6 point; certified by the maintainer (LV3-8), awaiting internal audit.
 - 2026-11-29: helper seat 10 reached order 4 for tri06, two predators competing for one prey (#348), up from order 2 in our earlier surveys. Certified by the maintainer and the second Auditor (LV3-7).
@@ -74,7 +76,7 @@ These are the most small limit cycles certified around one coexistence point for
   point the per-turn drift scales like amplitude^7, as an order-3 focus predicts.
 - 2026-11-29: double-precision survey of all 16 triangle patterns (15 starts each, kmax 4). Balanced patterns (tri01,
   tri09) never reach a Hopf point (cooperative after sign flips; Perron–Frobenius). Omnivory: 61 of 61 order-3 points
-  have L3 < 0, suggesting order 3 is the maximum there (conjecture). Two predators sharing a prey (tri06): order 2
+  have L3 < 0, suggesting order 3 was the maximum there (conjecture, refuted by LV3-10: order 5). Two predators sharing a prey (tri06): order 2
   only, L2 < 0 in 10 of 10.
 - 2026-11-29: started. 2026 activity check found arXiv:2611.29524 (8 cycles, competitive). Wrote `focus.py` (centre-manifold
   normal form), `cert.py` (Krawczyk + forward-mode derivatives in Arb), search drivers, and the 16 triangle sign patterns.
