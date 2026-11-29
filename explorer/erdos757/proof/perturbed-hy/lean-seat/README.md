@@ -37,5 +37,8 @@ patch -p1 < explorer/erdos757/proof/perturbed-hy/lean-seat/class-k.patch
   `Leaf.H3_K` (Claim 4's `H₃` is in `K`) is **proved**: a 3-regular `Q ⊆ H₃` contains `S₀`;
   delete `s ∈ S₀` from `H − {v₁, v₂}`; the two other `Q`-edges at `s` keep their vertices off
   isolated edges, so `h ≤ 2(c − 2)` and the drop is `≥ 35986 ≥ 35021`.
+* **Claim 4.6 Hr narrowed**: the step now passes except in one sub-case, isolated as the stub
+  `FCfg.hr_fail`: `deg r = 3` and a non-centre line `ln g k` (`k = 3, 4`) is an isolated edge of
+  `H₃ − r` (seat 2's cases (b)–(e)).
 * **Gaps `theorem6K` still depends on** (computed by walking its dependencies): `MinCex.p2`
-  and `FCfg.claim46` (the Hr step, Claim46:318). Nothing else.
+  and `FCfg.hr_fail`. Nothing else.
