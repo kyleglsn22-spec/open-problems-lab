@@ -669,6 +669,14 @@ Words we use:
   (tri08); 3 in the intransitive predation loop (tri15). Found by helper searches. Ball-arithmetic certificates, not Lean. Internal audit: see ledger. Proof:
   [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-13 to LV3-16: omnivory holds five nested cycles, and two more modules mapped** (2026-11-29, about 12:10 PM ET).
+  In the 3-species Lotka–Volterra omnivory web (intraguild predation, both consumers obligate) we certify a weak
+  focus of order 5, so 5 small limit cycles. That corrects our own earlier conjecture that 3 is the maximum for
+  omnivory (the best published count we found is 2). Also certified: 6 cycles in two more mutualism-predation webs
+  (tri04, tri12) and 5 for two predators competing for one prey (tri06, up from 4). Found by helper searches.
+  Ball-arithmetic certificates, not Lean. Internal audit: see ledger. Proof:
+  [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **2026-11-29, 11:45 AM ET.** By exhaustive computer search we showed that no cubic graph with at most 52
   vertices is a counterexample to Erdős problem #64 ($1000 prize): every such graph has a cycle of length 4, 8 or
   16. Earlier searches had reached 34 vertices (published bound: 30). Internal audit: pass with notes (up to 50
