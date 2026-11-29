@@ -4,6 +4,9 @@ A plain log of what we have done. One line per win: what we did, when, and where
 The detailed math lives in [ledger/](ledger/). Times are when the work was merged into the
 main branch, in US Eastern time.
 
+When you add an entry here, also add one to [results/results.toml](results/results.toml) and run
+`python3 scripts/make_results.py`; that regenerates the one-page summary [RESULTS.md](RESULTS.md).
+
 Words we use:
 - **Lean-checked**: a computer proof checker (Lean) verified every step. No human trust needed for the logic.
 - **Internal audit**: our own Auditor, who did not write the work, checked it. Outside review is still welcome.
@@ -623,3 +626,53 @@ Words we use:
   arXiv:2611.29524. Internal audit: pass. Proof:
   [certificates and code](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **DC-1: Deaconescu's "half the elements" conjecture is false, checked in Lean** (2026-11-29, about 11:15 AM ET).
+  Deaconescu (Kourovka Notebook 21.43) guessed that a finite group in which at least half of the elements share the
+  same order must be soluble (built from abelian layers). McCulloch and Lee (arXiv:2602.19340, 2026) showed this fails
+  for order 6. Our Lean proof uses the explicit group S₅ × C₆³: 13482 of its 25920 elements have order exactly 6, yet
+  it contains the non-soluble group S₅. Standard axioms only. This appears to be the first formal proof. Internal
+  audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Deaconescu/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/deaconescu-same-order.md).
+- **LV3-5: seven nested boom-bust cycles in a plant–two-mutualists web, computer-certified** (2026-11-29, about
+  11:10 AM ET). In the 3-species Lotka–Volterra web where a plant depends on two mutualist partners that compete with
+  each other, we certify a weak focus of order 7, so 7 small limit cycles around one coexistence point. The best known
+  for three competitors is 8 (arXiv:2611.29524). A helper search independently found another order-7 point.
+  Ball-arithmetic certificate, not Lean. Internal audit: pass, including an independent simulation of the flow. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri03_order7.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-6: eight nested cycles in a mutualism-plus-predation web, computer-certified** (2026-11-29, about 11:20 AM ET).
+  In the 3-species Lotka–Volterra web where species 1 is a mutualist of species 2 and 3, and 2 eats 3, we certify a
+  weak focus of order 8, so 8 small limit cycles around one coexistence point. As far as we can find, this is the
+  first time 8 cycles have been shown in a 3-species Lotka–Volterra web that is not purely competitive (the best we
+  found published for webs with predation or mutualism was 2). It matches the largest count known for any 3-species
+  system (8, for competitors: arXiv:2611.29524). Found by
+  a helper search. Ball-arithmetic certificate, not Lean. Internal audit: pass, including an independent simulation. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri10_order8.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-7: four nested cycles for two predators competing for one prey, computer-certified** (2026-11-29, about 11:35 AM ET).
+  In the 3-species Lotka–Volterra web where two predators share one prey and also compete directly, we certify a
+  weak focus of order 4, so 4 small limit cycles around one coexistence point. We found no published count for this
+  web. Caveat: the certified point is extreme, and both predators have outside food. Found by a helper search.
+  Ball-arithmetic certificate, not Lean. Internal audit: see ledger. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri06_order4.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-8: six nested cycles in a mutualism-competition-predation web, computer-certified** (2026-11-29, about 11:35 AM ET).
+  In the 3-species Lotka–Volterra web where species 1 and 2 are mutualists, 1 eats 3, and 2 and 3 compete, we
+  certify a weak focus of order 6, so 6 small limit cycles around one coexistence point. Found by a helper search.
+  Ball-arithmetic certificate, not Lean. Internal audit: see ledger. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri05_order6.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **2026-11-29, 11:45 AM ET.** By exhaustive computer search we showed that no cubic graph with at most 52
+  vertices is a counterexample to Erdős problem #64 ($1000 prize): every such graph has a cycle of length 4, 8 or
+  16. Earlier searches had reached 34 vertices (published bound: 30). Internal audit: pass with notes (up to 50
+  vertices; 52 used the same audited code). This appears to be first. Proof: PR #318,
+  [search and logs](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos64/README.md).
+- **KN-1732: Kourovka Notebook Problem 17.32 answered "no", checked in Lean** (2026-11-29, about 11:35 AM ET). The
+  question asked whether a Cayley–Hamilton-style rule holds in free groups: if w, φ(w), …, φⁿ(w) generate the free group
+  on n letters, do the first n of them already suffice? Ionin and Semidetnov (arXiv:2608.29219, August 2026) showed it
+  fails for n = 2 with w = xy, φ(x) = yx, φ(y) = x. Lean checks that the three words generate and that the first two do
+  not (they all land in a small subgroup after mapping to the 6-element group S₃). Standard axioms only. This appears to
+  be the first formal proof. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/FreeGroupCH/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/kourovka-17-32-free-group.md).
