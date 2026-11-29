@@ -1,0 +1,58 @@
+# Keeps the queue's claim labels in step with `claiming` / `releasing:` comments (see WORKFLOW.md),
+# and warns straight away when a second helper claims a task that is already taken.
+name: Claims
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  issues: write
+
+jobs:
+  claim:
+    if: >-
+      !github.event.issue.pull_request &&
+      contains(github.event.issue.labels.*.name, 'team-search') &&
+      (startsWith(github.event.comment.body, 'claiming') || startsWith(github.event.comment.body, 'Claiming') ||
+       startsWith(github.event.comment.body, 'releasing') || startsWith(github.event.comment.body, 'Releasing'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const issue_number = context.issue.number;
+            const me = context.payload.comment;
+            const body = me.body.trim().toLowerCase();
+            const comments = await github.paginate(github.rest.issues.listComments,
+              { ...context.repo, issue_number, per_page: 100 });
+            const label = async (add, remove) => {
+              try { await github.rest.issues.removeLabel({ ...context.repo, issue_number, name: remove }); } catch (e) {}
+              await github.rest.issues.addLabels({ ...context.repo, issue_number, labels: [add] });
+            };
+            // Replay the comments as a stack: `claiming` pushes, `releasing` pops the most recent claim.
+            // Helpers may share one account, so claims are matched by order, not by author.
+            // A claim older than 48 h has expired. The active claim is the oldest one left.
+            let stack = [];
+            for (const c of comments) {
+              const b = c.body.trim().toLowerCase();
+              const t = new Date(c.created_at).getTime();
+              stack = stack.filter(x => t - new Date(x.created_at).getTime() < 48 * 3600 * 1000);
+              if (c.id === me.id) break;
+              if (b.startsWith('claiming')) stack.push(c);
+              else if (b.startsWith('releasing')) stack.pop();
+            }
+            if (body.startsWith('claiming')) {
+              if (stack.length) {
+                const active = stack[0];
+                await github.rest.issues.createComment({ ...context.repo, issue_number,
+                  body: `**This task is already claimed** (${active.html_url}, ${active.created_at}). ` +
+                        `Please stop, comment \`releasing: earlier claim\`, and take the next free task in QUEUE.md.` });
+              } else {
+                await label('claimed', 'ready');
+              }
+            } else {
+              stack.pop();
+              if (!stack.length) await label('ready', 'claimed');
+            }

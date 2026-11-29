@@ -45,6 +45,7 @@ LTC-2 statement notes:
 - `k = 4` is Noel's graph again (up to relabelling), so LTC-2 contains LTC-1.
 
 ## Log
+- 2026-11-29: gap-2 round 2 (see Dead ends): `G_4` is a valid candidate; list-growing floor 82/105; parked.
 - 2026-11-27: LTC-2. Generalized Noel's construction to every maximum degree `d ≥ 3` (question raised by his
   closing remarks on extending the construction). Hand proof, CP-SAT check for `d = 3, 4, 5` (`d = 6` does not
   finish in 10 min), Lean proof for all `d`: builds in ~40 s, standard axioms, leanchecker passes.
@@ -55,6 +56,14 @@ LTC-2 statement notes:
   leanchecker 6.9 GB peak.
 
 ## Dead ends
+- **Gap 2, round 2 (2026-11-29), no result.** Full notes: `explorer/list-total/gap2/README.md`.
+  - New: the LTC-2 graph with `Δ = 4` is 4-regular on 35 vertices. That is odd, so the graph is class 2, and it is
+    Type 1. It therefore meets the necessary conditions for gap 2. The same holds for every even `Δ`.
+  - A list-growing search starts from our size-5 bad lists and tries to reach size 6. It always stops at
+    deficit 82 of 105: only one of the five blocks (and its cross edges) can be enlarged before Noel's rigidity
+    argument on the remaining four blocks is needed. Both final states were re-checked with a fresh SAT call.
+  - The whole-graph exhaustive search cannot even rediscover Noel's 20-vertex example, so no helper chunks were
+    cut. A new forcing gadget that works at list size `Δ + 2` is needed: an idea-seat question.
 - **Gap 2 (`χ''_ℓ ≥ χ'' + 2`), attempted 2026-11-27, no result.**
   - Necessary conditions (easy, by hand). Colour the vertices first (lists of size `≥ Δ + 1` suffice), then
     the edges from their lists minus the two endpoint colours. This gives `χ''_ℓ ≤ χ'_ℓ + 2`. So a gap-2 graph

@@ -752,11 +752,38 @@ Words we use:
   only. The only earlier formal check covered just the finite-field form. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/RonjomSandrib/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ronjom-sandrib-galois-lift.md).
+- **2026-11-29, 10:51 AM ET.** We settled f(25) = 15 for Erdős problem #757: no set of 25 real numbers in which
+  every 4 points have 5 different distances can have a largest Sidon subset of only 14. This size was listed as open.
+  With it, our "rule A" (9τ ≤ 3n + m, which would make 5/9 the exact answer) holds for every such set of at most 27
+  points. Computer proof with our own independent engine (it reproduces all 144 published cell lists of an outside
+  project exactly); it used the outside inequality I11 (hturcotte1/Erdos-757), which we re-verify ourselves in a
+  follow-up. Internal audit: pass (including a full rerun and an independent realisability check).
+  Proof: PR #312, [cell25/README.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/cell25/README.md).
 - **2026-11-29, about 1:30 PM ET. LV3-B2: exactly which 3-species food webs can oscillate.** We sorted all 30 kinds
   of 3-species web (every mix of competition, mutualism, predation or no link, all species self-limited). 12 can
   never cycle, proved for any strengths and growth rates; the other 18 can, each with a computer-certified limit
   cycle (five new, including a predator eating one of two competitors). Internal audit: pass. Novelty not
   established. Proof: PR #438,
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).
+- **2026-11-29, about 3:10 PM ET. Erdős #757, claim 757-13: rule A holds for every set of up to 28 points, on our own
+  code alone.** We re-checked the outside inequality I11 (11τ ≤ 3n + 2m) with our own engine for every size up to
+  28 points (all 59 cases where it could fail are empty; 28 points is one size past what the outside project claims).
+  So f(25) = 15 no longer depends on outside work, and rule A (which would make 5/9 the exact answer) holds for every
+  set of at most 28 points. We also found Q8, an 8-point pattern of progressions that no such set can contain, with
+  an exact 729-case certificate; every pattern rejected in the f(25) proof contains it. Internal audit: pass
+  (independent rerun identical for n ≤ 27; independent Q8 checker agrees). Proof: PR #351,
+  [cell25/README.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/cell25/README.md),
+  [Q8.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/census/Q8.md).
+- **2026-11-29, about 3:50 PM ET. LV3-P3: 6 limit cycles in a web with only two links.** Two mutualists, one of
+  which is eaten by a third species (all self-limited), can have a weak focus of order 6, so 6 small limit cycles: the
+  most our certification method can reach in a two-link web. Caveat: all three species are obligate (none grows on
+  its own). Found by a helper search. Computer-certified (ball
+  arithmetic); internal audit: see ledger. Proof: [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/path_M_eaten_order6.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).
+- **2026-11-29, about 3:45 PM ET. LV3-P2: 5 limit cycles in a second two-link web.** Two competing species, one of
+  which also eats a third (all self-limited), can have a weak focus of order 5, so 5 small limit cycles, with all three
+  species able to grow on their own. Found by a helper search. Computer-certified (ball arithmetic); internal audit:
+  see ledger. Proof: [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/path_C_eats_order5.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).
 - **2026-11-29, about 3 PM ET. HQ-1: a "self-similar" structure where cycle lengths don't line up.** A quandle is a
   set with an operation that behaves like conjugation (it models knot colourings). Hayashi (Comm. Algebra 2013,
@@ -784,3 +811,11 @@ Words we use:
   [LowerBoundK.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Erdos757/LowerBoundK.lean),
   [Lab/HenningYeoK](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/HenningYeoK/),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-757.md) (claim 757-6).
+- **BF-3: a 12 × 12 × 12 grid can be 2-coloured with no single-colour box, checked in Lean** (2026-11-29, about
+  11 AM ET). Colour every cell of an n × n × n grid red or blue. A "box" is 8 cells {x₁,x₂} × {y₁,y₂} × {z₁,z₂}. How big
+  can the grid be with no box all one colour? Alm and Miller (arXiv:2611.19635, November 2026) showed n ≤ 20 and found
+  colourings up to n = 10; an 11-cube was posted on 28 Nov 2026. We found the first 12-cube by a SAT search with a
+  symmetry ansatz, so the answer is now between 12 and 20. Lean checks every box; standard axioms only. Internal audit:
+  pass. Proof:
+  [Cube12.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube12.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
