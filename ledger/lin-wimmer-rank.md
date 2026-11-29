@@ -23,7 +23,7 @@ that, for every field `K` and all `A ∈ K^{m×m}`, `B ∈ K^{n×n}`, `C ∈ K^{
 ## Claims
 | ID | Claim | Author (person + AI) | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| LW-1 | Lean (over `ℚ`): `LinWimmerConjecture` is false. Every `AX − XA − C` has rank `≥ 2` (the `2 × 2` minors on rows/columns `{1,3}` and `{2,3}` are `1 − x₂₁` and `x₂₁`), so `α ≥ 2`; the paper's `P₀` (explicit inverse given) makes `P₀ M_C − M₀ P₀` the single matrix unit `E_{2,5}`, rank `≤ 1`, so `γ ≤ 1` | Kyle + Claude, 2026-11-29 | proved, awaiting internal audit | `not_linWimmerConjecture`, `two_le_rank`, `diff_eq`, `gamma_le_one` in `Lab/LinWimmer/Main.lean`; independent check `audit/lin_wimmer_check.py` |
+| LW-1 | Lean (over `ℚ`): `LinWimmerConjecture` is false. Every `AX − XA − C` has rank `≥ 2` (the `2 × 2` minors on rows/columns `{1,3}` and `{2,3}` are `1 − x₂₁` and `x₂₁`), so `α ≥ 2`; the paper's `P₀` (explicit inverse given) makes `P₀ M_C − M₀ P₀` the single matrix unit `E_{2,5}`, rank `≤ 1`, so `γ ≤ 1` | Kyle + Claude, 2026-11-29 | proved, internal audit pass (2026-11-29) | `not_linWimmerConjecture`, `two_le_rank`, `diff_eq`, `gamma_le_one` in `Lab/LinWimmer/Main.lean`; independent check `audit/lin_wimmer_check.py` |
 
 Statement notes for the Auditor:
 - `α` and `γ` are `sInf` of the sets of attained ranks (natural numbers, sets nonempty), i.e. true minima.
