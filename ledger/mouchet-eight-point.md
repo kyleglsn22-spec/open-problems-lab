@@ -21,7 +21,7 @@ attained by the square antiprism `A(h₀)`, `h₀ = √(1+2√2)/2`.
 ## Claims
 | ID | Claim | Author (person + AI) | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| MC-1 | Lean: `MouchetConjecture` (every 8 distinct points have `F₈ ≤ C₀`) is false. Witness with rational coordinates: square `(±1,0,−h/2), (0,±1,−h/2)` and its rotation by the angle with `cos = 4059/5741`, `sin = 4060/5741` (≈ 45.0007°) at `+h/2`, `h = 1383/1000`; `F₈ ≈ 79.5010799 > C₀ + 1.9·10⁻⁶` (slightly more than the paper's `A(489/500)`, which exceeds `C₀` by `1.74·10⁻⁶`) | Kyle + Claude, 2026-11-29 | proved, awaiting internal audit | `not_mouchetConjecture`, `lbSum_gt`, `tab_ok`, `C0_le` in `Lab/Mouchet/Main.lean`; `two_mul_angSum` in `Basic.lean`; independent check `audit/mouchet_check.py` (mpmath, 50 digits) |
+| MC-1 | Lean: `MouchetConjecture` (every 8 distinct points have `F₈ ≤ C₀`) is false. Witness with rational coordinates: square `(±1,0,−h/2), (0,±1,−h/2)` and its rotation by the angle with `cos = 4059/5741`, `sin = 4060/5741` (≈ 45.0007°) at `+h/2`, `h = 1383/1000`; `F₈ ≈ 79.5010799 > C₀ + 1.9·10⁻⁶` (slightly more than the paper's `A(489/500)`, which exceeds `C₀` by `1.74·10⁻⁶`) | Kyle + Claude, 2026-11-29 | proved, internal audit pass (2026-11-29) | `not_mouchetConjecture`, `lbSum_gt`, `tab_ok`, `C0_le` in `Lab/Mouchet/Main.lean`; `two_mul_angSum` in `Basic.lean`; independent check `audit/mouchet_check.py` (mpmath, 50 digits) |
 
 Statement notes for the Auditor:
 - `angSum` is exactly formula (1) of 2610.03207 with `dot`/`nrm` the Euclidean inner product and norm on

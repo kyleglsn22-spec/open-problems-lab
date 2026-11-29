@@ -583,3 +583,11 @@ Words we use:
   first formal proof. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Volcic/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/volcic-rank-nullstellensatz.md).
+- **MC-1: Mouchet's eight-point "angular energy" conjecture is false, checked in Lean** (2026-11-29, about 10:30 AM
+  ET). Mouchet (2006) predicted the largest possible sum of the cosines of all triangle angles formed by 8 points in
+  space: an exact number C₀ ≈ 79.5010779, reached by a square antiprism. Zhao (arXiv:2610.03207, October 2026) found
+  a better antiprism. Our Lean proof uses our own configuration with exact fraction coordinates (two squares, one
+  turned by an angle from the Pythagorean triple 4059, 4060, 5741), which beats C₀ by about 0.000002, slightly more than
+  the paper's example. Standard axioms only. This appears to be the first formal proof. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Mouchet/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/mouchet-eight-point.md).

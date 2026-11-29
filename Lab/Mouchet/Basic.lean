@@ -139,7 +139,7 @@ theorem two_mul_angSum {N : ℕ} (x : Fin N → V) (hx : Function.Injective x) :
     · by_cases h2 : j < k <;> simp [h1, h2]
     · simp only [h1, if_false, ite_self]
       by_cases h2 : j < k
-      · simp only [h2, if_true]
+      · simp only [h2]
         rw [if_neg (fun h => h1 ⟨h.1, h.2.1⟩)]
       · simp [h2]
   simp_rw [hoff]
