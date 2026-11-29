@@ -591,3 +591,18 @@ Words we use:
   the paper's example. Standard axioms only. This appears to be the first formal proof. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Mouchet/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/mouchet-eight-point.md).
+- **BS-1: a Berndt–Straub conjecture about roots of "Ramanujan polynomials" is false, checked in Lean** (2026-11-29,
+  about 10:30 AM ET). Berndt and Straub conjectured that certain polynomials built from Bernoulli numbers twisted by a
+  real Dirichlet character always have their nonzero roots on the unit circle. Pathak (arXiv:2610.18065, October 2026)
+  showed that for the quadratic character mod 163, S₆ = (21322561 x⁴ + 64310700 x² + 21322561)/12 has a root of size
+  about 1.62. Lean computes the twisted Bernoulli numbers from scratch and checks the root. Standard axioms only. This
+  appears to be the first formal proof. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BerndtStraub/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/berndt-straub-zeros.md).
+- **BK-1: Becker's conjecture on products of sums of cubes fails as stated, checked in Lean** (2026-11-29, about
+  10:30 AM ET). The conjecture (as recorded by Shapiro) says that writing (x₁³ + x₂³ + x₃³)(y₁³ + y₂³ + y₃³) as a sum of
+  cubes of rational functions needs at least 3 × 3 = 9 cubes. Huang, Liu, Lu and Tang (arXiv:2611.11750, November 2026)
+  noticed that 4 cubes are enough, from (P − 1)³ + (P + 1)³ − 2P³ = 6P. Lean checks the identity. Elementary; the
+  "real numbers" spirit of the question is untouched (see ledger). Standard axioms only. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Becker/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/becker-diagonal-compositions.md).
