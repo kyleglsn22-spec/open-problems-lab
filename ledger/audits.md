@@ -1541,3 +1541,17 @@ Internal audit, outside review welcome. Reviewed at fff886c. No Lean changes; no
 ## 2026-11-29 · open-problems-lab PR #167 (Petersen k = 15 shards 14, 18, 22, 23 of 24) · **pass**
 
 - All four shard sizes equal `geng -cu` (3,221 / 4,505 / 4,065 / 6,259, 18,050 in total). My full independent rerun of shard 14 (geng stream split four ways) gave 3,221 read and 3,141 tested, with no hits, identical to the log.
+
+## 2026-11-29 · PR #207 (Alon coupon-collector d = 2: extremal union-of-cycles search, `explorer/alon-coupon/`, log n = 9–13, QUEUE row 4; no Lean) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- `cc()` in `search.py` is the same first-step recursion as `step`/`ccFrom` in `Lab/AlonCoupon/Basic.lean` (|A(S)| > 0
+  for S ≠ V since there are no isolated vertices); the descending mask order is valid (every successor `S | 1<<u` is
+  numerically larger); cycle neighbours (i ± 1 mod p) are correct including 3-cycles (`[3,3,3]` from cycles equals 3K3
+  from edges); partitions into parts ≥ 3 are non-decreasing with no duplicates (counts 4/5/6/9/10 for n = 9–13).
+- `--selftest` passes; an independent dense Markov-chain solve (self-loops kept) matches all four expected fractions
+  (3K3, C4+C5, 3C4, 4K3) to within 2e-14, and a Monte Carlo run agrees within its standard error.
+- Rerunning n = 9–13 reproduces `logs/n09-13.json` exactly apart from `seconds`; the README table and its exact ties
+  match the log.
+- Notes (applied): README cost corrected to 2.7–3× per step (measured n = 16/17/18/19: 6/18/48/129 s; n = 22 about
+  45–60 min); README says ties for n ≥ 15 are float-precision only. QUEUE row 4 estimates hold. Hygiene clean.
