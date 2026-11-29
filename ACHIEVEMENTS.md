@@ -424,6 +424,36 @@ Words we use:
   Standard axioms only, kernel re-check passed. Internal audit: pass with notes (notes applied). Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Karp/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/karp-rising-factorial.md).
+- **2026-11-28, about 3:45 PM ET.** We Lean-checked **Pang's counterexample to Lin's multivariable matrix Young
+  conjecture** (arXiv:2607.11866; conjecture: Lin 2024, Conjecture 5.1). Young's inequality is a basic
+  estimate for products of numbers; Ando proved a version for two matrices, and Lin conjectured one for any
+  number of matrices. Pang's example uses four simple 2 × 2 matrices (projections onto lines at 0°, 30°, 60°
+  and 90°): their product is "bigger" (3√3/8 ≈ 0.65) than the conjectured bound allows (at most 0.6). Lean
+  checks it with Mathlib's matrix square roots and real matrix powers. Standard axioms only, kernel re-check
+  passed. Internal audit: pass with notes (notes applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/MatrixYoung/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/matrix-young-lin.md).
+- **2026-11-28, about 5:30 PM ET.** We Lean-checked **Chalmers' real counterexample to the Drury permanent
+  conjecture** (Electron. J. Linear Algebra 42 (2026) 730–734; conjecture: Drury, published by Zhang 2016). The
+  permanent is the "determinant without minus signs". Drury conjectured an inequality between the permanent of a
+  positive semidefinite matrix and the permanents of its smaller pieces; Hutchinson broke it with complex numbers
+  in 2017 and asked whether it holds for real matrices, which would have settled the real case of the Chollet
+  conjecture. Chalmers' 8 × 8 integer matrix says no. Lean computes all the permanents involved exactly (via a
+  row-expansion formula we proved, since Mathlib had none) and confirms the violation. Standard axioms only,
+  kernel re-check passed. Internal audit: pass with notes (notes applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/DruryPermanent/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/drury-permanent.md).
+- **2026-11-28, about 6:00 PM ET.** We Lean-checked **the counterexample to Mariet and Sra's 2015 step-size
+  conjecture for learning determinantal point processes** (conjecture: arXiv:1508.00792, §2; counterexample:
+  Count ex Machina, arXiv:2608.29595, Theorem A.10). DPPs are probability models for picking diverse subsets;
+  Mariet and Sra proved their learning update always improves the fit with step size 1 and conjectured the same
+  for every larger step that keeps the matrix valid (positive definite). A 2 × 2 example with step 5 makes the fit
+  worse; Lean verifies every step exactly. Caveat: under a stricter reading of "valid step" (the paper's simpler
+  sufficient bound) the conjecture is still open. Standard axioms only, kernel re-check passed. Internal audit:
+  pass with notes (notes applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/DppStep/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/dpp-feasible-step.md).
+
 
 - **2026-11-28, evening ET.** The explicit 505,523-element counterexample to the Non-Cancelling
   Intersections conjecture (3:09 PM entry) is now fully Lean-checked: the lattice itself, its Möbius values, Wilhelm's
@@ -433,3 +463,52 @@ Words we use:
   form is checked by hand and by computer, not in Lean). Internal audit: see the ledger.
   Proof: [Lattice.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/NCI/Lattice.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/nci.md).
+
+- **2026-11-28, about 8:15 PM ET.** We Lean-checked **the counterexample to TxGraffiti–Davila Conjecture 9 on
+  zero forcing and domination** (conjecture: Davila, arXiv:2406.19231v2, §4; counterexample: Demonstrandum,
+  artifacts repository, 2026). Zero forcing is a "spreading" game: start with some blue vertices; a blue vertex
+  with exactly one non-blue neighbour turns that neighbour blue. The conjecture said that for connected cubic
+  diamond-free graphs, the fewest starting vertices needed is at most the domination number plus 2. A 14-vertex
+  graph (two `K₃,₃`'s with a subdivided edge each, joined by a bridge) needs 7 but has domination number 4. Lean
+  proves this, using "forts" (vertex sets the spreading can never enter unless one starts there). Standard axioms
+  only, kernel re-check passed. This appears to be the first formal proof. Internal audit: pass with notes (notes
+  applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/ZeroForcing/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/davila-conj9-zero-forcing.md).
+
+- **2026-11-28, about 8:45 PM ET.** We Lean-checked **the counterexample to Koch and Narayan's 2025 edge bound
+  for bipartite graphs with a unique minimum dominating set** (conjecture: arXiv:2511.01719v1, Conjecture 1;
+  counterexample: Demonstrandum, artifacts repository, 2026). A dominating set is a set of vertices that touches
+  every other vertex; the conjecture gave a formula for the most edges such a graph can have when the smallest
+  dominating set is unique. A 13-vertex bipartite graph has a unique smallest dominating set of size 4 and 22
+  edges, one more than the formula's 21. Lean proves this under both readings of a likely typo in the formula.
+  Standard axioms only, kernel re-check passed. This appears to be the first formal proof. Internal audit: pass
+  with notes (notes applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/KochNarayan/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/koch-narayan-unique-domination.md).
+
+- **2026-11-28, about 9:15 PM ET.** We Lean-checked **the counterexample to Solubilizer Conjecture A.1**, an
+  AI-generated group theory conjecture (arXiv:2412.16177v1, NeurIPS 2024 MATH-AI workshop; counterexample:
+  Demonstrandum, artifacts repository, 2026). It fails already in the 60-element group A₅. Honest weight: this
+  follows quickly from known results about simple groups, so the new part is only the machine-checked proof.
+  Standard axioms only, kernel re-check passed. Internal audit: pass with notes (notes applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Solubilizer/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/solubilizer.md).
+- **2026-11-28, evening ET.** We shrank our counterexample to the Non-Cancelling Intersections conjecture from
+  505,523 to **238,331 elements**, fully Lean-checked (in Wilhelm's lattice form, as before). The new lattice, a variant of Wilhelm's, is built on a finite projective plane with
+  3,783 points instead of a flat grid, and the proof uses a sharper count that looks at two pieces of the tree at
+  once. The published bound (Wilhelm, 2026) was about 10¹⁵ elements with no explicit example. This appears to be the
+  smallest known explicit counterexample. Internal audit: pass with notes (notes applied).
+  Proof: [PG/Lattice.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/NCI/PG/Lattice.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/nci.md).
+
+- **2026-11-28, about 10:30 PM ET.** We Lean-checked **the counterexample to Noga Alon's 2008 graph
+  coupon-collector conjecture** (conjecture: Alon, Discrete Math. 308 (2008), §6 Remark 3; counterexample: Deng
+  and Wang, arXiv:2611.11345, eq. (21)). In this game, each step picks a random vertex, which then "collects" one
+  of its uncollected neighbours at random; the question is how long collecting everything takes on average. Alon
+  guessed that, among graphs where every vertex has the same number of neighbours, groups of triangles take the
+  longest. Lean computes both averages exactly: three triangles take 11167019/705600 ≈ 15.83 steps, but a 4-cycle
+  plus a 5-cycle takes ≈ 16.12. Standard axioms only, kernel re-check passed. This appears to be the first formal
+  proof. Internal audit: pass with notes (notes applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/AlonCoupon/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/alon-coupon-collector.md).

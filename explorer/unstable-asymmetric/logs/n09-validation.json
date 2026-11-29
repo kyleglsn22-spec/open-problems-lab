@@ -1,0 +1,15 @@
+{
+ "script": "unstable-asymmetric/shard.py",
+ "version": "1",
+ "backend": "networkx",
+ "n": 9,
+ "res": 0,
+ "mod": 1,
+ "graphs_read": 261080,
+ "asymmetric_candidates": 131378,
+ "asymmetric_stable": 131378,
+ "asymmetric_unstable": 0,
+ "counterexamples": 0,
+ "hits": [],
+ "seconds": 175.6
+}

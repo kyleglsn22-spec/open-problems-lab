@@ -36,3 +36,22 @@ Result: **nothing below 52 found.** Everything here is negative evidence and too
 - A targeted approach that might still work: exhaustive (not random) generation of cyclically 4-edge-connected
   5-poles on 9–15 vertices whose colouring sets avoid `S`, i.e. structured replacements inside `G52`. This needs an
   orderly generator (nauty/geng); building downloaded C code was not possible in our sandbox.
+
+## Team search (sharded, for helpers): `shard5.py`
+Exhaustive version of the replacement search above: **every** simple 5-pole on `k` vertices (connected, max degree 3,
+`(3k−5)/2` edges, dangling edges on the vertices of degree below 3) is tested as a replacement for one `F` in `G52`.
+`k` is odd, and `5 ≤ k ≤ 15` gives graphs of 40 to 50 vertices.
+
+**Scope, plainly.** This searches one structured family (swap one `F` in `G52` for something smaller). A hit would be
+a new counterexample below 52 vertices. An empty result only rules out this family; it does **not** raise the
+general lower bound of 40.
+
+Setup once: `pip install python-sat networkx`, then `python3 colF.py && python3 compl.py` (about 20 s, makes `S1.pkl`),
+then `python3 shard5.py --selftest` (checks that `F` itself fits and `|S| = 1740`). Per chunk (see `WORKFLOW.md`):
+`geng -cq -D3 k e:e r/m | python3 shard5.py k r m > logs/k<k>-<r>of<m>.json` with `e = (3k−5)/2`.
+
+| k | glued graph | 5-poles | status |
+| --- | --- | --- | --- |
+| 5 | 40 vertices | 4 | done, no hit (`logs/k05-all.json`, generated from the networkx atlas) |
+| 7 | 42 vertices | 22 | done, no hit (`logs/k07-all.json`, networkx atlas) |
+| 9, 11, 13, 15 | 44 to 50 | ? | open, needs `geng`; chunks are GitHub issues labelled `team-search` |

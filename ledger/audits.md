@@ -9,6 +9,23 @@ certificate to check).
 
 ---
 
+## 2026-11-29 · PR #7 (cached CI, incremental kernel replay on PRs) · **pass with notes**
+
+Auditor: separate in-house Claude session (Opus 5.5), not the PR author.
+- The skip key holds up. A module skips leanchecker only if Lake's depHash (source, transitive
+  imports, toolchain, options) and its .olean SHA-256 both match a record written after a passing
+  replay. A missing trace means a full replay and no record. Script failures stop CI (fail-safe).
+- `KERNEL_REPLAY` gives incremental for PRs and for a manual run with full_replay off, and full for
+  pushes to main and a manual run with full_replay on.
+- Finding (fixed in this PR): PR runs used to save caches, so a PR could plant replay records that
+  its own later runs would trust. Now only pushes to main save caches, and only after a passing full
+  replay.
+- Note: a PR can still change the workflow file itself, as with any CI. Reviewers must read changes
+  to `.github/` and `scripts/` by hand. Every push to main replays all modules from scratch, so main
+  stays fully checked.
+
+---
+
 ## 2026-11-25 · Claim 757-1 (Erdős #757 upper bound, PR #4, main 013420f) · **pass with notes**
 
 **Statement fidelity.**
@@ -1085,6 +1102,51 @@ In-house Auditor (independent subagent).
   Classical.choice, Quot.sound only; leanchecker exit 0.
 - Notes (fixed in this PR): credit Kielhorn's earlier disproof in the module docstring and ledger frontmatter;
   mention that `RealRootedNonpos` also forces `f_0 > 0`.
+
+## 2026-11-28 · Claim LY-1 (Lin's multivariable matrix Young conjecture, Pang's m = 4 counterexample) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statements: `absM X = CFC.sqrt (Xᴴ X)`; `(A i) ^ (p i)` elaborates to `CFC.instPowReal` (`CFC.rpow`, not a
+  monoid power); `≤` is the Loewner order (`Matrix.le_iff`); `List.ofFn A` multiplies `A₁A₂A₃A₄` in order;
+  `U ∈ unitaryGroup`; quantifiers ∀ n m A p, ∃ U. Not vacuous; `p_j > 0` vs `p_j > 1` is immaterial for `m ≥ 2`.
+- Own computation (numerical, from scratch): `A₁A₂A₃A₄ = [[0, 3√3/8],[0,0]]`, `|X| = 0.6495·A₄`, RHS
+  `[[1/2, √3/20],[√3/20, 1/2]]` with `λ_max ≈ 0.5866`; `(3/5)I − RHS` has eigenvalues 0.0134, 0.1866.
+  `audit/matrix_young_check.py` (exact `ℚ(√3)`) passes.
+- Logic: `rpow_of_idem`, `absM_eq`, `gap_psd`, `not_linConjecture` sound; no sorry/axiom/native_decide; axioms
+  propext, Classical.choice, Quot.sound only; leanchecker exit 0.
+- Notes (applied): Lin's original text (LAA 2024) was not reachable, so `p_j > 0` and complex `M_n` rest on
+  Pang's quote; ledger says so. Pang's tex numbers it "Conjecture 1"; Theorem 1 (m ≥ 4) and Theorem 2 (m = 3).
+
+## 2026-11-28 · Claim DR-1 (Drury permanent conjecture, real case; Chalmers' 8 × 8 counterexample) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement: `RealDruryConjecture` matches Conjecture 1.1 of Chalmers (Zhang 2016, Eq. (20)) restricted to real
+  PSD matrices; index 0 is the paper's index 1, `B_{k-1,k-1}` paired with `a_1k` for `k = j + 2`; order `n + 2`
+  restriction harmless (counterexample uses `n = 6`). Not vacuous.
+- Logic: `perRec_eq` (induction from `permanent_succ_column_zero`, proved from `Finset.univ_perm_fin_succ`),
+  `Az_eq` (`decide`), `A_posSemidef` sound; no sorry/admit/native_decide; axioms propext, Classical.choice,
+  Quot.sound only.
+- Own computation (subset DP + Glynn's formula, from scratch): `per A = 1204741248`, `per B = 1193136480`,
+  `per B_jj`, minors and `LHS − RHS = 1261300962276352` all agree with the paper, the Lean values and
+  `audit/drury_check.py`.
+- Notes (applied): the ledger claimed a lower bound 5 for the minimal order; the paper gives only "at most 8".
+  Added the every-order-`n ≥ 8` remark.
+
+## 2026-11-28 · Claim DPP-1 (Mariet–Sra feasible-step ascent conjecture for DPP learning) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement: objective, `Δ`, `U_i` and step (2.7) match Mariet–Sra (arXiv:1508.00792); `loglik` is `m` times
+  their normalized `φ`. "Feasible = new iterate positive definite" is the right reading (Appendix A states the PD
+  condition and optimizes it "to find the largest feasible value of `a`"; Prop. A.1 is only sufficient).
+- Logic: no sorry/admit/native_decide; axioms propext, Classical.choice, Quot.sound only; `L₀` and observations
+  match the source.
+- Own computation (sympy, from scratch): `Δ(L₀)` equals the Lean literal, `L₁` equals the source certificate,
+  `L₁` PD, log-likelihood −3.9111 → −4.1707. The step stays PD up to `a ≈ 5.4`; at `a ≤ 4` the likelihood rises,
+  so under the Prop. A.1 reading (bound ≈ 1.90) this example says nothing.
+- Notes (applied): disclose that the source's case file states the Prop. A.1 reading (inconsistent with its own
+  `a = 5`) and that the conjecture stays open under it; note "(2.5)" read as (2.7); shortlist says
+  "PD-feasibility reading"; "Thm A.10" confirmed against Table 1 of 2608.29595.
+
 ## 2026-11-28 · Claim NCI-3 (Lean: the NCI conjecture is false, via P_{79,𝔪}) · **pass with notes**
 
 In-house Auditor (independent subagent).
@@ -1119,6 +1181,196 @@ In-house Auditor (independent subagent).
 - Hygiene clean; `check_no_sorry.sh` passes.
 - Notes (fixed in this PR): ACHIEVEMENTS now says "in Wilhelm's lattice form"; Lattice.lean and the NCI-3 row state
   `w = 13` instead of Wilhelm's 14. The unused-tactic linter warnings in `le_trans` are cosmetic and were left as is.
+
+## 2026-11-29 · Claim TXG-9 (Lean: TxGraffiti–Davila Conjecture 9 is false, via G14) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement read against arXiv:2406.19231v2 §1.1 and §4 (frozen copy in the Demonstrandum repo):
+  - `Blue` is the inductive closure of the paper's colour-change rule (a blue vertex whose other neighbours are
+    all blue forces its last neighbour); `IsZeroForcingSet` = everything blue; `IsDominatingSet` is verbatim.
+  - The paper calls a diamond "a subgraph isomorphic to K4 minus an edge" but defines F-free as induced-free.
+    `DiamondFree` forbids any diamond subgraph, the strongest hypothesis, so the Lean conjecture is weaker than
+    the paper's under either reading. Vertex type `Fin n` covers all finite simple graphs; the "sharp" clause is
+    dropped, which only weakens what is refuted.
+  - Not vacuous: `Finset.univ` is a zero forcing set, so `le_csInf` applies; `γ ≤ 4` has the witness
+    `{0, 3, 7, 10}`; connected, cubic and triangle-free are proved for `G14`.
+  - `G14`'s 21 edges are identical, label for label, to Demonstrandum's `certificate_g14.json` and
+    `chain_indep_k2.edges`.
+- Trust:
+  - `lake build Lab.ZeroForcing.Main` succeeds with no warnings; `leanchecker` replays cleanly.
+  - `#print axioms` for `not_davilaConjecture9`, `not_blue_of_fort` and `hit_card` shows only propext,
+    Classical.choice, Quot.sound.
+  - No sorry, admit, axiom, unsafe, implemented_by or native_decide; `check_no_sorry.sh` passes.
+- Proof spot-checked:
+  - `not_blue_of_fort` (force step gives `N(v) ∩ F = {w}`);
+  - `meets_forts` and `card_ge_of_zf` (the clause list must match `forts` for `h hm` to typecheck), with
+    `vec_eq` and `sum_card`;
+  - the four-way `b6`/`b13` split of `hit_card`, and the final `omega` step.
+- Own computation: `G14` has 2592 forts, exactly 28 minimal, equal to the Lean list. `audit/zero_forcing_check.py`
+  gives γ = 4, Z = 7 by brute force over all subsets, independent of forts.
+- Novelty: AFTD KB has no Davila, TxGraffiti or 2406.19231 entry (its zero forcing items are about forcing
+  polynomials). The Demonstrandum repo has Lean only for Borsuk and Elizalde–Luo; its Conjecture 9 result is
+  graded dual-checker (Python plus Rust). This appears to be the first formal proof.
+- Hygiene clean.
+- Notes (applied): the Main.lean docstring now says Lean proves `γ ≤ 4`, `Z ≥ 7`; claim row status updated and
+  ACHIEVEMENTS entry added; the check script notes its edge list matches the certificate; the shortlist diff also
+  marks rows 11–13 as PR 87 (correct, unrelated bookkeeping).
+
+## 2026-11-29 · Claim KN-1 (Lean: Koch–Narayan Conjecture 1 is false under both readings of Φ, via G13) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement read against arXiv:2511.01719v1, Conjecture 1 (frozen `PaperDraft.tex` lines 145–148 in the Demonstrandum repo):
+  - Bipartite is `G.Colorable 2`; no isolated vertices is `∀ v, ∃ w, G.Adj v w`; `IsDominatingSet` is closed-neighbourhood
+    domination; `dominationNumber` is the `sInf` of dominating-set sizes; uniqueness is
+    `∃! D, IsDominatingSet G D ∧ D.card = γ`; size is `G.edgeFinset.card`; `2 ≤ γ` and `3γ ≤ n` as printed.
+  - `mCore` is the printed formula over ℤ with ⌈γ/2⌉ = (γ+1)/2, ⌊γ/2⌋ = γ/2, the min and the sum over `Icc 1 Φ`
+    with ⌈i/2⌉ = (i+1)/2. `phiLiteral` is Φ as printed; `phiCorrected` is max(0, n − 3γ − (2⌈γ/2⌉ − ⌊γ/2⌋ + 1)).
+    My own transcription reproduces the paper's m(6,2) = 6, m(7,2) = 9, m(10,3) = 15 and the γ = 2 closed forms.
+  - By hand, m(13,4) = 8 + 8 + min(1, 3)·5 = 21, with Φ = max(0, −4) = 0 (literal) and max(0, −2) = 0 (corrected).
+  - The Lean conjecture is the paper's statement restricted to vertex type `Fin n` with a fixed Φ, so it is implied
+    by the paper's statement. Not vacuous: `G13` is proved to meet every hypothesis, with γ = 4 exactly.
+  - `G13`'s 22 edges are identical, label for label, to Demonstrandum's `certificate_13_4.json` and its graph6
+    `L??CA?oBDwN_~?` (decoded independently).
+- Trust:
+  - `lake build Lab.KochNarayan.Main` succeeds (also re-elaborated from source with `lake env lean`); `leanchecker`
+    replays cleanly.
+  - `#print axioms` for `not_kochNarayan_literal`, `not_kochNarayan_corrected`, `gamma_eq`, `unique_mds` and
+    `G13_size` shows only propext, Classical.choice, Quot.sound.
+  - No sorry, admit, axiom, unsafe, implemented_by or native_decide; `check_no_sorry.sh` passes.
+- Proof spot-checked:
+  - `dom_facts` (the kernel-checked `nbr_i` lemmas turn domination into the 13 clauses of `search`, which must
+    match for `h h0 … h12` to typecheck), with `vec_eq` and `sum_card`;
+  - the four-way `b10`/`b12` split of `search`;
+  - `gamma_eq` (`le_csInf`, nonempty via `D0_dom`), `unique_mds`, `G13_size` via the handshake lemma, and the final
+    `omega` step.
+- `audit/koch_narayan_check.py` gives γ = 4 and the single minimum dominating set {0, 1, 8, 9} by brute force,
+  with 22 > 21 under both readings.
+- Novelty: AFTD KB has no Koch–Narayan or 2511.01719 entry. The Demonstrandum repo has no Lean for this problem;
+  its §11 result is graded dual-checker (two Python checkers plus a C sweep filter). arXiv is still v1 (checked
+  2026-11-29). This appears to be the first formal proof.
+- Hygiene clean.
+- Notes (applied): claim row status updated and ACHIEVEMENTS entry added; shortlist row 15 says the source has
+  Python checkers and a C sweep filter; the "unique smallest counterexample" claim is marked as resting on
+  Demonstrandum's single-implementation `geng` sweep. (Demonstrandum's WRITEUP prints the literal Φ(13,4) as
+  max(0, −2) where it is max(0, −4); both are 0.)
+
+## 2026-11-29 · Claim SOL-1 (Lean: Solubilizer Conjecture A.1 of 2412.16177v1 is false, via A₅, x a 5-cycle, y = x²) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement read against arXiv:2412.16177v1, Conjecture A.1 (frozen `src/main.tex` lines 445–447 in the Demonstrandum
+  repo, appendix "Additional Examples → Claude"):
+  - `Sol x` is `{y | Group.IsSolvable (Subgroup.closure {x, y})}`; groups are `G : Type` with `[Finite G]`, as the
+    paper defines `Sol_G` only for finite `G` (main.tex line 99). "Contains a non-trivial normal subgroup of G" is
+    `N.Normal ∧ N ≠ ⊥ ∧ ↑N ⊆ Sol x ∩ Sol y` (normal in `G`, as printed).
+  - Both readings of "any two elements" are refuted: `ConjectureA1` (with `x ≠ y`) and `ConjectureA1AllPairs`, linked by
+    `allPairs_imp`. The Lean statements are special cases of the paper's, so refuting them refutes it. Not vacuous:
+    `x ≠ y` is proved, and non-emptiness holds because `1 ∈ Sol z` for every `z` (true in the paper too).
+- Trust:
+  - `lake build Lab.Solubilizer.Main` succeeds with no warnings; `leanchecker` replays cleanly.
+  - `#print axioms` for `not_conjectureA1`, `not_conjectureA1AllPairs`, `closure_x_g` and `one_mem_Sol` shows only
+    propext, Classical.choice, Quot.sound.
+  - No sorry, admit, axiom, unsafe, implemented_by or native_decide; `check_no_sorry.sh` passes.
+- Proof spot-checked:
+  - `c5`, `c5sq`, `inv2` evaluate to (0 1 2 3 4), (0 2 4 1 3), (1 2)(3 4), as documented; with Mathlib's
+    `(p * q) i = p (q i)`, `x * g` is the 3-cycle (0 1 3).
+  - `closure_x_g`: orders 5, 2, 3 via `orderOf_eq_prime`, so `30 ∣ |H|`; index 2 gives normality
+    (`normal_of_index_eq_two`), ruled out by simplicity, and otherwise `eq_top_of_card_eq`.
+  - `not_solvable_A5` (`IsSimpleGroup.comm_iff_isSolvable`, with `x`, `g` not commuting), `one_mem_Sol`
+    (closure {z, 1} = zpowers z), `g_not_mem` (via `topEquiv`) and the final `eq_bot_or_eq_top` split.
+- Own computation: Sol_{A₅}((0 1 2 3 4)) has 10 elements and equals N_{A₅}(⟨x⟩) (= D₁₀); every non-identity element of
+  A₅ has Sol ≠ A₅. `audit/solubilizer_check.py` passes.
+- Novelty: AFTD KB has no 2412.16177 or solubilizer entry. The Demonstrandum repo has no Lean for this problem; its §7
+  result is graded dual-checker. arXiv is still v1 (checked 2026-11-29). This appears to be the first formal proof.
+  The result is mathematically trivial: besides the disclosed Sol_{A₅}(5-cycle) = D₁₀ (implicit in 2309.09104), the
+  characterisation R(G) = {x : Sol_G(x) = G} (Guralnick–Kunyavskii–Plotkin–Shalev 2006) refutes A.1 in every non-abelian
+  simple group for every x ≠ 1.
+- Hygiene clean.
+- Notes (applied): claim row status updated and ACHIEVEMENTS entry added; ledger states the triviality and that the
+  "normal in the intersection" variant is not refuted; GAP-search wording softened; the Python script now asserts
+  Sol(x) = N(⟨x⟩).
+## 2026-11-28 · Claim NCI-4 (Lean: the NCI conjecture is false, via the 238,331-element lattice over PG(2,61)) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement: `Lab.NCI.PG.not_NCIConjecture : ¬ NCIConjecture` uses `Lab.NCI.NCIConjecture` from `Lab/NCI/DATree.lean`,
+  unchanged since PR #79 (`git diff 1e6acd2 HEAD` touches no file outside `Lab/NCI/PG/`, `Lab.lean`,
+  `scripts/Axioms.lean` and docs). No redefinition, no extra hypotheses. A negated ∀ cannot be vacuous: the witness
+  is the concrete `E` with the instances `Fintype`, derived `DecidableEq`, `Lattice` (explicit meets, joins as infs
+  of upper bounds), `BoundedOrder` and `DecidableRel`; the proof goes through `mobius_bb`, `gadget` etc. stated for
+  those instances. `E.card_eq : Fintype.card E = 238331`.
+- Lattice: same shape as the audited `Lattice.lean` with incidence `q − l ∈ D` over `ZMod 3783`; 12 marked points
+  `l + Dl[0..11]` per line and 61 of the 66 pairs (all but `(0,j)`, `j ≤ 5`), so μ(bb) = 1 − 62 + 61 = 0;
+  μ(atom) = −1, μ(cc) = 1 proved. The perfect-difference property is proved in the kernel (`diffMask_eq` +
+  `diff_surj` + the counting step `diff_inj`), and from it 62 points per line, 62 lines per point, one line per pair.
+- New counting step, checked on paper: the crossing lemma (`PTree.crossing 146`, including the `−` case) gives a `+`
+  node `T = A ⊔ B`, all three admissible (every tree node is, by Lemma 5.1/6.1), `|B| ≤ |A| ≤ 145 < 146 ≤ |A|+|B|`.
+  Per line `α ≥ [x≥2]` (A admissible), `β ≥ [y≥2]` (B admissible), `α+β ≥ [x=y=1]` (T admissible, trace 2); the
+  template's left side is `≤ (z₁+z₃)α + (z₂+z₃)β` because `f ≤ α+β` and `z ≥ 0`; `Σα ≤ 12|A|` since each point has
+  at most 12 marking lines. `Σx = 62|A|`, `Σx(x−1) = |A|(|A|−1)` (ordered pairs of `A`, one line each) and
+  `Σxy = |A||B|` (pairs in `A × B` are distinct points since `A ∩ B = ∅`, one line each); `Σ1 = 3783`. Summing gives
+  exactly `Tmpl.total ≤ Tmpl.budget`. Lean's `key` states and proves this; `x + y ≤ 62` comes from `trace_add_le`.
+- Own checker `audit/nci_pg_check.py` (stdlib, written without `pg.py`; reads `Dl` and `tmpls` from the Lean files):
+  `Dl` is a perfect difference set mod 3783; every point is marked by exactly 12 lines; 61 pairs, 238,331 elements;
+  moment identities on random disjoint `A, B`; the four templates hold on all `x + y ≤ 62`; all 5,329 pairs
+  `b ≤ a ≤ 145`, `a + b ≥ 146` are excluded (per template 2551/3668/3241/975). Brute-force cyclic `PG(2,q)` lattices
+  for `q = 3, 5, 7` (same drop-pairs rule): partial order, all meets, μ(atom) = −1, μ(cc) = 1, μ(bb) = 0, every
+  element but ⊤ a meet of atoms. Mutating one template coefficient or one entry of `Dl` makes it fail.
+- Trust: `lake build Lab` succeeds; `check_axioms.sh` passes (`not_NCIConjecture`, `no_winning_plane_tree`,
+  `E.card_eq`: propext, Classical.choice, Quot.sound only); `check_no_sorry.sh` passes; `lake env leanchecker` on
+  `Lab.NCI.PG.Plane`, `.Count`, `.Lattice` exits 0. No sorry/admit/axiom/native_decide/implemented_by; the finite
+  checks use `decide +kernel` (kernel reduction, no extra axiom). Unused-tactic linter warnings in `le_trans` are
+  cosmetic.
+- Hygiene clean (no emails, private links or budgets in the new files).
+- Notes (wording only, not affecting the proof):
+  1. `ACHIEVEMENTS.md` (2026-11-28 evening entry, lines 437–443) says "counterexample to the Non-Cancelling Intersections
+     conjecture ... fully Lean-checked" without "in Wilhelm's lattice form", which the NCI-3 audit required for the
+     earlier entry; the set-family link (Remark 3.4, every element a meet of atoms) is again not in Lean. Suggest adding
+     the qualifier. "Appears to be the smallest known explicit counterexample" is suitably hedged.
+  2. The lattice is a variant of Wilhelm's: projective instead of affine plane, `w = 12` (Wilhelm's `⌈√(2q)⌉+1` would be
+     13) and 61 of the 66 pairs. `PG/Lattice.lean` and the ledger row say this in substance; "Wilhelm's lattice ...
+     over PG(2,61)" in the claim is acceptable but "a variant of Wilhelm's lattice" would be more exact.
+  3. `explorer/nci/README.md:120` "so `238,331` is where this method stops": supported only by the floating-point LP
+     closure at `q = 59`, `d = 12` (`pg_lp.py`); suggest "the method fails at `q = 59`" (as the ledger says).
+  4. `ledger/nci.md:73` "Next steps: a Lean formalization looks feasible ..." is stale (pre-existing, since NCI-3).
+  5. `ledger/nci.md:32` still says "audit pending"; update to "internal audit pass with notes".
+
+## 2026-11-29 · Claim ALON-1 (Lean: Alon's graph coupon-collector conjecture is false, via cc(C₄ ⊔ C₅) > cc(3K₃)) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement: `OpenProblemsLab.AlonCoupon.not_alonConjecture : ¬ AlonConjecture` (`Lab/AlonCoupon/Basic.lean`).
+  `cc` is defined by first-step analysis, not on a probability space. From covered set `S ≠ V`, the chain stays
+  put with probability `1 − |A(S)|/n` and moves to `S ∪ {u}` with probability `1/(n·|N(v)\S|)` for each
+  `v ∈ A(S)`, `u ∈ N(v)\S`. Dividing out the self-loop gives exactly `step`'s `(n + ΣΣ E(S∪u)/|N(v)\S|)/|A(S)|`,
+  `E(V) = 0`. Whether the sampled vertex is itself covered is ignored, as in the paper. Each call is on a
+  strictly larger set, so the fixed point is unique and equals the expected absorption time; `ccFrom k S` is exact
+  for `k ≥ n − |S|`, so `cc G = ccFrom G n ∅` is exact. With an isolated vertex (e.g. `d = 0`) the true value is
+  ∞ but Lean's division by 0 makes `cc` = 0; `AlonConjecture`'s `1 ≤ d` excludes this, since a `d ≥ 1` regular
+  graph has `A(S) ≠ ∅` for `S ≠ V`. Alon [2] already takes `d, n` positive, so the Lean statement is equivalent
+  (the extra `n = 0` case is trivial). `cliqueUnion 9 2` has blocks {0,1,2},{3,4,5},{6,7,8} = 3K₃; `C45` has
+  edges 0-1-2-3-0 and 4-5-6-7-8-4, and `C45_regular` (degree 2) is checked by the kernel. Defining `cc` by the
+  recursion is an acceptable, standard formalization, and it is disclosed in `Basic.lean` and the ledger.
+- Proof: `ccFrom_eq_of_fixed` (induction on `k`; base case `S = univ` from the card bound; successor case
+  unfolds `step` and uses `card (insert u S) = card S + 1` for `u ∉ S`) is correct. Two 512-entry tables are
+  checked by the kernel to be fixed points of `step`, split 8 ways on vertices 0, 1, 2 (`by_cases`,
+  exhaustive). `cc_eq_of_fixed` reads off entry 0; the final step is `norm_num` on
+  1083500084269/67212633600 ≤ 11167019/705600.
+- Own computation (separate DP, self-loop kept, not divided out): cc(3K₃) = 11167019/705600 ≈ 15.826 and
+  cc(C₄ ⊔ C₅) = 1083500084269/67212633600 ≈ 16.120 (difference ≈ 0.294); all 512 entries of both Lean tables
+  match. The paper gives no numbers for (21), but the same recursion reproduces its (24)
+  cc(3C₄) = 390968681/16200000 and (25) cc(4K₃) = 222738867019/9685021500 exactly, confirming the convention.
+  `audit/alon_coupon_check.py` (full chain `(I − P)E = 1` plus Monte Carlo) passes.
+- Trust: `lake build Lab.AlonCoupon.Main` and `lake build Lab` succeed; `lake env leanchecker` on
+  `Lab.AlonCoupon.Basic`, `.C45`, `.K3`, `.Main`, one at a time, exits 0; `#print axioms` (scratch file outside
+  the repo) for `not_alonConjecture`, `cc_C45`, `cc_3K3`, `C45_regular`: propext, Classical.choice, Quot.sound
+  only; `check_axioms.sh` and `check_no_sorry.sh` pass. No sorry/admit/axiom/native_decide/unsafe/implemented_by.
+- Source: Deng–Wang arXiv:2611.11345v1, eq. (21). Reference [2] is N. Alon, "Problems and results in extremal
+  combinatorics—II", Discrete Math. 308 (2008), 4460–4472, Section 6, Remark 3, which matches `Basic.lean`.
+- Novelty: AFTD has only the follow-up open problems OP-1376/OP-1377 (source 2611.11345) and the
+  AFTD-proposed OP-1437, not the conjecture. No coupon-collector content in Mathlib or formal_conjectures; no
+  relevant Lean code found on GitHub. This appears to be the first formal proof.
+- Hygiene clean (no claude.ai links, emails, model names or private material in the new files).
+- Fixes (applied): claim status updated; the Known-results row now says "all but at most six vertices in C₄
+  components"; ledger cites Alon, Discrete Math. 308 (2008); claim row says `cc` is the first-step recursion;
+  `cc` docstring notes the junk value with isolated vertices.
 
 ---
 
@@ -1164,3 +1416,12 @@ Internal audit, outside review welcome. Reviewed at fff886c. No Lean changes; no
 ## 2026-11-29 · open-problems-lab PR #100 (QUEUE.md next batch, docs only) · **pass**
 
 - Issue links #83–#86, #91, #92–#99 match their issues. Commands are correct (k = 15 uses 20 edges; the n = 11 total 1,006,700,565 = OEIS A001349(11)). The "done so far, no hits" line matches audited results.
+
+## 2026-11-29 · open-problems-lab PR #102 (Erdős #757 slack search n = 20 and 23, seed 1, outside helper RocketSloth, chunk #86) · **pass**
+
+- **Reproduced:** a full rerun of n = 20 seed 1 is identical line for line (except seconds); the self-test passes; the logs come from `anneal_slack 1` (PR #81).
+- **Checked:** slackA/slackB arithmetic holds on every row, all ≥ 0 (best slackA 2 / 3, slackB 0 / 0). For the best sets, τ = 8 and 9 by my own MaxSAT. Claims: n = 23 was claimed by RocketSloth only, so there's no double count. Heuristic evidence only, not a proof.
+
+## 2026-11-29 · open-problems-lab PR #112 (QUEUE.md: Mizzi n = 11 shards 8–15, issues #104–#111, docs only) · **pass**
+
+- Issues #104–#111 follow the #92 command pattern with the correct shard/res/mod/log names, and the queue rows link correctly. The done line ("Petersen k = 5 to 13") is correct with PR #90 on main.
