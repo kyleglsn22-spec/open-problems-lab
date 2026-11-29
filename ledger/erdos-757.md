@@ -144,3 +144,11 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   outside computer proof (hturcotte1/Erdos-757) not audited by us; Henning–Yeo is our Lean. Engine validated by
   reproducing all 144 published outside cell lists exactly. Details: `explorer/erdos757/cell25/README.md`.
   Internal audit pending.
+- 2026-11-29: Claim 757-13 (burst seat 3): inequality B = I11 (`11τ ≤ 3n + 2m`) holds on the abstract class C for all
+  `n ≤ 28`, by our own engine (`explorer/erdos757/cell25/verify_i11.py`, 59 negative-slack cells, all empty;
+  every A-violating cell with n ≤ 30 other than (25,23,11) violates B, so A now holds for n ≤ 28). So
+  claim 757-12 (f(25) = 15) and "Conjecture A for every (4,5)-set with at most 27 points" no longer depend on the
+  outside computation; they rest on our code and our Lean Henning–Yeo. (I11 for n ≤ 27 was already claimed outside,
+  hturcotte1/Erdos-757; this is an independent re-verification.) New forbidden configuration **Q8** (8 points, 6
+  edges, in class C, not realisable in any order, with an exact 729-case certificate): every abstract class the
+  f(25) computation rejected contains it (`explorer/erdos757/census/Q8.md`). Internal audit pending.
