@@ -22,7 +22,7 @@ soluble.
 ## Claims
 | ID | Claim | Author (person + AI) | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| DC-1 | Lean: `DeaconescuConjecture` is false. In `G = S₅ × C₆³` (order `25920`), exactly `13482` elements have order `6` (`2 · 13482 ≥ 25920`), and `G` is not soluble because `S₅ ↪ G`. Count: `orderOf x = 6 ↔ x⁶ = 1 ∧ x² ≠ 1 ∧ x³ ≠ 1`; every `c ∈ C₆³` has `c⁶ = 1`; the fibre over `a ∈ S₅` has `182, 208, 189, 216` or `0` elements according to the order of `a` (`1, 2, 3, 6`, other); kernel sums over the `120` permutations | Kyle + Claude, 2026-11-29 | proved, awaiting internal audit | `not_deaconescuConjecture`, `count_order_six`, `card_G`, `not_isSolvable_G` in `Lab/Deaconescu/Main.lean`; independent brute force `audit/deaconescu_check.py` |
+| DC-1 | Lean: `DeaconescuConjecture` is false. In `G = S₅ × C₆³` (order `25920`), exactly `13482` elements have order `6` (`2 · 13482 ≥ 25920`), and `G` is not soluble because `S₅ ↪ G`. Count: `orderOf x = 6 ↔ x⁶ = 1 ∧ x² ≠ 1 ∧ x³ ≠ 1`; every `c ∈ C₆³` has `c⁶ = 1`; the fibre over `a ∈ S₅` has `182, 208, 189, 216` or `0` elements according to the order of `a` (`1, 2, 3, 6`, other); kernel sums over the `120` permutations | Kyle + Claude, 2026-11-29 | proved, internal audit pass (2026-11-29) | `not_deaconescuConjecture`, `count_order_six`, `card_G`, `not_isSolvable_G` in `Lab/Deaconescu/Main.lean`; independent brute force `audit/deaconescu_check.py` |
 
 Statement notes for the Auditor:
 - "Order `k`" is read as exact order (`orderOf g = k`), which is the conjecture's wording. The paper's abstract says
