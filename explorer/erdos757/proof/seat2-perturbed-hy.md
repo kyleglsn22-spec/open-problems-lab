@@ -140,6 +140,17 @@ The census seat realised all 24 in their smallest form (gadget, leaf edge `{7, x
 outside edge at each vertex of `f`, all outside points new: 22 points, 13 progressions; `census/glue_h10.py`), so
 they cannot be excluded on realisability grounds. Any fix has to look outside the gadget, which is the case for a potential that counts pendant `H₁₀`'s.
 
+## 6. Counting pendant H₁₀'s in the potential (relocates the deficit)
+
+Add `+δ·p(H)` to the weight, `p` = number of pendant `H₁₀`'s. For real sets this costs nothing: removing the 7 inner
+points of every pendant leaves a real set, so `m − 6p ≤ n − 7p − 2`, i.e. `m ≤ n − 2 − p`, and
+`A n + B m + δ p ≤ (A + B) n − (B − δ) p`. A pendant needs `δ ≥ 9β − 8α` (= 18 at (4009, 3990)), since its
+strict slack is `8α − 9β`.
+But in Claim 6's centre-line case, deleting `x` creates a pendant in `H − x`, so `H − x` gets the extra `δ` and the
+deletion needs `δ` more slack; deleting `x` with the 7 inner vertices (8 vertices, 9 edges) gives `8A + 9B − 68000
+= −18` again. The deficit moves; it does not go away. A random search (`cex_search.py`: centre-line pendant, `x` of
+degree 3, 2 to 7 random extra edges, sparse) found no counterexample to the perturbed inequality (least slack 4011).
+
 Files: `perturbed-hy/` (scripts, failure lists). Reproduce: from the repository root,
 `explorer/erdos757/proof/perturbed-hy/mkcopy.sh 4009 3990 983 1021 && python3 explorer/erdos757/proof/perturbed-hy/fixes.py && python3 explorer/erdos757/proof/perturbed-hy/sorryloop.py Lab.HYd.Theorem6`
 (about 15 minutes with the Mathlib cache; delete `Lab/HYd` afterwards).
