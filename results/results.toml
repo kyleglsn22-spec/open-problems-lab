@@ -830,5 +830,5 @@ line = "False: in Larson's rank-9 binary matroid on 18 elements, two pairs of co
 status = ["Lean-checked", "audited"]
 novelty = "first-formal"
 note = "Larson, arXiv:2607.02208, Theorem 1.5."
-prs = [0]
+prs = [712]
 links = [["Main.lean", "Lab/Farber/Main.lean"], ["ledger", "ledger/farber-white-exchange.md"]]
