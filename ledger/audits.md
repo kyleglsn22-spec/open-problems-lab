@@ -2241,3 +2241,17 @@ In-house Auditor, head 4f60a0c.
 - **P2 mild certificate** (s3 st88): L5 = −1.1505e13 (normalisation; entries 0.145 to 20.6), T = 2.76352. Drift exponent 11.01, negative.
 - **P3** (s1 st87): rad35/prec700 gives L6 = +432.17822, T = 1.82710. Drift exponents 12.90/12.80, positive. All 6 free entries are used.
 - The sign patterns match `patterns.py` exactly (exact zeros), and the table is well formed.
+
+## 2026-11-29 · second Auditor batches 16-20 (helper logs) · **pass**
+
+Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
+
+- PR 313 at e295862: #64 n=54 c08 (#376) and n=56 c01, c02, c32, c33, c34 (#452, #453, #483-#485). Exact unit coverage, complete, 0 accepted, no hits; n=56 shards 236 and 243 reran with identical node counts. The LV3 tri05/tri13 parts are unchanged since 3123291.
+- PR 560 at 7c14c1f: #757 slack anneal n=34 seeds 1-4 (#498), no HIT. Exact τ by CP-SAT = 12 for all, slackA 11/10/12/12 and slackB 4/2/6/6, matching the logs. path_C_eaten seeds 1-4 (#441), 100 starts each, best 4; all 142 order-4 records certify (new certified count for this pattern, which had only an order-1 witness; a claim would go to the LV thread).
+- PR 558 at 1ddbf6e: #757 slack anneal n=32 seeds 1-4 (#496), no HIT; exact τ (CP-SAT) = 12 for all, slackA 7/8/10/8, slackB 2/4/8/4, matching. PASS.
+- PR 559 at 19b114c: round 3 #417, tri03 s21-28 at 4 starts, best 7 (tie with LV3-5); all six order-7 records certify. PASS.
+- PR 547 at 329925b: first #757 T4c chunk, (13,13,12) chunk 31 = shards 124-127 of 128 (#538). PARAMS, slice sha and exact coverage against chunks-13-13-12.json; all 48 pairs UNSAT; pair ((1,3),(2,11)) of shard 126 reran UNSAT. PASS.
+- PR 412 at e00f110: T4c chunks 0-1 (shards 0-7, 104 pairs) all UNSAT, shard 0 pair 0 reran UNSAT. #64 n=54 c04-c07 (#372-#375): exact units, complete, no hits; 226 piece 14 reran identically. PASS.
+- PR 316 at 0fe44c8: #757 slack anneal n=33 seeds 1-4 (#497), no HIT, exact τ=12, slackA 11/10/9/10, slackB 7/5/3/5, matching. PASS.
+- PR 563 at f98f409: #757 T4c (13,13,12) chunks 13 and 21 (#520, #528), shards 52-55 and 84-87, 96 pairs all UNSAT; shard 85 pair 5 reran UNSAT. PASS.
+- PR 313 at 5b6d3f7: #64 n=56 c29-c31 (#480-#482), exact units, complete, no hits; 249/5 reran identically. PASS.
