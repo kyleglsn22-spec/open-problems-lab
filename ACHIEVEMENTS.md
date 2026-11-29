@@ -696,6 +696,12 @@ Words we use:
   certificates, not Lean. Internal audit: see ledger. Proof:
   [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-19, LV3-20: seven nested cycles in two more food webs, computer-certified** (2026-11-29, about 12:35 PM ET).
+  Certified weak foci of order 7, so 7 small limit cycles, where 1 and 2 are mutualists, 3 eats 1, and 2 and 3
+  compete (tri04, moderate parameters, found by a helper search), and where two mutualists both eat a third species
+  (tri11, reached by continuing from the order-6 point). Ball-arithmetic certificates, not Lean. Internal audit: see
+  ledger. Proof: [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **2026-11-29, 11:45 AM ET.** By exhaustive computer search we showed that no cubic graph with at most 52
   vertices is a counterexample to Erdős problem #64 ($1000 prize): every such graph has a cycle of length 4, 8 or
   16. Earlier searches had reached 34 vertices (published bound: 30). Internal audit: pass with notes (up to 50
