@@ -856,6 +856,17 @@ prs = [712]
 links = [["Main.lean", "Lab/Farber/Main.lean"], ["ledger", "ledger/farber-white-exchange.md"]]
 
 [[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "Reintroduction window: deadline formula and second windows (RW-1, RW-2)"
+line = "For a species that maintains its own slowly decaying habitat, the deadline for a successful reintroduction is the time for the habitat to fall to a rebuild threshold minus the time the released group needs to grow to take-off size (checked numerically, a conjecture); and in some 3-species food webs the absence times that work are not one interval (a release works, a later one fails, a later one works again)."
+status = ["computer search", "audited"]
+novelty = "unknown"
+note = "Formula: within 1 to 3 % of simulation for one species, median 4 % over 580 random 3-species webs. It applies classical slow-passage (entry-exit) ideas; not proved. Second window: path_C_eats example independently rechecked with absorbing extinction at 1e-12 and 1e-6; not interval-certified."
+prs = [748]
+links = [["explorer/reintroduction", "explorer/reintroduction/"], ["ledger", "ledger/reintroduction-window.md"]]
+
+[[result]]
 kind = "ours"
 date = "2026-11-29"
 title = "Box-free 14 × 14 × 14 grid (Alm–Miller)"
