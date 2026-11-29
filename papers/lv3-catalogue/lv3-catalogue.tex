@@ -47,12 +47,12 @@ three-species Lotka--Volterra (LV) dynamics this is a Hilbert-16th-type problem.
 three competitors, where the best known count rose from 2 (Hofbauer and So, 1994) through 4 to a recent preprint
 reporting 8 (Wang, Shao and Dai, 2026). We treat every interaction pattern separately. There are 30 self-limited
 three-species patterns up to relabelling, including 16 ``triangles'' in which every pair interacts. For each of the
-16 triangles we give a computer-certified weak focus of high order, hence a lower bound on the number of small limit
+14 triangles that can oscillate we give a computer-certified weak focus of high order, hence a lower bound on the number of small limit
 cycles around one coexistence equilibrium: 8 in three patterns (including two that mix mutualism or competition with
 predation), 7 in four, 6 in three, 5 in three (including omnivory, where 2 was the best published count we found),
 and 3 in the rock--paper--scissors predation loop. The two balanced (mutualist-type) triangles admit no periodic
 orbit at all. We also show which of the 30 patterns can oscillate at all (18 can, 12 cannot), and give certified
-counts of 5 to 6 cycles in the simplest oscillating webs, which have only two links. Each count rests on a
+counts of 5 or 6 cycles in three of the four simplest oscillating webs, which have only two links. Each count rests on a
 ball-arithmetic Krawczyk certificate. All code, certificates and audit logs are public. We also state a conjecture,
 supported by numerics and by two proved centre mechanisms, that 3 is the maximum for the predation loop.
 \end{abstract}
@@ -110,8 +110,8 @@ patterns, 12 never have a periodic orbit of any size, for any parameters, and 18
 parameters (ours; the ``never'' side is proved by hand, the ``can'' side by certificates).
 \item \textbf{Mutualist triangles never cycle} (Theorem~\ref{thm:balanced}). This is a short proof of a statement
 that may well be folklore. We found no source stating it for all growth rates without a dissipativity assumption.
-\item \textbf{The simplest oscillating webs}, with only two links, carry 5 or 6 small limit cycles
-(Table~\ref{tab:paths}; ours, computer-certified).
+\item \textbf{The simplest oscillating webs}, with only two links: three of the four carry 5 or 6 small limit
+cycles, and the fourth at least 1 (Table~\ref{tab:paths}; ours, computer-certified).
 \item \textbf{A ceiling conjecture} for the predation loop (Conjecture~\ref{conj:loop}), with two proved centre
 mechanisms that explain the numerics.
 \end{enumerate}
@@ -198,8 +198,10 @@ in about 100 independent chunks (one pattern and one random seed each), many of 
 
 \subsection{Audits}
 Each claimed count was re-checked by a separate audit session that had not produced it. The checks were: re-running
-the certificate at other radii and precisions, sometimes with different choices of unknown entries; an independent
-computation of $L_1$ by the Kuznetsov formula \cite{Kuznetsov2004}; and a Taylor-integration check that the
+the certificate at other radii and precisions, sometimes with different choices of unknown entries; where applicable, an
+independent computation of $L_1$ by the Kuznetsov formula \cite{Kuznetsov2004} (used for the order-1 witnesses and
+as a spot check); and, for the claims audited in-house (not the re-certified points of \cite{WSD2026}), a
+Taylor-integration check that the
 per-turn drift of a trajectory near the certified point scales like $\rho^{2k+1}$, as an order-$k$ focus predicts
 (``drift exponent'' $2k+1$, for example 17 for order 8). For the omnivory point of order 3, a direct simulation of an
 unfolded system finds the three cycles (attracting, repelling, attracting) at the expected amplitudes. These audits
