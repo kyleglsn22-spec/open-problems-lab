@@ -14,9 +14,11 @@ ord_pair.py solves one SAT instance per port pair (portsA, portsB). For (11, 13)
    rounds) * G. So if the max-plus cycle mean of L_A (x) L_B exceeds G, the pair is UNSAT for every potential
    range. With ord_pair.py's potential range [0, PM] each entry also needs W_A <= gA + PM, W_B <= gB + PM
    (reported separately as "PM").
-3. Mirror symmetry. Reflecting the line maps a chain to a chain: (pa, pb) -> (r(pa), r(pb)) with r(i) = n - 1 - i
-   on each gadget. Swapping A's port order while reflecting B gives the same point set:
-   (pa, pb) -> (swap(pa), r(pb)); likewise (pa, pb) -> (r(pa), swap(pb)). One pair per orbit is kept.
+3. Mirror symmetry. Reversing A's port order while replacing B by its mirror image gives literally the same point
+   set: (pa, pb) -> (swap(pa), r(pb)), with r(i) = n - 1 - i applied to both ports. Likewise
+   (pa, pb) -> (r(pa), swap(pb)). Composing the two gives the whole-line reflection (r.swap, r.swap). These generate
+   a group of order 4, and one pair per orbit is kept. (pa, pb) -> (r(pa), r(pb)) is NOT used: it is not one of
+   these maps, and no proof that it preserves the answer is known (audit of PR 143).
    (Checked on the 5/9 self-test: every image of ((5,7),(5,7)) is also FOUND by ord_pair.py.)
 
 usage:  python3 pair_filter.py nA nB G [PM]      -> writes results/pairs-nA-nB-G.json (survivors, one per orbit)
@@ -28,7 +30,7 @@ from pysat.solvers import Cadical153
 from pysat.formula import IDPool
 from ord_pair import Gadget, port_list
 
-VERSION = "1"
+VERSION = "2"
 NEG = None
 
 
@@ -97,7 +99,7 @@ def orbit(nA, nB, pa, pb):
     seen = {(pa, pb)}; todo = [(pa, pb)]
     while todo:
         x, y = todo.pop()
-        for z in ((r(nA, x), r(nB, y)), (sw(x), r(nB, y)), (r(nA, x), sw(y))):
+        for z in ((sw(x), r(nB, y)), (r(nA, x), sw(y))):
             if z not in seen: seen.add(z); todo.append(z)
     return seen
 

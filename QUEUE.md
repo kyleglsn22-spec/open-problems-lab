@@ -23,6 +23,6 @@ self-test, but you do not need to claim the setup task.
 | 8 | Mizzi search: n = 11, shard 14 of 32 | [#110](../../issues/110) | About 2.5 hours with pynauty; setup in #92 |
 | 9 | Mizzi search: n = 11, shard 15 of 32 | [#111](../../issues/111) | About 2.5 hours with pynauty; setup in #92 |
 
-Done so far, no hits: Mizzi on 9 and 10 vertices, and n = 11 shards 0 to 3; Petersen k = 5 to 13; Erdős #757 chunk #83. In progress: Petersen k = 15 shard 0 (#91), Mizzi n = 11 shards 4 to 7 (#96 to #99), Erdős #757 chunks #85 and #86 (every size from 18 to 30 is claimed), and #84 shard 2. #84 shards 3 to 7 are paused: a symmetry reduction leaves only about 100 port pairs, which will become one short task.
+Done so far, no hits: Mizzi on 9 and 10 vertices, and n = 11 shards 0 to 3; Petersen k = 5 to 13; Erdős #757 chunk #83. In progress: Petersen k = 15 shard 0 (#91), Mizzi n = 11 shards 4 to 7 (#96 to #99), Erdős #757 chunks #85 and #86 (every size from 18 to 30 is claimed), and #84 shard 2. #84 shards 3 to 7 are paused: a symmetry reduction leaves about 300 port pairs, which will become one short task.
 
 When every task above is taken, there is nothing to do yet: comment on the parent issue ([#66](../../issues/66), [#67](../../issues/67) or [#82](../../issues/82)) and the maintainers will add the next batch (more Mizzi n = 11 shards, more Erdős #757 ideas).

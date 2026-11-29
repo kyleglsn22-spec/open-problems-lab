@@ -106,21 +106,21 @@ all UNSAT.
 A `FOUND` line is only a candidate: the chain must still be checked for relations across copies (as in
 `gadgets/five_ninths_all_k.py`), and the Auditor re-checks every find.
 
-**Cutting the search down (2026-11-29, `gadgets/pair_filter.py`).** Mirror symmetry makes most port pairs
-redundant. Reflecting the line gives (pa, pb) -> (r(pa), r(pb)). Reversing one gadget's port order while reflecting
-the next gadget gives the same point set. One pair per orbit is enough, and orbits have up to 8 pairs (16 when the
-two gadgets have the same size). Result: (11, 13, 11) drops from 7,920 pairs to 1,200 orbits. 61 of those are
-already UNSAT in #85's shard 0, which leaves 1,139. (12, 12, 11) drops from 4,095 pairs to 650 orbits. After #84
-shards 0 and 1 and the pilots, 101 remain.
+**Cutting the search down (2026-11-29, `gadgets/pair_filter.py` v2).** Mirror symmetry makes some port pairs
+redundant. Reversing A's port order while replacing B by its mirror image gives literally the same point set:
+(pa, pb) -> (swap(pa), r(pb)). The same holds for (r(pa), swap(pb)). Their composition is the whole-line reflection.
+This group has order 4, or 8 when the two gadgets have the same size. One pair per orbit is kept.
+(pa, pb) -> (r(pa), r(pb)) is not used, because nothing proves it preserves the answer. v1 used it, and the PR 143
+audit caught that.
 
-Checks: every image of the known 5/9 pair is FOUND, and 8 random (11, 11, 10) orbits (56 solves, mixing FOUND and
-UNSAT) give the same answer across each orbit.
+Result: (11, 13, 11) goes from 7,920 pairs to 1,938 open orbits (62 are already UNSAT in #85's shard 0).
+(12, 12, 11) has 306 open orbits left after #84 shards 0 and 1 and the pilots.
 
-The cheap lower-bound cycle test in the same script removes nothing at these sizes. Per-entry minima of W are too
-weak, so the test is kept only as a sound no-op.
+The cheap lower-bound cycle test in the same script removes nothing at these sizes. The per-entry minima of W are
+too weak.
 
-Timing for (11, 13): about 300 s per orbit with CaDiCaL. Glucose with a 900 s limit timed out on 2 of 2 cold pairs,
-so run with time limit 0 (CaDiCaL, no limit). The full (11, 13) class then takes about 95 core-hours.
+Timing for (11, 13): about 300 s per orbit with CaDiCaL. Glucose with a 900 s limit timed out on 2 of 2 cold
+pairs, so run with time limit 0 (CaDiCaL, no limit). That puts the full (11, 13) class at about 160 core-hours.
 Command: `python3 ord_pair.py 11 13 11 0 SHARD NSHARDS 6 --pairs results/pairs-11-13-11.json`.
 
 Tasks: T4a–T4c. Kill rule: all port pairs UNSAT for `(12, 12, 11)` and `(11, 13, 11)` with potentials up to 6, and
