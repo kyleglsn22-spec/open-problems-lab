@@ -878,3 +878,11 @@ Words we use:
   known for any 3-species web (8). Rigorous ball-arithmetic certificate, internally audited (including an
   independent simulation check): PR #729,
   [ledger](ledger/lv4-limit-cycles.md) (LV4-2).
+- **BF-5: a 16 × 16 × 16 grid (so also 15 × 15 × 15) can be 2-coloured with no single-colour box, checked in Lean**
+  (2026-11-29, about 6 PM ET). Same question as BF-3/BF-4. The 14-cube of BF-4 turned out to be a "doubled" 7-cube
+  (shifting any one axis by 7 swaps every colour). Doubling an 8 × 8 × 8 array that has no box on which it is affine
+  over F2 gives a box-free 16-cube, found by SAT in 0.1 s. The answer is now between 16 and 20. Lean checks every box;
+  standard axioms only. Internal audit: pass (three Auditors). Proof:
+  [Cube16.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube16.lean),
+  [doubling](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/doubling/README.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
