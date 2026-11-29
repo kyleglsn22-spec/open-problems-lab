@@ -702,6 +702,13 @@ Words we use:
   (tri11, reached by continuing from the order-6 point). Ball-arithmetic certificates, not Lean. Internal audit: see
   ledger. Proof: [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-24: eight nested cycles in a mutualism, predation and competition web, the mildest of our 8s** (2026-11-29, about 5:50 PM ET).
+  In the 3-species Lotka–Volterra web where 1 and 2 are mutualists, 3 eats 1, and 2 and 3 compete, we certify a weak
+  focus of order 8, so 8 small limit cycles (up from 7). Every interaction strength is between 0.27 and 1.97 and all
+  three species can grow on their own. Four of the 16 three-species webs now reach 8. Found by a helper search;
+  re-certified by the maintainer. Ball-arithmetic certificate, not Lean. Internal audit: see ledger. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri04_order8.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-23: eight nested cycles when a predator and its prey both compete with a third species** (2026-11-29, about 2:15 PM ET).
   In the 3-species Lotka–Volterra web where 1 eats 2 and species 3 competes with both, we certify a weak focus of
   order 8, so 8 small limit cycles (up from 6), as many as the free parameters can tune. As far as we can find, this is
@@ -834,3 +841,10 @@ Words we use:
   check over all 2^18 subsets, standard axioms only. First formal check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Farber/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/farber-white-exchange.md).
+- **BF-4: a 14 × 14 × 14 grid can be 2-coloured with no single-colour box, checked in Lean** (2026-11-29, about
+  6 PM ET). Same question as BF-3: colour every cell of an n × n × n grid red or blue so that no "box" of 8 cells
+  {x₁,x₂} × {y₁,y₂} × {z₁,z₂} is all one colour. Alm and Miller (arXiv:2611.19635) proved n ≤ 20; the best colouring
+  we knew of was our 12-cube. A helper SAT search (issue #574) found a 14-cube, so the answer is now between 14 and
+  20 (and 13-cubes exist too). Lean checks every box; standard axioms only. Internal audit: pass. Proof:
+  [Cube14.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube14.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
