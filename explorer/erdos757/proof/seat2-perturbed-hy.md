@@ -77,12 +77,32 @@ strict tier `s` for leaf graphs and, if wanted, a tier `t` for all non-exception
 * the pendant `H₁₀` with `H'` leafless needs `s ≤ t + 1 + γ₁ + 4γ₂ + 2γ₃ + 3Δ₃`;
 * `H₁₀` itself needs `γ₁ + 7γ₂ + 2γ₃ ≥ 0`.
 
+Derivations (old units: Good is `17τ ≤ W`, the strict tier is `17τ + s ≤ W`, the tier `t` is `17τ + t ≤ W`;
+`ω(d) − ω(d−1) = 4/3 + Δ_d`). Each is the slack bookkeeping of one configuration, in the sub-case where no
+isolated edge is created:
+
+* (I) `H` has tier `t` and `x` of degree 3; `H − x` has the leaf `y`, so it has the strict tier, and
+  `τ(H) ≤ 1 + τ(H − x)`. The weight drop is `ω(3) + 6(ω(2) − ω(1)) = 8 + γ₃ + 8 + 6Δ₂`. The deletion works iff
+  `17 + t ≤ drop + s`, i.e. `s ≥ t + 1 − γ₃ − 6Δ₂`.
+* (II) Same, with `y` of degree 2 and the other five neighbours of degree 3: drop
+  `ω(3) + (ω(2) − ω(1)) + 5(ω(3) − ω(2)) = 16 + γ₃ + Δ₂ + 5Δ₃`, so `s ≥ t + 1 − γ₃ − Δ₂ − 5Δ₃`.
+* (III) `H` = `H'` plus a pendant `H₁₀`, with `H'` leafless (so it only has tier `t`, and may be tight there) and
+  `b₁, b₂, b₃` of degree 3 in `H`. `H` has the leaf `x`, so it needs `s`. Since `τ(H) = 3 + τ(H')` exactly, this
+  holds for all such `H'` iff `W(H) − W(H') ≥ 51 + s − t`. The inner degrees are 1, 2, 2, 2, 2, 3, 3 (sum 15, six
+  edges removed) and each `b_i` drops from 3 to 2, so `W(H) − W(H') = 7·4 + (4/3)·15 + γ₁ + 4γ₂ + 2γ₃ + 3(4/3 + Δ₃)
+  = 52 + γ₁ + 4γ₂ + 2γ₃ + 3Δ₃`, which gives the stated bound.
+* (IV) `H₁₀` has degrees 1, seven 2's, two 3's, so `W(H₁₀) = 68 + γ₁ + 7γ₂ + 2γ₃ ≥ 17·4`.
+
+These are paper computations matching the Lean steps they model (Claim 6 is `claim6` in `Lab/HenningYeo/Claim5.lean`; the pendant is the
+`Hr` failure at `Claim46.lean:318` of the scratch copy); they have not been separately formalised.
+
 The first and third give `5γ₁ − 7γ₂ − 6γ₃ ≤ 0`, the second and third give `3γ₂ ≤ 11γ₃`, and with the `H₁₀`
-condition these force `γ₃ ≥ 0`. But beating 9/17 needs `γ₃ < 0` (vertices of degree 3 must get cheaper).
+condition these force `γ₃ ≥ 0`. For the linear `(α, β)` weights `γ₃ = α − β`, and beating 9/17 needs `α < β`, i.e. `γ₃ < 0`.
 The tier `t` cancels, so adding tiers does not help.
 
-So: **no reweighting of the Henning–Yeo argument by vertex degrees can beat 9/17 as long as Claim 6 is the only
-tool in its case.** A proof above 9/17 needs a new argument in Claim 6's situation (`x` of degree 3 next to a
+So: **no linear `(α, β)` reweighting of the Henning–Yeo argument, and no vertex-degree reweighting with
+`γ₃ < 0`, can beat 9/17 as long as Claim 6 is the only tool in its case.** (Whether every degree weight that beats
+9/17 must have `γ₃ < 0` is not shown here.) A proof above 9/17 needs a new argument in Claim 6's situation (`x` of degree 3 next to a
 vertex of degree 2, `H − x` connected) that exploits extra structure when the leaf side is small and tight, or a
 potential that sees more than degrees (for example, counts of pendant `H₁₀`'s). This is a statement about the
 proof method, not a counterexample: in every combined configuration I tried, a different deletion was better
