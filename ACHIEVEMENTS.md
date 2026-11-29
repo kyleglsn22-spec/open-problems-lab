@@ -528,3 +528,10 @@ Words we use:
   at 118 vertices; we got down to 64 using their building block with new sizes. Internal audit passed.
   This appears to be first. Proof: PR #161,
   [FourColour.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/PathPartition/FourColour.lean).
+
+- **2026-11-29, about 8 AM ET.** We proved, with a computer-checked Lean proof, that four colours can
+  force eight single-colour paths on the complete bipartite graph K_{n,n} for every n of 48 or more. This
+  disproves Pokrovskiy's bound of 2r − 1 = 7 paths for four colours from n = 48 on. Liu and Wu showed it this
+  month from n = 60; we split each of their 5-vertex blocks into 3 + 1 vertices with swapped colours, so 4
+  vertices per block are enough. Internal audit passed. This appears to be first. Proof: PR #251,
+  [Bipartite.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/PathPartition/Bipartite.lean).
