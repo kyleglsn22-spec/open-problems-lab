@@ -1,0 +1,12 @@
+{
+ "script": "petersen-colouring/shard5.py",
+ "version": "1",
+ "k": 15,
+ "res": 23,
+ "mod": 24,
+ "graphs_read": 6259,
+ "five_poles": 6259,
+ "tested_bridgeless": 6224,
+ "hits": [],
+ "seconds": 13112.2
+}

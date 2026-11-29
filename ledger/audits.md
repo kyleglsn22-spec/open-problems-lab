@@ -1501,3 +1501,43 @@ Internal audit, outside review welcome. Reviewed at fff886c. No Lean changes; no
 ## 2026-11-29 · open-problems-lab PR #145 (QUEUE.md + issue #144: remaining (12, 12, 11) orbits via `ord_pair.py --pairs`, docs only) · **pass**
 
 - The #144 command parses correctly against the merged code: time limit 0 means CaDiCaL with no limit, `[K::4]` slices cover the representative list, and PM = 6. The orbit-log names and their `"PM": 6` SUMMARY lines are picked up by `pair_filter.py`. The 306-orbit list is complete without #84 shard 2. The self-test strings match.
+
+## 2026-11-29 · Claim PP-1 (Lean: four colours need five monochromatic paths on every K_n, n ≥ 64; open-problems-lab PR #161) · **pass with notes**
+- Statement `four_colours_five_paths` is faithful: a symmetric colouring of `Fin n` with no 4 (possibly empty) `Nodup` monochromatic lists covering every vertex exactly once. Allowing empty lists and freely coloured singletons is exactly "no partition into ≤ 4 monochromatic paths". The diagonal of the colouring is irrelevant because of `Nodup`.
+- No sorry, native_decide or extra axioms. `#print axioms` gives propext, Classical.choice and Quot.sound. `lake build` passes and `leanchecker` passes (55 s). Peak elaboration RSS is about 7.9 GB.
+- The Farkas soundness argument (`check_sound`) is correct. `certs_fst = comps 13 4` covers all 1,820 type patterns.
+- Independent check (own script): the Lean data tables match the `AG(2,3)` base and the stated sizes and inside colours. Our own per-path ILP/LP is infeasible for n = 64, 65, 66 and 67. The control with 63 vertices (one vertex of H removed) is feasible.
+- Notes (applied): ledger status updated; README says the sufficiency direction is brute-force evidence only and is not used by Lean. Not checked against the paper: Liu–Wu's own sizes for n ≥ 118.
+
+## 2026-11-29 · open-problems-lab PR #147 (Erdős #757 slack annealing n = 26, 27; chains (12, 12) shard 2/8; outside helper RocketSloth) · **pass**
+
+- The chain log has exactly the 512 expected pairs (`pairs[2::8]`), all UNSAT. I reran 8 sampled pairs from scratch (fresh conflicts, CaDiCaL): all UNSAT. In the annealing logs the arithmetic holds and all slack values are ≥ 0 (minimum 5/2 and 6/1). For the best sets, τ = 10 and 10 by my own MaxSAT. Claims are clean.
+
+## 2026-11-29 · open-problems-lab PRs #148, #149 (Mizzi n = 11, shards 12–15 and 4–7 of 32) · **pass**
+
+- `geng -cu` counts match all eight shards (#149 total 133,665,852). Independent reruns with nauty CLI tools and my own CDC builder: shard 12 gave 21,023,356 candidates, shard 4 gave 22,071,943, both equal to the logs, with 0 unstable. 12 of 32 shards are done.
+
+## 2026-11-29 · open-problems-lab PR #158 (QUEUE.md: Mizzi n = 11 shards 16–23, issues #150–#157, docs only) · **pass**
+
+- Shard K = issue #134 + K; the #92 command pattern was spot-checked on #150, #154 and #157. Petersen k = 15 shard 0 is correctly moved to done.
+
+## 2026-11-29 · open-problems-lab PR #160 (Mizzi n = 11, shards 8–11 of 32, merged from 16 sub-runs each) · **pass**
+
+- The sub-logs sum exactly to the merged logs. Sub-run j takes the 1-based geng lines ≡ j (mod 16), and all 64 per-sub counts match geng, so the 16 sub-runs partition each shard. Shard totals equal `geng -cu`. My independent rerun of the whole of shard 9 (nauty CLI tools plus my own CDC builder) gave 21,861,742 candidates (= log) and 0 unstable. 16 of 32 shards are done.
+
+## 2026-11-29 · open-problems-lab PR #163 (Erdős #757 chains (12, 12, 11): the 306 remaining orbits, chunk #144) · **pass**
+
+- The orbit logs hold exactly the 306 `pair_filter.py` representatives, all UNSAT (no time limit, PM = 6). In my own coverage check, the UNSAT pairs from the PM = 6 logs (shards 0–1 of 8 plus the orbit logs, pilots excluded) cover all 8,100 port pairs under the audited group. I reran 8 sampled representatives from scratch (CaDiCaL): all UNSAT. Result: there is no (12, 12) two-gadget chain with growth 11/20 within the `ord_pair.py` model (potentials ≤ PM = 6, A↔B swap for nA = nB).
+
+## 2026-11-29 · open-problems-lab PR #164 (Petersen k = 15 shards 12, 13, 15, 16, 17, 19 of 24; Erdős #757 slack annealing n = 28–30) · **pass**
+
+- All six shard sizes equal `geng -cu` (2,358 / 1,040 / 2,386 / 937 / 1,173 / 2,981). My full reruns of shards 13 and 16 are identical to the logs (1,040/1,027 and 937/909 tested), with no hits.
+- Annealing: the slack arithmetic holds on every row and all values are ≥ 0 (minimum slackB 0, 0, 1). For the best sets, τ = 10, 11, 11 by my own MaxSAT. I reran rep 0 at n = 28 and n = 30, and both reproduce the logged rows exactly.
+
+## 2026-11-29 · open-problems-lab PR #165 (Petersen k = 15 shard 9 of 24, merged from 16 sub-runs) · **pass**
+
+- The 16 sub-logs sum to the merged log: 11,177 read (= `geng -cu`), 10,843 tested, no hits. The per-sub counts match the 1-based NR mod 16 split of the geng stream, so the sub-runs partition the shard. My independent rerun of sub-run 0 gave 698/680, identical to the sub-log, with no hits.
+
+## 2026-11-29 · open-problems-lab PR #167 (Petersen k = 15 shards 14, 18, 22, 23 of 24) · **pass**
+
+- All four shard sizes equal `geng -cu` (3,221 / 4,505 / 4,065 / 6,259, 18,050 in total). My full independent rerun of shard 14 (geng stream split four ways) gave 3,221 read and 3,141 tested, with no hits, identical to the log.
