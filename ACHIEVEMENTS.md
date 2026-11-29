@@ -834,3 +834,10 @@ Words we use:
   check over all 2^18 subsets, standard axioms only. First formal check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Farber/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/farber-white-exchange.md).
+- **BF-4: a 14 × 14 × 14 grid can be 2-coloured with no single-colour box, checked in Lean** (2026-11-29, about
+  6 PM ET). Same question as BF-3: colour every cell of an n × n × n grid red or blue so that no "box" of 8 cells
+  {x₁,x₂} × {y₁,y₂} × {z₁,z₂} is all one colour. Alm and Miller (arXiv:2611.19635) proved n ≤ 20; the best colouring
+  we knew of was our 12-cube. A helper SAT search (issue #574) found a 14-cube, so the answer is now between 14 and
+  20 (and 13-cubes exist too). Lean checks every box; standard axioms only. Internal audit: pending. Proof:
+  [Cube14.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube14.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
