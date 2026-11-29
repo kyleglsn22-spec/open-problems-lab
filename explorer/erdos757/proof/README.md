@@ -18,14 +18,14 @@ and A for C implies A for (4,5)-sets. (Same class as I11 in github.com/hturcotte
 
 Known: A holds in C for maximum degree 2 (Henning–Yeo, EJC 24(2) 2017, P2.50), and for `n ≤ 24` and
 `n = 26, 27` given the outside computer proof of B (I11) for `n ≤ 27`; the only open cell up to 27 points
-is `(n, m, τ) = (25, 23, 11)`. A follows from Henning–Yeo Theorem 6 when `19m ≤ 15n`, and from B when `7m ≤ 6n`.
+is `(n, m, τ) = (25, 23, 11)`. A follows from Henning–Yeo Theorem 6 when `19m + 9h ≤ 15n` (`h` = isolated edges; `19m ≤ 15n` when `h = 0`), and from B when `7m ≤ 6n`.
 So the hard regime is **nearly saturated** hypergraphs, `m` close to `n − 2`.
 
 Observation (motivation for section 4): Chvátal–McDiarmid (1992) prove `6τ ≤ 2n + m` for **every** 3-uniform
 hypergraph. A is the same inequality with `m/6` improved to `m/9`, and must use the three rules of C
 (each one is needed: `F₇` itself violates A, and so do non-sparse linear graphs).
 
-## 2. Smallest counterexample: deletion lemmas (proved)
+## 2. Smallest counterexample: deletion lemmas (proved; Lean-checked in `Lab/Erdos757/MinCounterexample.lean`, PR #281)
 
 Let `H ∈ C` violate A with `n` as small as possible, so `9τ(H) ≥ 3n + m + 1`, and every proper induced
 subhypergraph satisfies A.
@@ -41,7 +41,7 @@ is a transversal of `H`. Combine with `9τ(H) ≥ 3n + m + 1`. ∎
 *Proof.* Same comparison, without choosing `S`. ∎
 
 Consequences (each a direct instance):
-1. `H` is connected, and has no isolated vertex (`S = ∅`).
+1. `H` is connected (A is additive over components, so one component would already violate it), and has no isolated vertex (`S = ∅`).
 2. **Every vertex lies in a minimum transversal** (`W = {v}`), and `d(v) ≤ 5` (`S = Y = {v}`).
 3. **Two vertices with `e({u, v}) ≥ 3` lie together in a minimum transversal** (`|W| = 2`). Three vertices
    meeting at least 9 edges lie together in one; four meeting at least 15 edges, and so on.
