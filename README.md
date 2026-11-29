@@ -65,6 +65,7 @@ The same steps run on every push; see the [Actions tab](https://github.com/kyleg
 | Path | Contents |
 | --- | --- |
 | [`Lab/`](Lab/) | Lean proofs, one folder per problem |
+| [`WORKFLOW.md`](WORKFLOW.md), [`QUEUE.md`](QUEUE.md) | How to help with a team search, and the ordered list of tasks |
 | [`ledger/`](ledger/) | One file per problem: statement, known results, our claims, attempts and dead ends |
 | [`explorer/`](explorer/) | Computer searches, certificates and their exact checkers (Python/C) |
 | [`audit/`](audit/) | Independent re-implementations used to cross-check computations |

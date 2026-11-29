@@ -32,3 +32,15 @@ way to find asymmetric unstable graphs.
 ## Next step if resumed
 Exhaustive `n = 10` (about 12 million graphs) needs nauty's `geng`, which is not available here. Pure Python
 would take days.
+
+## Team search (sharded, for helpers): `shard.py`
+`geng -cq n r/m | python3 shard.py n r m > logs/n<n>-<r>of<m>.json` tests part `r` of `m` of all connected graphs on
+`n` vertices. It keeps the non-bipartite, vertex-determining, asymmetric ones and reports every asymmetric unstable
+graph as a hit, with its cycle lengths; a hit without `C_k` and `C_2k` (odd `k`) is a counterexample. Uses `pynauty`
+if installed (much faster), otherwise networkx (about 1.7 ms per graph on one core: `n = 10` is about 5.5 hours in
+total). `python3 shard.py --selftest` checks Mizzi's 7-vertex example (|Aut| 4 and 16, unstable), the Petersen
+graph (stable), and all 7-vertex graphs (no asymmetric unstable one).
+
+Validation before `n = 10`: `geng -cq 9 | python3 shard.py 9 0 1` must read 261,080 graphs (OEIS A001349) and find 0
+asymmetric unstable graphs, matching `ext.py`. Shards of one `n` must add up to 11,716,571 graphs for `n = 10` and
+1,006,700,565 for `n = 11`.
