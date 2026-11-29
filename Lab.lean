@@ -118,5 +118,7 @@ import Lab.LinWimmer.Main
 import Lab.Deaconescu.Main
 import Lab.FreeGroupCH.Main
 import Lab.RonjomSandrib.Main
+import Lab.HenningYeoK.Theorem6
+import Lab.Erdos757.LowerBoundK
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/
