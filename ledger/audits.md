@@ -2032,3 +2032,17 @@ Each matches 2k+1, and every sign matches L_k.
 Patterns and growth rates match the text. The extreme-point caveats (tri08, tri14) are stated. The ledger table corruption is fixed at this head. Omnivory order 5 refutes our earlier max-3 conjecture. Novelty claims were not checked.
 
 Process note: PR 404 merged ACHIEVEMENTS entries for tri06 order 5 and omnivory order 5 before this audit.
+
+## 2026-11-29 · open-problems-lab PR #427 (LV3-19 tri04 order 7; LV3-20 tri11 order 7) · **pass**
+
+In-house Auditor, head 23d1828 (the certs are unchanged from d95cf07).
+
+`cert.py` reruns:
+- tri04 at rad 45/prec 900: L7 = −29.35060485.
+- tri11 at rad 40/prec 900: L7 = −7.874971200e−10 ± 3.9e−20.
+
+Independent mpmath Taylor drift check, using no PR code:
+- tri04 local exponents 15.12 and 15.25, negative.
+- tri11 local exponents 15.13 and 15.28, negative.
+
+Both match the expected 15; the creep comes from the next-order term. The ledger table corruption found at d95cf07 was fixed in 23d1828. The class-27 boundary-cycle entry is a numerical conjecture and was not audited.
