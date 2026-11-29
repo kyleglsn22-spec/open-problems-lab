@@ -1,0 +1,8 @@
+# Weight (4009, 3990, 983, 1021) after fixes.py + apply_p0p1.py (P0 proved, HasExc widened).
+# omega steps that fail (sorried by sorryloop.py); the rest of Lab.HYd.Theorem6 builds.
+# Same 4 as the baseline failures-4009-3990.txt: P1 breaks nothing new.
+# The only other sorry is the open stub MinCex.p2 (Claim5.lean), the pendant case of claim6.
+Lab/HYd/Claim46.lean:318:15: omega could not prove the goal: :: unfold wt; omega
+Lab/HYd/Claim46.lean:465:15: omega could not prove the goal: :: unfold wt; omega
+Lab/HYd/Claim11b.lean:109:36: omega could not prove the goal: :: have hh2 : hE (del E S) = 2 := by omega
+Lab/HYd/Claim13.lean:143:4: omega could not prove the goal: :: omega
