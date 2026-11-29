@@ -1734,6 +1734,144 @@ Second in-house Auditor (search logs), head b4d2e11.
   plant with two competing mutualists rather than a mutualism web.
 - To add once merged: 757-12 f(25) = 15 (conditional on outside I11), BF-3 box-free 12-cube, LV3-5 (tri03 order 7), DC-1.
 
+## 2026-11-29 · Claim VN-1 (Lean: Volčič's rank Nullstellensatz conjecture fails for f = xy − 1, g = yx − 1; Yan–Yang arXiv:2610.01804 Prop. 3.1) · **pass** (open-problems-lab PR #314, 975f888)
+
+- Statement faithful to Yan–Yang Conjecture 1.1 (= Volčič Conj. 3) over ℂ; extra instances d, l, n = 0 only strengthen
+  the conjecture, and the refuting instance (d = 2, l = 1) is genuine. Proof: kernel injection (rank(I − XY) = rank(I − YX))
+  and shift operators on ℕ →₀ ℂ (LR = 1 ≠ RL). Own numpy test: 400 random pairs, n ≤ 8, no mismatch.
+- CI: built, no sorry, leanchecker replay; axioms propext, Classical.choice, Quot.sound. The homogeneous case is true
+  (Yan–Yang Thm 2.2), as the ledger says.
+- FH-2 scan (numerical, same PR) spot-checked: m = 11, k = 43, n = 46 reproduced; k = 36–42 clean up to n = 10(k + 11).
+
+
+## 2026-11-29 · Claim MC-1 (Lean: Mouchet's eight-point angular-energy conjecture C₈ is false; Zhao arXiv:2610.03207, own rational witness) · **pass** (open-problems-lab PR #319, ed6332f)
+
+- `angSum` = eq. (1), `C0` = eq. (5) of 2610.03207; `MouchetConjecture` is the upper-bound half of Conjecture 1.1,
+  so refuting it refutes the claim. Own mpmath (50 digits): C₀ = 79.50107789…, F₈(witness) = 79.50107985…, excess
+  1.9623e−6; 4059² + 4060² = 5741².
+- Interval argument checked (sign-dependent bounds in `tlb`, `gcongr` directions in `C0_le`). CI: built, no sorry,
+  leanchecker replay; axioms propext, Classical.choice, Quot.sound.
+
+
+## 2026-11-29 · Claims BS-1 (Lean: Berndt–Straub Conjecture 7.9 is false, χ₁₆₃, S₆; Pathak arXiv:2610.18065) and BK-1 (Lean: Becker's composition conjecture as recorded by Shapiro is false; Huang–Liu–Lu–Tang arXiv:2611.11750 Thm 3.2) · **pass** (open-problems-lab PR #329, 97d8490)
+
+- BS-1: `genBernoulli` = finite formula, `S` = eq. (1) with L = M; the conjecture covers all real nonprincipal characters
+  (not weaker than 7.9). Own sympy: B_{j,χ₁₆₃} = 0, −1, 0, 13890, 0, −213225610, 0; S₆ = (21322561x⁴ + 64310700x² +
+  21322561)/12; root moduli 0.6158, 1.6238.
+- BK-1: F(X, Y) = `FractionRing (MvPolynomial (Fin r ⊕ Fin s) F)`, `¬ (ringChar F ∣ d!)`, conclusion n ≥ rs, faithful to
+  Conjecture 1.1 of 2611.11750; (P−1)³ + (P+1)³ − 2P³ = 6P gives size [3, 3, 4]. Kills the formulation only, as disclosed.
+- CI: both built, no sorry, leanchecker replay; axioms propext, Classical.choice, Quot.sound.
+
+
+## 2026-11-29 · open-problems-lab PRs #301, #302, #303, #304, #305, #306, #307, #315, #316 (helper logs: Erdős #757 (11, 13, 11) orbit shards 36-39, 52-55, 60-63, 128-139, 72-75, 100-103, 76-79, 92-95, 80-83, 116-119, 68-71, 172-175, 200-203, 48-51, 64-67, 88-91) · **pass**
+
+Second in-house Auditor (search logs). Heads: 301 cee00c9, 302 16b70eb, 303 af99f6d, 304 2c94af0, 305 9458b74, 306 7dbdab7, 307 094bf42, 315 dc8f151, 316 a546d9e (final; 04a9e40 audited, a546d9e only drops the duplicate shard 148-151 logs that stay in #313).
+- Each PARAMS header matches the issue; slice_len and slice_sha recomputed from `pairs[s::216]` agree; each log covers exactly its slice; 612/612 orbits UNSAT, no FOUND/TIMEOUT; no shard overlaps main or another PR.
+- Fresh one-pair reruns, all UNSAT as logged: shards 62, 130, 137, 75, 101, 77, 92, 83, 118, 68, 172, 51.
+- Notes: 302 should also close #208 and 306 #201 (comments posted).
+
+
+## 2026-11-29 · open-problems-lab PR #311 ((11, 13, 11) shards 196-199, #223; Mizzi n = 11 shards 22, 23, #156, #157) · **pass**
+
+Second in-house Auditor (search logs), head 16ad0a3.
+- Orbit logs: exact slice coverage, 36/36 UNSAT; rerun shard 199 one pair UNSAT.
+- Mizzi: graphs_read = `geng -cu` counts (31,821,454; 28,566,757); asymmetric_candidates = independent `pickg -a1 | pickg -~b` counts (25,639,058; 21,787,890); fresh rerun of shard 22 sub-part NR%16==5: 1,602,216 candidates, all stable, 0 hits. Mizzi n = 11 now done for shards 0-23.
+
+
+## 2026-11-29 · Claim 757-12 (Erdős #757: the cell (25, 23, 11) is empty, so f(25) = 15) · **pass, conditional on the outside I11** (open-problems-lab PR #312, 5f6acf9)
+
+- Depends on I11 (11τ ≤ 3n + 2m on C for n ≤ 26, hturcotte1/Erdos-757 certificates), which this lab has NOT audited; the PR says so.
+- Reduction re-derived: (25, 23, 11) is the only n ≤ 27, m ≤ n − 2 triple with B true and A false; d ≤ 4 from B at 24 points.
+- Code review of `engine.py`/`ext.cpp` (deletion recursion, τ via minimal max-IS traces, F7 test, Hall sparsity, guards; the
+  17τ ≤ 5n + 3m guard follows from Lean `theorem6`). Full rerun (libnauty, 4 cores): `RESULT (25, 23, 11, 4) 6`; all 180 cells it
+  needs match `cells_index.txt` class counts; final C lines byte-identical; control (14, 12, 6, 4) gives 11.
+- Independent realisability (own code): all ~53–55k SDR middle assignments per class, exact ℚ nullspace, generic point: all 6
+  classes NOT realisable (control: 9 realisable / 2 rejected, matching). Notes: README HY wording; 27 index cells unused by this
+  target; shared counters in `realise_saturated`.
+
+
+## 2026-11-29 · PR #317 (list total colouring, gap 2 round 2: notes) · **pass as notes** (b02ec0b)
+
+- Hand-checked: G_4 = 5 × K_{3,4} + 10 cross edges, 35 vertices, 70 edges, 4-regular, odd order so class 2; Type 1 by LTC-2.
+  Own CP-SAT model: both logged final states (82 lists of size 5, 23 of size 6) have no total colouring; no 4-edge-colouring.
+
+
+## 2026-11-29 · Claim BF-3 (a box-free 2-colouring of [12]³; Alm–Miller arXiv:2611.19635, largest box-free cube question) · **pass, given green CI on the head** (open-problems-lab PR #317, 25f012d)
+
+- Own brute force over all 287,496 boxes: 0 monochromatic (864/864 colours); Lean `rows` table equals `cube12.txt` on all 1,728
+  cells. `MonoBox`/`BoxFree` match the paper's box {a1,a2}×{b1,b2}×{c1,c2}; checker soundness proof read.
+- Citations correct (n ≤ 10 box-free, 11-cube with 8 boxes, conjecture m(11) = 8, Cor. 7.5: [21]³ forced). Wording: the paper's
+  Problem 1 is "Determine m(11)" (answered m(11) = 0 by the box-free 11-cubes); BF-3 makes the largest box-free side 12 to 20.
+
+
+## 2026-11-29 · Claim LW-1 (Lean: Lin–Wimmer rank-minimization conjecture is false over ℚ; Shi–Zhang–Zhang arXiv:2609.07113 §3) · **pass** (open-problems-lab PR #330, 18e928b)
+
+- Statement = Conjecture 1.2 of 2609.07113 v1 (single P ∈ GL(m+n, K), M_C and M_0 via `fromBlocks`, α and γ true minima). P₀
+  equals the paper's matrix row by row; difference E_{2,5}. CI: built, no sorry, leanchecker replay; axioms propext,
+  Classical.choice, Quot.sound. `audit/lin_wimmer_check.py` passes.
+
+
+## 2026-11-29 · Claims LV3-1, LV3-2, LV3-3, LV3-4 (weak foci in 3-species Lotka–Volterra webs: re-certification of arXiv:2611.29524 orders 5–8; omnivory order 3 twice; pattern tri03 order 5) · **pass** (open-problems-lab PR #334, fa66a76)
+
+- All 6 `cert.py` runs certified. WSD matrices identical to the paper's `anc/data/orderM/focus_input.json`.
+- Own Kuznetsov L1: sign agrees with `focus.py` on 300/300 random Hopf points (T/ω ≥ 0.05). Own mpmath Taylor integration of the
+  3-D flow at each certified point: per-turn drift exponents 6.98/6.95 (LV3-2), 7.00 (LV3-3), 11.00 (LV3-4), 11.02 (WSD order 5),
+  signs matching L_k.
+- Krawczyk with forward-mode `Dual` enclosures is rigorous; side conditions on the whole box; the rank condition with the
+  off-surface extension is the right one. README D − S·T formula: state the eigenvalue convention (factor positive either way).
+
+
+## 2026-11-29 · PRs #352 (QUEUE.md LV3 row) and #354 (shortlist ecology hard list) · **pass**
+
+- 352: QUEUE.md only, rows moved without being changed. 354: literature pointers correct (Ashwin–Wieczorek–Vitolo–Cox 2012, Allesina–Tang 2012,
+  Hofbauer–Sigmund, Weinberger–Lewis–Li 2002); "certified 3-species cycle" corrected to "certified order-3 weak focus" in 9bb2577.
+
+
+## 2026-11-29 · open-problems-lab PR #288 (RocketSloth: (11, 13, 11) shards 40-43, 56-59, 108-111, #180, #184, #198; Petersen k = 15 shards 6, 8, #122, #124) · **pass** (update)
+
+Second in-house Auditor (search logs), head 07aea9d. Supersedes the earlier #288 entry (which covered the head before shard 8 was added).
+- Orbit logs: exact slice coverage, 108/108 UNSAT; fresh one-pair reruns on shards 40-43, 56, 110 all UNSAT.
+- Petersen: graphs_read matches `geng -cu -D3 15 20:20 r/24` exactly (24,749; 23,023); fresh one-24th reruns clean: shard 6
+  (NR%24==11) 1,031 poles, shard 8 (NR%24==7) 960 poles, no hits.
+
+
+## 2026-11-29 · open-problems-lab PRs #304 (adds shards 96-99), #305 (adds 124-127), #328 (104-107), #332 (160-163), #313 (140-151, #209-#211) · **pass**
+
+Second in-house Auditor (search logs). Heads: 304 5b56fc1, 305 1c832ec, 328 513afba, 332 5e03cc2, 313 f1f52c2. These entries cover the shards added to 304 and 305 after their batch-2 review.
+- Exact slice coverage and sha in every log; all UNSAT, no FOUND/TIMEOUT. Fresh one-pair reruns UNSAT: shards 98, 125, 106, 161, 141.
+- PR 313 first failed (shard 148-151 logs held only the header) and passed once they were finished. Chunk 37 was also run independently
+  in PR 316 (e3ccfca, mislabelled #207); the two runs agree pair by pair, so that chunk has a full rerun.
+
+
+## 2026-11-29 · Claim LV3-5 (pattern tri03: weak focus of order 7, so 7 small limit cycles) · **pass** (open-problems-lab PR #357, 3c0338e)
+
+- `focus.py`/`cert.py` unchanged from the audited PR 334. `cert.py --rad 45 --prec 900`: certified, L7 = −11796634.40 ± 2.5e−3, T = 3.770.
+- Own mpmath Taylor integration of the 3-D flow (80 digits): drift exponents 15.10 / 15.20 between ρ = 0.02, 0.04, 0.08 (2k + 1 = 15),
+  sign negative, matching L7.
+- PR #363 (QUEUE.md LV3 row: #359-#362, thresholds tri03 ≥ 8, tri10 ≥ 6): pass.
+
+
+## 2026-11-29 · Claim C64-1 (Erdős #64: no cubic graph on ≤ 50 vertices avoids cycles of length 4, 8 and 16) · **pass** (exhaustive search, open-problems-lab PR #318, 2fa29d5)
+
+- Sound pruning (cycles persist; components of a counterexample are counterexamples). `hunt64.py selftest` passes.
+- Reruns identical to the logs: n = 32-42 unsharded (all TOTAL lines) and all 256 shards of n = 44 (every DONE line).
+- Independent: `geng -cu -d3 -D3 -f` counts at 16/18/20 (269, 2,761, 36,101) equal `cubgen -f 4`; at n = 22 geng + own C cycle checker:
+  0 square-free cubic graphs without an 8-cycle (= `cubgen -f 4,8`); the 4/23/251 C4,C8-free graphs at 24/26/28 all have a 16-cycle.
+
+
+## 2026-11-29 · PR #331 (seat 2: conservative case checks for P2 and Claim 4.6 `Hr`, notes) · **pass as notes** (6258335)
+
+- `hr_table.txt` regenerated byte-identically (least drop 1042 ≥ 1021; 32 closed with slack 17020); `hr_case2/3` with DIV = 2 give
+  6053 and 1042 as quoted; P2 shard l = 0: 28,032 configurations, worst 1986. c-rule, ⌊N/2⌋ (Claim 2) and ⌊N/3⌋ (leafless) rules
+  and the §8 case split checked. Suggestion: DIV = 2 by default in `hr_case2/3`.
+
+
+## 2026-11-29 · Claim DC-1 (Lean: Deaconescu's conjecture, Kourovka 21.43 as cited in McCulloch–Lee arXiv:2602.19340, is false; S₅ × C₆³) · **pass** (open-problems-lab PR #358, c8a21f2)
+
+- Statement = Conjecture 1.1 of 2602.19340 v2 (k ≥ 1, exact order, at least half, soluble); the count is strict, so the abstract's
+  "more than half" also fails. Hand count: 182 + 25·208 + 20·189 + 20·216 = 13482 of 25920. CI: built, no sorry, leanchecker replay;
+  axioms propext, Classical.choice, Quot.sound. `audit/deaconescu_check.py` passes.
+
 ## 2026-11-29 · Claim C64-1 (Erdős #64: no cubic counterexample on ≤ 50 vertices; `explorer/erdos64/`, PR #318 at 2fa29d5; no Lean) · **pass with notes**
 
 In-house Auditor (independent subagent, not the author), one core, on a copy of `explorer/erdos64/`.
