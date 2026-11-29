@@ -25,6 +25,13 @@ Add a `#print axioms` line for every theorem the ledger marks as checked.
 #print axioms OpenProblemsLab.E757.EightN.exists_sidon_eightN
 #print axioms OpenProblemsLab.E757.ExactValues.f_twenty
 #print axioms OpenProblemsLab.E757.ExactValues.f_twentytwo
+#print axioms OpenProblemsLab.E757.ConjA.apEdges_inC
+#print axioms OpenProblemsLab.E757.ConjA.sSup_eq_five_ninths_of_conjectureA
+#print axioms OpenProblemsLab.E757.ConjA.sSup_eq_five_ninths_of_conjectureASet
+#print axioms OpenProblemsLab.E757.ConjA.conjectureA_of_no_minCounter
+#print axioms OpenProblemsLab.E757.ConjA.deletion
+#print axioms OpenProblemsLab.E757.ConjA.mem_min_transversal
+#print axioms OpenProblemsLab.E757.ConjA.deg_eq_two_of_leaf
 #print axioms OpenProblemsLab.C44.exists_degLE_all_relevant
 #print axioms OpenProblemsLab.C44.three_halves_le
 #print axioms OpenProblemsLab.Davenport.zeroSumFree_S

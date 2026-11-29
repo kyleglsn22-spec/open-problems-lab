@@ -7,6 +7,8 @@ import Lab.Erdos757.FiveNinths
 import Lab.Erdos757.Unconditional
 import Lab.Erdos757.EightN
 import Lab.Erdos757.ExactValues
+import Lab.Erdos757.ConjectureA
+import Lab.Erdos757.MinCounterexample
 import Lab.HenningYeo.Basic
 import Lab.HenningYeo.Theorem7
 import Lab.HenningYeo.Framework
