@@ -201,7 +201,7 @@ a non-centre line `M` whose three vertices have degree 2 in `H₃` (a vertex off
 `h(H − {v₁, v₂}) = 0` by Claim 4.2). Either `S₀` is a centre line, or `S₀ ∈ {M, M'}` (`M'` = the other non-centre line).
 
 * **`S₀` a centre line** (`hr_case3.py`): if the structure is closed it is an `H₁₀` and Claim 4.5 applies; otherwise
-  the conservative drop is at least **2025** above `3·17000`, so ≥ S.
+  the conservative drop is at least **2025** above `17000·|X|`, so ≥ S.
 
 * **Both non-centre lines isolated** (`h = 2`): every vertex of `R` other than `r` has degree 2 in `H₃`, so `R` with
   `x, v₁, v₂, e₁, e₂` is closed, `H` is that 10-vertex graph, and Claim 4.5 (`H` is `H₁₀`/`H₁₀'`) applies.
@@ -210,10 +210,10 @@ a non-centre line `M` whose three vertices have degree 2 in `H₃` (a vertex off
   So `H` has a **pendant gadget** attached through `M'` with inner leaf `x`: `HasExc E` holds, Strict is not
   needed, and Good follows from the same deletion (`35003 ≥ 34000`), or directly from P0.
 * **`S₀ = M`, `|S| = 4`** (`S = M ∪ {z}`): `X = {r, v₁, z}` or `{r, v₁, 6}`-type deletions; conservative drop
-  (any outside, `hr_case2.py` with `p2_cert.drop_lb`) at least **7036** above `3·17000`, so ≥ S.
+  (any outside, `hr_case2.py` with `p2_cert.drop_lb`) at least **7036** above `17000·|X|`, so ≥ S.
 * **`S₀ = M'`**: `M` is an edge of `H` whose vertices have degree 2 in `H₃`. If `|S| = 3` the structure is closed,
   so again Claim 4.5. If `|S| = 4` and `z ∈ M`, it is closed: a 10-vertex, 7-edge graph with `τ = 3`, slack 17020
-  ≥ S (`hr_case.py`). If `z ∉ R`, `X = {r, v₂, z}` has conservative drop at least **8019** above `3·17000`.
+  ≥ S (`hr_case.py`). If `z ∉ R`, `X = {r, v₂, z}` has conservative drop at least **8019** above `17000·|X|`.
 
 So in the new setting Claim 4.6 `Hr` needs one structure lemma (the `|S| = 3`, `S₀ = M` case is a pendant) and
 three explicit deletions. `p2_cert.py` is the conservative counter used here: outside the listed edges anything is
