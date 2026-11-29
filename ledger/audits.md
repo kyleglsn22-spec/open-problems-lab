@@ -1893,3 +1893,27 @@ In-house Auditor (independent subagent, not the author), one core, on a copy of 
   README now marks which checks the selftest repeats, explains summed shard node counts, and drops pointers to files
   that did not exist yet. A second, separate audit thread also passed the PR. n = 52 (C64-2) used the same code;
   its shard reruns are still to do.
+
+## 2026-11-29 · Claim LV3-6 (pattern tri10: weak focus of order 8, so 8 small limit cycles; ties the record count 8 for 3-species Lotka–Volterra) · **pass** (open-problems-lab PR #366, 7767a1d)
+
+- Tools unchanged from the audited PR 334. `cert.py --rad 40 --prec 1100`: certified, L8 = −0.1575074278 ± 1.7e−11, T = 1.914;
+  pattern tri10 with positive diagonal; growth rates −0.052, −0.926, +0.512 as in the ledger.
+- Own mpmath Taylor integration of the 3-D flow (100 digits, 110 turns): drift exponents 17.18 / 17.36 between ρ = 0.03, 0.06, 0.12
+  (tending to 2k + 1 = 17), sign negative, matching L8. `make_results.py --check` passes.
+- PR #318 follow-up: the extra n = 24 completeness cross-check did not finish within the job limit (noted on the PR); verdict unchanged.
+
+## 2026-11-29 · Claim KN-1732 (Lean: Kourovka 17.32, the free-group Cayley–Hamilton question, has a negative answer; Ionin–Semidetnov arXiv:2608.29219 Answer 8.2) · **pass** (open-problems-lab PR #385, 9703041)
+
+- Statement = Question 8.1 of 2608.29219 v1 (iterates i < n + 1 vs i < n, `Subgroup.closure = ⊤`, `MulAut (FreeGroup (Fin n))`);
+  Kourovka text as quoted by the paper. Hand check: φ⁻¹ correct, φ²(w) = w²x, x = w⁻²φ²(w), y = x⁻¹w; π(w), π(φw) fix 2 and π(x) does not.
+- CI: built, no sorry, leanchecker replay; axioms propext, Classical.choice, Quot.sound. `audit/free_group_ch_check.py` passes.
+
+## 2026-11-29 · open-problems-lab PRs #333, #335, #353, #355, #356 (helper logs: Mizzi n = 11 shards 25, 29, 30, 31; (11, 13, 11) shards 84-87, 156-159; LV3 search logs) · **pass**
+
+Second in-house Auditor (search logs). Heads: 333 8052e3e, 335 6548c21, 353 60e671d, 355 18da1b4, 356 766cc5a.
+- Mizzi: graphs_read = `geng -cu`; asymmetric_candidates = independent `pickg -a1 | pickg -~b` counts (25: 24,784,489; 29: 31,149,281;
+  30: 33,221,224; 31: 26,036,611); 16 part files sum to the totals; one fresh part rerun per shard (25/9, 29/6, 30/12, 31/3) identical.
+- Orbit logs: exact slice coverage and slice_sha, all UNSAT; fresh reruns of shards 86 and 158 UNSAT.
+- LV3 logs (logs only, 4 starts each): independent `cert.py` reruns certify tri10 order 8 (s2 st2; L8 = −0.1575074278), tri10 order 7
+  (s1 st1, s4 st3), tri03 order 7 (s3 st2, s5 st3, s8 st3), tri06 order 4 (s2 st3, L4 = −0.006527484443); other order-6/7 records
+  are search records only. Bookkeeping: merged #315 closed #213 but ran chunk 43 (#217); #217 closed with a note; chunk 39 (#213) done in #356.
