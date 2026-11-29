@@ -1,0 +1,43 @@
+---
+problem: Small limit cycles in 4-species Lotka–Volterra food webs (local Hopf cyclicity at one coexistence point)
+source: builds on ledger/lv3-limit-cycles.md; Li–Wu, Int. J. Bifurcation and Chaos (2026), doi:10.1142/S0218127426501373; Mustafa–Hussen, Baghdad Sci. J. 22 (2025)
+lean_statement: none yet
+status: active
+---
+
+# Small limit cycles in 4-species Lotka–Volterra food webs
+
+## Statement
+Four species with Lotka–Volterra dynamics `x_i' = x_i (r_i − Σ_j a_ij x_j)` and a fixed ecological sign pattern
+(who eats whom, who competes, who helps whom). How many **small** limit cycles (self-sustained boom–bust oscillations
+of small amplitude) can surround a single coexistence equilibrium? Four-species systems can be chaotic, so we only ask
+the local question, counted through the weak-focus order (see `explorer/lv4-limit-cycles/README.md`).
+
+The 3-species map gives at most 8 per pattern so far, and 8 is the most a single weak focus can give with 3 species
+(7 free parameters on the Hopf surface). A fully linked 4-species web has 14 free parameters on the Hopf surface, so the
+parameter count no longer caps the order at 8. **Main question: can adding a 4th species push one coexistence point
+past 8 small cycles?**
+
+## Known results (literature check 2026-11-29)
+| Result | Reference | Checked by us? |
+| --- | --- | --- |
+| 4 competitors: boundary and interior limit cycles coexist; at least 5 limit cycles in total (second focus value + carrying simplex) | Li–Wu, IJBC 2026 | no (not read in full) |
+| 4-species LV: one periodic orbit from a Hopf point, three from a zero-Hopf point (first-order averaging) | Mustafa–Hussen, Baghdad Sci. J. 2025 | no |
+| 4-species LV can be chaotic | Wang–Xiao, Nonlinear Dyn. 2009; Christodoulidi et al., Physica A 2026 | – |
+We found no published count of more than a few small cycles around one interior point of a 4-species LV system.
+
+## Claims
+| ID | Claim | Author (person + AI/model) | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| LV4-1 | Web: the `tri02` module (1 eats 2; 1 and 3 compete; 2 and 3 compete) plus a 4th species that eats species 1 and has no other links; all four self-limited. A weak focus of **order 8**, so **8 small limit cycles**, with links of moderate strength (species 4 on 1: −0.116; 1 on 4: 0.271). Both other eigenvalues are stable. Baseline: shows the 3-species record survives in a genuine 4-species web; not yet above 8 | Kyle + Claude Opus 5.5 | needs audit | `explorer/lv4-limit-cycles/certs/tri02_top1_order8.json` (`cert4.py --rad 40 --prec 900`, L8 = 0.20474) |
+
+## Tooling checks
+- `selftest4.py`: the n-species focus code agrees with the 3-species code (order-5 point of arXiv:2611.29524) and, with a
+  decoupled 4th species, reproduces the 3-species values at the certified `tri02` order-8 point.
+- `check_l1.py`: on random coupled 4-species Hopf points, L1 agrees with Kuznetsov's first-Lyapunov-coefficient formula
+  (an independent derivation) to 1e−11 or better.
+- Orlando's identity `H = Π_{i<j}(λ_i + λ_j)` checked numerically on random matrices.
+
+## Search status
+Helper chunks: 4th species of a given ecological role attached to the richest 3-species modules (`run_chunk4.sh`). A hit
+is order 9 or more. See the parent issue linked in QUEUE.md.
