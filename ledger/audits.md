@@ -1371,3 +1371,39 @@ In-house Auditor (independent subagent).
 - Fixes (applied): claim status updated; the Known-results row now says "all but at most six vertices in C₄
   components"; ledger cites Alon, Discrete Math. 308 (2008); claim row says `cc` is the first-step recursion;
   `cc` docstring notes the junk value with isolated vertices.
+
+## 2026-11-29 · Claim HC-5 (Lean: the Hessian conjecture fails in five variables, via the Meng–Yang polynomial Ψ) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement: `OpenProblemsLab.Hessian.not_hessianConjectureDim_five : ¬ HessianConjectureDim 5` and
+  `not_hessianConjecture` (`Lab/Hessian/Main.lean`). `HessianConjectureDim n`: for every `φ ∈ ℚ[X₀,…,X_{n−1}]`, if
+  `det (hess φ) = C c` with `c ≠ 0`, then `gradMap φ` is injective on `ℚⁿ`. `hess φ i j = pderiv i (pderiv j φ)` and
+  `gradMap φ x i = eval x (pderiv i φ)` are the honest Mathlib notions, so there is no junk value; the Hessian
+  determinant is an identity of polynomials. The paper's HC_n (Conj. 2.1) asks that the formal Legendre transform
+  `φ^L` be a polynomial; its Lemma 2.4 (`φ^L` polynomial ⇒ `∇φ^L` is a global inverse of `∇φ` ⇒ `∇φ` injective) shows
+  HC_n over ℚ implies `HessianConjectureDim n`, so `¬ HessianConjectureDim 5` refutes HC_5, exactly as the paper
+  argues. The hypothesis is not vacuous (Ψ satisfies it).
+- Fidelity to 2607.22198v2, §6 / Thm 6.1: variables `(x₁,x₂,y₁,y₂,y₃) = X 0..X 4`; `F1 = (u³, 3x₁u², −x₁³)`,
+  `u = 1 + x₁x₂`; `F0` is the paper's `B` coefficients expanded (checked by hand); `Psi = A² + 13A + 2B`;
+  `Pplus/Pminus = (±1, ∓3/2, 0,0,0)`; `det Hess Ψ = 128`; common gradient `(0,0,−1/2,0,0)`. All match.
+- Proof: `key_det` is an abstract 5×5 identity over any commutative ring (cofactor expansion and `ring`). `hess_eq`
+  checks all 25 entries of `hess Psi` against the block form (upper-left block is `hess Psi` itself, legitimate since
+  `key_det` does not depend on it). `det_q` reduces to `jac` (Alpöge's Jacobian `−2` at `x₃ = A + 13/2`).
+  `det_hess_Psi` is `32·(−2)·(−2) = 128`; `grad_collision` evaluates the gradient directly. This direct block
+  computation differs slightly from the paper's bordered-matrix argument and is correct.
+- Own check: `python3 -I audit/hessian_check.py` passes (about 2.5 min): degree 14, 42 monomials, integer
+  coefficients, Alpöge's Jacobian `−2`, the full symbolic 5×5 Hessian determinant (Berkowitz, no block identity)
+  equals 128, and both gradients are `[0,0,−1/2,0,0]`.
+- Trust: `lake build Lab.Hessian.Main` succeeds (about 21 s); `lake env leanchecker Lab.Hessian.Main` exits 0;
+  `#print axioms` (scratch file outside the repo) for `not_hessianConjecture`, `not_hessianConjectureDim_five`,
+  `det_hess_Psi`, `grad_collision`: propext, Classical.choice, Quot.sound only; `check_axioms.sh` (after
+  `lake build Lab`) and `check_no_sorry.sh` pass. No sorry/admit/axiom/native_decide/unsafe/implemented_by.
+- Novelty: nothing in AFTD; the paper's verification is a hand proof plus SymPy scripts
+  (github.com/malyang/hc5-counterexample). No Lean or other proof-assistant formalization of HC_5 found, and
+  formal_conjectures has no Hessian conjecture. Alpöge's JC_3 map is already formalized (Isabelle AFP
+  `Jacobian_Counterexample`), but the Hessian counterexample appears to be new to formal verification.
+- Hygiene clean (no claude.ai links, emails, model names or private material in the new files).
+- Notes (applied): module doc now says the paper's proof is by hand with SymPy scripts; the `HessianConjectureDim`
+  docstring names the Legendre form and Lemma 2.4; ledger status says "HC_5 refuted (formalized); HC_4 open"; the
+  `n ≤ 3` attribution is split (`n = 1` classical, `n = 2, 3` de Bondt); the JC_3 row notes the Isabelle AFP
+  formalization; claim status updated.
