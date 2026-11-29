@@ -606,7 +606,13 @@ Words we use:
   "real numbers" spirit of the question is untouched (see ledger). Standard axioms only. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Becker/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/becker-diagonal-compositions.md).
-
+- **LW-1: Lin–Wimmer's rank conjecture for Roth's similarity theorem is false, checked in Lean** (2026-11-29, about
+  10:50 AM ET). Lin and Wimmer (2011) guessed that two ways of measuring how far the matrix equation AX − XB = C is
+  from being solvable always give the same number. Shi, Zhang and Zhang (arXiv:2609.07113, September 2026) found 3 × 3
+  matrices where one measure is 2 and the other is 1. Lean checks both halves over the rationals. Standard axioms
+  only. This appears to be the first formal proof. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/LinWimmer/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lin-wimmer-rank.md).
 - **2026-11-29, 10:51 AM ET.** We settled f(25) = 15 for Erdős problem #757: no set of 25 real numbers in which
   every 4 points have 5 different distances can have a largest Sidon subset of only 14. This size was listed as open.
   With it, our "rule A" (9τ ≤ 3n + m, which would make 5/9 the exact answer) holds for every such set of at most 27
