@@ -754,6 +754,17 @@ note = "Exhaustive orderly generation with 4/8/16-cycle pruning, cross-checked a
 prs = [318]
 links = [["explorer/erdos64", "explorer/erdos64/README.md"], ["ledger", "ledger/erdos-64.md"]]
 
+[[result]]
+kind = "ruled-out"
+date = "2026-11-29"
+title = "Erdős #64 ($1000): no counterexample among the 1.94 million cubic Cayley graphs up to 5,000 vertices"
+line = "Every one of the 1,939,864 cubic Cayley graphs with at most 5,000 vertices (Potočnik's census) has a cycle of length 4, 8, 16 or 32; 19,556 of them need the 32-cycle and none needs 64."
+status = ["computer search", "audited"]
+novelty = "new"
+note = "Relies on the census being complete, as its authors state. Vertex-transitive graphs only need cycles through one vertex. We found no earlier sweep of this census; the vertex-transitive census up to 1,280 and Conder's symmetric census had already been swept by others, and our re-run agrees with them."
+prs = [803]
+links = [["explorer/erdos64", "explorer/erdos64/README.md"], ["ledger", "ledger/erdos-64.md"]]
+
 # ---------------------------------------------------------------- ecology
 
 [[result]]
@@ -854,6 +865,17 @@ novelty = "first-formal"
 note = "Larson, arXiv:2607.02208, Theorem 1.5."
 prs = [712]
 links = [["Main.lean", "Lab/Farber/Main.lean"], ["ledger", "ledger/farber-white-exchange.md"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "Reintroduction window: deadline formula and second windows (RW-1, RW-2)"
+line = "For a species that maintains its own slowly decaying habitat, the deadline for a successful reintroduction is the time for the habitat to fall to a rebuild threshold minus the time the released group needs to grow to take-off size (checked numerically, a conjecture); and in some 3-species food webs the absence times that work are not one interval (a release works, a later one fails, a later one works again)."
+status = ["computer search", "audited"]
+novelty = "unknown"
+note = "Formula: within 1 to 3 % of simulation for one species, median 4 % over 580 random 3-species webs. It applies classical slow-passage (entry-exit) ideas; not proved. Second window: path_C_eats example independently rechecked with absorbing extinction at 1e-12 and 1e-6; not interval-certified."
+prs = [748]
+links = [["explorer/reintroduction", "explorer/reintroduction/"], ["ledger", "ledger/reintroduction-window.md"]]
 
 [[result]]
 kind = "ours"
