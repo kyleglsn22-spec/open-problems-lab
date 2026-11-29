@@ -10,10 +10,10 @@ import argparse, math, re
 ap = argparse.ArgumentParser()
 ap.add_argument("n", type=int)
 ap.add_argument("--growth", type=float, default=2.66)
-ap.add_argument("--unit", type=float, default=900, help="max predicted seconds for one resumable unit")
+ap.add_argument("--unit", type=float, default=600, help="max predicted seconds for one resumable unit")
 ap.add_argument("--chunk", type=float, default=3600, help="target predicted seconds per chunk")
 ap.add_argument("--base", default="logs/n50-shards.txt")
-ap.add_argument("--overhead", type=float, default=1.4, help="cost factor of a sub-split")
+ap.add_argument("--overhead", type=float, default=1.05, help="cost factor of a sub-split")
 a = ap.parse_args()
 
 cost, basen = {}, None

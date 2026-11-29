@@ -732,6 +732,17 @@ note = "Evidence only, not a proof that 30 is minimal. Source: arXiv:2611.05300.
 prs = [141]
 links = [["explorer/happy-edge", "explorer/happy-edge/README.md"]]
 
+[[result]]
+kind = "ruled-out"
+date = "2026-11-29"
+title = "Erdős #64 ($1000): no cubic counterexample up to 52 vertices"
+line = "Every connected cubic graph with at most 52 vertices has a cycle of length 4, 8 or 16, so no cubic graph that small answers Erdős #64 negatively (earlier searches reached 34 vertices; Markström's published bound is 30)."
+status = ["computer search", "audited with notes"]
+novelty = "new"
+note = "Exhaustive orderly generation with 4/8/16-cycle pruning, cross-checked against OEIS, nauty geng and an independent checker. The audit covered up to 50 vertices; 52 used the same code. Cubic graphs only."
+prs = [318]
+links = [["explorer/erdos64", "explorer/erdos64/README.md"], ["ledger", "ledger/erdos-64.md"]]
+
 # ---------------------------------------------------------------- ecology
 
 [[result]]

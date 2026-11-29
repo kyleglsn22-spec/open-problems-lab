@@ -633,3 +633,8 @@ Words we use:
   Ball-arithmetic certificate, not Lean. Internal audit: pass, including an independent simulation of the flow. Proof:
   [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri03_order7.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **2026-11-29, 11:45 AM ET.** By exhaustive computer search we showed that no cubic graph with at most 52
+  vertices is a counterexample to Erdős problem #64 ($1000 prize): every such graph has a cycle of length 4, 8 or
+  16. Earlier searches had reached 34 vertices (published bound: 30). Internal audit: pass with notes (up to 50
+  vertices; 52 used the same audited code). This appears to be first. Proof: PR #318,
+  [search and logs](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos64/README.md).

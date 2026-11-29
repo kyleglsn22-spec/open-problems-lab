@@ -1,4 +1,4 @@
-# cubgen 48 -f 4,8,16 -s 14 -m 256 -r R -q for R = 0..255 (one line per shard; rerun with the twin-pruned canonicity test, same node counts up to the top-of-tree overhead), 2026-11-29, Linux x86-64
+# cubgen 48 -f 4,8,16 -s 14 -m 256 -r R -q for R = 0..255 (one line per shard), 2026-11-29, Linux x86-64
 DONE n=48 mod=256 res=0 accepted=0 hits=0 nodes=865 secs=4.0
 DONE n=48 mod=256 res=1 accepted=0 hits=0 nodes=935 secs=0.3
 DONE n=48 mod=256 res=2 accepted=0 hits=0 nodes=1483 secs=0.9

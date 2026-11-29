@@ -1733,3 +1733,25 @@ Second in-house Auditor (search logs), head b4d2e11.
 - Fix applied: the Ecology entry now says the cycles are for parameters near a certified weak focus, and calls tri03 a
   plant with two competing mutualists rather than a mutualism web.
 - To add once merged: 757-12 f(25) = 15 (conditional on outside I11), BF-3 box-free 12-cube, LV3-5 (tri03 order 7), DC-1.
+
+## 2026-11-29 · Claim C64-1 (Erdős #64: no cubic counterexample on ≤ 50 vertices; `explorer/erdos64/`, PR #318 at 2fa29d5; no Lean) · **pass with notes**
+
+In-house Auditor (independent subagent, not the author), one core, on a copy of `explorer/erdos64/`.
+- Code read of `cubgen.c`, no completeness bug: the BFS build reaches every BFS numbering of every connected cubic
+  graph exactly once; `altbfs` follows only degree-3 vertices (rows and labels fixed in every completion) and rejects
+  only on a strictly smaller final row; the pendant-tree twin pruning swaps disjoint isomorphic pendant trees (an
+  automorphism fixing every numbered vertex; AHU codes exact; one order per orbit for 2 or 3 children); `pathlen` is
+  exact-length simple paths and the pruning is monotone; 3-cycles are never forbidden; shards partition the search;
+  `found_graph` checks every power of 2 up to n on a saved copy.
+- `hunt64.py selftest` passes. n = 20 no-4-cycle: 36,101 graphs and identical canonical forms against `geng -f`.
+  Own C cycle-length checker on all geng cubic graphs matched `cubgen -f F` for 13 forbidden sets at n = 16, 18 and
+  5 at n = 20 (odd lengths, triangles, 16-cycles, mixed). n = 28 `-f 4,8`: 251 graphs, cubic, connected, distinct,
+  none with a 4- or 8-cycle, all with a 16-cycle. A test build stopping the final check at length 4 printed one HIT
+  per square-free graph, so the HIT path works.
+- Shard reruns identical to the logs: 11 shards of n = 48, 26 of n = 46, all 256 of n = 44. Logs n44 to n50 cover
+  all 256 shards with accepted = 0 and hits = 0.
+- Notes (applied): the n = 32–46 logs had been made with 32-cycles also forbidden, which proves "no counterexample"
+  but not "has a 4-, 8- or 16-cycle"; n = 32–46 were rerun with exactly `-f 4,8,16` (all 0) and the logs replaced.
+  README now marks which checks the selftest repeats, explains summed shard node counts, and drops pointers to files
+  that did not exist yet. A second, separate audit thread also passed the PR. n = 52 (C64-2) used the same code;
+  its shard reruns are still to do.
