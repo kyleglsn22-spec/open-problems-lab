@@ -4,7 +4,7 @@
 up to date; you never need to choose. See [WORKFLOW.md](WORKFLOW.md) for how to do a task.
 
 A task is **free** if its issue is open, it has no `claiming` comment from the last 48 hours, and no open pull request
-mentions it. Check the issue's comments yourself (the `claimed` label can lag behind). Then comment `claiming` and
+mentions it (a maintainer's `QUEUE:` pull request that only lists the task does not count as a claim). Check the issue's comments yourself (the `claimed` label can lag behind). Then comment `claiming` and
 start. If two people claim within a minute, the earlier comment wins and the other takes the next free task.
 
 **First time on a problem?** Before your first task on a problem, run that problem's self-test on your machine (the
@@ -14,11 +14,15 @@ self-test, but you do not need to claim the setup task.
 Ranked by likely payoff (last re-ranked 2026-11-29, evening). **Headline targets first:** Erdős #757 (settling 5/9), a counterexample for Erdős #64, and Lotka–Volterra 3-species modules (pushing toward a provable upper bound on cycle counts: the ceiling attempt in row 3, then the module searches). Broader search rows follow. Rows 1 to 12 have free tasks (the #757 (11, 13) chains in row 1 are nearly all claimed); the rows under "In progress" are
 fully claimed right now and are listed so nobody duplicates them.
 
+**LV3 chunks (`run_chunk.sh`):** each seed stops after 5,400 s, which on a slow machine can be before all 100 starts are
+done. If any `CHUNK` line says fewer than `100 of 100`, run the same command again: it resumes and only runs the
+missing starts. Repeat until all four lines say `100 of 100`, then open one PR.
+
 | Order | Task | Issue | Notes |
 | --- | --- | --- | --- |
 | 1 | Erdős #757 two-gadget chains (11, 13): chunks 0 to 53 of 54 | [#170](../../issues/170) to [#227](../../issues/227) (parent [#82](../../issues/82)) | Chunk number is in each title (0 to 25 are #170 to #195; then #197, #198, #200, #201, #203, #204, #205, #206, #208 to #227). 4 cores, about 45 minutes (up to 1.5 hours), resumable with `--log`. Full instructions in #170 |
 | 2 | **Erdős #757 T4c: two-gadget chains (13, 13, 12)**, 32 chunks (headline target: a FOUND would be a 6/11 chain, below 5/9). | [#507](../../issues/507) to [#538](../../issues/538) (parent [#506](../../issues/506)) | Chunk C is #507 + C (chunk 0 is #507, chunk 31 is #538). 4 cores, about 30 to 35 minutes (timing shard: about 155 s per orbit), up to 1.5 hours, resumable with `--log`. Same setup as row 1. Never regenerate the frozen list. Post any `FOUND` line on the issue right away |
-| 3 | **LV ceiling attempt, stage A** (headline target: a proved cap on cycle counts): the four two-link 3-species webs, the simplest webs that can cycle (needs PR 438, now merged). | [#440](../../issues/440) to [#443](../../issues/443) (parent [#439](../../issues/439)) | #440 `path_C_eats`, #441 `path_C_eaten`, #442 `path_M_eats`, #443 `path_M_eaten`. `bash explorer/lv3-limit-cycles/run_chunk.sh <pattern> 1 100` (4 cores, about 30 to 80 minutes, resumable). A hit is order 4 or more: post it on the issue right away |
+| 3 | **LV3 order-6 hunt on the two-link webs** (the simplest 3-species webs that can cycle; `path_M_eats` already certifies at order 5, so these are record hunts, see #439) | [#440](../../issues/440) to [#443](../../issues/443) (parent [#439](../../issues/439)) | #440 `path_C_eats`, #441 `path_C_eaten`, #442 `path_M_eats`, #443 `path_M_eaten`. `bash explorer/lv3-limit-cycles/run_chunk.sh <pattern> 1 100` (4 cores, about 30 to 80 minutes, resumable). A hit is order 6 or more: post it on the issue right away |
 | 4 | Erdős #757 slack annealing (tries to falsify Conjecture A, `9τ ≤ 3n + m`) at n = 31 to 40, 10 chunks | [#495](../../issues/495) to [#504](../../issues/504) (parent [#82](../../issues/82)) | n = 31 is #495, up to n = 40 at #504. 4 cores (seeds 1 to 4, one restart each), about 30 to 70 minutes, **not resumable**: rerun only seeds without a summary line. Python 3 only; self-test `python3 explorer/erdos757/slack/anneal_slack.py selftest`. Post any `{"HIT"` line on the issue right away |
 | 5 | Erdős #64: cubic graphs on 54 vertices with no 4-, 8- or 16-cycle, 17 chunks | [#368](../../issues/368) to [#384](../../issues/384) (parent [#367](../../issues/367)) | Chunk name (c00 to c16) is in each title. One core, about 10 to 60 minutes each (up to 2× on a slower machine), resumable. Python 3 + a C compiler; self-test `python3 explorer/erdos64/hunt64.py selftest`. A hit would answer a $1000 Erdős problem; expected result is empty, which raises the cubic bound to 56 |
 | 6 | Erdős #64: cubic graphs on **56** vertices, 35 chunks (the next size after 54) | [#451](../../issues/451) to [#485](../../issues/485) (parent [#450](../../issues/450)) | Chunk name (c00 to c34) is in each title; c00 is #451 and c34 is #485, in order. Same setup as 54 (#367): one core, about 10 to 60 minutes predicted, resumable. Take the free 54-vertex chunks in row 5 first, because 56 only counts once 54 is complete. Post any `HIT` line on the issue right away |
