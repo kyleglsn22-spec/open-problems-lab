@@ -47,9 +47,11 @@ Assume (A). Fix `h_T` in `(0, 1)` and `theta > 0`.
 So `eps T*(eps) -> tau*`. If `G(h*) < theta`, every release fails for small `eps`, even with no delay.
 
 (Proof of the corollary: `h_T = h* e^{-eps T}` is decreasing in `T` and `G` is increasing, so the two cases are
-`G(h_T) >= G(h* e^{-tau* + nu}) > theta` and `G(h_T) <= G(h* e^{-tau* - nu}) < theta` (or `h_T <= h_s`). The `eps0` of
-the theorem can be taken uniform over these compact ranges of `h_T`, because every constant chosen in the proof below
-depends continuously on `h_T`.)
+`G(h_T) >= G(h* e^{-tau* + nu}) > theta` and `G(h_T) <= G(h* e^{-tau* - nu}) < theta` (or `h_T <= h_s`). For `h_T <= h_s`, a single `eps0` works for all such
+`h_T` at once: failure follows from `e^{-theta/eps} < x_s` alone (Lemma 6). The remaining ranges of `h_T` are compact
+(`[h* e^{-tau* + nu}, h*]` for success, `[h_s, h* e^{-tau* - nu}]` for failure). On these, `eta`, `eta'`, `X` and `m` in the proof below can
+be chosen uniformly by using the worst endpoint, because `Phi(h_T, h) = G(h_T) - G(h)` is increasing in `h_T`.
+`tau_eta` and `tau_f` are bounded by `ln(h*/h_s) + 1`.)
 
 For small `theta`, `G(h) ~ (a + b h_s)(h - h_s)/h_s`, which gives the field form
 `T* ~ (1/eps) ln(h*/h_s) - ln(1/x0)/lambda(h_s)` with `lambda(h_s) = a + b h_s = c x_s`. The theorem is a statement
@@ -117,6 +119,17 @@ So `h_inf = 0`, and then `x <= x_H(h)` forces `x -> 0`. The orbit converges to `
 
 So success and failure are both certified the moment the orbit enters `V` or `D`.
 
+**Lemma 6 (low habitat, small population).** Every orbit starting in `E = { 0 < h <= h_s, 0 < x < x_s }` converges
+to `(0, 0)`.
+
+*Proof.* `E` together with its edge `x = x_s` is forward invariant. At `x = x_s` with `h < h_s`, `x' = c x_s (x_b(h) - x_s) < 0`,
+and at `h = h_s`, `h' = eps (H(x) - h_s) <= 0` for `x <= x_s`. If the orbit enters `D` we are done by Proposition 5.
+Otherwise it stays in `E \ D`, where `x > x_H(h) > x_b(h)` by (A). So `x' < 0` and `h' > 0` there, both coordinates
+are monotone, and the orbit converges to an equilibrium `(x_inf, h_inf)` with `x_inf < x_s` and
+`0 < h(0) <= h_inf <= h_s`. No equilibrium has these properties: the saddle has `x = x_s`, and `(0, 0)` has `h = 0`.
+So the orbit enters `D`. ∎
+
+
 ## Step 2: the slow passage while the population is rare
 
 Use slow time `tau = eps t` and `y = ln x`. Fix a level `X` with `0 < X < min(x_s, kappa)`. As long as `x <= X`:
@@ -145,7 +158,8 @@ By Proposition 5 the orbit converges to `(x*, h*)`. ∎
 
 ### Failure (part 2)
 
-If `h_T <= h_s` then `x0 = e^{-theta/eps} <= x_H(h_T)` for small `eps`, so the starting point is already in `D`.
+If `h_T <= h_s`: as soon as `e^{-theta/eps} < x_s`, which holds for small `eps` uniformly in `h_T`, the starting
+point lies in `E`, and Lemma 6 gives failure.
 
 Otherwise, let `h_T > h_s` and `G(h_T) = theta - 3 gamma` with `gamma > 0`. Pick `eta'` in `(0, h_s - h_c)` with
 `Phi(h_T, h_s - eta') <= theta - 2 gamma`. Let `tau_f = ln(h_T/(h_s - eta'))`. On `[0, tau_f]` the level
