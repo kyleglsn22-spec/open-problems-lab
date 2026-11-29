@@ -832,6 +832,12 @@ Words we use:
   pass. Proof:
   [Cube12.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube12.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+- **2026-11-29, about 6:10 PM ET. C64-3: no Erdős #64 counterexample among cubic Cayley graphs up to 5,000 vertices.**
+  We checked all 1,939,864 cubic Cayley graphs with at most 5,000 vertices (Potočnik's census) and every one has a
+  cycle of length 4, 8, 16 or 32 (19,556 need the 32; none needs 64). We found no earlier sweep of this census.
+  Computer search. Internal audit: pass (independent recomputation agreed exactly). Proof:
+  [search and logs](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos64/README.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-64.md).
 - **FB-1: swapping elements between two "bases" can get stuck, checked in Lean** (2026-11-29, about 5:50 PM ET). A
   matroid abstracts "independent sets of vectors"; its bases are the maximal ones. White (1980) and Farber
   conjectured that any two pairs of bases using the same elements overall can be turned into each other by
@@ -841,6 +847,17 @@ Words we use:
   check over all 2^18 subsets, standard axioms only. First formal check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Farber/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/farber-white-exchange.md).
+- **RW: the reintroduction window, a deadline formula and "second windows"** (2026-11-29, about 5:50 PM ET). New
+  ecology problem: a species that keeps up its own habitat is removed, the habitat decays while it is gone, and a few
+  animals are released later. We found a formula for the deadline: the time for the habitat to fall to a "rebuild
+  threshold", minus the time the released group needs to grow to take-off size (within 1 to 3 % of simulation for one
+  species, median 4 % over 580 random 3-species webs, versus 116 % for the naive break-even rule; a conjecture, not
+  proved). We also found that success is not always one window: in some 3-species webs a release works, a slightly
+  later one fails, and a later one works again, because the remaining species are in a boom-bust swing. Independently
+  rechecked by the in-house Auditor. Evidence:
+  [explorer/reintroduction](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/reintroduction/README.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/reintroduction-window.md),
+  [PR #748](https://github.com/kyleglsn22-spec/open-problems-lab/pull/748).
 - **BF-4: a 14 × 14 × 14 grid can be 2-coloured with no single-colour box, checked in Lean** (2026-11-29, about
   6 PM ET). Same question as BF-3: colour every cell of an n × n × n grid red or blue so that no "box" of 8 cells
   {x₁,x₂} × {y₁,y₂} × {z₁,z₂} is all one colour. Alm and Miller (arXiv:2611.19635) proved n ≤ 20; the best colouring
