@@ -122,6 +122,13 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
 - 2026-11-29: Claim 757-5 (burst seat 6, Lean): `17τ ≤ 8n − 8` and `f(20) = 12`, `f(22) = 13` in Lean
   (`Lab/Erdos757/EightN.lean`, `Lab/Erdos757/ExactValues.lean`). Both values were already known outside
   (hturcotte1/Erdos-757, Salavatov); the Lean proof is new. Pending internal audit.
+- 2026-11-29: Conjecture A scaffolding in Lean (`Lab/Erdos757/ConjectureA.lean`): class `C`; Conjecture A as
+  `Prop`s in Card 1's set form (`ConjectureASet`) and in the strictly stronger hypergraph form over all of `C`
+  (`ConjectureA`, which implies the set form via `apEdges_inC`; both open); the progression hypergraph of every
+  (4,5)-set lies in `C`; and the set form already gives `sSup = 5/9` (`sSup_eq_five_ninths_of_conjectureASet`). Smallest-counterexample reductions from the
+  proof notes (`explorer/erdos757/proof/README.md` §2) in `Lab/Erdos757/MinCounterexample.lean`: deletion
+  (Lemma 0), removal (Lemma 0'), every vertex in a minimum transversal, degree ≤ 5, consequence 4, leaves.
+  These are reductions, not progress on A itself. Pending internal audit.
 - 2026-11-29: Literature pass (`explorer/erdos757/LITERATURE.md`). No new bound on `c`.
   - Conjecture B is the outside conjecture I11 (`hturcotte1/Erdos-757`, 2026-10-17), proved there for `n ≤ 27` on
     the abstract class. `f(20) = 12` and `f(22) = 13` were already obtained there and by Salavatov, so they are
