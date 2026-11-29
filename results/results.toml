@@ -805,10 +805,10 @@ kind = "ecology"
 date = "2026-11-29"
 title = "5 limit cycles in a second two-link 3-species web (LV3-P2)"
 line = "Two competing species, one of which also eats a third (only two links, all species self-limited), can have 5 small limit cycles: a certified weak focus of order 5, with every species able to grow on its own."
-status = ["certified numerics", "not audited"]
+status = ["certified numerics", "audited"]
 novelty = "unknown"
 note = "Ball-arithmetic Krawczyk certificate (cert.py), L5 = -5748.29 at rad 30 / prec 600 and rad 40 / prec 900. A lower bound only. Found by a helper search (#440, PR 316)."
-prs = []
+prs = [554]
 links = [["certificate", "explorer/lv3-limit-cycles/certs/path_C_eats_order5.json"], ["ledger", "ledger/lv3-which-webs-cycle.md"]]
 
 [[result]]
@@ -816,8 +816,8 @@ kind = "ecology"
 date = "2026-11-29"
 title = "6 limit cycles in a two-link 3-species web (LV3-P3)"
 line = "Two mutualists, one of which is eaten by a third species (only two links, all species self-limited), can have 6 small limit cycles: a certified weak focus of order 6, the most a single weak focus can be tuned to in a two-link web."
-status = ["certified numerics", "not audited"]
+status = ["certified numerics", "audited"]
 novelty = "unknown"
 note = "Ball-arithmetic Krawczyk certificate (cert.py), L6 = 432.178 at rad 35 / prec 700 and rad 45 / prec 1000. A lower bound only. Found by a helper search (#443)."
-prs = []
+prs = [554]
 links = [["certificate", "explorer/lv3-limit-cycles/certs/path_M_eaten_order6.json"], ["ledger", "ledger/lv3-which-webs-cycle.md"]]
