@@ -1,0 +1,52 @@
+---
+problem: Limit cycles in 3-species Lotka–Volterra communities (a Hilbert 16th-type question)
+source: Zeeman (1993); Hofbauer–So (1994); Gyllenberg–Yan (2009); Yu–Han–Xiao (2016); arXiv:2603.24612; arXiv:2611.29524
+lean_statement: none yet
+status: active
+---
+
+# Limit cycles in 3-species Lotka–Volterra communities
+
+## Statement
+Three species with Lotka–Volterra dynamics `x_i' = x_i (r_i − Σ_j a_ij x_j)`. How many isolated periodic orbits (limit
+cycles, i.e. self-sustained boom-bust oscillations) can such a community have? Is the number bounded? Two species never
+have limit cycles. For three competitors Zeeman's classification has 33 classes, and only classes 26–31 can cycle.
+
+We ask the question separately for each **ecological interaction pattern** (who eats whom, who competes, who helps
+whom), because the signs of `a_ij` are fixed by the ecology.
+
+## Known results
+| Result | Reference | Checked by us? |
+| --- | --- | --- |
+| 2D Lotka–Volterra: no limit cycles | classical | – |
+| Food chains (no loop in the interaction graph, predation only) are globally stable, so no cycles | Volterra's Lyapunov function | – |
+| 3 competitors: 2 limit cycles (class 27) | Hofbauer–So 1994 | no |
+| 3 competitors: 4 limit cycles in each of classes 26–31 | Gyllenberg–Yan 2009; Wang–Huang–Wu 2011; Yu–Han–Xiao 2016; Hu–Lu–Luo 2023 and arXiv:2603.24612 | no |
+| 3 competitors: **8** limit cycles (weak foci of order 5–8, ball-arithmetic proofs) | Wang–Shao–Dai, arXiv:2611.29524 (22 Nov 2026, preprint) | **focus part yes** (LV3-1) |
+| Omnivory (intraguild predation): 2 small limit cycles | Qual. Theory Dyn. Syst. 2019, "Hopf bifurcations in a predator–prey model with an omnivore" | not read (paywalled) |
+
+## Claims
+| ID | Claim | Author (person + AI/model) | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| LV3-1 | Independent re-certification of the four weak-focus certificates of arXiv:2611.29524 (orders 5, 6, 7, 8: L1..L(k−1) = 0 with a transversal zero, L_k ≠ 0). Our own normal-form code and Krawczyk test, not theirs | Kyle + Claude Opus 5.5 | audited | `explorer/lv3-limit-cycles/certs/wsd2611_order*.json`, `cert.py` |
+| LV3-3 | Classic omnivory with only the resource self-limited (A22 = A33 = 0): also a weak focus of order 3, so 3 small limit cycles. Caveat: in this example the intermediate consumer has a positive intrinsic growth rate (not obligate) | Kyle + Claude Opus 5.5 | audited | `certs/omnivory_noself23_order3.json`, `cert.py` |
+| LV3-4 | Pattern `tri03` (species 1 is a mutualist of both 2 and 3; 2 and 3 compete; all self-limited): a weak focus of order 5, so **5 small limit cycles**. Ecologically, a plant with two rival mutualist partners | Kyle + Claude Opus 5.5 | audited | `certs/tri03_order5.json`, `cert.py` |
+| LV3-2 | Omnivory module (resource 1, consumer 2 eats 1, omnivore 3 eats 1 and 2; all self-limited): a weak focus of order 3, so **3 small limit cycles** around one coexistence equilibrium | Kyle + Claude Opus 5.5 | audited | `certs/omnivory_order3.json`, `cert.py` |
+
+## Log
+- 2026-11-29: internal audit PASS for LV3-1 to LV3-4 (all 6 certificates reproduce; independent L1 and Taylor-integration drift checks agree).
+- 2026-11-29: caution for ecological reading. These small cycles sit in a very narrow parameter window, and the drift between them is extremely slow (rates around 1e-10 per time unit near the unfolded point). A remove-and-reintroduce simulation therefore had not settled after 400 time units. Robust, large-amplitude versions are an open follow-up.
+- 2026-11-29: hybrid search (doubles to order 4, then mpmath) reached order 5 in `tri03`; certified (`cert.py --rad 35 --prec 700`). Helper chunks #337 to #350 (parent #336) cover 14 patterns.
+- 2026-11-29: simulation (`confirm.py`, log `logs/confirm_omnivory_order3.txt`) of an unfolding of LV3-2 finds 3 cycles:
+  attracting (y1 = 0.029), repelling (0.062), attracting (0.076); equilibrium itself weakly unstable. At the certified
+  point the per-turn drift scales like amplitude^7, as an order-3 focus predicts.
+- 2026-11-29: double-precision survey of all 16 triangle patterns (15 starts each, kmax 4). Balanced patterns (tri01,
+  tri09) never reach a Hopf point (cooperative after sign flips; Perron–Frobenius). Omnivory: 61 of 61 order-3 points
+  have L3 < 0, suggesting order 3 is the maximum there (conjecture). Two predators sharing a prey (tri06): order 2
+  only, L2 < 0 in 10 of 10.
+- 2026-11-29: started. 2026 activity check found arXiv:2611.29524 (8 cycles, competitive). Wrote `focus.py` (centre-manifold
+  normal form), `cert.py` (Krawczyk + forward-mode derivatives in Arb), search drivers, and the 16 triangle sign patterns.
+
+## Dead ends
+- Plain Newton on L1 = L2 = 0 slides onto **centre** families (all focus quantities vanish: neutral cycles, no limit cycles).
+  Fix: pin the next quantity L_k while driving L_(k−1) to zero.
