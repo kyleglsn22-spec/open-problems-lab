@@ -21,10 +21,11 @@ whom), because the signs of `a_ij` are fixed by the ecology.
 | 2D Lotka–Volterra: no limit cycles | classical | – |
 | Food chains (no loop in the interaction graph, predation only) are globally stable, so no cycles | Volterra's Lyapunov function | – |
 | 3 competitors: 2 limit cycles (class 27) | Hofbauer–So 1994 | no |
-| 3 competitors: 4 limit cycles in each of classes 26–31 | Gyllenberg–Yan 2009; Wang–Huang–Wu 2011; Yu–Han–Xiao 2016; Hu–Lu–Luo 2023 and arXiv:2603.24612 | no |
+| 3 competitors: 4 limit cycles in classes 26, 27, 28 and 29 (26: Yu–Han–Xiao 2016; 27: Gyllenberg–Yan 2009; 28: arXiv:2603.24612; 29: Wang–Huang–Wu 2011). Classes 30 and 31 are open: arXiv:2603.24612 calls them future work, although the earlier preprint arXiv:2301.06809 claimed them | Gyllenberg–Yan 2009; Wang–Huang–Wu 2011; Yu–Han–Xiao 2016; arXiv:2603.24612; arXiv:2301.06809 | no |
 | 3 competitors: **8** limit cycles (weak foci of order 5–8, ball-arithmetic proofs) | Wang–Shao–Dai, arXiv:2611.29524 (22 Nov 2026, preprint) | **focus part yes** (LV3-1) |
 | Balanced webs (`tri01`, `tri09`), self-limited: no periodic orbits at all, any growth rates | LV3-B1, proved in-house ([note](lv3-balanced-no-cycles.md)); method of Busenberg–van den Driessche 1993; may be folklore (Liang–Jiang 2002 not read) | internal audit passed |
 | Which of the 30 self-limited 3-species patterns can cycle at all: 12 never (balanced or predation forest), 18 can (certified) | LV3-B2, in-house ([note](lv3-which-webs-cycle.md)) | internal audit passed |
+| Which oscillating webs can have a stable cycle with every species persisting (permanence): 15 of 18 can, including both two-link competition webs; `path_M_eats`, `path_M_eaten` and `tri12` can only Hopf with runaway mutualism | LV3-V1 to V3, in-house ([note](lv3-cycle-forever.md)) | internal audit passed |
 | Omnivory (intraguild predation): 2 small limit cycles | Qual. Theory Dyn. Syst. 2019, "Hopf bifurcations in a predator–prey model with an omnivore" | not read (paywalled) |
 
 ## Module map (best certified count per interaction pattern)
@@ -77,6 +78,7 @@ These are the most small limit cycles certified around one coexistence point for
 | LV3-1 | Independent re-certification of the four weak-focus certificates of arXiv:2611.29524 (orders 5, 6, 7, 8: L1..L(k−1) = 0 with a transversal zero, L_k ≠ 0). Our own normal-form code and Krawczyk test, not theirs | Kyle + Claude Opus 5.5 | audited | `explorer/lv3-limit-cycles/certs/wsd2611_order*.json`, `cert.py` |
 
 ## Log
+- 2026-11-29: LV3-V1 to V3 (PR 801): permanence check. Caveat for this map: the tri12 count (LV3-14) and the two-link mutualism counts (LV3-P1, LV3-P3) sit at points where the mutualists would grow without bound on their own, so those cycles never coexist with bounded populations (proved for the two-link webs; for tri12, for cycles born at a Hopf point).
 - 2026-11-29: tri04 order 8 (LV3-24) from helper chunk #491, re-certified by the maintainer; four triangle patterns now reach 8.
 - 2026-11-29: tri02 order 8 (LV3-23) from helper chunk #394 (PR 539), re-certified by the maintainer. `hetero.py` finds a boundary heteroclinic cycle with ν = 1.0045 (> 1) and L8 > 0, matched, so no extra cycle is forced (the carrying-simplex argument needs a competitive system anyway).
 - 2026-11-29: tri07 order 6 (LV3-22) from helper chunk #407 (PR 419); re-certified by the maintainer. All 16 triangle patterns now have a certified count.
