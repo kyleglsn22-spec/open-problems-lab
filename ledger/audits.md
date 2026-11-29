@@ -1144,13 +1144,13 @@ Internal audit, outside review welcome. Reviewed at fff886c. No Lean changes; no
 - **`ord_pair.py`:** certificate telescopes correctly, encoding checked, self-test rerun (FOUND (11,11,10) = 5/9, PASS).
 - **Notes:** (1) spell out the isolated-progression step and name the unions used for f(20), f(22); (2) "Conjecture A is a theorem for n ≤ 17" → "holds for n ≤ 17, given Salavatov's (unaudited, external) computation"; (3) mention component additivity for the isolated-progression term in the n ≤ 15 step; (4) card 3: the targets are the smallest periods reachable by two-gadget alternation, not the smallest B allows (p = 11); (5) `glue23.py` dedupes by WL hash, so say "one representative per WL-hash class (39,758 classes)".
 
-## PR #88: helper queue results (Mizzi n = 10 shards, Petersen five-pole chunks): PASS
+## 2026-11-28 · open-problems-lab PR #88 (helper queue results: Mizzi n = 10 shards, Petersen five-pole chunks) · **pass**
 
 - **Mizzi asymmetric unstable graphs, n = 10:** the four shard logs add up to 11,716,571 asymmetric connected graphs. I reran shard 1/4 independently with nauty CLI tools and my own canonical-double-cover builder (`geng -cq 10 1/4 | pickg -a1`, build G×K₂, `countg --a`): 1,747,187 asymmetric connected graphs, 150 bipartite (excluded), 1,747,037 candidates, every |Aut(G×K₂)| = 2, so 0 unstable. This matches the log. The checker was first validated on C6 plus a pendant vertex (group 16) and on Petersen (240).
 - **Petersen colouring five-poles:** reran k = 9 (166/166/163) and k = 11 (1492/1492/1457), no hits, both identical to the logs. The geng k = 5 and 7 logs match the earlier atlas logs.
 - **Note:** the scripts (`shard5.py` etc.) come from PR #64. Merge PR #64 first so the results can be reproduced from main.
 
-## PR #80: Mizzi n = 9 validation log (outside helper RocketSloth, chunk #68): PASS
+## 2026-11-29 · open-problems-lab PR #80 (Mizzi n = 9 validation log, outside helper RocketSloth, chunk #68) · **pass**
 
 - **Counts:** independent rerun with nauty CLI tools and my own canonical-double-cover builder: `geng -cq 9` gives 261,080 connected graphs (OEIS A001349(9), = `graphs_read`); 131,452 asymmetric (OEIS A124059(9)); 74 bipartite excluded, 131,378 candidates (= `asymmetric_candidates`); every |Aut(G×K₂)| = 2, so 0 unstable (= log). Agrees with the earlier `ext.py` n = 9 result (0).
 - **Note:** the script that wrote the log (`shard.py`) comes from PR #64. Merge PR #64 first.
