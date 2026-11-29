@@ -1,0 +1,24 @@
+# Lean seat: P0 and P1 for the 9001/17000 plan
+
+Scratch work for `../../seat2-perturbed-hy.md` §7, at weight `17000 τ ≤ 4009 n + 3990 m + 983 h`
+(strict slack 1021). Nothing here is part of `Lab/`.
+
+Reproduce from the repo root:
+
+```
+explorer/erdos757/proof/perturbed-hy/mkcopy.sh 4009 3990 983 1021
+python3 explorer/erdos757/proof/perturbed-hy/fixes.py
+python3 explorer/erdos757/proof/perturbed-hy/lean-seat/apply_p0p1.py
+python3 explorer/erdos757/proof/perturbed-hy/sorryloop.py Lab.HYd.Theorem6
+```
+
+* **P0, proved** (`Pendant.lean`, `MinCex.no_pendant`, standard axioms only): a minimal
+  counterexample has no pendant `H₁₀`/`H₁₀'` (`IsPendant`: a copy attached through one edge `f`,
+  no outside edge meets its 7 inner vertices) whose leaf is inner. Reduction: delete the 7 inner
+  vertices, add a 3-vertex inner cover of the gadget minus `f` (`pend_cover`, by `decide` for all
+  valid `(l, a, b)` in `PendT0..4.lean`); `7·4009 + 6·3990 − 983 = 51020 ≥ 3·17000`.
+* **P1, applied** (`apply_p0p1.py`): `HasExc` also counts an inner degree-1 vertex of a pendant
+  gadget. `IsClosed.hasExc` and Claim45 are re-proved; claim6 gets a third case, discharged by
+  the open stub `MinCex.p2` (this is where P2 goes).
+* **Result** (`failures-p0p1-4009-3990.txt`): exactly the 4 baseline `omega` failures remain
+  (Claim46:318 Hr, Claim46:465 Hs, Claim11b:109, Claim13:143). P1 breaks nothing else.
