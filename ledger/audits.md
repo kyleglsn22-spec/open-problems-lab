@@ -1164,3 +1164,48 @@ In-house Auditor (independent subagent).
 - Hygiene clean; `check_no_sorry.sh` passes.
 - Notes (fixed in this PR): ACHIEVEMENTS now says "in Wilhelm's lattice form"; Lattice.lean and the NCI-3 row state
   `w = 13` instead of Wilhelm's 14. The unused-tactic linter warnings in `le_trans` are cosmetic and were left as is.
+
+## 2026-11-28 · Claim NCI-4 (Lean: the NCI conjecture is false, via the 238,331-element lattice over PG(2,61)) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement: `Lab.NCI.PG.not_NCIConjecture : ¬ NCIConjecture` uses `Lab.NCI.NCIConjecture` from `Lab/NCI/DATree.lean`,
+  unchanged since PR #79 (`git diff 1e6acd2 HEAD` touches no file outside `Lab/NCI/PG/`, `Lab.lean`,
+  `scripts/Axioms.lean` and docs). No redefinition, no extra hypotheses. A negated ∀ cannot be vacuous: the witness
+  is the concrete `E` with the instances `Fintype`, derived `DecidableEq`, `Lattice` (explicit meets, joins as infs
+  of upper bounds), `BoundedOrder` and `DecidableRel`; the proof goes through `mobius_bb`, `gadget` etc. stated for
+  those instances. `E.card_eq : Fintype.card E = 238331`.
+- Lattice: same shape as the audited `Lattice.lean` with incidence `q − l ∈ D` over `ZMod 3783`; 12 marked points
+  `l + Dl[0..11]` per line and 61 of the 66 pairs (all but `(0,j)`, `j ≤ 5`), so μ(bb) = 1 − 62 + 61 = 0;
+  μ(atom) = −1, μ(cc) = 1 proved. The perfect-difference property is proved in the kernel (`diffMask_eq` +
+  `diff_surj` + the counting step `diff_inj`), and from it 62 points per line, 62 lines per point, one line per pair.
+- New counting step, checked on paper: the crossing lemma (`PTree.crossing 146`, including the `−` case) gives a `+`
+  node `T = A ⊔ B`, all three admissible (every tree node is, by Lemma 5.1/6.1), `|B| ≤ |A| ≤ 145 < 146 ≤ |A|+|B|`.
+  Per line `α ≥ [x≥2]` (A admissible), `β ≥ [y≥2]` (B admissible), `α+β ≥ [x=y=1]` (T admissible, trace 2); the
+  template's left side is `≤ (z₁+z₃)α + (z₂+z₃)β` because `f ≤ α+β` and `z ≥ 0`; `Σα ≤ 12|A|` since each point has
+  at most 12 marking lines. `Σx = 62|A|`, `Σx(x−1) = |A|(|A|−1)` (ordered pairs of `A`, one line each) and
+  `Σxy = |A||B|` (pairs in `A × B` are distinct points since `A ∩ B = ∅`, one line each); `Σ1 = 3783`. Summing gives
+  exactly `Tmpl.total ≤ Tmpl.budget`. Lean's `key` states and proves this; `x + y ≤ 62` comes from `trace_add_le`.
+- Own checker `audit/nci_pg_check.py` (stdlib, written without `pg.py`; reads `Dl` and `tmpls` from the Lean files):
+  `Dl` is a perfect difference set mod 3783; every point is marked by exactly 12 lines; 61 pairs, 238,331 elements;
+  moment identities on random disjoint `A, B`; the four templates hold on all `x + y ≤ 62`; all 5,329 pairs
+  `b ≤ a ≤ 145`, `a + b ≥ 146` are excluded (per template 2551/3668/3241/975). Brute-force cyclic `PG(2,q)` lattices
+  for `q = 3, 5, 7` (same drop-pairs rule): partial order, all meets, μ(atom) = −1, μ(cc) = 1, μ(bb) = 0, every
+  element but ⊤ a meet of atoms. Mutating one template coefficient or one entry of `Dl` makes it fail.
+- Trust: `lake build Lab` succeeds; `check_axioms.sh` passes (`not_NCIConjecture`, `no_winning_plane_tree`,
+  `E.card_eq`: propext, Classical.choice, Quot.sound only); `check_no_sorry.sh` passes; `lake env leanchecker` on
+  `Lab.NCI.PG.Plane`, `.Count`, `.Lattice` exits 0. No sorry/admit/axiom/native_decide/implemented_by; the finite
+  checks use `decide +kernel` (kernel reduction, no extra axiom). Unused-tactic linter warnings in `le_trans` are
+  cosmetic.
+- Hygiene clean (no emails, private links or budgets in the new files).
+- Notes (wording only, not affecting the proof):
+  1. `ACHIEVEMENTS.md` (2026-11-28 evening entry, lines 437–443) says "counterexample to the Non-Cancelling Intersections
+     conjecture ... fully Lean-checked" without "in Wilhelm's lattice form", which the NCI-3 audit required for the
+     earlier entry; the set-family link (Remark 3.4, every element a meet of atoms) is again not in Lean. Suggest adding
+     the qualifier. "Appears to be the smallest known explicit counterexample" is suitably hedged.
+  2. The lattice is a variant of Wilhelm's: projective instead of affine plane, `w = 12` (Wilhelm's `⌈√(2q)⌉+1` would be
+     13) and 61 of the 66 pairs. `PG/Lattice.lean` and the ledger row say this in substance; "Wilhelm's lattice ...
+     over PG(2,61)" in the claim is acceptable but "a variant of Wilhelm's lattice" would be more exact.
+  3. `explorer/nci/README.md:120` "so `238,331` is where this method stops": supported only by the floating-point LP
+     closure at `q = 59`, `d = 12` (`pg_lp.py`); suggest "the method fails at `q = 59`" (as the ledger says).
+  4. `ledger/nci.md:73` "Next steps: a Lean formalization looks feasible ..." is stale (pre-existing, since NCI-3).
+  5. `ledger/nci.md:32` still says "audit pending"; update to "internal audit pass with notes".
