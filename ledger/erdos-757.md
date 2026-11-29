@@ -137,3 +137,10 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   - Conjecture A was not found stated or refuted anywhere. Given the outside results it holds for `n ≤ 27` except
     possibly at `(n, m, τ) = (25, 23, 11)`, the new first open cell (`(18, 16, 8)` is closed). A holds for
     maximum degree 2 by Henning–Yeo (Electron. J. Combin. 2017), and follows from B whenever `7m ≤ 6n`.
+- 2026-11-29: Claim 757-12 (burst seat 3): **f(25) = 15**. The cell `(n, m, τ) = (25, 23, 11)` is empty for real
+  (4,5)-sets: our own window-cell engine finds exactly 6 abstract classes in class C (connected, max degree ≤ 4),
+  and none is realisable (exact middle-point backtracking). Hence Conjecture A holds for all (4,5)-sets with at
+  most 27 points. **Depends on** inequality B = I11 on class C for ≤ 24 vertices (≤ 27 for the A statement), an
+  outside computer proof (hturcotte1/Erdos-757) not audited by us; Henning–Yeo is our Lean. Engine validated by
+  reproducing all 144 published outside cell lists exactly. Details: `explorer/erdos757/cell25/README.md`.
+  Internal audit pending.
