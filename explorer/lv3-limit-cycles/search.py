@@ -209,11 +209,10 @@ if __name__ == '__main__':
     a = ap.parse_args()
     if a.pattern == 'selftest':
         ok = selftest()
-        print('SELFTEST', 'PASS' if ok else 'FAIL', 'search.py v1')
+        print('SELFTEST', 'PASS' if ok else 'FAIL', 'search.py v2')
         sys.exit(0 if ok else 1)
     R = MpRing(a.dps)
     s = PATTERNS[a.pattern]['A']
-    rng = random.Random(a.seed)
     done = set()
     if a.log and __import__('os').path.exists(a.log):      # resume
         for line in open(a.log):
@@ -221,9 +220,11 @@ if __name__ == '__main__':
             done.add(r['start'])
     for st in range(a.starts):
         if st in done:
-            rng.random(); continue
+            continue
+        # One RNG per (seed, start), so "seed S, start k" names the same start after any resume.
+        rng = random.Random(a.seed * 1000003 + st)
         b_ = hybrid(s, R, rng, a.kmax, a.verbose)
-        rec = {'version': 'search.py v1', 'pattern': a.pattern, 'seed': a.seed, 'start': st,
+        rec = {'version': 'search.py v2', 'pattern': a.pattern, 'seed': a.seed, 'start': st,
                'order': b_[0] if b_ else 0, 'theta': b_[1] if b_ else None, 'Lk': b_[2] if b_ else None}
         print(json.dumps(rec), flush=True)
         if a.log:
