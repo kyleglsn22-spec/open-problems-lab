@@ -1,4 +1,4 @@
-import Lab.HenningYeo.GFactA
+import Lab.HenningYeoK.P2Iso4
 import Lab.HenningYeoK.P2D0
 import Lab.HenningYeoK.P2D1
 import Lab.HenningYeoK.P2D2
@@ -24,11 +24,7 @@ namespace Bit
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
-def repL : Fin 12 → Fin 5 := ![0, 0, 0, 0, 0, 3, 3, 3, 0, 0, 0, 3]
-def repA : Fin 12 → Fin 7 := ![0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1]
-def repB : Fin 12 → Fin 7 := ![1, 1, 1, 2, 2, 3, 3, 3, 1, 1, 2, 3]
 def Lmv : Fin 12 → List ℕ := ![Lm0, Lm1, Lm2, Lm3, Lm4, Lm5, Lm6, Lm7, Lm8, Lm9, Lm10, Lm11]
-def fmv : Fin 12 → ℕ := ![25, 42, 84, 25, 42, 7, 97, 84, 261, 518, 259, 290]
 def TNv : Fin 12 → List ℕ := ![TN0, TN1, TN2, TN3, TN4, TN5, TN6, TN7, TN8, TN9, TN10, TN11]
 def rowsN : Fin 12 → List (List (List ℕ)) := ![rows0_new, rows1_new, rows2_new, rows3_new, rows4_new, rows5_new, rows6_new, rows7_new, rows8_new, rows9_new, rows10_new, rows11_new]
 def rowsG : Fin 12 → Fin 7 → List (List (List ℕ)) :=
@@ -38,14 +34,6 @@ lemma rep_decL : ∀ r : Fin 12, decL 10 (Lmv r) = gadget (repL r) (repA r) (rep
   decide +kernel
 
 lemma rep_nd : ∀ r : Fin 12, (Lmv r).Nodup ∧ ∀ a ∈ Lmv r, a < 1024 := by decide +kernel
-
-lemma rep_fm : ∀ r : Fin 12, fmv r < 1024 ∧ (7 : Fin 10) ∉ dec 10 (fmv r) := by decide +kernel
-
-lemma rep_789 : ∀ r : Fin 12, ({7, 8, 9} : Finset (Fin 10)) ∈ gadget (repL r) (repA r) (repB r) ∧
-    ∀ e ∈ gadget (repL r) (repA r) (repB r), (7 : Fin 10) ∈ e → e = {7, 8, 9} := by decide +kernel
-
-lemma rep_cover : ∀ r : Fin 12, ∀ i : Fin 10, ∃ e ∈ gadget (repL r) (repA r) (repB r), i ∈ e := by
-  decide +kernel
 
 lemma TNv_eq (r : Fin 12) : (List.range 1024).filter (condB (Lmv r)) = TNv r := by
   fin_cases r
@@ -61,208 +49,29 @@ lemma tabG (r : Fin 12) (j : Fin 7) : okAll (TNv r) (rowsG r j) (fun a1 a2 ent =
   fin_cases r <;> fin_cases j
   exacts [tab0_0, tab0_1, tab0_2, tab0_3, tab0_4, tab0_5, tab0_6, tab1_0, tab1_1, tab1_2, tab1_3, tab1_4, tab1_5, tab1_6, tab2_0, tab2_1, tab2_2, tab2_3, tab2_4, tab2_5, tab2_6, tab3_0, tab3_1, tab3_2, tab3_3, tab3_4, tab3_5, tab3_6, tab4_0, tab4_1, tab4_2, tab4_3, tab4_4, tab4_5, tab4_6, tab5_0, tab5_1, tab5_2, tab5_3, tab5_4, tab5_5, tab5_6, tab6_0, tab6_1, tab6_2, tab6_3, tab6_4, tab6_5, tab6_6, tab7_0, tab7_1, tab7_2, tab7_3, tab7_4, tab7_5, tab7_6, tab8_0, tab8_1, tab8_2, tab8_3, tab8_4, tab8_5, tab8_6, tab9_0, tab9_1, tab9_2, tab9_3, tab9_4, tab9_5, tab9_6, tab10_0, tab10_1, tab10_2, tab10_3, tab10_4, tab10_5, tab10_6, tab11_0, tab11_1, tab11_2, tab11_3, tab11_4, tab11_5, tab11_6]
 
-/-- `(l, a, b, f₀, r, τ)`: `τ` maps class `r` onto `(gadget l a b, f₀)`. -/
-def isoT : List (Fin 5 × Fin 7 × Fin 7 × ℕ × Fin 12 × (Fin 10 → Fin 10)) :=
-  [((0 : Fin 5), (0 : Fin 7), (1 : Fin 7), 25, (0 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((0 : Fin 5), (0 : Fin 7), (1 : Fin 7), 97, (0 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((0 : Fin 5), (0 : Fin 7), (1 : Fin 7), 42, (1 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((0 : Fin 5), (0 : Fin 7), (1 : Fin 7), 84, (2 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((0 : Fin 5), (0 : Fin 7), (1 : Fin 7), 261, (8 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((0 : Fin 5), (0 : Fin 7), (1 : Fin 7), 518, (9 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((0 : Fin 5), (0 : Fin 7), (2 : Fin 7), 25, (0 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((0 : Fin 5), (0 : Fin 7), (2 : Fin 7), 97, (0 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((0 : Fin 5), (0 : Fin 7), (2 : Fin 7), 42, (2 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((0 : Fin 5), (0 : Fin 7), (2 : Fin 7), 84, (1 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((0 : Fin 5), (0 : Fin 7), (2 : Fin 7), 259, (8 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((0 : Fin 5), (0 : Fin 7), (2 : Fin 7), 518, (9 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((0 : Fin 5), (1 : Fin 7), (0 : Fin 7), 25, (0 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((0 : Fin 5), (1 : Fin 7), (0 : Fin 7), 97, (0 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((0 : Fin 5), (1 : Fin 7), (0 : Fin 7), 42, (1 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((0 : Fin 5), (1 : Fin 7), (0 : Fin 7), 84, (2 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((0 : Fin 5), (1 : Fin 7), (0 : Fin 7), 262, (9 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((0 : Fin 5), (1 : Fin 7), (0 : Fin 7), 517, (8 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((0 : Fin 5), (1 : Fin 7), (2 : Fin 7), 25, (3 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((0 : Fin 5), (1 : Fin 7), (2 : Fin 7), 97, (3 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((0 : Fin 5), (1 : Fin 7), (2 : Fin 7), 42, (4 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((0 : Fin 5), (1 : Fin 7), (2 : Fin 7), 84, (4 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((0 : Fin 5), (1 : Fin 7), (2 : Fin 7), 259, (10 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((0 : Fin 5), (1 : Fin 7), (2 : Fin 7), 517, (10 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((0 : Fin 5), (2 : Fin 7), (0 : Fin 7), 25, (0 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((0 : Fin 5), (2 : Fin 7), (0 : Fin 7), 97, (0 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((0 : Fin 5), (2 : Fin 7), (0 : Fin 7), 42, (2 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((0 : Fin 5), (2 : Fin 7), (0 : Fin 7), 84, (1 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((0 : Fin 5), (2 : Fin 7), (0 : Fin 7), 262, (9 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((0 : Fin 5), (2 : Fin 7), (0 : Fin 7), 515, (8 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((0 : Fin 5), (2 : Fin 7), (1 : Fin 7), 25, (3 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((0 : Fin 5), (2 : Fin 7), (1 : Fin 7), 97, (3 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((0 : Fin 5), (2 : Fin 7), (1 : Fin 7), 42, (4 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((0 : Fin 5), (2 : Fin 7), (1 : Fin 7), 84, (4 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((0 : Fin 5), (2 : Fin 7), (1 : Fin 7), 261, (10 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((0 : Fin 5), (2 : Fin 7), (1 : Fin 7), 515, (10 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((1 : Fin 5), (0 : Fin 7), (3 : Fin 7), 7, (0 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((1 : Fin 5), (0 : Fin 7), (3 : Fin 7), 97, (0 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((1 : Fin 5), (0 : Fin 7), (3 : Fin 7), 42, (1 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((1 : Fin 5), (0 : Fin 7), (3 : Fin 7), 84, (2 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((1 : Fin 5), (0 : Fin 7), (3 : Fin 7), 273, (8 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((1 : Fin 5), (0 : Fin 7), (3 : Fin 7), 536, (9 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((1 : Fin 5), (0 : Fin 7), (4 : Fin 7), 7, (0 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((1 : Fin 5), (0 : Fin 7), (4 : Fin 7), 97, (0 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((1 : Fin 5), (0 : Fin 7), (4 : Fin 7), 42, (2 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((1 : Fin 5), (0 : Fin 7), (4 : Fin 7), 84, (1 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((1 : Fin 5), (0 : Fin 7), (4 : Fin 7), 265, (8 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((1 : Fin 5), (0 : Fin 7), (4 : Fin 7), 536, (9 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((1 : Fin 5), (3 : Fin 7), (0 : Fin 7), 7, (0 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((1 : Fin 5), (3 : Fin 7), (0 : Fin 7), 97, (0 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((1 : Fin 5), (3 : Fin 7), (0 : Fin 7), 42, (1 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((1 : Fin 5), (3 : Fin 7), (0 : Fin 7), 84, (2 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((1 : Fin 5), (3 : Fin 7), (0 : Fin 7), 280, (9 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((1 : Fin 5), (3 : Fin 7), (0 : Fin 7), 529, (8 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((1 : Fin 5), (3 : Fin 7), (4 : Fin 7), 7, (3 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((1 : Fin 5), (3 : Fin 7), (4 : Fin 7), 97, (3 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((1 : Fin 5), (3 : Fin 7), (4 : Fin 7), 42, (4 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((1 : Fin 5), (3 : Fin 7), (4 : Fin 7), 84, (4 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((1 : Fin 5), (3 : Fin 7), (4 : Fin 7), 265, (10 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((1 : Fin 5), (3 : Fin 7), (4 : Fin 7), 529, (10 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((1 : Fin 5), (4 : Fin 7), (0 : Fin 7), 7, (0 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((1 : Fin 5), (4 : Fin 7), (0 : Fin 7), 97, (0 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((1 : Fin 5), (4 : Fin 7), (0 : Fin 7), 42, (2 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((1 : Fin 5), (4 : Fin 7), (0 : Fin 7), 84, (1 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((1 : Fin 5), (4 : Fin 7), (0 : Fin 7), 280, (9 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((1 : Fin 5), (4 : Fin 7), (0 : Fin 7), 521, (8 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((1 : Fin 5), (4 : Fin 7), (3 : Fin 7), 7, (3 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((1 : Fin 5), (4 : Fin 7), (3 : Fin 7), 97, (3 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((1 : Fin 5), (4 : Fin 7), (3 : Fin 7), 42, (4 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((1 : Fin 5), (4 : Fin 7), (3 : Fin 7), 84, (4 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((1 : Fin 5), (4 : Fin 7), (3 : Fin 7), 273, (10 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((1 : Fin 5), (4 : Fin 7), (3 : Fin 7), 521, (10 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((2 : Fin 5), (0 : Fin 7), (5 : Fin 7), 7, (0 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((2 : Fin 5), (0 : Fin 7), (5 : Fin 7), 25, (0 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((2 : Fin 5), (0 : Fin 7), (5 : Fin 7), 42, (1 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((2 : Fin 5), (0 : Fin 7), (5 : Fin 7), 84, (2 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((2 : Fin 5), (0 : Fin 7), (5 : Fin 7), 321, (8 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((2 : Fin 5), (0 : Fin 7), (5 : Fin 7), 608, (9 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((2 : Fin 5), (0 : Fin 7), (6 : Fin 7), 7, (0 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((2 : Fin 5), (0 : Fin 7), (6 : Fin 7), 25, (0 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((2 : Fin 5), (0 : Fin 7), (6 : Fin 7), 42, (2 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((2 : Fin 5), (0 : Fin 7), (6 : Fin 7), 84, (1 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((2 : Fin 5), (0 : Fin 7), (6 : Fin 7), 289, (8 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((2 : Fin 5), (0 : Fin 7), (6 : Fin 7), 608, (9 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((2 : Fin 5), (5 : Fin 7), (0 : Fin 7), 7, (0 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((2 : Fin 5), (5 : Fin 7), (0 : Fin 7), 25, (0 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((2 : Fin 5), (5 : Fin 7), (0 : Fin 7), 42, (1 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((2 : Fin 5), (5 : Fin 7), (0 : Fin 7), 84, (2 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((2 : Fin 5), (5 : Fin 7), (0 : Fin 7), 352, (9 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((2 : Fin 5), (5 : Fin 7), (0 : Fin 7), 577, (8 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((2 : Fin 5), (5 : Fin 7), (6 : Fin 7), 7, (3 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((2 : Fin 5), (5 : Fin 7), (6 : Fin 7), 25, (3 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((2 : Fin 5), (5 : Fin 7), (6 : Fin 7), 42, (4 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((2 : Fin 5), (5 : Fin 7), (6 : Fin 7), 84, (4 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((2 : Fin 5), (5 : Fin 7), (6 : Fin 7), 289, (10 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((2 : Fin 5), (5 : Fin 7), (6 : Fin 7), 577, (10 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((2 : Fin 5), (6 : Fin 7), (0 : Fin 7), 7, (0 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((2 : Fin 5), (6 : Fin 7), (0 : Fin 7), 25, (0 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((2 : Fin 5), (6 : Fin 7), (0 : Fin 7), 42, (2 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((2 : Fin 5), (6 : Fin 7), (0 : Fin 7), 84, (1 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((2 : Fin 5), (6 : Fin 7), (0 : Fin 7), 352, (9 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((2 : Fin 5), (6 : Fin 7), (0 : Fin 7), 545, (8 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((2 : Fin 5), (6 : Fin 7), (5 : Fin 7), 7, (3 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((2 : Fin 5), (6 : Fin 7), (5 : Fin 7), 25, (3 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((2 : Fin 5), (6 : Fin 7), (5 : Fin 7), 42, (4 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((2 : Fin 5), (6 : Fin 7), (5 : Fin 7), 84, (4 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((2 : Fin 5), (6 : Fin 7), (5 : Fin 7), 321, (10 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((2 : Fin 5), (6 : Fin 7), (5 : Fin 7), 545, (10 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((3 : Fin 5), (1 : Fin 7), (3 : Fin 7), 7, (5 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (1 : Fin 7), (3 : Fin 7), 25, (5 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((3 : Fin 5), (1 : Fin 7), (3 : Fin 7), 97, (6 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (1 : Fin 7), (3 : Fin 7), 84, (7 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (1 : Fin 7), (3 : Fin 7), 290, (11 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (1 : Fin 7), (3 : Fin 7), 552, (11 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((3 : Fin 5), (1 : Fin 7), (5 : Fin 7), 7, (5 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (1 : Fin 7), (5 : Fin 7), 25, (6 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (1 : Fin 7), (5 : Fin 7), 97, (5 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((3 : Fin 5), (1 : Fin 7), (5 : Fin 7), 84, (7 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (1 : Fin 7), (5 : Fin 7), 266, (11 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (1 : Fin 7), (5 : Fin 7), 552, (11 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((3 : Fin 5), (3 : Fin 7), (1 : Fin 7), 7, (5 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((3 : Fin 5), (3 : Fin 7), (1 : Fin 7), 25, (5 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (3 : Fin 7), (1 : Fin 7), 97, (6 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (3 : Fin 7), (1 : Fin 7), 84, (7 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (3 : Fin 7), (1 : Fin 7), 296, (11 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (3 : Fin 7), (1 : Fin 7), 546, (11 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((3 : Fin 5), (3 : Fin 7), (5 : Fin 7), 7, (6 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (3 : Fin 7), (5 : Fin 7), 25, (5 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (3 : Fin 7), (5 : Fin 7), 97, (5 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((3 : Fin 5), (3 : Fin 7), (5 : Fin 7), 84, (7 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (3 : Fin 7), (5 : Fin 7), 266, (11 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (3 : Fin 7), (5 : Fin 7), 546, (11 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((3 : Fin 5), (5 : Fin 7), (1 : Fin 7), 7, (5 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((3 : Fin 5), (5 : Fin 7), (1 : Fin 7), 25, (6 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (5 : Fin 7), (1 : Fin 7), 97, (5 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (5 : Fin 7), (1 : Fin 7), 84, (7 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (5 : Fin 7), (1 : Fin 7), 296, (11 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (5 : Fin 7), (1 : Fin 7), 522, (11 : Fin 12), ![(0 : Fin 10), (1 : Fin 10), (2 : Fin 10), (5 : Fin 10), (6 : Fin 10), (3 : Fin 10), (4 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((3 : Fin 5), (5 : Fin 7), (3 : Fin 7), 7, (6 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (5 : Fin 7), (3 : Fin 7), 25, (5 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((3 : Fin 5), (5 : Fin 7), (3 : Fin 7), 97, (5 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (5 : Fin 7), (3 : Fin 7), 84, (7 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (5 : Fin 7), (3 : Fin 7), 290, (11 : Fin 12), ![(0 : Fin 10), (5 : Fin 10), (6 : Fin 10), (3 : Fin 10), (4 : Fin 10), (1 : Fin 10), (2 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((3 : Fin 5), (5 : Fin 7), (3 : Fin 7), 522, (11 : Fin 12), ![(0 : Fin 10), (3 : Fin 10), (4 : Fin 10), (5 : Fin 10), (6 : Fin 10), (1 : Fin 10), (2 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((4 : Fin 5), (2 : Fin 7), (4 : Fin 7), 7, (5 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (2 : Fin 7), (4 : Fin 7), 25, (5 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((4 : Fin 5), (2 : Fin 7), (4 : Fin 7), 97, (6 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (2 : Fin 7), (4 : Fin 7), 42, (7 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (2 : Fin 7), (4 : Fin 7), 324, (11 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (2 : Fin 7), (4 : Fin 7), 592, (11 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((4 : Fin 5), (2 : Fin 7), (6 : Fin 7), 7, (5 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (2 : Fin 7), (6 : Fin 7), 25, (6 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (2 : Fin 7), (6 : Fin 7), 97, (5 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((4 : Fin 5), (2 : Fin 7), (6 : Fin 7), 42, (7 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (2 : Fin 7), (6 : Fin 7), 276, (11 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (2 : Fin 7), (6 : Fin 7), 592, (11 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((4 : Fin 5), (4 : Fin 7), (2 : Fin 7), 7, (5 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((4 : Fin 5), (4 : Fin 7), (2 : Fin 7), 25, (5 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (4 : Fin 7), (2 : Fin 7), 97, (6 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (4 : Fin 7), (2 : Fin 7), 42, (7 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (4 : Fin 7), (2 : Fin 7), 336, (11 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (4 : Fin 7), (2 : Fin 7), 580, (11 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((4 : Fin 5), (4 : Fin 7), (6 : Fin 7), 7, (6 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (4 : Fin 7), (6 : Fin 7), 25, (5 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (4 : Fin 7), (6 : Fin 7), 97, (5 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((4 : Fin 5), (4 : Fin 7), (6 : Fin 7), 42, (7 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (4 : Fin 7), (6 : Fin 7), 276, (11 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (4 : Fin 7), (6 : Fin 7), 580, (11 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((4 : Fin 5), (6 : Fin 7), (2 : Fin 7), 7, (5 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((4 : Fin 5), (6 : Fin 7), (2 : Fin 7), 25, (6 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (6 : Fin 7), (2 : Fin 7), 97, (5 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (6 : Fin 7), (2 : Fin 7), 42, (7 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (6 : Fin 7), (2 : Fin 7), 336, (11 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (6 : Fin 7), (2 : Fin 7), 532, (11 : Fin 12), ![(0 : Fin 10), (2 : Fin 10), (1 : Fin 10), (6 : Fin 10), (5 : Fin 10), (4 : Fin 10), (3 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((4 : Fin 5), (6 : Fin 7), (4 : Fin 7), 7, (6 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (6 : Fin 7), (4 : Fin 7), 25, (5 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)]),
-   ((4 : Fin 5), (6 : Fin 7), (4 : Fin 7), 97, (5 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (6 : Fin 7), (4 : Fin 7), 42, (7 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (6 : Fin 7), (4 : Fin 7), 324, (11 : Fin 12), ![(0 : Fin 10), (6 : Fin 10), (5 : Fin 10), (4 : Fin 10), (3 : Fin 10), (2 : Fin 10), (1 : Fin 10), (7 : Fin 10), (8 : Fin 10), (9 : Fin 10)]),
-   ((4 : Fin 5), (6 : Fin 7), (4 : Fin 7), 532, (11 : Fin 12), ![(0 : Fin 10), (4 : Fin 10), (3 : Fin 10), (6 : Fin 10), (5 : Fin 10), (2 : Fin 10), (1 : Fin 10), (7 : Fin 10), (9 : Fin 10), (8 : Fin 10)])]
-
-/-- `τ` maps class `r` onto `(gadget l a b, f₀)`. -/
-def IsoOK (l : Fin 5) (a b : Fin 7) (f0 : Finset (Fin 10)) (r : Fin 12) (τ : Fin 10 → Fin 10) : Prop :=
-  Function.Injective τ ∧ (gadget (repL r) (repA r) (repB r)).image (Finset.image τ) = gadget l a b ∧
-    (dec 10 (fmv r)).image τ = f0
-
-instance (l : Fin 5) (a b : Fin 7) (f0 : Finset (Fin 10)) (r : Fin 12) (τ : Fin 10 → Fin 10) :
-    Decidable (IsoOK l a b f0 r τ) := by unfold IsoOK; infer_instance
-
-lemma iso_rep_aux : ∀ t ∈ isoT, IsoOK t.1 t.2.1 t.2.2.1 (dec 10 t.2.2.2.1) t.2.2.2.2.1 t.2.2.2.2.2 := by
-  decide +kernel
-
-lemma iso_rep_cov : ∀ l : Fin 5, ∀ a b : Fin 7, GValid l a b → ∀ f0 ∈ gadget l a b, (7 : Fin 10) ∉ f0 →
-    ∃ t ∈ isoT, t.1 = l ∧ t.2.1 = a ∧ t.2.2.1 = b ∧ dec 10 t.2.2.2.1 = f0 := by
-  decide +kernel
-
 lemma iso_rep {l : Fin 5} {a b : Fin 7} (hv : GValid l a b) {f0 : Finset (Fin 10)}
     (hf0 : f0 ∈ gadget l a b) (h7 : (7 : Fin 10) ∉ f0) : ∃ r τ, IsoOK l a b f0 r τ := by
-  obtain ⟨t, ht, rfl, rfl, rfl, rfl⟩ := iso_rep_cov l a b hv f0 hf0 h7
-  exact ⟨_, _, iso_rep_aux t ht⟩
+  fin_cases l
+  · obtain ⟨t, ht, h1, rfl, rfl, rfl⟩ := iso_cov0 a b hv f0 hf0 h7
+    have := iso_aux0 t ht
+    rw [h1] at this
+    exact ⟨_, _, this⟩
+  · obtain ⟨t, ht, h1, rfl, rfl, rfl⟩ := iso_cov1 a b hv f0 hf0 h7
+    have := iso_aux1 t ht
+    rw [h1] at this
+    exact ⟨_, _, this⟩
+  · obtain ⟨t, ht, h1, rfl, rfl, rfl⟩ := iso_cov2 a b hv f0 hf0 h7
+    have := iso_aux2 t ht
+    rw [h1] at this
+    exact ⟨_, _, this⟩
+  · obtain ⟨t, ht, h1, rfl, rfl, rfl⟩ := iso_cov3 a b hv f0 hf0 h7
+    have := iso_aux3 t ht
+    rw [h1] at this
+    exact ⟨_, _, this⟩
+  · obtain ⟨t, ht, h1, rfl, rfl, rfl⟩ := iso_cov4 a b hv f0 hf0 h7
+    have := iso_aux4 t ht
+    rw [h1] at this
+    exact ⟨_, _, this⟩
 
 end Bit
 
