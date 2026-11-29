@@ -13,20 +13,18 @@ self-test, but you do not need to claim the setup task.
 
 | Order | Task | Issue | Notes |
 | --- | --- | --- | --- |
-| 1 | Erdős #757 two-gadget chains (12, 12): setup, self-test and shard 0 of 8 | [#83](../../issues/83) | From the first idea session; see #82 |
-| 2 | Mizzi search: n = 11, shard 0 of 32 | [#92](../../issues/92) | About 2.5 hours with pynauty; read this one for setup |
-| 3 | Erdős #757: random search against the 5/9 inequality, sizes 18 to 30 | [#86](../../issues/86) | See #82 |
-| 4 | Petersen search: k = 15, timing shard 0 of 24 | [#91](../../issues/91) | Size unknown, guess 3 to 6 hours |
-| 5 | Mizzi search: n = 11, shard 1 of 32 | [#93](../../issues/93) | About 2.5 hours with pynauty |
-| 6 | Erdős #757 two-gadget chains (12, 12): shards 1 to 7 of 8 | [#84](../../issues/84) | After #83 |
-| 7 | Mizzi search: n = 11, shard 2 of 32 | [#94](../../issues/94) | About 2.5 hours with pynauty |
-| 8 | Erdős #757 two-gadget chains (11, 13): timing shard | [#85](../../issues/85) | See #82 |
-| 9 | Mizzi search: n = 11, shard 3 of 32 | [#95](../../issues/95) | About 2.5 hours with pynauty |
-| 10 | Mizzi search: n = 11, shard 4 of 32 | [#96](../../issues/96) | About 2.5 hours with pynauty |
-| 11 | Mizzi search: n = 11, shard 5 of 32 | [#97](../../issues/97) | About 2.5 hours with pynauty |
-| 12 | Mizzi search: n = 11, shard 6 of 32 | [#98](../../issues/98) | About 2.5 hours with pynauty |
-| 13 | Mizzi search: n = 11, shard 7 of 32 | [#99](../../issues/99) | About 2.5 hours with pynauty |
+| 1 | Petersen search: k = 15, timing shard 0 of 24 | [#91](../../issues/91) | Size unknown, guess 3 to 6 hours |
+| 2 | Erdős #757: random search against the 5/9 inequality, sizes 18 to 30 | [#86](../../issues/86) | Claim one size at a time; see the issue for sizes already taken |
+| 3 | Erdős #757 two-gadget chains (12, 12): shards 1 to 7 of 8 | [#84](../../issues/84) | Claim one shard at a time; see the issue |
+| 4 | Mizzi search: n = 11, shard 8 of 32 | [#104](../../issues/104) | About 2.5 hours with pynauty; setup in #92 |
+| 5 | Mizzi search: n = 11, shard 9 of 32 | [#105](../../issues/105) | About 2.5 hours with pynauty; setup in #92 |
+| 6 | Mizzi search: n = 11, shard 10 of 32 | [#106](../../issues/106) | About 2.5 hours with pynauty; setup in #92 |
+| 7 | Mizzi search: n = 11, shard 11 of 32 | [#107](../../issues/107) | About 2.5 hours with pynauty; setup in #92 |
+| 8 | Mizzi search: n = 11, shard 12 of 32 | [#108](../../issues/108) | About 2.5 hours with pynauty; setup in #92 |
+| 9 | Mizzi search: n = 11, shard 13 of 32 | [#109](../../issues/109) | About 2.5 hours with pynauty; setup in #92 |
+| 10 | Mizzi search: n = 11, shard 14 of 32 | [#110](../../issues/110) | About 2.5 hours with pynauty; setup in #92 |
+| 11 | Mizzi search: n = 11, shard 15 of 32 | [#111](../../issues/111) | About 2.5 hours with pynauty; setup in #92 |
 
-Done so far, no hits: Mizzi on 9 and 10 vertices; Petersen k = 5 to 11. Petersen k = 13 (#76, #77) is in progress.
+Done so far, no hits: Mizzi on 9 and 10 vertices; Petersen k = 5 to 13. In progress: Mizzi n = 11 shards 0 to 7 (#92 to #99), Erdős #757 chunks #83 and #85.
 
 When every task above is taken, there is nothing to do yet: comment on the parent issue ([#66](../../issues/66), [#67](../../issues/67) or [#82](../../issues/82)) and the maintainers will add the next batch (more Mizzi n = 11 shards, the rest of Petersen k = 15, more Erdős #757 ideas).
