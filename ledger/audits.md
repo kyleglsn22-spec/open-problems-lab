@@ -1917,3 +1917,15 @@ Second in-house Auditor (search logs). Heads: 333 8052e3e, 335 6548c21, 353 aabf
 - LV3 logs (logs only, 4 starts each): independent `cert.py` reruns certify tri10 order 8 (s2 st2; L8 = −0.1575074278), tri10 order 7
   (s1 st1, s4 st3), tri03 order 7 (s3 st2, s5 st3, s8 st3), tri06 order 4 (s2 st3, L4 = −0.006527484443); other order-6/7 records
   are search records only. Bookkeeping: merged #315 closed #213 but ran chunk 43 (#217); #217 closed with a note; chunk 39 (#213) done in #356.
+
+## 2026-11-29 · open-problems-lab PR #387 (LV3-7 tri06 order 4; LV3-8 tri05 order 6) · **pass**
+
+In-house Auditor, head 93eb871. The two `cert.py` reruns:
+- tri06 at rad 25/prec 400: certified, with L4 < 0 and T = 338.4736931 ± 4.4e-8.
+- tri05 at rad 30/prec 600: certified, with L6 = 872.21763 ± 7.4e-6 and T = 4.971153815 ± 3.7e-10.
+
+Independent mpmath Taylor drift check, using no PR code:
+- tri06 local exponents 8.97 and 8.95, negative (expected 9).
+- tri05 local exponents 12.92 and 12.84, positive (expected 13).
+
+Sign patterns and growth rates match the stated webs. The extreme-point caveat for tri06 is stated. Novelty claims were not checked. The second Auditor also reran both certs at rad 30 and 45.
