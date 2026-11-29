@@ -1,0 +1,37 @@
+---
+problem: Largest box-free 2-coloured cube (Alm–Miller; their Problem 1 asks for m(11))
+source: https://arxiv.org/abs/2611.19635 (Alm and Miller, 14 Nov 2026); Problem 1 = determine m(11), answered m(11) = 0 by the box-free 11-cube
+lean_statement: none yet (Jac0xb's Lean statement for the 11-cube: github Jac0xb/alm-miller-box-free-colorings-lean)
+status: active
+---
+
+# Box-free colourings of the n × n × n cube
+
+## Statement
+Colour the points of `[n]^3` red and blue. A *monochromatic box* is a set of 8 points
+`{x1, x2} × {y1, y2} × {z1, z2}` (`x1 < x2`, `y1 < y2`, `z1 < z2`) that all have the same colour. What is the largest `n`
+for which some colouring has no monochromatic box?
+
+## Known results
+| Bound or result | Reference | Checked by us? |
+| --- | --- | --- |
+| Box-free colourings exist for `n ≤ 10`; local search found 11-cube colourings with 8 boxes; conjectured `m(11) = 8` | Alm–Miller 2611.19635 | No |
+| Every colouring of `[21]^3` has a monochromatic box (counting) | Alm–Miller 2611.19635, Cor. 7.5 | No |
+| A box-free 11-cube exists (121-bit diagonally circulant colouring `M[(x−z) mod 11, (y−z) mod 11]`), Lean-checked | Jac0xb, github Jac0xb/alm-miller-box-free-colorings-lean (28 Nov 2026) | Re-derived independently (BF-1 below) |
+| So the answer was between 11 and 20 (now 12 to 20 with BF-3) | | |
+
+## Claims
+| ID | Claim | Author (person + AI/model) | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| BF-1 | A box-free 11-cube that is invariant under `Z_11 ⋊ QR(11)` acting diagonally and under rotating the three coordinates; it is described by 9 bits | Kyle + Claude (Opus 5.5), 2026-11-29 | draft (computer check only) | `explorer/box-free/ansatz.py selftest`; colouring in `explorer/box-free/README.md` |
+| BF-3 | **A box-free 12-cube exists** (`explorer/box-free/cube12.txt`), invariant under the diagonal shift by 2 mod 12 and the coordinate rotation | Kyle + Claude (Opus 5.5), 2026-11-29 | Lean-proved (`Lab/BoxFree/Cube12.lean`, kernel `decide`, axioms propext + Quot.sound); internal audit PASS (2026-11-29) | `Lab/BoxFree/Cube12.lean`, `explorer/box-free/verify12.py` |
+| BF-2 | No box-free 12-cube or 13-cube is invariant under any of the symmetry groups listed in `explorer/box-free/README.md` (about 90 groups) | Kyle + Claude (Opus 5.5), 2026-11-29 | draft (SAT verdicts, no proof certificates) | `explorer/box-free/logs/` |
+
+## Log
+- 2026-11-29 15:42 UTC: BF-3, a box-free 12-cube (SAT, `Z_6` shift + rotation ansatz, 100 variables). Answer now between 12 and 20.
+- 2026-11-29: picked as a hard-slot problem. Symmetric SAT finds 11-cubes in under a second; every strongly symmetric
+  12- and 13-ansatz is UNSAT; the less symmetric ansätze are cut into helper chunks (`ansatz.py chunk`).
+
+## Dead ends
+- Extending Jac0xb's 11-cube by one new value on every axis: UNSAT (with and without `Z_11` symmetry on the new cells).
+- Cube-and-conquer on the plain `Z_12` circulant (fixing 14 variables): a single cube did not finish in 10 minutes.
