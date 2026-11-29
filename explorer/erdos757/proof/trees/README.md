@@ -36,7 +36,9 @@ every middle `j` has `j ∈ T`, `l(j) ∈ T` or `r(j) ∈ T`.
 | Outside dataset, rows with `m ≥ n − 3` and A-slack `3n + m − 9τ ≤ 3` (step 3 sample) | 769 | `τ = min(ν(G_L), ν(G_R))` in every row |
 
 For the even 14-point census this follows from the outside "balance" lemma (the smaller colour class of the tree
-has `k − 1 = τ` points). For the 5/9 family (odd `n`, ratio `4/9`, colour classes near `n/2`) it is a new observation.
+has `k − 1 = τ` points). For the 5/9 family (odd `n`, ratio `4/9`, colour classes near `n/2`) we have not seen it stated. The self-test covers
+the blocks and `S_0, …, S_5`; the rows for `S_6`, `S_7`, the outside records and C001–C005 were computed separately with
+the same functions (`edges_of`, `row`) on the sets in the outside repo's `data/` and `results/claims/` files.
 
 How the gap grows with slack (same sample, rows with `m ≥ n − 3`; gap = `min(ν(G_L), ν(G_R)) − τ`):
 
