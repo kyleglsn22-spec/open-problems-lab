@@ -21,7 +21,7 @@ wsd2611_order8 60 1000
 tri10_order8 40 1100
 tri02_order8 50 1100
 tri03_order7 45 900
-tri04_order7 45 900
+tri04_order8 50 1100
 tri11_order7 40 900
 tri13_order7 40 900
 tri05_order6 30 600
@@ -39,4 +39,5 @@ path_C_eats_order5 30 600
 path_C_eats_order5_mild 40 900
 path_M_eats_order5 30 600
 witness/path_C_eaten_order1 25 400
+path_C_eaten_order4 30 600
 LIST

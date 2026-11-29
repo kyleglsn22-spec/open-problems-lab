@@ -1,0 +1,4 @@
+test_*
+climb9_*
+*.out
+__pycache__/

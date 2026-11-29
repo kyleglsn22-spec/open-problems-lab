@@ -122,5 +122,7 @@ import Lab.RonjomSandrib.Main
 import Lab.Hayashi.Main
 import Lab.HenningYeoK.Theorem6
 import Lab.Erdos757.LowerBoundK
+import Lab.Farber.Main
+import Lab.BoxFree.Cube14
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/
