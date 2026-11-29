@@ -178,6 +178,9 @@ new lemma:
     **2970** (the earlier −18 came from never deleting attachment vertices; the plain centre-line case gives 6979 by
     deleting `x`, one inner vertex and the line). Without attachment vertices (`p2_general.py`) the worst case is −18,
     with `x` meeting two inner vertices.
+  * Identifications (`p2_ident.py`, random, 4 × 400 configurations): outside vertices of `x`'s edges and of the
+    attaching line share outside edges at random (linear, Δ ≤ 3, all of them degree 3). Least drop 6960. Since every
+    margin is at least 2970 and a created isolated edge costs 983, up to three created isolated edges are absorbed.
 * **(P3)** §2 items 1–2: the paper's `h(Hs) ≤ 2(c − 3)` and the class `K` (no 3-regular sub-hypergraph) for
   Claims 11–15.
 
