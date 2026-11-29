@@ -144,7 +144,7 @@ they cannot be excluded on realisability grounds. Any fix has to look outside th
 
 Add `+δ·p(H)` to the weight, `p` = number of pendant `H₁₀`'s. For real sets this costs nothing: removing the 7 inner
 points of every pendant leaves a real set, so `m − 6p ≤ n − 7p − 2`, i.e. `m ≤ n − 2 − p`, and
-`A n + B m + δ p ≤ (A + B) n − (B − δ) p`. A pendant needs `δ ≥ 9β − 8α` (= 18 at (4009, 3990)), since its
+`A n + B m + δ p ≤ (A + B) n − (B − δ) p`. A pendant needs `δ ≥ 9β − 8α = 68000 − 8A − 9B` (with `A = 4000 + α`, `B = 4000 − β` as in §1; = 18 at (4009, 3990)), since its
 strict slack is `8α − 9β`.
 But in Claim 6's centre-line case, deleting `x` creates a pendant in `H − x`, so `H − x` gets the extra `δ` and the
 deletion needs `δ` more slack; deleting `x` with the 7 inner vertices (8 vertices, 9 edges) gives `8A + 9B − 68000
@@ -172,6 +172,12 @@ new lemma:
     an `H₁₀` component of `H − x` (drop ≥ 4010) or of another pendant (non-centre: 4993; centre: delete `x` and
     both inner 3-covers, `(Δn, Δm) = (15, 15)`, drop `985`) (`combo.py`, `combo2.py`).
   So every case has a Good deletion with margin ≥ 985/17000.
+  * Wider check (`p2_general_f.py`): every gadget and attaching line (120 pairs), `w` either new or a degree-2
+    inner vertex, the other two edges at `x` meeting up to two more degree-2 inner vertices, outside vertices of
+    degree 3, and deletions that may also use the vertices of the attaching line: 6192 configurations, least drop
+    **2970** (the earlier −18 came from never deleting attachment vertices; the plain centre-line case gives 6979 by
+    deleting `x`, one inner vertex and the line). Without attachment vertices (`p2_general.py`) the worst case is −18,
+    with `x` meeting two inner vertices.
 * **(P3)** §2 items 1–2: the paper's `h(Hs) ≤ 2(c − 3)` and the class `K` (no 3-regular sub-hypergraph) for
   Claims 11–15.
 
