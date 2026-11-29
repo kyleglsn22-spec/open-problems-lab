@@ -847,6 +847,17 @@ links = [["Main.lean", "Lab/Farber/Main.lean"], ["ledger", "ledger/farber-white-
 [[result]]
 kind = "ours"
 date = "2026-11-29"
+title = "Box-free 16 × 16 × 16 grid (Alm–Miller)"
+line = "A 2-colouring of the 16 × 16 × 16 grid (and so of the 15 × 15 × 15 grid) with no monochromatic 2 × 2 × 2 box, so the largest box-free cube has side between 16 and 20; Lean-checked."
+status = ["Lean-checked", "audited"]
+novelty = "new"
+note = "Doubling construction: the 14-cube turned out to be a doubled 7-cube; doubling an 8 × 8 × 8 array with no affine box gives 16. No source claims 13 or more besides this lab (Alm–Miller v1: 10..20; Jac0xb: 11)."
+prs = [799]
+links = [["Cube16.lean", "Lab/BoxFree/Cube16.lean"], ["doubling", "explorer/box-free/doubling/README.md"], ["ledger", "ledger/box-free-cubes.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-11-29"
 title = "Box-free 14 × 14 × 14 grid (Alm–Miller)"
 line = "A 2-colouring of the 14 × 14 × 14 grid with no monochromatic 2 × 2 × 2 box, so the largest box-free cube has side between 14 and 20; Lean-checked."
 status = ["Lean-checked", "audited"]
