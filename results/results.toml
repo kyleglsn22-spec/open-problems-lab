@@ -1,0 +1,757 @@
+# Source data for RESULTS.md. Edit this file, then run:  python3 scripts/make_results.py
+# CI fails if RESULTS.md is out of date (python3 scripts/make_results.py --check).
+#
+# One [[result]] per entry. Fields:
+#   kind     "ours"      new mathematics found here (records, new constructions, answered questions)
+#            "formal"    first machine-checked proof of someone else's published result or disproof
+#            "ruled-out" computer searches that rule things out (negative results)
+#            "ecology"   ecology-related results
+#   date     YYYY-MM-DD, the day the work was merged (US Eastern time)
+#   title    short name of the problem
+#   line     one plain-English sentence on what was shown
+#   status   any of: "Lean-checked", "computer proof", "certified numerics", "exhaustive search",
+#            "computer search", "audited", "audited with notes", "not audited"
+#   novelty  "new"           we found no earlier publication of it
+#            "first-formal"  the mathematics is others'; ours appears to be the first formal proof
+#            "others-first"  someone else got there before us (say who in `note`)
+#            "negative"      a search that found nothing (use for kind = "ruled-out")
+#   note     optional; credit, caveats, who was first
+#   prs      public pull request numbers in this repository (leave empty for work done before
+#            2026-11-26, when the lab was copied here without its pull request history)
+#   links    list of [label, relative path or URL]
+#
+# Keep it honest: if someone else had it first, say so in `note` and use "others-first".
+
+# ---------------------------------------------------------------- new results that are ours
+
+[[result]]
+kind = "ours"
+date = "2026-11-28"
+title = "Non-Cancelling Intersections conjecture"
+line = "An explicit counterexample with 238,331 elements; the published refutation (Wilhelm, 2026) only shows one exists with about 10^15 elements."
+status = ["Lean-checked", "audited with notes"]
+novelty = "new"
+note = "Smallest known explicit counterexample. First explicit one (505,523 elements, PR 63), then Lean-checked (PR 79), then shrunk over a projective plane (PR 89). Lean checks Wilhelm's lattice form; the link to the original set-family form is checked by hand and by computer."
+prs = [63, 79, 89]
+links = [["PG/Lattice.lean", "Lab/NCI/PG/Lattice.lean"], ["ledger", "ledger/nci.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-11-26"
+title = "Non-abelian Gyarmati–Matolcsi–Ruzsa inequality"
+line = "A counterexample in a group of order 131,072, almost four times smaller than the smallest published four-set example (518,400)."
+status = ["Lean-checked", "audited"]
+novelty = "new"
+note = "The inequality was disproved by Nair–Namayandeh–Zhu (arXiv:2611.00156); ours is a new way to build Elsholtz's sparse template (arXiv:2611.12776), not a new mechanism."
+prs = [4]
+links = [["Counterexample.lean", "Lab/GMR/Counterexample.lean"], ["ledger", "ledger/gmr-non-abelian.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-11-29"
+title = "Gyárfás path-partition conjecture, complete graphs"
+line = "Four colours can force five single-colour paths on every complete graph with 64 or more vertices (Liu and Wu showed it from 118)."
+status = ["Lean-checked", "audited"]
+novelty = "new"
+note = "Uses Liu and Wu's building block with new sizes."
+prs = [161]
+links = [["FourColour.lean", "Lab/PathPartition/FourColour.lean"], ["ledger", "ledger/path-partition.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-11-29"
+title = "Pokrovskiy's path bound, complete bipartite graphs"
+line = "Four colours can force eight single-colour paths on K_{n,n} for every n ≥ 48, beating the bound 2r − 1 = 7 (Liu and Wu showed it from n = 60)."
+status = ["Lean-checked", "audited"]
+novelty = "new"
+note = "Splits each of Liu and Wu's 5-vertex blocks into 3 + 1 vertices with swapped colours."
+prs = [251]
+links = [["Bipartite.lean", "Lab/PathPartition/Bipartite.lean"], ["ledger", "ledger/path-partition.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-11-26"
+title = "Partial List Colouring Conjecture: connected examples"
+line = "Answers a question in Noel's paper: connected counterexamples whose shortfall grows in step with the size of the graph (at least n/42), the largest order possible."
+status = ["Lean-checked", "audited"]
+novelty = "new"
+note = "To our knowledge no answer had been published."
+prs = [16]
+links = [["Connected.lean", "Lab/PartialList/Connected.lean"], ["ledger", "ledger/partial-list-colouring.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-11-27"
+title = "Partial List Colouring Conjecture: every k"
+line = "The conjecture fails for graphs needing k colours with lists of k − 1 colours, for every k ≥ 3 (only k = 3 was known)."
+status = ["Lean-checked", "audited"]
+novelty = "new"
+note = "Generalises Noel's construction (arXiv:2609.23291)."
+prs = [17]
+links = [["General.lean", "Lab/PartialList/General.lean"], ["ledger", "ledger/partial-list-colouring.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-11-27"
+title = "List Total Colouring Conjecture: every k"
+line = "For every k ≥ 4 there is a graph with total chromatic number k that is not totally k-choosable (Noel's example covered k = 4 only)."
+status = ["Lean-checked", "audited"]
+novelty = "new"
+note = "No published version found (web search, 27 Nov 2026), but Noel mentions private discussions about extensions, so others may have it too."
+prs = [21]
+links = [["General.lean", "Lab/ListTotal/General.lean"], ["ledger", "ledger/list-total-colouring.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-11-28"
+title = "Slow Fibonacci walks: gap sets at 7, 8 and 9 steps"
+line = "The down- and up-integer gap sets differ at 7, 8 and 9 steps; published work stopped at 4 steps."
+status = ["Lean-checked", "audited with notes"]
+novelty = "new"
+note = "Computer checks (not proofs) show a difference for every step count from 15 to 300."
+prs = [49, 53]
+links = [["Seven/Main.lean", "Lab/FibWalk/Seven/Main.lean"], ["UpOnly/L8Main.lean", "Lab/FibWalk/UpOnly/L8Main.lean"], ["UpOnly/L9Main.lean", "Lab/FibWalk/UpOnly/L9Main.lean"], ["ledger", "ledger/fib-walk-gaps.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-11-28"
+title = "Edmonds–Johnson property (Gerards–Schrijver conjecture)"
+line = "First proofs for the two extra counterexample matrices Del Pia names without proof, plus a proof route that avoids linear-programming duality."
+status = ["Lean-checked", "audited with notes"]
+novelty = "new"
+note = "The matrices and the disproof are Del Pia's (arXiv:2611.28580); the data for the two unproved ones came from our search. The forbidden-pattern condition is computer-checked, not in Lean."
+prs = [57]
+links = [["A6plus.lean", "Lab/EdmondsJohnson/A6plus.lean"], ["A7.lean", "Lab/EdmondsJohnson/A7.lean"], ["ledger", "ledger/edmonds-johnson.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-11-26"
+title = "Erdős #1186 (monochromatic 4-term progressions)"
+line = "Two-colourings of 0..p−1 with share 479/4356 ≈ 0.10996 of one-colour 4-step progressions for every large prime, below the best published bound 17/150 (Lu–Peng 2012)."
+status = ["computer proof", "audited"]
+novelty = "others-first"
+note = "Not a record: an unrefereed online project (Marquardt, Nov 2026) already reached ≈ 0.10964, and our colourings turned out to be a special case of his."
+prs = []
+links = [["explorer/erdos1186", "explorer/erdos1186/"], ["ledger", "ledger/erdos-1186.md"]]
+
+# ---------------------------------------------------------------- first formal proofs of others' work
+
+[[result]]
+kind = "formal"
+date = "2026-11-25"
+title = "Erdős #757: upper bound 5/9"
+line = "The answer to Erdős #757 is at most 5/9, proved in Lean for every size of the construction; this is the best known upper bound."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "The construction is a reader's post online (Oct 2026). Before our check the all-sizes claim rested on AI referees only. Earlier the same day we also Lean-proved 7/12 (Gyárfás–Lehel) and 4/7 (Ma–Tang)."
+prs = []
+links = [["FiveNinths.lean", "Lab/Erdos757/FiveNinths.lean"], ["FourSevenths.lean", "Lab/Erdos757/FourSevenths.lean"], ["UpperBound.lean", "Lab/Erdos757/UpperBound.lean"], ["ledger", "ledger/erdos-757.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-26"
+title = "Erdős #757: lower bound 9/17 and the Henning–Yeo theorem"
+line = "The lower bound 9/17 for Erdős #757 is Lean-checked with no assumptions, including the first formal proof of the 24-page Henning–Yeo (2021) hypergraph transversal theorem."
+status = ["Lean-checked", "audited with notes"]
+novelty = "first-formal"
+note = "Lower bound due to Ma–Tang. About 7,700 lines of Lean; we found and fixed two small issues in the published Henning–Yeo proof."
+prs = []
+links = [["Unconditional.lean", "Lab/Erdos757/Unconditional.lean"], ["Lab/HenningYeo", "Lab/HenningYeo/"], ["ledger", "ledger/erdos-757.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-29"
+title = "Erdős #757: exact values f(20) = 12, f(22) = 13"
+line = "Every 20-point (4,5)-set has a 12-point Sidon subset (22 points: 13), and these numbers cannot be improved."
+status = ["Lean-checked", "audited"]
+novelty = "others-first"
+note = "The values were found first by others with computer searches (hturcotte1/Erdos-757, Salavatov). Our proof is a different short argument via Henning–Yeo and the first Lean proof we know of."
+prs = [276]
+links = [["ExactValues.lean", "Lab/Erdos757/ExactValues.lean"], ["ledger", "ledger/erdos-757.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-25"
+title = "Degree vs sensitivity (Tao's constant C37)"
+line = "No Boolean function of degree at most 4 has sensitivity 10, via a short two-block argument instead of a 479-leaf computer search."
+status = ["Lean-checked", "audited"]
+novelty = "others-first"
+note = "Result due to Koshta (2026); Pinho published a short proof before ours. We have not seen an earlier Lean proof."
+prs = []
+links = [["Degree4.lean", "Lab/C37/Degree4.lean"], ["ledger", "ledger/c37-degree-sensitivity.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-26"
+title = "Relevant variables (Tao's constant C44)"
+line = "C44 ≥ 3/2, by checking the Chiarelli–Hatami–Saks construction for every degree."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Chiarelli–Hatami–Saks, arXiv:1801.08564."
+prs = []
+links = [["LowerBound.lean", "Lab/C44/LowerBound.lean"], ["ledger", "ledger/c44-relevant-variables.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-26"
+title = "Davenport constant (van Emde Boas–Kruyswijk, 1969)"
+line = "The conjecture D(C_n^r) = r(n−1)+1 is false: Gao–Geroldinger–Wang–Zeng's Theorem 1.1 in full, for every n ≡ 2 (mod 4), n ≥ 6, including the floor term."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Gao–Geroldinger–Wang–Zeng, arXiv:2611.24775 (preprint, not yet refereed). Also the single case C_6^15 and the r ≥ 5n/2 family."
+prs = []
+links = [["FloorTerm.lean", "Lab/Davenport/FloorTerm.lean"], ["GeneralFamily.lean", "Lab/Davenport/GeneralFamily.lean"], ["VanEmdeBoasKruyswijk.lean", "Lab/Davenport/VanEmdeBoasKruyswijk.lean"], ["ledger", "ledger/davenport-vebk.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-26"
+title = "List Total Colouring Conjecture"
+line = "False: a cubic 20-vertex graph with total chromatic number 4 that is not totally 4-choosable."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Noel, arXiv:2609.38417."
+prs = [3]
+links = [["Counterexample.lean", "Lab/ListTotal/Counterexample.lean"], ["ledger", "ledger/list-total-colouring.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-26"
+title = "Claw-free Schur-positivity conjecture (Stanley 1998)"
+line = "False: both minimal 12-vertex counterexamples have a negative Schur coefficient (−64 and −40)."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Prajapati, arXiv:2607.26364; independently Matherne–Morales, arXiv:2607.21508; second graph also in Wang–Zhang–Zhao, arXiv:2607.27166."
+prs = [8, 14]
+links = [["ClawFree", "Lab/ClawFree/Counterexample.lean"], ["ClawFree2", "Lab/ClawFree2/Counterexample.lean"], ["ledger", "ledger/claw-free-schur.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-26"
+title = "Partial List Colouring Conjecture (Albertson–Grossman–Haas 2000)"
+line = "False: a 14-vertex graph needing 3 colours where 2-colour lists let at most 9 < 28/3 vertices be coloured."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Noel, arXiv:2609.23291."
+prs = [10]
+links = [["Counterexample.lean", "Lab/PartialList/Counterexample.lean"], ["ledger", "ledger/partial-list-colouring.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-27"
+title = "Equitable colouring of block graphs (gap-one conjecture)"
+line = "False, and the gap is unbounded: Lauri's whole family, including the 32-vertex graph with L = 7 that needs 9 colours."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Lauri, arXiv:2608.14517."
+prs = [19, 23]
+links = [["Counterexample.lean", "Lab/BlockEquitable/Counterexample.lean"], ["Family.lean", "Lab/BlockEquitable/Family.lean"], ["ledger", "ledger/block-equitable.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-27"
+title = "Leaf conjecture for local antimagic colouring of trees"
+line = "False, and no constant works: caterpillars where every labelling gives all vertices different sums, plus the smallest 43-vertex example."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Brondani–França, arXiv:2610.22783."
+prs = [24, 27]
+links = [["Family.lean", "Lab/LocalAntimagic/Family.lean"], ["T3.lean", "Lab/LocalAntimagic/T3.lean"], ["ledger", "ledger/local-antimagic.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-27"
+title = "Chung–Graham–Spiro gap-set conjecture"
+line = "False: 9 is a 4-step gap of the up-integers but not of the down-integers, with a fully self-contained proof; we also checked Mao–Zhao's theorem that the 3-step gap sets agree."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Aliabadi, arXiv:2609.04473; Mao–Zhao, arXiv:2608.19886."
+prs = [28, 49]
+links = [["Main.lean", "Lab/FibWalk/Main.lean"], ["Three/Main.lean", "Lab/FibWalk/Three/Main.lean"], ["ledger", "ledger/fib-walk-gaps.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-27"
+title = "Bipanchromatic colouring conjecture"
+line = "False: sunflower hypergraphs beat the prediction by an unlimited amount; the smallest has 6 points."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Novaković–Jojić, arXiv:2610.27133."
+prs = [30]
+links = [["Sunflower.lean", "Lab/Bipanchromatic/Sunflower.lean"], ["ledger", "ledger/bipanchromatic.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-27"
+title = "Bencs–Csikvári spanning-forest conjecture"
+line = "False: K_{3,38}, and a K_{a,b} for every a ≥ 3, has more spanning forests than the product of the degrees."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Wu–Lu–Dong, arXiv:2611.18076."
+prs = [32]
+links = [["Counterexample.lean", "Lab/SpanningForests/Counterexample.lean"], ["ledger", "ledger/spanning-forests.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-27"
+title = "Odd-fold covers (Chen–van der Holst–Luo–Ma)"
+line = "False: a Petersen-based multigraph where the formula says 9 colours but every cyclic 3-fold cover needs 10."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Wang, arXiv:2611.13394."
+prs = [34]
+links = [["Petersen.lean", "Lab/OddFoldCovers/Petersen.lean"], ["ledger", "ledger/odd-fold-covers.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-27"
+title = "Albertson–Berman conjecture (1979)"
+line = "False: a 29-vertex planar graph where every induced forest has at most 14 vertices."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Cames van Batenburg–Goedgebeur–Jooken, arXiv:2608.23260."
+prs = [38]
+links = [["Counterexample.lean", "Lab/AlbertsonBerman/Counterexample.lean"], ["ledger", "ledger/albertson-berman.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-27"
+title = "Goemans's unsplittable-flow conjecture (2000)"
+line = "False: a 7-vertex network where the split flow costs 58 but every allowed single-path flow costs at least 60."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Ge–Xie–Li–Li, arXiv:2611.23244 (example credited to Rybin)."
+prs = [41]
+links = [["Unsplittable.lean", "Lab/Goemans/Unsplittable.lean"], ["ledger", "ledger/goemans-unsplittable.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-27"
+title = "Mizzi's cycle conjecture for unstable graphs (first version)"
+line = "The v1/v2 statement is false: a 10-vertex unstable graph with cycle lengths 5, 5 and 6 only."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Srivastava, arXiv:2608.15281. The current, narrowed version (asymmetric graphs) is untouched."
+prs = [42]
+links = [["Mizzi.lean", "Lab/Unstable/Mizzi.lean"], ["ledger", "ledger/unstable-graphs.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-27"
+title = "Bougard–Joret conjecture (2008)"
+line = "The first regime is false: 4-connected graphs on 7 vertices need 15 edges, not the predicted 14."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Das–Gupta, arXiv:2608.18828."
+prs = [43]
+links = [["Basic.lean", "Lab/BougardJoret/Basic.lean"], ["ledger", "ledger/bougard-joret.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-27"
+title = "Hinrichs–Vybíral conjecture (2011)"
+line = "False: a positive definite function on 7-dimensional space where 8 points give 4.4 against the promised 4.5."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Vybíral, arXiv:2609.21733."
+prs = [46]
+links = [["Basic.lean", "Lab/HinrichsVybiral/Basic.lean"], ["ledger", "ledger/hinrichs-vybiral.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-28"
+title = "Henning–Yeo identifying vertex cover conjecture (2012)"
+line = "False for every maximum degree from 4 up; the smallest example has 8 vertices and needs 7 against a limit of about 6.94."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Wang, arXiv:2608.19455."
+prs = [51]
+links = [["Counterexample.lean", "Lab/IdentifyingCover/Counterexample.lean"], ["ledger", "ledger/identifying-vertex-cover.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-28"
+title = "TxGraffiti saturation number vs harmonic index"
+line = "False: k triangles sharing a vertex, for every k ≥ 4, need more matching edges than the harmonic index allows."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Gupta, arXiv:2606.15761, after Bıyıkoğlu."
+prs = [52]
+links = [["Harmonic.lean", "Lab/Saturation/Harmonic.lean"], ["ledger", "ledger/saturation-harmonic.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-28"
+title = "Teschner's bondage-number conjecture (1995)"
+line = "False: an 18-vertex cubic graph with bondage number 5, more than the 4.5 the conjecture allows."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Yavari, arXiv:2609.04257."
+prs = [54]
+links = [["Main.lean", "Lab/Bondage/Main.lean"], ["ledger", "ledger/bondage-number.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-28"
+title = "Codegree conjecture for tight Hamiltonian cycles (all n)"
+line = "False for small n: 7-, 8- and 9-vertex hypergraphs (k = 3, 4, 5) meet the codegree bound but have no tight Hamiltonian cycle."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Ferudun, Zenodo 10.5281/zenodo.23006717. The large-n conjecture is untouched."
+prs = [56]
+links = [["Main.lean", "Lab/TightHamilton/Main.lean"], ["ledger", "ledger/tight-hamilton-codegree.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-28"
+title = "Goddard–Henning Conjecture 32 (2018)"
+line = "False: a 36-vertex planar triangulation with no colouring of the required kind."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Kwon–Park–Sano, arXiv:2611.00572. Only the 36-vertex example is formalized."
+prs = [58]
+links = [["Main.lean", "Lab/TotalDomination/Main.lean"], ["ledger", "ledger/goddard-henning-total-domination.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-28"
+title = "Gerards–Schrijver conjecture (Edmonds–Johnson property)"
+line = "False: Del Pia's 5 × 6 matrix is of the right type but one round of rounding cuts does not reach all integer solutions."
+status = ["Lean-checked", "audited with notes"]
+novelty = "first-formal"
+note = "Del Pia, arXiv:2611.28580. See also the two extra matrices under new results."
+prs = [57]
+links = [["A6.lean", "Lab/EdmondsJohnson/A6.lean"], ["ledger", "ledger/edmonds-johnson.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-28"
+title = "Lonely runner conjecture over function fields (Chow–Rimanić)"
+line = "False: 13 polynomial speeds already do what the conjecture says needs 15."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Hu, arXiv:2608.18818."
+prs = [59]
+links = [["FunctionField.lean", "Lab/LonelyRunner/FunctionField.lean"], ["ledger", "ledger/lonely-runner-function-field.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-28"
+title = "Sra's quantum coupon-collector conjecture (2017)"
+line = "False: six 3 × 3 positive definite matrices make the alternating coupon-collector sum negative in one direction."
+status = ["Lean-checked", "audited with notes"]
+novelty = "first-formal"
+note = "arXiv:2608.29595."
+prs = [60]
+links = [["Main.lean", "Lab/QuantumCoupon/Main.lean"], ["ledger", "ledger/quantum-coupon-collector.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-28"
+title = "Nyström diminishing returns (Simons report Problem 4.6(b))"
+line = "Negative answer: 3 × 3 and 4 × 4 diagonally dominant matrices where an extra column helps more than the one before."
+status = ["Lean-checked", "audited with notes"]
+novelty = "first-formal"
+note = "Colbrook, arXiv:2607.19282."
+prs = [62]
+links = [["Main.lean", "Lab/Nystrom/Main.lean"], ["ledger", "ledger/nystrom-diminishing-returns.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-28"
+title = "Erveš–Tepeh conjecture (1-2 domination)"
+line = "False: the 20-vertex cubic graph H(1) has cycles covering 12 vertices but needs 13 for a [1,2]-set."
+status = ["Lean-checked", "audited with notes"]
+novelty = "first-formal"
+note = "Knor–Sedlar–Škrekovski, arXiv:2608.17851."
+prs = [62]
+links = [["Main.lean", "Lab/OneTwoDomination/Main.lean"], ["ledger", "ledger/erves-tepeh-one-two-domination.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-28"
+title = "Karp's real-rootedness conjecture (2012)"
+line = "False: the input (1+z)^6 (1+18z)^3 gives a polynomial with two complex roots."
+status = ["Lean-checked", "audited with notes"]
+novelty = "first-formal"
+note = "Koide's example (figshare 10.6084/m9.figshare.34592265); first disproved by Kielhorn with a bigger example."
+prs = [62]
+links = [["Main.lean", "Lab/Karp/Main.lean"], ["ledger", "ledger/karp-rising-factorial.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-28"
+title = "Lin's multivariable matrix Young conjecture"
+line = "False: four 2 × 2 projections whose product is bigger (≈ 0.65) than the conjectured bound (0.6)."
+status = ["Lean-checked", "audited with notes"]
+novelty = "first-formal"
+note = "Pang, arXiv:2607.11866."
+prs = [87]
+links = [["Main.lean", "Lab/MatrixYoung/Main.lean"], ["ledger", "ledger/matrix-young-lin.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-28"
+title = "Drury permanent conjecture, real case"
+line = "False for real matrices: Chalmers' 8 × 8 integer matrix breaks the inequality."
+status = ["Lean-checked", "audited with notes"]
+novelty = "first-formal"
+note = "Chalmers, Electron. J. Linear Algebra 42 (2026). We proved a permanent row-expansion formula, since Mathlib had none."
+prs = [87]
+links = [["Main.lean", "Lab/DruryPermanent/Main.lean"], ["ledger", "ledger/drury-permanent.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-28"
+title = "Mariet–Sra DPP step-size conjecture (2015)"
+line = "False: a 2 × 2 example where step size 5 makes the fit worse."
+status = ["Lean-checked", "audited with notes"]
+novelty = "first-formal"
+note = "arXiv:2608.29595, Theorem A.10. Under a stricter reading of valid step the conjecture is still open."
+prs = [87]
+links = [["Main.lean", "Lab/DppStep/Main.lean"], ["ledger", "ledger/dpp-feasible-step.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-28"
+title = "TxGraffiti–Davila Conjecture 9 (zero forcing)"
+line = "False: a 14-vertex connected cubic diamond-free graph with zero forcing number 7 and domination number 4."
+status = ["Lean-checked", "audited with notes"]
+novelty = "first-formal"
+note = "Counterexample from the Demonstrandum artifacts repository (2026)."
+prs = [101]
+links = [["Main.lean", "Lab/ZeroForcing/Main.lean"], ["ledger", "ledger/davila-conj9-zero-forcing.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-28"
+title = "Koch–Narayan edge bound (unique minimum dominating sets)"
+line = "False: a 13-vertex bipartite graph with 22 edges, one more than the formula allows, under both readings of a likely typo."
+status = ["Lean-checked", "audited with notes"]
+novelty = "first-formal"
+note = "Counterexample from the Demonstrandum artifacts repository (2026)."
+prs = [101]
+links = [["Main.lean", "Lab/KochNarayan/Main.lean"], ["ledger", "ledger/koch-narayan-unique-domination.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-28"
+title = "Solubilizer Conjecture A.1"
+line = "False already in the 60-element group A5."
+status = ["Lean-checked", "audited with notes"]
+novelty = "first-formal"
+note = "Follows quickly from known results on simple groups; only the machine-checked proof is new. Counterexample from the Demonstrandum artifacts repository."
+prs = [101]
+links = [["Main.lean", "Lab/Solubilizer/Main.lean"], ["ledger", "ledger/solubilizer.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-28"
+title = "Alon's graph coupon-collector conjecture (2008)"
+line = "False: a 4-cycle plus a 5-cycle takes longer on average (≈ 16.12 steps) than three triangles (≈ 15.83)."
+status = ["Lean-checked", "audited with notes"]
+novelty = "first-formal"
+note = "Deng–Wang, arXiv:2611.11345."
+prs = [103]
+links = [["Main.lean", "Lab/AlonCoupon/Main.lean"], ["ledger", "ledger/alon-coupon-collector.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-29"
+title = "Hessian conjecture in five variables"
+line = "False: a degree-14 polynomial in five variables with Hessian determinant 128 whose gradient is not one-to-one."
+status = ["Lean-checked", "audited with notes"]
+novelty = "first-formal"
+note = "Meng–Yang, arXiv:2607.22198."
+prs = [113]
+links = [["Main.lean", "Lab/Hessian/Main.lean"], ["ledger", "ledger/hessian-conjecture.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-29"
+title = "Gravier–Maffray–Mohar clique-partition conjecture (2003)"
+line = "False: a 20-vertex ring of five 4-cliques where overlapping lists give fewer colour sets than any clique split."
+status = ["Lean-checked", "audited with notes"]
+novelty = "first-formal"
+note = "arXiv:2611.07924."
+prs = [261]
+links = [["Main.lean", "Lab/CliquePartition/Main.lean"], ["ledger", "ledger/clique-partition.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-29"
+title = "Lovász's hypergraph matching conjecture (1975), r = 3"
+line = "False: a 33-vertex 3-partite hypergraph from GP(11, 2) where deleting any 2 vertices leaves the matching number unchanged."
+status = ["Lean-checked", "audited with notes"]
+novelty = "first-formal"
+note = "Abiad–Garbe–Povill–Spiegel (2025)."
+prs = [280]
+links = [["Main.lean", "Lab/LovaszRyser/Main.lean"], ["ledger", "ledger/lovasz-matching.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-29"
+title = "Fasi–Higham Padé positivity conjecture (2019)"
+line = "False: exact negative coefficients for odd degree m, Scardino's three plus a fourth with a smaller parameter that we found."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Scardino, arXiv:2610.39051. The diagonal case k = m is still open."
+prs = [309]
+links = [["Main.lean", "Lab/FasiHigham/Main.lean"], ["ledger", "ledger/fasi-higham-pade.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-29"
+title = "Calvert–Vamanamurthy question (1980), quartics in three variables"
+line = "Answered no: a quartic whose only critical point is a local minimum with value 0, yet p(3, −2, −3) = −5."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Aduén, arXiv:2611.02068."
+prs = [309]
+links = [["Main.lean", "Lab/CalvertVamanamurthy/Main.lean"], ["ledger", "ledger/calvert-vamanamurthy.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-29"
+title = "Volčič's rank Nullstellensatz conjecture"
+line = "False: xy − 1 and yx − 1 always have equal rank, but yx − 1 is not in the ideal generated by xy − 1."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Yan–Yang, arXiv:2610.01804."
+prs = [314]
+links = [["Main.lean", "Lab/Volcic/Main.lean"], ["ledger", "ledger/volcic-rank-nullstellensatz.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-29"
+title = "Mouchet's eight-point angular energy conjecture (2006)"
+line = "False: an 8-point configuration with exact rational coordinates beats the predicted maximum."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Disproved by Zhao, arXiv:2610.03207; our Lean proof uses our own configuration, which beats the bound slightly more than the paper's."
+prs = [319]
+links = [["Main.lean", "Lab/Mouchet/Main.lean"], ["ledger", "ledger/mouchet-eight-point.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-29"
+title = "Berndt–Straub conjecture on Ramanujan polynomials"
+line = "False: for the quadratic character mod 163, S6 has a root of size about 1.62, off the unit circle."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Pathak, arXiv:2610.18065."
+prs = [329]
+links = [["Main.lean", "Lab/BerndtStraub/Main.lean"], ["ledger", "ledger/berndt-straub-zeros.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-29"
+title = "Becker's sums-of-cubes composition conjecture"
+line = "False as stated: the product of two sums of three cubes is a sum of 4 cubes of rational functions, not at least 9."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Huang–Liu–Lu–Tang, arXiv:2611.11750. Elementary; the real-numbers spirit of the question is untouched."
+prs = [329]
+links = [["Main.lean", "Lab/Becker/Main.lean"], ["ledger", "ledger/becker-diagonal-compositions.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-29"
+title = "Lin–Wimmer rank conjecture (Roth's similarity theorem)"
+line = "False: 3 × 3 matrices where the two measures of unsolvability are 2 and 1."
+status = ["Lean-checked", "audited"]
+novelty = "first-formal"
+note = "Shi–Zhang–Zhang, arXiv:2609.07113."
+prs = [330]
+links = [["Main.lean", "Lab/LinWimmer/Main.lean"], ["ledger", "ledger/lin-wimmer-rank.md"]]
+
+# ---------------------------------------------------------------- computer searches that rule things out
+
+[[result]]
+kind = "ruled-out"
+date = "2026-11-28"
+title = "Mizzi's conjecture for asymmetric unstable graphs (current version)"
+line = "No counterexample on 10 or fewer vertices (all 11,716,571 connected 10-vertex graphs checked), so any counterexample needs at least 11."
+status = ["exhaustive search", "audited"]
+novelty = "negative"
+note = "Team search; n = 11 is in progress."
+prs = [48, 90]
+links = [["explorer/unstable-asymmetric", "explorer/unstable-asymmetric/"], ["ledger", "ledger/unstable-graphs.md"]]
+
+[[result]]
+kind = "ruled-out"
+date = "2026-11-28"
+title = "Petersen colouring conjecture (G52 replacement family)"
+line = "No 5-pole on 13 or fewer vertices can replace one piece of G52, so this family gives no counterexample on 48 or fewer vertices."
+status = ["exhaustive search", "audited"]
+novelty = "negative"
+note = "Exhaustive within this construction only; the conjecture's open gap (40 to 52 vertices) is not closed."
+prs = [45, 90]
+links = [["explorer/petersen-colouring", "explorer/petersen-colouring/"], ["ledger", "ledger/petersen-colouring.md"]]
+
+[[result]]
+kind = "ruled-out"
+date = "2026-11-29"
+title = "Erdős #757: two-gadget chains (12, 12, 11)"
+line = "All 1,050 port-pair orbits of the (12, 12, 11) two-gadget chains are unsatisfiable, so this shape cannot beat 5/9."
+status = ["exhaustive search", "audited"]
+novelty = "negative"
+note = "SAT solver verdicts. Earlier searches (12 to 14-point gadgets, hypergraph-first and periodic constructions) also found nothing below 5/9."
+prs = [36, 163]
+links = [["explorer/erdos757/IDEAS.md", "explorer/erdos757/IDEAS.md"], ["ledger", "ledger/erdos-757.md"]]
+
+[[result]]
+kind = "ruled-out"
+date = "2026-11-26"
+title = "Relevant variables (C44): block compositions"
+line = "No block composition of known extremal pieces with up to 9 blocks (488 shapes, degrees 5 and 6) beats the 2018 record."
+status = ["computer search", "audited"]
+novelty = "negative"
+note = "Solver verdicts, not proofs. Beating the record needs a genuinely new building block."
+prs = []
+links = [["explorer/c44", "explorer/c44/"], ["ledger", "ledger/c44-relevant-variables.md"]]
+
+[[result]]
+kind = "ruled-out"
+date = "2026-11-26"
+title = "Non-abelian GMR: groups below 2^17"
+line = "No smaller group found; for commuting-background block designs, 2^17 is the floor."
+status = ["computer search", "audited with notes"]
+novelty = "negative"
+note = "The floor is proved only for that design family, with freeness stated as an assumption."
+prs = [12]
+links = [["explorer/gmr", "explorer/gmr/"], ["ledger", "ledger/gmr-non-abelian.md"]]
+
+[[result]]
+kind = "ruled-out"
+date = "2026-11-29"
+title = "Happy Edge Conjecture: convex counterexamples below 30 points"
+line = "No convex counterexample below 30 points found among constructions of the paper's gadget type."
+status = ["computer search", "audited with notes"]
+novelty = "negative"
+note = "Evidence only, not a proof that 30 is minimal. Source: arXiv:2611.05300."
+prs = [141]
+links = [["explorer/happy-edge", "explorer/happy-edge/README.md"]]
+
+[[result]]
+kind = "ruled-out"
+date = "2026-11-29"
+title = "Erdős #64 ($1000): no cubic counterexample up to 52 vertices"
+line = "Every connected cubic graph with at most 52 vertices has a cycle of length 4, 8 or 16, so no cubic graph that small answers Erdős #64 negatively (earlier searches reached 34 vertices; Markström's published bound is 30)."
+status = ["computer search", "audited with notes"]
+novelty = "new"
+note = "Exhaustive orderly generation with 4/8/16-cycle pruning, cross-checked against OEIS, nauty geng and an independent checker. The audit covered up to 50 vertices; 52 used the same code. Cubic graphs only."
+prs = [318]
+links = [["explorer/erdos64", "explorer/erdos64/README.md"], ["ledger", "ledger/erdos-64.md"]]
+
+# ---------------------------------------------------------------- ecology
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "Limit cycles in 3-species Lotka–Volterra food webs"
+line = "Certified weak foci giving 8 small limit cycles in a mutualism-plus-predation web (tri10; as far as we can find the first 8 outside pure competition, matching the overall record), 7 for a plant with two competing mutualists (tri03), 6 for a mutualism-competition-predation web (tri05), 5 for two predators competing for one prey (tri06), and 5 for an omnivory web (best published count for omnivory we found: 2; our own earlier guess of 3 as the maximum is refuted)."
+status = ["certified numerics", "audited"]
+novelty = "new"
+note = "Weak-focus orders certified with ball arithmetic (Krawczyk test); not Lean. The order-8 and one order-7 point came from helper searches. We also independently re-certified the four weak-focus certificates of the 8-cycle competitive preprint arXiv:2611.29524."
+prs = [334, 357, 353, 404]
+links = [["explorer/lv3-limit-cycles", "explorer/lv3-limit-cycles/"], ["ledger", "ledger/lv3-limit-cycles.md"]]
