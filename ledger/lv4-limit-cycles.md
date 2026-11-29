@@ -29,6 +29,7 @@ We found no published count of more than a few small cycles around one interior 
 ## Claims
 | ID | Claim | Author (person + AI/model) | Status | Evidence |
 | --- | --- | --- | --- | --- |
+| LV4-2 | Web: the `tri02` module (1 eats 2; 1 and 3 compete; 2 and 3 compete) plus a **top predator, 4, that eats all three**; all four self-limited. A weak focus of **order 9**, so **9 small limit cycles** around one coexistence point: **more than any 3-species web we know of (8)**. All four growth rates positive (+2.56, +6.64, +5.73, +2.31; the predator has other food), entries between 0.066 and 5.83; the predator hits species 1 hard (3.36) and species 2 and 3 lightly (0.081, 0.086). Both other eigenvalues are stable (c1 = 10.31 > 0, c4 = 214.6 > 0), so the small cycles live on an attracting surface. Found by `search4.py` (start from the LV3-23 point, grow the predator's links, continue L8 to 0; tag `topall`, seed 0, start 0) | Kyle + Claude Opus 5.5 | needs audit | `explorer/lv4-limit-cycles/certs/tri02_top_order9.json` (`cert4.py --rad 40 --prec 1000`, L9 = 146281.6, about 22 s) |
 | LV4-1 | Web: the `tri02` module (1 eats 2; 1 and 3 compete; 2 and 3 compete) plus a 4th species that eats species 1 and has no other links; all four self-limited. A weak focus of **order 8**, so **8 small limit cycles**, with links of moderate strength (species 4 on 1: −0.116; 1 on 4: 0.271). Both other eigenvalues are stable. Baseline: shows the 3-species record survives in a genuine 4-species web; not yet above 8 | Kyle + Claude Opus 5.5 | needs audit | `explorer/lv4-limit-cycles/certs/tri02_top1_order8.json` (`cert4.py --rad 40 --prec 900`, L8 = 0.20474) |
 
 ## Tooling checks
@@ -36,6 +37,9 @@ We found no published count of more than a few small cycles around one interior 
   decoupled 4th species, reproduces the 3-species values at the certified `tri02` order-8 point.
 - `check_l1.py`: on random coupled 4-species Hopf points, L1 agrees with Kuznetsov's first-Lyapunov-coefficient formula
   (an independent derivation) to 1e−11 or better.
+- One-way links (species 4 feels the module but does not affect it, and the reverse): the 4-species L1..L8 vanish and
+  L8 has the 3-species sign at the `tri02` order-8 point (`selftest4.py`). Relabelling the four species leaves the
+  LV4-2 values unchanged.
 - Orlando's identity `H = Π_{i<j}(λ_i + λ_j)` checked numerically on random matrices.
 
 ## Search status

@@ -819,3 +819,7 @@ Words we use:
   pass. Proof:
   [Cube12.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube12.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+- **2026-11-29 (pending audit).** We found a 4-species food web (two competing prey, a consumer that eats one of them, and a
+  top predator eating all three) with **9 small boom-bust cycles** around one coexistence point, one more than the best
+  known for any 3-species web (8). Rigorous ball-arithmetic certificate: PR #729,
+  [ledger](ledger/lv4-limit-cycles.md) (LV4-2).
