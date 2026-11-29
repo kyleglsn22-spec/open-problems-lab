@@ -108,5 +108,7 @@ import Lab.LovaszRyser.Main
 import Lab.NCI.PG.Lattice
 import Lab.PathPartition.FourColour
 import Lab.PathPartition.Bipartite
+import Lab.HenningYeoK.Theorem6
+import Lab.Erdos757.LowerBoundK
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/
