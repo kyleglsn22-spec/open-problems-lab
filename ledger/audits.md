@@ -2084,3 +2084,160 @@ In-house Auditor, head 1479977. This formalizes a published disproof (Bartoli–
 The witness is GR(4,5) = (ZMod 4)[X]/(X^5+X^2+1) with F = X+X^2+X^3+X^9+X^10+X^18+X^24 = R_32((x+x^8+x^16)^3).
 - CI: built, no sorry, standard axioms, leanchecker replayed all modules.
 - Independent Python check: F is bijective on GR(4,5), f is bijective with differential uniformity 2, and the modulus is irreducible.
+
+
+## 2026-11-29 · open-problems-lab PRs #419, #420, #306, #311, #313, #412 (second-Auditor batch 8) · **pass**
+
+Second in-house Auditor (search logs).
+
+- **#419 at 7e0abdd:** LV3 tri08 seeds 9-12, 100/100 starts each, best orders 5/5/3/4.
+  - New: three tri08 order-5 points, rebuilt from theta and certified by `cert.py` at rad 30/prec 600 and rad 45/prec 1000.
+    - s9 st93: L5 = −1.033959003
+    - s10 st6: L5 = −0.2393609344
+    - s10 st94: L5 = −0.2246796167
+  - Max entry is about 129. These are search records until a claim PR adds them.
+- **#420 at 954c983:** C37 chunk 12 (#244) is UNKNOWN, as expected.
+- **Re-passes at current heads:**
+  - 306 at 21b7cd5: adds C37 chunks 10 and 11.
+  - 311 at 21ccd2b: adds C37 chunk 6 (#238).
+  - 313 at da62229: adds C37 chunk 9 (#241).
+- **#412 at c5f5730:** Erdős #1186 chunks 0-1 (#248, #249), 32 starts.
+  - Every v was recomputed exactly from x; the minimum is 0.1097994, so no hit.
+  - A rerun of seed 1 start 0 is bit-identical.
+
+
+## 2026-11-29 · open-problems-lab PR #436 (LV3-21: tri08 order 5) · **pass**
+
+In-house Auditor, head 59dddeb.
+
+- `cert.py` at rad 30/prec 600: certified, L5 = −0.2246796167, T = 13.8665.
+- Independent mpmath Taylor drift check, using no PR code: local exponents 11.01 and 11.01, negative, matching order 5.
+- The pattern and growth rates (−121.9, +39.2, +23.0) match the text, and the ledger tables are well formed.
+
+## 2026-11-29 · open-problems-lab PR #438 (LV3-B2: which of the 30 self-limited 3-species sign patterns can cycle) · **pass**
+
+In-house Auditor, head 3bb3c2a.
+
+- **Classes.** The 30 classes were confirmed by Burnside and by hand (1 + 3 + 10 + 16), and the 12-never list was checked.
+- **Never side.** It uses LV3-B1 (#429) and Volterra's forest Lyapunov function with time averages; the proof was checked.
+- **Can side.**
+  - `classify.py --recert`: 18 of 18 certificates re-certified.
+  - Every selectable certificate has entry signs matching its pattern (exact zeros in the path witnesses), all A_ii > 0, and no zero unknowns.
+  - The 5 new order-1 witnesses certify a transversal trace zero, S > 0, T ≠ 0 and L1 ≠ 0, which gives a Hopf limit cycle in nearby same-pattern systems.
+  - An independent Kuznetsov l1 check gives negative values for all five, matching the certificates.
+- Novelty is not established.
+
+
+## 2026-11-29 · open-problems-lab PR #447 (LV3-22: tri07 order 6; every triangle pattern now has a certified count) · **pass**
+
+In-house Auditor, head 67393a4.
+
+- `cert.py` at rad 35/prec 700: certified, L6 = +3.208894478e−5, T = 16.0808.
+- Independent mpmath Taylor drift check, using no PR code: local exponents 13.05 and 13.10, positive, matching order 6.
+- The pattern and growth rates (+8.84, +19.19, +17.24) match the text, and the table is well formed.
+
+## 2026-11-29 · open-problems-lab PR #300 (757-6: 9001/17000 ≤ sSup, Lean; new record lower bound) · **pass**
+
+In-house Auditor.
+
+- PR 300 at 094d0064: 757-6, `9001/17000 ≤ sSup` (Lean). Upstream type example matches. HYK.theorem6K (weights 4009/3990/983, class K) plus apEdges sparsity give 17000τ ≤ 7999n. 50 HenningYeoK modules kernel-replayed; axioms are only the standard three. No proved bound above 9/17 found in the literature. PASS. New record lower bound (0.52947).
+
+## 2026-11-29 · open-problems-lab PR #494 (757-6 follow-up: P2 split, ACHIEVEMENTS) · **pass**
+
+In-house Auditor.
+
+- PR 494 at 9f0e0ab: 757-6 follow-up (P2Disp split into P2Iso*/P2Rep*, ACHIEVEMENTS). No statement changes, new modules kernel-replayed, axioms are the standard three. PASS.
+
+## 2026-11-29 · open-problems-lab PR #351 (757-13: own I11 check n ≤ 28, Q8 certificate) · **pass**
+
+In-house Auditor.
+
+- PR 351 at 923c766: 757-13, I11 on class C for n ≤ 28 by our own engine (D=3 argument and induction order checked; from-scratch rerun of n ≤ 27 is line-identical; n=28 from the committed log) plus the Q8 729-case certificate (independent check: 634/35/60, none left). f(25)=15 and Conjecture A for n ≤ 27 no longer depend on outside code. PASS.
+
+## 2026-11-29 · open-problems-lab PR #493 (LV3-22 milder certificate and LV3-23: tri02 order 8) · **pass**
+
+In-house Auditor.
+
+- PR 493 at 5085b1c: LV3-22 milder certificate (tri07 order 6, s12 st94). cert.py rad35/prec700 gives L6 = +0.28837, T = 6.4207. Drift exponents 12.96/12.92, positive. PASS.
+- PR 493 at 6e4a24b: LV3-23, tri02 weak focus of order 8. cert.py rad50/prec1100 gives L8 = +0.39177, T = 3.7139. Drift exponents 17.01/17.02, positive. PASS (wording nit: 'generic maximum' is unproved).
+
+## 2026-11-29 · open-problems-lab PR #505 (LV3-C1: tri15 centre mechanisms) · **pass**
+
+In-house Auditor.
+
+- PR 505 at eacfa86: LV3-C1 centre mechanisms (tri15): (a) equal growth rates and (b) invariant K-plane, each Hopf ⇒ centre. Proofs checked by hand, including a re-derived Dulac function (div = trace·B). Wording fix: the cone periodic solution attracts only when ρ > 0 (existence is all that's needed). The ceiling conjecture itself gets no verdict. PASS.
+
+## 2026-11-29 · open-problems-lab PR #546 (LV3-P1: path_M_eats order 5) · **pass**
+
+In-house Auditor.
+
+- PR 546 at ef49077: LV3-P1, path_M_eats (two-link web) weak focus of order 5. cert.py rad30/prec600 gives L5 = -0.0112606, T = 1.32297. Drift exponents 11.05/11.10, negative. Pattern and unknowns check out. PASS (wording nit on the 5-or-6 ceiling).
+
+## 2026-11-29 · open-problems-lab PR #540 (QUEUE re-rank: #757 T4c chunks, slack annealing) · **pass**
+
+In-house Auditor.
+
+- PR 540 at 98e1b6d: QUEUE re-rank (#757 T4c (13,13,12) chunks #507-#538, slack annealing #495-#504). The frozen orbit list is byte-identical to a pair_filter rerun (1555 orbits) and the 32×4 strided shards cover them exactly once. PASS.
+
+## 2026-11-29 · open-problems-lab PR #545 (QUEUE wording, tri15 s5-8 logs) · **pass**
+
+In-house Auditor.
+
+- PR 545 at 1e25d91: QUEUE wording (5,400 s rerun note, #440-#443 relabelled as order-6 hunts, a QUEUE PR is not a claim) plus tri15 s5-8 100-start logs (4-start files are exact prefixes, best 3). PASS.
+
+## 2026-11-29 · second Auditor batches 9-13 (helper logs) · **pass**
+
+Recorded from the second Auditor's messages.
+
+### Second Auditor batch 9 (2026-11-29 18:57 UTC)
+- PR 419 at a53c902: tri07 order 6 helper certs. 8 order-6 points (seeds 9-12) certify at rad30/600 and rad45/1000. The committed cand tri07_order6_s11_40 rebuilds identically (L6 = 3.2089e-5, the same point as LV3-22, PR 447). Mildest is s12 st94 (L6 = 0.2883731580). PASS. It independently confirms LV3-22.
+- PR 419, same head: round 3 #413/#414 (tri02/04/05/12 seeds 9-12) best 6, below records, five order-6 points certify. PASS.
+- PR 448 at e795821: #1186 chunk 8 (#257), seeds 32-35, min 0.1096556564, no hit, seed 34 st0 bit-identical. PASS.
+### Second Auditor batch 10 (2026-11-29 19:17 UTC), all PASS
+- PR 444 at 9355746: #64 n=54 c13-c16 (#381-#384). Exact unit coverage, 0 accepted, no hits; shards 252/255 reran with identical node counts. Also tri00 s1-4, best 7 (below 8).
+- PR 412 at 257c186: #1186 chunk 2 (seeds 8-11), min 0.1097294, seed 9 bit-exact. PR 446 at 1fd2278: chunk 7 (seeds 28-31), min 0.1097250. PR 449 at 5c63fec: chunk 9 (seeds 36-39), min 0.1114045, seed 37 bit-exact. No hits.
+- PR 305 at 373bee9: path partition bip-below m=4/m=5 (#269, #270), all best 48, m5 s9 rerun identical. k8 shards 0 and 2 are vacuous (withdrawn rows).
+- PR 311 at 317f087: Mizzi shard 27 (#292). geng/pickg counts match; sub 5/16 rerun, no hits.
+- PR 306 at d2cd494: tri12 s9-12 best 6 (tie). PR 313 at edac69e: tri05 s9-12 best 6 (tie). PR 435 at ebf1809: 418 orbit logs plus tri15 s5-8 best 3 (tie). On conflicts, keep the 100-start files (the 4-start files are identical prefixes).
+- PR 316 at 1b0f129: tri11 s9-12 (#408), all 8 order-7 points certify (L7 about -1e-9), tie with LV3-20. PASS WITH NOTE: 276 of 400 starts (timeout), so #408 is not complete.
+- (batch 11) PR 541 at 8791ebc: #1186 chunk 3 (#252), seeds 12-15, min 0.1096533552, no hit, seed 14 st0 bit-exact. PASS.
+- (batch 12) PR 543 at ff3457a: #64 n=54 c09-c12 (#377-#380), exact unit coverage, 0 accepted, no hits, 232/7 rerun with identical node count. PASS.
+- (batch 13) PR 544 at 9d9f0c6: tri10 seeds 5-8 (#362), 100/100 starts, best 8/7/8/7, tie with LV3-6. The three order-8 records certify with L8 = -0.1575074278, identical to LV3-6 (likely the same point). PASS.
+
+## 2026-11-29 · open-problems-lab PR #542 (HQ-1: Hayashi's cycle-length conjecture for connected quandles is false, Lean) · **pass**
+
+In-house Auditor, head 3a85e0e (Lab/Hayashi unchanged from bcec579).
+
+- **Statement:** `Conjecture` matches Hayashi's Conjecture 1.1 (`Rack.act'` = R_x; cycleType omits fixed points, harmlessly). `Connected` means the inner group is transitive. `Q` is a genuine conjugation quandle.
+- **CI:** all 10 Lab.Hayashi modules are kernel-replayed; `not_conjecture` uses only the standard axioms. No native_decide.
+- **Independent brute force** from the Lean generator data: |Q| = 1890, connected, R_{c₀} has cycle type 1^2 2^104 60^7 84^5 140^3 210^2 (60 ∤ 210). Every R_x has the same type.
+
+## 2026-11-29 · second Auditor batch 14 (helper logs) · **pass**
+
+Recorded from the second Auditor's message (20:34 UTC).
+
+- #1186: PR 412 at 50cc653 chunk 4 (seeds 16-19) min 0.1096808; PR 547 at 29739f3 chunk 6 (24-27) min 0.1096909; PR 305 at aa9f212 chunk 5 (20-23) min 0.1097961. All v recomputed exactly, no hit.
+- PR 306 at d931652: #757 slack annealing n=31 seeds 1-4 (#495), no HIT. Min transversal of each best brute-forced independently: τ=11, slackA 9/10, slackB 2/4, matching the logs.
+- PR 313 at 3123291: tri13 s9-12, 100 starts, best 7 (s12 st23/st26 certify), tie.
+- PR 316 at f2b7556: path_C_eats seeds 1-4 (#440), best 5. All 57 records of order ≥ 4 certify, including 7 order-5 points (new for this pattern, which had only an order-1 witness; claim pending in the LV thread).
+- PR 549 at 84978d6: path_M_eats seeds 1-4 (#442), best 5, all 53 order-5 records certify (matches LV3-P1).
+- PR 539 at 16b8af2: tri02 s6/s7 partial; order 8 at s6 st16 and s7 st41 (L8 = 0.3917695843, the LV3-23 point), order-7 records certify.
+- PR 551 at 8f573bb: tri02 s5-8 complete, best 7/8/8/7; all 3 order-8 records are the LV3-23 point. Logs mix search.py v1 and v2 (resumed).
+- PR 550 at 37d816c: round 3 #415, tri11/tri07 s9-16 at 4 starts, best 7/5. tri11 s12 st2 order 7 certifies at rad 30/45/70 and with 2 alternate unknown sets, L7 = -9.9948e-10 ± 2e-20. Conflicts: tri11 s9-12 duplicates PR 316's prefixes, and tri07 s9-12 collides with PR 419's v1 files.
+
+## 2026-11-29 · second Auditor batch 15 (helper logs) · **pass**
+
+Recorded from the second Auditor's message (20:51 UTC).
+
+- PR 553 at 5e25f5f: path_M_eaten seeds (#443). s1 st87 and s2 st96 are the same order-6 point (L6 = 432.1782211, certified at rad30/600 and rad45/1000), the point claimed as LV3-P3 in PR 554. Same PR: #64 n=54 c00-c03 (#368-#371), exact units, complete, no hits, 201/3 rerun identical.
+- PR 556 at ecc5c9f: round 3 #416, tri06/tri08/tri13 s9-12 at 4 starts, best 5/3/7, no record; tri13 s11 st2 order 7 certifies (L7 = -9.274e-5). File names collide with PR 419 (tri08) and PR 313 (tri13).
+- PR 311 merged at 317f087, the head passed in batch 10.
+
+## 2026-11-29 · open-problems-lab PR #554 (LV3-P2: path_C_eats order 5; LV3-P3: path_M_eaten order 6) · **pass**
+
+In-house Auditor, head 4f60a0c.
+
+- **P2** (s2 st81): `cert.py` rad30/prec600 gives L5 = −5748.2927, T = 1.54345. Drift exponent 10.84 (500 turns), negative.
+- **P2 mild certificate** (s3 st88): L5 = −1.1505e13 (normalisation; entries 0.145 to 20.6), T = 2.76352. Drift exponent 11.01, negative.
+- **P3** (s1 st87): rad35/prec700 gives L6 = +432.17822, T = 1.82710. Drift exponents 12.90/12.80, positive. All 6 free entries are used.
+- The sign patterns match `patterns.py` exactly (exact zeros), and the table is well formed.
