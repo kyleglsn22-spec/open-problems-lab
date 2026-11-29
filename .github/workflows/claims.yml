@@ -1,5 +1,5 @@
 # Keeps the queue's claim labels in step with `claiming` / `releasing:` comments (see WORKFLOW.md),
-# and warns straight away when a second helper claims a task that is already taken.
+# and quietly flags (a :-1: reaction, no comment) a second claim on a task that is already taken.
 name: Claims
 
 on:
@@ -45,10 +45,9 @@ jobs:
             }
             if (body.startsWith('claiming')) {
               if (stack.length) {
-                const active = stack[0];
-                await github.rest.issues.createComment({ ...context.repo, issue_number,
-                  body: `**This task is already claimed** (${active.html_url}, ${active.created_at}). ` +
-                        `Please stop, comment \`releasing: earlier claim\`, and take the next free task in QUEUE.md.` });
+                // Quiet warning: a thumbs-down reaction on the duplicate claim (reactions send no email).
+                await github.rest.reactions.createForIssueComment({ ...context.repo,
+                  comment_id: me.id, content: '-1' });
               } else {
                 await label('claimed', 'ready');
               }
