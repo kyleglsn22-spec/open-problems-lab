@@ -1480,3 +1480,7 @@ Internal audit, outside review welcome. Reviewed at fff886c. No Lean changes; no
 ## 2026-11-29 · open-problems-lab PR #140 (QUEUE.md: Petersen k = 15 shards 1–23, issues #117–#139, docs only) · **pass** (after fixes)
 
 - Issue numbers (#116 + K) and commands match #91, and the #86 claims are correct. The first version said "about 45 minutes each", but geng shard sizes range from 937 to 24,749 poles (193,699 in total; shard 6 about 7.5 h). Fixed: each issue now gives its own pole count and estimate. #83 moved to done.
+
+## 2026-11-29 · open-problems-lab PR #142 (Erdős #757 chains (11, 13), timing shard 0/128, chunk #85) · **pass**
+
+- The log has exactly the 62 expected pairs (`pairs[0::128]` of 7,920; #85's "77" was off), all UNSAT, no timeouts (max 714 s of 900). I reran 6 sampled pairs from scratch (fresh conflicts, CaDiCaL): all UNSAT. About 5.3 min per pair, so the full (11, 13) search is about 700 CPU-hours.
