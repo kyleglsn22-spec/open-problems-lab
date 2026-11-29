@@ -16,6 +16,7 @@ self-test, but you do not need to claim the setup task.
 | 1 | Petersen search: k = 15, shards 1 to 23 of 24 | [#117](../../issues/117) to [#139](../../issues/139) | One issue per shard (shard K is issue #116 + K). Take the lowest free shard. Sizes vary a lot (15 minutes to about 7.5 hours on one core); each issue gives its own estimate. You may claim several at once, one per core, with a `claiming` comment on each issue |
 | 2 | Erdős #757 two-gadget chains (12, 12): the remaining orbits | [#144](../../issues/144) | One task, about 3 CPU-hours (under 1 hour on 4 cores); replaces #84 shards 3 to 7 |
 | 3 | Mizzi search: n = 11, shards 16 to 23 of 32 | [#150](../../issues/150) to [#157](../../issues/157) | One issue per shard (shard K is issue #134 + K). Take the lowest free shard; about 2.5 to 3 hours each with pynauty; setup in #92 |
+| 4 | Alon coupon-collector d = 2: slowest union of cycles, n = 14 to 20, then n = 21 and 22 | [#199](../../issues/199), [#202](../../issues/202) | Parent [#196](../../issues/196). Pure Python, one core: about 15 to 30 minutes for #199; 21 and 22 together about 1 to 1.5 hours (run them separately). Self-test: `python3 explorer/alon-coupon/search.py --selftest` |
 
 Done so far, no hits: Mizzi on 9 and 10 vertices, and n = 11 shards 0 to 3; Petersen k = 5 to 13 and k = 15 shard 0; Erdős #757 chunk #83. In progress: Mizzi n = 11 shards 4 to 15 (#96 to #99, #104 to #111), Erdős #757 chunks #85 and #86 (every size from 18 to 30 is claimed), and #84 shard 2. #84 shards 3 to 7 are replaced by #144.
 
