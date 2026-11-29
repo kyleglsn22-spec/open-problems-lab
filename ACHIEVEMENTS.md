@@ -702,6 +702,21 @@ Words we use:
   (tri11, reached by continuing from the order-6 point). Ball-arithmetic certificates, not Lean. Internal audit: see
   ledger. Proof: [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-23: eight nested cycles when a predator and its prey both compete with a third species** (2026-11-29, about 2:15 PM ET).
+  In the 3-species Lotka–Volterra web where 1 eats 2 and species 3 competes with both, we certify a weak focus of
+  order 8, so 8 small limit cycles (up from 6), as many as the free parameters can tune. As far as we can find, this is
+  the first 8 in a web that mixes predation with competition, and it sits at mild parameter values (all interaction
+  strengths between 0.31 and 4, all species able to grow on their own). Found by a helper search; re-certified by the
+  maintainer. Ball-arithmetic certificate, not Lean. Internal audit: see ledger. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri02_order8.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-22: six nested cycles in the last unmapped food web; all 16 three-species webs now have a certified count** (2026-11-29, about 1:40 PM ET).
+  In the 3-species Lotka–Volterra web where 1 eats 2, 2 eats 3, and 1 and 3 compete, we certify a weak focus of order 6,
+  so 6 small limit cycles, at moderate parameter values where all three species can grow on their own. This was the
+  last of the 16 interaction patterns without a certified count. Found by a helper search; re-certified by the
+  maintainer. Ball-arithmetic certificate, not Lean. Internal audit: see ledger. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri07_order6.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-21: five nested cycles for one predator eating two competing prey** (2026-11-29, about 1:25 PM ET).
   In the 3-species Lotka–Volterra web where one predator eats two prey that compete with each other, we certify a
   weak focus of order 5, so 5 small limit cycles (up from 4), at a milder point than before: an obligate predator,
@@ -737,3 +752,35 @@ Words we use:
   only. The only earlier formal check covered just the finite-field form. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/RonjomSandrib/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ronjom-sandrib-galois-lift.md).
+- **2026-11-29, about 1:30 PM ET. LV3-B2: exactly which 3-species food webs can oscillate.** We sorted all 30 kinds
+  of 3-species web (every mix of competition, mutualism, predation or no link, all species self-limited). 12 can
+  never cycle, proved for any strengths and growth rates; the other 18 can, each with a computer-certified limit
+  cycle (five new, including a predator eating one of two competitors). Internal audit: pass. Novelty not
+  established. Proof: PR #438,
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).
+- **2026-11-29, about 3 PM ET. HQ-1: a "self-similar" structure where cycle lengths don't line up.** A quandle is a
+  set with an operation that behaves like conjugation (it models knot colourings). Hayashi (Comm. Algebra 2013,
+  Conjecture 1.1) conjectured that in every finite connected quandle, each cycle length of the map R_x divides the
+  longest one. E. Graham (arXiv:2611.00856, Nov 2026, AI-assisted, unrefereed) proposed a connected quandle of order
+  1890 with cycle lengths 60, 84, 140, 210. Lean now proves it is a counterexample (60 does not divide the longest
+  length 210), without enumerating the 1890 points: an induction over the generating group plus small kernel checks.
+  Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Hayashi/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/hayashi-quandle-profile.md).
+- **2026-11-29, about 3:00 PM ET. LV3-P1: 5 limit cycles in a web with only two links.** Two mutualists, one of
+  which eats a third species (all self-limited), can have a weak focus of order 5, so 5 small limit cycles. These
+  are the simplest webs that can oscillate at all. Computer-certified (ball arithmetic), internal audit: pass.
+  Proof: PR #546, [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/path_M_eats_order5.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).
+
+
+- **2026-11-29, 1:59 PM ET.** We raised the best proved lower bound for Erdős problem #757 from 9/17 ≈ 0.52941
+  (Ma–Tang, 2026) to 9001/17000 ≈ 0.52947, with a computer-checked Lean proof and no assumptions. A small step,
+  but the first move of this bound that we know of. The method: redo the Henning–Yeo hypergraph argument with new
+  weights (17000 τ ≤ 4009 n + 3990 m + 983 h) for the sparse hypergraphs that (4,5)-sets actually produce, with the
+  new cases closed by computer-checked local checks. Lean-checked, standard axioms only. Internal audit: pass.
+  Appears to be first: no bound above 9/17 in a 2026 literature search, and the erdosproblems.com page (checked by
+  Kyle) and Tao's optimization-constants table (constant 5b) still list 9/17. Proof: PR #300,
+  [LowerBoundK.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Erdos757/LowerBoundK.lean),
+  [Lab/HenningYeoK](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/HenningYeoK/),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-757.md) (claim 757-6).
