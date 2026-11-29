@@ -1528,3 +1528,12 @@ Internal audit, outside review welcome. Reviewed at fff886c. No Lean changes; no
 ## 2026-11-29 · open-problems-lab PR #163 (Erdős #757 chains (12, 12, 11): the 306 remaining orbits, chunk #144) · **pass**
 
 - The orbit logs hold exactly the 306 `pair_filter.py` representatives, all UNSAT (no time limit, PM = 6). In my own coverage check, the UNSAT pairs from the PM = 6 logs (shards 0–1 of 8 plus the orbit logs, pilots excluded) cover all 8,100 port pairs under the audited group. I reran 8 sampled representatives from scratch (CaDiCaL): all UNSAT. Result: there is no (12, 12) two-gadget chain with growth 11/20 within the `ord_pair.py` model (potentials ≤ PM = 6, A↔B swap for nA = nB).
+
+## 2026-11-29 · open-problems-lab PR #164 (Petersen k = 15 shards 12, 13, 15, 16, 17, 19 of 24; Erdős #757 slack annealing n = 28–30) · **pass**
+
+- All six shard sizes equal `geng -cu` (2,358 / 1,040 / 2,386 / 937 / 1,173 / 2,981). My full reruns of shards 13 and 16 are identical to the logs (1,040/1,027 and 937/909 tested), with no hits.
+- Annealing: the slack arithmetic holds on every row and all values are ≥ 0 (minimum slackB 0, 0, 1). For the best sets, τ = 10, 11, 11 by my own MaxSAT. I reran rep 0 at n = 28 and n = 30, and both reproduce the logged rows exactly.
+
+## 2026-11-29 · open-problems-lab PR #165 (Petersen k = 15 shard 9 of 24, merged from 16 sub-runs) · **pass**
+
+- The 16 sub-logs sum to the merged log: 11,177 read (= `geng -cu`), 10,843 tested, no hits. The per-sub counts match the 1-based NR mod 16 split of the geng stream, so the sub-runs partition the shard. My independent rerun of sub-run 0 gave 698/680, identical to the sub-log, with no hits.
