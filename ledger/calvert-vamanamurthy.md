@@ -22,7 +22,7 @@ Calvert and Vamanamurthy (1980): no for every degree `≥ 5` and `n ≥ 2`; yes 
 ## Claims
 | ID | Claim | Author (person + AI) | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| CV-1 | Lean: `CVProperty 3 4` is false. `p` has total degree ≤ 4, its only real critical point (zero of all `MvPolynomial.pderiv`) is `0`, `0` is a local minimum (`p ≥ 0` on `y > −1`), and `p(3, −2, −3) = −5 < 0 = p(0)` | Kyle + Claude, 2026-11-29 | proved, awaiting internal audit | `not_cvProperty_three_four`, `crit_iff`, `isLocalMin_p`, `eval_witness`, `totalDegree_p_le` in `Lab/CalvertVamanamurthy/Main.lean`; independent check `audit/calvert_vamanamurthy_check.py` (expands `p`: total degree exactly 4) |
+| CV-1 | Lean: `CVProperty 3 4` is false. `p` has total degree ≤ 4, its only real critical point (zero of all `MvPolynomial.pderiv`) is `0`, `0` is a local minimum (`p ≥ 0` on `y > −1`), and `p(3, −2, −3) = −5 < 0 = p(0)` | Kyle + Claude, 2026-11-29 | proved, internal audit pass (2026-11-29) | `not_cvProperty_three_four`, `crit_iff`, `isLocalMin_p`, `eval_witness`, `totalDegree_p_le` in `Lab/CalvertVamanamurthy/Main.lean`; independent check `audit/calvert_vamanamurthy_check.py` (expands `p`: total degree exactly 4) |
 
 Statement notes for the Auditor:
 - `CVProperty n d`: for every `p : MvPolynomial (Fin n) ℝ` with `totalDegree ≤ d`, if the critical set is exactly

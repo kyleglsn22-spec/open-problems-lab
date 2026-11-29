@@ -25,7 +25,7 @@ error bounds cost `O(d²)` instead of `O(d³)` flops.
 ## Claims
 | ID | Claim | Author (person + AI) | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| FH-1 | Lean: the Fasi–Higham conjecture is false. `coeff n (q_{k,m})⁻¹` in `ℚ⟦X⟧` equals the recurrence value `recip (padeCoeff k m) n` for all `k, m, n`, and the kernel evaluates `c₃₈(66,5)`, `c₃₇(44,7)`, `c₄₂(45,9)` and `c₄₁(42,9)` exactly as negative rationals | Kyle + Claude, 2026-11-29 | proved, awaiting internal audit | `not_fasiHighamConjecture`, `coeff_inv_padeDen`, `c38_66_5`, `c37_44_7`, `c42_45_9`, `c41_42_9` in `Lab/FasiHigham/Main.lean`; independent check `audit/fasi_higham_check.py` (Newton inversion + `q·c = 1` check) |
+| FH-1 | Lean: the Fasi–Higham conjecture is false. `coeff n (q_{k,m})⁻¹` in `ℚ⟦X⟧` equals the recurrence value `recip (padeCoeff k m) n` for all `k, m, n`, and the kernel evaluates `c₃₈(66,5)`, `c₃₇(44,7)`, `c₄₂(45,9)` and `c₄₁(42,9)` exactly as negative rationals | Kyle + Claude, 2026-11-29 | proved, internal audit pass (2026-11-29) | `not_fasiHighamConjecture`, `coeff_inv_padeDen`, `c38_66_5`, `c37_44_7`, `c42_45_9`, `c41_42_9` in `Lab/FasiHigham/Main.lean`; independent check `audit/fasi_higham_check.py` (Newton inversion + `q·c = 1` check) |
 | FH-2 | Smallest `k` with a negative coefficient (searching `n ≤ 10(k+m)+200`): `m = 3` none for `k ≤ 120`; `m = 5`: `k = 66` (`n = 38`); `m = 7`: `k = 44` (`n = 37`); `m = 9`: `k = 42` (`n = 41`, smaller than the paper's `(45, 9)`); `m = 11`: `k = 43` (`n = 46`) | Kyle + Claude, 2026-11-29 | numerical scan (exact rationals), not a proof of minimality for larger `n` | `explorer/fasi-higham/scan.py mink`; `c41_42_9` is Lean-checked |
 
 Statement notes for the Auditor:
