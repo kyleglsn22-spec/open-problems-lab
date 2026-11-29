@@ -834,3 +834,14 @@ Words we use:
   check over all 2^18 subsets, standard axioms only. First formal check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Farber/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/farber-white-exchange.md).
+- **RW: the reintroduction window, a deadline formula and "second windows"** (2026-11-29, about 5:50 PM ET). New
+  ecology problem: a species that keeps up its own habitat is removed, the habitat decays while it is gone, and a few
+  animals are released later. We found a formula for the deadline: the time for the habitat to fall to a "rebuild
+  threshold", minus the time the released group needs to grow to take-off size (within 1 to 3 % of simulation for one
+  species, median 4 % over 580 random 3-species webs, versus 116 % for the naive break-even rule; a conjecture, not
+  proved). We also found that success is not always one window: in some 3-species webs a release works, a slightly
+  later one fails, and a later one works again, because the remaining species are in a boom-bust swing. Independently
+  rechecked by the in-house Auditor. Evidence:
+  [explorer/reintroduction](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/reintroduction/README.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/reintroduction-window.md),
+  [PR #748](https://github.com/kyleglsn22-spec/open-problems-lab/pull/748).
