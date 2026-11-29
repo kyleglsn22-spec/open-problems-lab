@@ -2084,3 +2084,45 @@ In-house Auditor, head 1479977. This formalizes a published disproof (Bartoli–
 The witness is GR(4,5) = (ZMod 4)[X]/(X^5+X^2+1) with F = X+X^2+X^3+X^9+X^10+X^18+X^24 = R_32((x+x^8+x^16)^3).
 - CI: built, no sorry, standard axioms, leanchecker replayed all modules.
 - Independent Python check: F is bijective on GR(4,5), f is bijective with differential uniformity 2, and the modulus is irreducible.
+
+
+## 2026-11-29 · open-problems-lab PRs #419, #420, #306, #311, #313, #412 (second-Auditor batch 8) · **pass**
+
+Second in-house Auditor (search logs).
+
+- **#419 at 7e0abdd:** LV3 tri08 seeds 9-12, 100/100 starts each, best orders 5/5/3/4.
+  - New: three tri08 order-5 points, rebuilt from theta and certified by `cert.py` at rad 30/prec 600 and rad 45/prec 1000.
+    - s9 st93: L5 = −1.033959003
+    - s10 st6: L5 = −0.2393609344
+    - s10 st94: L5 = −0.2246796167
+  - Max entry is about 129. These are search records until a claim PR adds them.
+- **#420 at 954c983:** C37 chunk 12 (#244) is UNKNOWN, as expected.
+- **Re-passes at current heads:**
+  - 306 at 21b7cd5: adds C37 chunks 10 and 11.
+  - 311 at 21ccd2b: adds C37 chunk 6 (#238).
+  - 313 at da62229: adds C37 chunk 9 (#241).
+- **#412 at c5f5730:** Erdős #1186 chunks 0-1 (#248, #249), 32 starts.
+  - Every v was recomputed exactly from x; the minimum is 0.1097994, so no hit.
+  - A rerun of seed 1 start 0 is bit-identical.
+
+
+## 2026-11-29 · open-problems-lab PR #436 (LV3-21: tri08 order 5) · **pass**
+
+In-house Auditor, head 59dddeb.
+
+- `cert.py` at rad 30/prec 600: certified, L5 = −0.2246796167, T = 13.8665.
+- Independent mpmath Taylor drift check, using no PR code: local exponents 11.01 and 11.01, negative, matching order 5.
+- The pattern and growth rates (−121.9, +39.2, +23.0) match the text, and the ledger tables are well formed.
+
+## 2026-11-29 · open-problems-lab PR #438 (LV3-B2: which of the 30 self-limited 3-species sign patterns can cycle) · **pass**
+
+In-house Auditor, head 3bb3c2a.
+
+- **Classes.** The 30 classes were confirmed by Burnside and by hand (1 + 3 + 10 + 16), and the 12-never list was checked.
+- **Never side.** It uses LV3-B1 (#429) and Volterra's forest Lyapunov function with time averages; the proof was checked.
+- **Can side.**
+  - `classify.py --recert`: 18 of 18 certificates re-certified.
+  - Every selectable certificate has entry signs matching its pattern (exact zeros in the path witnesses), all A_ii > 0, and no zero unknowns.
+  - The 5 new order-1 witnesses certify a transversal trace zero, S > 0, T ≠ 0 and L1 ≠ 0, which gives a Hopf limit cycle in nearby same-pattern systems.
+  - An independent Kuznetsov l1 check gives negative values for all five, matching the certificates.
+- Novelty is not established.
