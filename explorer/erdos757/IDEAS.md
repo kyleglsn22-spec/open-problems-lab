@@ -4,13 +4,22 @@ Goal of the pass: new angles on the upper bound `c ≤ 5/9`, after the gadget se
 hypergraph-first search (`hyper/`) found nothing below 5/9. Everything here is either a small checked fact, a
 **conjecture** (clearly marked), or a task. Nothing here is a new bound on `c`.
 
+> **Update 2026-11-29 (literature pass, see `LITERATURE.md`).** Three statements below are superseded:
+> - `f(20) = 12` and `f(22) = 13` are **not new values**: both appear in `hturcotte1/Erdos-757` (2026-10-17) and in
+>   Salavatov's v1.1. The short derivation from Theorem 6 here is still a different proof.
+> - Conjecture B is the outside conjecture "I11", proved there on the abstract class (linear, `F₇`-free,
+>   `e(S) ≤ |S| − 2`) for `n ≤ 27` (outside, computer-assisted, not audited by this lab).
+> - The cell `(18, 16, 8)` is closed outside. Given those results, Conjecture A holds for `n ≤ 27` except for the
+>   single cell **`(25, 23, 11)`**, which is now the first open cell. Task T3 should start there.
+
 Notation. `A` is a (4,5)-set with `n` points and `m` three-term progressions; `h` is its largest Sidon subset and
 `τ = n − h` (the fewest points that meet every progression). Known: `m ≤ n − 2`, and Henning–Yeo Theorem 6
 (`Lab/HenningYeo/Theorem6.lean`) gives `17τ ≤ 4n + 4m + (number of isolated progressions)`.
 
 ## What this pass established
 
-1. **A slightly sharper finite bound, and two new exact values.** Using Theorem 6 directly instead of Theorem 7:
+1. **A slightly sharper finite bound, and two exact values** (both values were found earlier outside, by
+   hturcotte1/Erdos-757 and Salavatov; the short proof below is ours, and it is now in Lean as claim 757-5). Using Theorem 6 directly instead of Theorem 7:
    `17τ ≤ 8n − 8` for every (4,5)-set with `n ≥ 4`. Proof: let `i` be the number of isolated progressions.
    If `i = 0`, Theorem 6 and `m ≤ n − 2` give `17τ ≤ 4n + 4(n − 2)`. If `i ≥ 1`, remove the isolated progressions:
    the rest has `n' = n − 3i` points, and `τ` is additive, so for `n' ≥ 2` we get
@@ -20,7 +29,7 @@ Notation. `A` is a (4,5)-set with `n` points and `m` three-term progressions; `h
    (`f(a + b) ≤ f(a) + f(b)`): **`f(20) = 12` and `f(22) = 13`**. Upper bounds: `f(20) ≤ f(14) + f(3) + f(3) = 8 + 2 + 2`
    (Ma–Tang set and two progressions) and `f(22) ≤ f(10) + f(12) = 6 + 7` (the 10-point record set and a
    12-point set with 10 progressions). Both sizes are listed as undetermined on Tao's constant 5b
-   page. Paper argument plus known sets; not yet in Lean (task T6).
+   page. Paper argument plus known sets; Lean proof: claim 757-5 (`Lab/Erdos757/ExactValues.lean`).
 2. **No (4,5)-set with fewer than 29 points has ratio below 5/9.** Below 5/9 means `9τ ≥ 4n + 1`, and with
    `17τ ≤ 8n − 8` the first sizes that allow it are `(n, h) = (29, 16), (31, 17), (33, 18), (35, 19)`, each with
    `m = n − 2`. Brute force on small sets cannot beat 5/9.
@@ -122,6 +131,12 @@ too weak.
 Timing for (11, 13): about 300 s per orbit with CaDiCaL. Glucose with a 900 s limit timed out on 2 of 2 cold
 pairs, so run with time limit 0 (CaDiCaL, no limit). That puts the full (11, 13) class at about 160 core-hours.
 Command: `python3 ord_pair.py 11 13 11 0 SHARD NSHARDS 6 --pairs results/pairs-11-13-11.json`.
+
+**(11, 13, 11) helper chunks (2026-11-29).** `results/chunks-11-13-11.json` is a frozen copy of the 1,938 open
+representatives; never regenerate it, because shard numbers refer to its exact order. It is cut into 216 shards of
+about 9 orbits each, run as 54 chunks of 4 shards (chunk C = shards 4C to 4C + 3). Each shard is resumable with
+`--log`: if the machine restarts, run the same command again and it skips pairs already settled in the log.
+Result: (12, 12, 11) is closed. All 1,050 orbits are UNSAT (#84, #144).
 
 Tasks: T4a–T4c. Kill rule: all port pairs UNSAT for `(12, 12, 11)` and `(11, 13, 11)` with potentials up to 6, and
 again with the full potential range, closes the class for period 20.
