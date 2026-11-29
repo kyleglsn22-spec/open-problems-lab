@@ -39,4 +39,5 @@ path_C_eats_order5 30 600
 path_C_eats_order5_mild 40 900
 path_M_eats_order5 30 600
 witness/path_C_eaten_order1 25 400
+path_C_eaten_order4 30 600
 LIST
