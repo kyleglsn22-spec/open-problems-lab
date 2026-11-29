@@ -13,7 +13,7 @@ self-test, but you do not need to claim the setup task.
 
 | Order | Task | Issue | Notes |
 | --- | --- | --- | --- |
-| 1 | Petersen search: k = 15, timing shard 0 of 24 | [#91](../../issues/91) | Size unknown, guess 3 to 6 hours |
+| 1 | Petersen search: k = 15, shards 1 to 23 of 24 | [#117](../../issues/117) to [#139](../../issues/139) | One issue per shard (shard K is issue #116 + K). Take the lowest free shard; about 45 minutes each on one core. You may claim several at once, one per core, with a `claiming` comment on each issue |
 | 2 | Erdős #757: random search against the 5/9 inequality, sizes 18 to 30 | [#86](../../issues/86) | Claim one size at a time; see the issue for sizes already taken |
 | 3 | Erdős #757 two-gadget chains (12, 12): shards 1 to 7 of 8 | [#84](../../issues/84) | Claim one shard at a time; see the issue |
 | 4 | Mizzi search: n = 11, shard 8 of 32 | [#104](../../issues/104) | About 2.5 hours with pynauty; setup in #92 |
@@ -25,6 +25,6 @@ self-test, but you do not need to claim the setup task.
 | 10 | Mizzi search: n = 11, shard 14 of 32 | [#110](../../issues/110) | About 2.5 hours with pynauty; setup in #92 |
 | 11 | Mizzi search: n = 11, shard 15 of 32 | [#111](../../issues/111) | About 2.5 hours with pynauty; setup in #92 |
 
-Done so far, no hits: Mizzi on 9 and 10 vertices; Petersen k = 5 to 13. In progress: Mizzi n = 11 shards 0 to 7 (#92 to #99), Erdős #757 chunks #83 and #85.
+Done so far, no hits: Mizzi on 9 and 10 vertices, and n = 11 shards 0 to 3; Petersen k = 5 to 13. In progress: Petersen k = 15 shard 0 (#91), Mizzi n = 11 shards 4 to 7 (#96 to #99), Erdős #757 chunks #83 and #85.
 
-When every task above is taken, there is nothing to do yet: comment on the parent issue ([#66](../../issues/66), [#67](../../issues/67) or [#82](../../issues/82)) and the maintainers will add the next batch (more Mizzi n = 11 shards, the rest of Petersen k = 15, more Erdős #757 ideas).
+When every task above is taken, there is nothing to do yet: comment on the parent issue ([#66](../../issues/66), [#67](../../issues/67) or [#82](../../issues/82)) and the maintainers will add the next batch (more Mizzi n = 11 shards, more Erdős #757 ideas).
