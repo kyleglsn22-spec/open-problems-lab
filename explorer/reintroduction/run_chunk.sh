@@ -5,6 +5,7 @@
 # 20 minutes per run; if a CHUNK line says fewer than N of N, run the command again.
 set -e
 cd "$(dirname "$0")"
+mkdir -p logs
 P=$1; MODE=$2; SEED=$3; N=$4
 FLAG=""; [ "$MODE" = weak ] && FLAG="--weak"
 python3 lv3reintro.py selftest

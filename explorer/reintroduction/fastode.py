@@ -14,8 +14,8 @@ def rhs(z, A, r, k, beta, hstar, eps, kappa, mode, out, floor):
         g = r[i] - A[i, 0] * x0 - A[i, 1] * x1 - A[i, 2] * x2
         if i == k:
             g += beta * (z[3] - hstar)
-        if z[i] <= floor and g < 0.0:
-            g = 0.0
+        if z[i] <= floor:
+            g = 0.0  # absorbing: a species that falls to the floor is gone for good
         out[i] = g
     if mode == 0:
         out[k] = 0.0

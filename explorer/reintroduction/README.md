@@ -33,7 +33,7 @@ stable including the habitat (4-by-4 Jacobian).
 | `F` | Failure: the species dies out again |
 
 Densities are integrated as logarithms, so very rare populations are tracked accurately. A population below
-`1e-12` of its prior level counts as gone. Every reported hit is re-run at tighter tolerances and again with a
+`1e-12` of its prior level counts as gone for good (absorbing). Every reported hit is re-run at tighter tolerances and again with a
 stricter quasi-extinction floor of `1e-6`, and must show the same pattern both times.
 
 ## The window formula (one species, and 3-species webs whose residents have settled)
@@ -82,6 +82,6 @@ release that lands in a bad phase of that cycle stalls while the habitat keeps d
 ## Reproduce
 
     pip install numpy scipy numba
-    python3 lv3reintro.py selftest      # SELFTEST PASS lv3reintro v6 ... known second window -> RFR
+    python3 lv3reintro.py selftest      # SELFTEST PASS lv3reintro v7 ... known second window -> RFR
     python3 scalar.py                   # simulated vs predicted critical absence times
     bash run_chunk.sh path_C_eats weak 101 600

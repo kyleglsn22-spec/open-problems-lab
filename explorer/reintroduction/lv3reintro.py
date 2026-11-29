@@ -23,7 +23,7 @@ from scipy.integrate import solve_ivp
 from scipy.optimize import brentq
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-VERSION = 'lv3reintro v6'
+VERSION = 'lv3reintro v7'
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'lv3-limit-cycles'))
 from patterns import PATTERNS  # noqa: E402
