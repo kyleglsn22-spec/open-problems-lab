@@ -781,6 +781,17 @@ links = [["proof", "ledger/lv3-balanced-no-cycles.md"], ["numerics", "explorer/l
 [[result]]
 kind = "ecology"
 date = "2026-11-29"
+title = "At most 1 small cycle in balanced predation loops (LV3-C2)"
+line = "Proved that in the rock-paper-scissors food web (1 eats 2, 2 eats 3, 3 eats 1) with equal self-limitation and equal conversion efficiency, every Hopf bifurcation is supercritical except at the perfectly symmetric web: at most one small limit cycle is born, and it is stable. The first proved cycle cap for a web family that can oscillate."
+status = ["computer proof", "not audited"]
+novelty = "unknown"
+note = "Local result (small cycles at the equilibrium); 3-parameter family inside tri15. Exact L1 (degree 11), sign via a 2-level cylindrical decomposition with certified root isolation, zeros via resultants; the last location check uses 200-digit numerics. The full tri15 cap of 3 (LV3-C1) remains a conjecture."
+prs = []
+links = [["proof", "ledger/lv3-tri15-slice-cap.md"], ["code", "explorer/lv3-limit-cycles/sliceE_cad.py"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
 title = "Exactly which 3-species food webs can oscillate (LV3-B2)"
 line = "Sorted all 30 kinds of 3-species Lotka–Volterra web (every mix of competition, mutualism, predation or no link, all species self-limited): 12 can never cycle for any strengths or growth rates (proved), and the other 18 can (a certified limit cycle for each, five of them new, including a predator eating one of two competitors)."
 status = ["written proof", "certified numerics", "audited"]

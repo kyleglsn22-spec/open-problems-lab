@@ -1,0 +1,16 @@
+(a) on p = 2+b: l1 = (q-2-b)^2 * M, M > 0 for b,q > 0: ok
+degrees D48, R54, R55: (47, 30) (54, 30) (55, 36)
+Res_p(D48,R54) degree 2160  168s
+Res_p(D48,R55) degree 2384  436s
+candidate b values: ['0.940700325196', '1.39527246613', '2.00000000000', '2.68231698818']
+  b*=0.94070033 p*=0.35015172 wall=5.3731 real roots: ['-0.331775', '2.75315', '2.75315']  margin below wall 2.62
+  b*=0.94070033 p*=0.46403618 wall=4.05443 real roots: ['-0.322552', '-4.24174', '-4.24174']  margin below wall 4.38
+  b*=1.3952725 p*=0.31042509 wall=8.98943 real roots: ['-0.869959', '4.43406', '4.43406']  margin below wall 4.56
+  b*=1.3952725 p*=1.2110416 wall=2.30425 real roots: ['-0.735625', '-3.44761', '-3.44761']  margin below wall 3.04
+  b*=2.0 p*=0.25866524 wall=15.464 real roots: ['-2.0', '7.2309', '7.2309']  margin below wall 8.23
+  b*=2.0 p*=2.0391689 wall=1.96158 real roots: ['-2.0', '-3.01486', '-3.01486']  margin below wall 3.96
+  b*=2.0 p*=2.5 wall=1.6 real roots: ['-4.66721', '-2.0', '-2.0']  margin below wall 3.6
+  b*=2.682317 p*=0.21985756 wall=24.4005 real roots: ['-2.93348', '11.0217', '11.0217']  margin below wall 13.4
+  b*=2.682317 p*=10.177034 wall=0.527131 real roots: ['-26.3872', '-1.69408', '-1.69408']  margin below wall 2.22
+real roots inside R at candidate points: 0
+RESULT: in R, l1 = 0 only on p = q = 2 + b.  (480s)
