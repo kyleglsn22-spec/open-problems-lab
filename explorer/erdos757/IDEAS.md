@@ -123,6 +123,12 @@ Timing for (11, 13): about 300 s per orbit with CaDiCaL. Glucose with a 900 s li
 pairs, so run with time limit 0 (CaDiCaL, no limit). That puts the full (11, 13) class at about 160 core-hours.
 Command: `python3 ord_pair.py 11 13 11 0 SHARD NSHARDS 6 --pairs results/pairs-11-13-11.json`.
 
+**(11, 13, 11) helper chunks (2026-11-29).** `results/chunks-11-13-11.json` is a frozen copy of the 1,938 open
+representatives; never regenerate it, because shard numbers refer to its exact order. It is cut into 216 shards of
+about 9 orbits each, run as 54 chunks of 4 shards (chunk C = shards 4C to 4C + 3). Each shard is resumable with
+`--log`: if the machine restarts, run the same command again and it skips pairs already settled in the log.
+Result: (12, 12, 11) is closed. All 1,050 orbits are UNSAT (#84, #144).
+
 Tasks: T4a–T4c. Kill rule: all port pairs UNSAT for `(12, 12, 11)` and `(11, 13, 11)` with potentials up to 6, and
 again with the full potential range, closes the class for period 20.
 

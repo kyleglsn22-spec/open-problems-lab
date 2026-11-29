@@ -13,11 +13,12 @@ Targets below 5/9: (nA, nB, G) = (12, 12, 11), (11, 13, 11) -> 11/20;  (13, 13, 
 
 usage: python3 ord_pair.py nA nB G [time_limit_per_port_pair shard nshards PM] [--pairs results/pairs-nA-nB-G.json]
 (--pairs: run only the mirror-orbit representatives written by pair_filter.py; see that file)
+(--log FILE: resumable; write to FILE, skip pairs it already settles, rerun the same command after a crash)
 self-test: python3 ord_pair.py selftest   (must print FOUND and SELFTEST PASS: the 5/9 gadgets, 10/18)
 Each FOUND is a pair of gadgets that are separately (4,5)-sets with the certificate; the chain itself (no
 relations across copies) is then checked by chain_pair() for a few levels by brute force.
 """
-import sys, time, json, itertools
+import sys, time, json, itertools, re, os
 from itertools import combinations
 from fractions import Fraction as Fr
 from pysat.solvers import Cadical153, Glucose4
@@ -113,7 +114,7 @@ def chain_pair(yA, portsA, yB, portsB, levels):
     return sorted(pts)
 
 
-def search(nA, nB, G, tlim=None, shard=0, nshards=1, PM=6, conf=None, pairs=None):
+def search(nA, nB, G, tlim=None, shard=0, nshards=1, PM=6, conf=None, pairs=None, summary_line=True):
     conf = conf if conf is not None else {'A': [], 'B': []}
     if pairs is None:
         pairs = [(pa, pb) for pa in port_list(nA) for pb in port_list(nB)]
@@ -164,9 +165,40 @@ def search(nA, nB, G, tlim=None, shard=0, nshards=1, PM=6, conf=None, pairs=None
         print(f"nA={nA} nB={nB} G={G} portsA={pa} portsB={pb} -> {res} iters={it} "
               f"conflicts={len(conf['A']) + len(conf['B'])} {time.time() - t0:.1f}s", flush=True)
         if res == 'FOUND' and G * 9 >= 5 * (nA + nB - 4): break   # self-test mode: one find is enough
-    print("SUMMARY", json.dumps(dict(nA=nA, nB=nB, G=G, shard=shard, nshards=nshards, PM=PM, tlim=tlim,
-                                     port_pairs=len(pairs), **summary)), flush=True)
+    if summary_line:
+        print("SUMMARY", json.dumps(dict(nA=nA, nB=nB, G=G, shard=shard, nshards=nshards, PM=PM, tlim=tlim,
+                                         port_pairs=len(pairs), **summary)), flush=True)
     return summary
+
+
+RESULT = re.compile(r"portsA=\((\d+), (\d+)\) portsB=\((\d+), (\d+)\) -> (UNSAT|FOUND|TIMEOUT)")
+
+
+def resumable(nA, nB, G, tl, sh, nsh, pm, pairs, logfile):
+    """Run the slice into `logfile`, skipping pairs already settled there (UNSAT or FOUND), so a killed run can
+    simply be started again with the same command. Ends with one SUMMARY over the whole slice."""
+    done = {}
+    if os.path.exists(logfile):
+        with open(logfile) as f:
+            for m in RESULT.finditer(f.read()):
+                a, b, c, d, r = m.groups()
+                if r != 'TIMEOUT': done[((int(a), int(b)), (int(c), int(d)))] = r
+    todo = [x for x in pairs if x not in done]
+    with open(logfile, 'a', buffering=1) as out:
+        old = sys.stdout; sys.stdout = out
+        try:
+            if done: print(f"RESUME {len(done)} of {len(pairs)} pairs already settled in this log", flush=True)
+            if todo: search(nA, nB, G, tl, sh, nsh, pm, pairs=todo, summary_line=False)
+            with open(logfile) as f:
+                for m in RESULT.finditer(f.read()):
+                    a, b, c, d, r = m.groups()
+                    done[((int(a), int(b)), (int(c), int(d)))] = r
+            summ = {k: sum(1 for x in pairs if done.get(x) == k) for k in ('UNSAT', 'TIMEOUT', 'FOUND')}
+            missing = sum(1 for x in pairs if x not in done)
+            print("SUMMARY", json.dumps(dict(nA=nA, nB=nB, G=G, shard=sh, nshards=nsh, PM=pm, tlim=tl,
+                                             port_pairs=len(pairs), **summ, missing=missing)), flush=True)
+        finally:
+            sys.stdout = old
 
 
 if __name__ == "__main__":
@@ -178,8 +210,17 @@ if __name__ == "__main__":
     if '--pairs' in sys.argv:   # orbit representatives from pair_filter.py (mirror-symmetry reduced list)
         i = sys.argv.index('--pairs'); fn = sys.argv[i + 1]; del sys.argv[i:i + 2]
         with open(fn) as f: pairs = [tuple(map(tuple, x)) for x in json.load(f)['pairs']]
+    logfile = None
+    if '--log' in sys.argv:     # resumable mode: append to this file and skip pairs it already settles
+        i = sys.argv.index('--log'); logfile = sys.argv[i + 1]; del sys.argv[i:i + 2]
     nA, nB, G = map(int, sys.argv[1:4])
     tl = float(sys.argv[4]) if len(sys.argv) > 4 and float(sys.argv[4]) > 0 else None
     sh, nsh = (int(sys.argv[5]), int(sys.argv[6])) if len(sys.argv) > 6 else (0, 1)
     pm = int(sys.argv[7]) if len(sys.argv) > 7 else 6
-    search(nA, nB, G, tl, sh, nsh, pm, pairs=None if pairs is None else pairs[sh::nsh])
+    if logfile:
+        if pairs is None:
+            pairs = [(pa, pb) for pa in port_list(nA) for pb in port_list(nB)]
+            if nA == nB: pairs = [(pa, pb) for pa, pb in pairs if pa <= pb]
+        resumable(nA, nB, G, tl, sh, nsh, pm, pairs[sh::nsh], logfile)
+    else:
+        search(nA, nB, G, tl, sh, nsh, pm, pairs=None if pairs is None else pairs[sh::nsh])
