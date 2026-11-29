@@ -11,12 +11,22 @@ start. If two people claim within a minute, the earlier comment wins and the oth
 command is in the task). If the problem's setup task below is already done by someone else, you still run the
 self-test, but you do not need to claim the setup task.
 
+Ranked by likely payoff (last re-ranked 2026-11-29). Rows 1 to 4 have free tasks; the rows under "In progress" are
+fully claimed right now and are listed so nobody duplicates them.
+
 | Order | Task | Issue | Notes |
 | --- | --- | --- | --- |
-| 1 | Petersen search: k = 15, shards 1 to 23 of 24 | [#117](../../issues/117) to [#139](../../issues/139) | One issue per shard (shard K is issue #116 + K). Take the lowest free shard. Sizes vary a lot (15 minutes to about 7.5 hours on one core); each issue gives its own estimate. You may claim several at once, one per core, with a `claiming` comment on each issue |
-| 2 | Erdős #757 two-gadget chains (12, 12): the remaining orbits | [#144](../../issues/144) | One task, about 3 CPU-hours (under 1 hour on 4 cores); replaces #84 shards 3 to 7 |
-| 3 | Mizzi search: n = 11, shards 16 to 23 of 32 | [#150](../../issues/150) to [#157](../../issues/157) | One issue per shard (shard K is issue #134 + K). Take the lowest free shard; about 2.5 to 3 hours each with pynauty; setup in #92 |
+| 1 | C37 degree 5: look for a sensitivity-14 function with one-permutation symmetry, chunks 0 to 15 of 16 | [#232](../../issues/232) to [#247](../../issues/247) (parent [#230](../../issues/230)) | Chunk number is in each title (K = 0 to 12 are #232 to #244; 13 is #247, 14 is #245, 15 is #246). One process using 4 cores, at most about 75 minutes, resumable. A find would be a new record for C37 |
+| 2 | Erdős #757 two-gadget chains (11, 13): chunks 0 to 53 of 54 | [#170](../../issues/170) to [#227](../../issues/227) (parent [#82](../../issues/82)) | Chunk number is in each title (0 to 25 are #170 to #195; then #197, #198, #200, #201, #203, #204, #205, #206, #208 to #227). 4 cores, about 45 minutes (up to 1.5 hours), resumable with `--log`. Full instructions in #170 |
+| 3 | Alon coupon-collector d = 2: slowest union of cycles, n = 14 to 22 | [#199](../../issues/199), [#202](../../issues/202) (parent [#196](../../issues/196)) | Exact computation; instructions in each issue |
+| 4 | Erdős #1186: multistart over general circle colourings, chunks 0 to 9 of 10 | [#248](../../issues/248) to [#258](../../issues/258) (parent [#231](../../issues/231)) | Chunk number is in each title (0 to 2 are #248 to #250; 3 to 9 are #252 to #258). 4 cores, about 30 to 60 minutes, resumable. Low odds, but a hit would be a record |
 
-Done so far, no hits: Mizzi on 9 and 10 vertices, and n = 11 shards 0 to 3; Petersen k = 5 to 13 and k = 15 shard 0; Erdős #757 chunk #83. In progress: Mizzi n = 11 shards 4 to 15 (#96 to #99, #104 to #111), Erdős #757 chunks #85 and #86 (every size from 18 to 30 is claimed), and #84 shard 2. #84 shards 3 to 7 are replaced by #144.
+**In progress (all claimed):** Petersen k = 15 shards ([#117](../../issues/117) to [#139](../../issues/139), the open ones),
+Mizzi n = 11 shards 16 to 23 ([#150](../../issues/150) to [#157](../../issues/157)), Erdős #757 [#86](../../issues/86)
+(sizes 18 to 30) and [#84](../../issues/84) shard 2. If a claim there goes 48 hours without an update, it becomes free
+again and moves back into the table.
 
-When every task above is taken, there is nothing to do yet: comment on the parent issue ([#66](../../issues/66), [#67](../../issues/67) or [#82](../../issues/82)) and the maintainers will add the next batch (more Mizzi n = 11 shards, more Erdős #757 ideas).
+Done so far, no hits: Mizzi on 9 and 10 vertices, and n = 11 shards 0 to 15; Petersen k = 5 to 13 and several k = 15
+shards; Erdős #757 chunk #83 and the whole (12, 12) chain class (#144: all 1,050 orbits UNSAT).
+
+When every task above is taken, there is nothing to do yet: comment on the parent issue ([#66](../../issues/66), [#67](../../issues/67), [#82](../../issues/82), [#230](../../issues/230) or [#231](../../issues/231)) and the maintainers will add the next batch.

@@ -174,3 +174,16 @@ Kronecker counterexamples (authors' own Lean), Bapat–Sunder real 2611.23269 (3
 Also seen: Wormald's linear-forest conjecture counterexample 2610.00086 (authors' own Lean proof; skip); Alon–Krivelevich
 choosability 2610.42094 (AFTD has it; skip).
 
+
+## Erdős prize problems, hard list (added 2026-11-29)
+
+Checked against erdosproblems.com pages and forum threads on 2026-11-29. Ranked by likely payoff for us
+(prize × chance we add something new × fit for our tools). None is ready for helper chunks yet: each needs a
+builder seat to write and validate a search first.
+
+| Rank | Problem | Prize | What is already known (prior computations) | What we could do |
+| --- | --- | --- | --- | --- |
+| 1 | #64 Erdős–Gyárfás: does every graph with minimum degree ≥ 3 have a cycle of length 4, 8, 16, …? | $1000 | True for large minimum degree (Liu–Montgomery 2020) and many families. Computer bounds: a cubic counterexample needs ≥ 30 vertices (Markström 2004); bipartite ≥ 32 (Nowbandegani–Esfandiari 2011); cubic bipartite ≥ 60 (Tranquilli, arXiv 2608.02675) and ≥ 64 by an unrefereed forum search (sallerk, github sallerk/erdos-notes p64, Aug 2026). That forum search reached only n ≤ 34 for general cubic graphs. A minimal counterexample has > 2/3 of its vertices of degree 3 (forum, Carr + follow-up) | Exhaustive search of general cubic graphs beyond n = 34 with C4/C8/C16 pruning (orderly generation, validated against nauty counts), then split by n and first-branch into helper chunks. A counterexample is very unlikely; a new published-style lower bound for the cubic case is realistic |
+| 2 | #634: can a triangle be cut into 19 congruent triangles? | $25 | Squares, 2n², 3n², 6n², n²+m² work (Soifer); 7 and 11 impossible (Beeson); Zhang 2025 adds n²ab families. 19 is the smallest open case; no computer search recorded on the page | Beeson-style case analysis: the tile's angles are constrained by the vertex equations, so a finite search over tile shapes and edge-matching. Needs reading Beeson's papers first; a full proof for 19 would settle the open case |
+| 3 | #128 Erdős–Rousseau: triangle-free graph where every set of ≥ ⌊n/2⌋ vertices spans > n²/50 edges? | $250 | Known with 1/16 (EFRS 1994), 27/1024 (Razborov 2022), and for very sparse or dense graphs (Keevash–Sudakov, Norin–Yepremyan). Forum search (Cormundus, github cormundus/erdos-128-census, Jul 2026): all strongly regular triangle-free graphs, weighted blow-ups of all triangle-free graphs on ≤ 7 vertices, and annealing up to n = 26 found nothing above 1/50 | Little room for a computer search to add value; a counterexample is believed not to exist and the flag-algebra side is the realistic route. Parked |
+| — | #97: convex polygon where every vertex has 4 equidistant others | $100 | **Already solved** (disproved, with a formal proof; page updated 16 Oct 2026). Dropped | Nothing to do |

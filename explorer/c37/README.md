@@ -67,3 +67,13 @@ the forced interval contains no integer. Changing any multiplier makes it fail.
 - The symmetric-ansatz exclusions are CP-SAT verdicts without exported certificates. Treat them as
   search results, not proofs, until certificates are exported.
 - Who: Kyle (lead) with Claude (Anthropic, Claude Opus 5.5) writing all code and running all searches.
+
+## Helper chunks: one-permutation symmetry (2026-11-29)
+
+`cyc_chunk.py` runs the symmetric search of `symsearch.py` for the cyclic group of every cycle type of a permutation
+of 14 points (134 types, one per conjugacy class; q is invariant under g iff q∘h is invariant under h⁻¹gh). The
+types are in a fixed order (largest group order first) and split into 16 chunks with `[K::16]`; issues #232 to #247,
+parent #230. Logs go to `results/cyc-chunk<K>of16.log` and resume after a restart. A solution is re-checked by brute
+force over all 2^14 inputs before it is reported. Timing: the order-84 type 7+4+3 is INFEASIBLE in 4 s; the
+involution 2⁷ is UNKNOWN at a 120 s limit. Self-test: `python3 cyc_chunk.py selftest` (the three controls of
+`symsearch.py`).
