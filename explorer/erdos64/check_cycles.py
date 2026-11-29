@@ -18,9 +18,14 @@ def parse_g6(line):
     if line.startswith(">>graph6<<"):
         line = line[10:]
     data = [ord(c) - 63 for c in line]
-    n = data[0]
+    if data[0] == 63:  # graph6 long header (n >= 63): '~' then 3 bytes of 6 bits
+        n = (data[1] << 12) | (data[2] << 6) | data[3]
+        body = data[4:]
+    else:
+        n = data[0]
+        body = data[1:]
     bits = []
-    for d in data[1:]:
+    for d in body:
         for k in range(5, -1, -1):
             bits.append((d >> k) & 1)
     adj = [set() for _ in range(n)]

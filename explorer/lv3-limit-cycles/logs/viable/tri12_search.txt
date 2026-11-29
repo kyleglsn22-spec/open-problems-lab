@@ -1,0 +1,1 @@
+{"stats": {"hopf": 32, "super": 28, "perm": 0, "both": 0}}
