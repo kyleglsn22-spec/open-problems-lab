@@ -23,7 +23,7 @@ from scipy.integrate import solve_ivp
 from scipy.optimize import brentq
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-VERSION = 'lv3reintro v5'
+VERSION = 'lv3reintro v6'
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'lv3-limit-cycles'))
 from patterns import PATTERNS  # noqa: E402
@@ -92,7 +92,7 @@ def random_model(pattern, k, rng, weak=False):
         if res is None:
             continue
         mu = r[k] - sum(A[k][j] * res[j] for j in range(3) if j != k)  # invasion rate at h*, beta irrelevant
-        if mu <= 0.05:
+        if not np.isfinite(mu) or mu <= 0.05:
             continue
         m['beta'] = mu / (hstar * (1 - rho))  # break-even at h = rho h*
         J4 = np.zeros((4, 4)); J4[:3, :3] = -A; J4[k, 3] = m['beta']
@@ -110,7 +110,7 @@ def resident_state(m):
     A, r, k = np.asarray(m['A'], float), np.asarray(m['r'], float), m['k']
     z = np.zeros(4); z[k] = LOGDEAD; z[3] = 1.0
     zf, tmin, tmax = integrate(z, 5000.0, A, r, k, 0.0, 1.0, 1e-3, 1.0, 0, 1e-10, 1e-12, 0.2)
-    if np.max((tmax - tmin)[:3]) > 1e-4:
+    if not np.all(np.isfinite(zf)) or np.max((tmax - tmin)[:3]) > 1e-4:
         return None  # residents not settled within 5000 time units: skip
     x = np.exp(zf[:3]); x[k] = 0.0
     x[x < 1e-9] = 0.0
