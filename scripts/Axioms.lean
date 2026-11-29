@@ -152,3 +152,4 @@ Add a `#print axioms` line for every theorem the ledger marks as checked.
 #print axioms Lab.NCI.PG.E.card_eq
 #print axioms OpenProblemsLab.AlonCoupon.not_alonConjecture
 #print axioms OpenProblemsLab.Hessian.not_hessianConjecture
+#print axioms Lab.PathPartition.four_colours_five_paths

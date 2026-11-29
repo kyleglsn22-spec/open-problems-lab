@@ -120,6 +120,7 @@ Also already formalized (skip): Costas-array conjecture disproof 2611.00098 (aut
 | Petersen colouring: smallest counterexample, gap `40 ≤ n ≤ 52` | 2608.10028 | Attempted 2026-11-28: SAT tooling, replacement searches in `G52` and random assemblies, nothing below 52; see ledger/petersen-colouring.md. Needs exhaustive weak-snark generation; parked |
 | Non-cancelling intersections: smallest lattice without a winning tree | 2608.27416 | **Done (NCI-1, NCI-2, 2026-11-28):** explicit counterexample with 505,523 elements (`p = 79`), versus about 10¹⁵ published, by an elementary counting argument; left-linear case 309,743 (`p = 67`). See ledger/nci.md. Exact minimum still open |
 | Happy Edge Conjecture: smallest convex counterexample, gap `11 ≤ n ≤ 30` | 2611.05300 | Attempted 2026-11-29: exact flip-distance solver reproduces the 30-point example; gadget analysis (sizes ≤ 7 exhaustive, size-6 pairs 5% sampled) finds no smaller construction of the paper's type; see explorer/happy-edge/. Parked |
+| Gyárfás path partitions, four colours: smallest `K_n` needing 5 paths (Liu–Wu: `n ≥ 118`) | 2611.06362 | **Done (PP-1, 2026-11-29):** every `n ≥ 64`, Lean-checked; see ledger/path-partition.md. Open: optimality, bipartite `K_{n,n}` |
 
 ## Round 7 easy-slot scouting (2026-11-28)
 
