@@ -37,6 +37,17 @@ links = [["LowerBoundK.lean", "Lab/Erdos757/LowerBoundK.lean"], ["Lab/HenningYeo
 
 [[result]]
 kind = "ours"
+date = "2026-11-29"
+title = "Erdős #757: f(25) = 15, and the 5/9 rule holds up to 30 points"
+line = "No (4,5)-set of 25 numbers has largest Sidon subset 14, so f(25) = 15 (listed as open); and the inequality 9τ ≤ 3n + m, which would make 5/9 the exact answer, holds for every (4,5)-set of at most 30 points."
+status = ["computer proof", "audited"]
+novelty = "new"
+note = "Exact enumeration of abstract progression structures with our own engine, plus exact realisability tests; uses our Lean Henning–Yeo bound. The inequality I11 (11τ ≤ 3n + 2m) was first checked for n ≤ 27 by hturcotte1/Erdos-757; we re-verified it independently and extended it to n ≤ 30. Audited: f(25) (PR 312) and n ≤ 28 (PR 351); the n = 29, 30 extension is under audit. Also found Q8, an 8-point progression pattern no (4,5)-set contains."
+prs = [312, 351]
+links = [["cell25/README.md", "explorer/erdos757/cell25/README.md"], ["Q8.md", "explorer/erdos757/census/Q8.md"], ["ledger", "ledger/erdos-757.md"]]
+
+[[result]]
+kind = "ours"
 date = "2026-11-28"
 title = "Non-Cancelling Intersections conjecture"
 line = "An explicit counterexample with 238,331 elements; the published refutation (Wilhelm, 2026) only shows one exists with about 10^15 elements."

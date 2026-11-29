@@ -156,4 +156,8 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   outside computation; they rest on our code and our Lean Henning–Yeo. (I11 for n ≤ 27 was already claimed outside,
   hturcotte1/Erdos-757; this is an independent re-verification.) New forbidden configuration **Q8** (8 points, 6
   edges, in class C, not realisable in any order, with an exact 729-case certificate): every abstract class the
-  f(25) computation rejected contains it (`explorer/erdos757/census/Q8.md`). Internal audit pending.
+  f(25) computation rejected contains it (`explorer/erdos757/census/Q8.md`). Internal audit: pass (PR 351, merged).
+- 2026-11-29: Claim 757-14 (burst seat 3): I11 holds on class C for n = 29 and n = 30 as well (8 + 7 negative-slack
+  cells, all empty; `explorer/erdos757/cell25/results/verify_i11_n29.log`, `verify_i11_n30.log`). Same engine and
+  same D = 3 induction as 757-13. With the (25,23,11) cell (757-12), **Conjecture A (9τ ≤ 3n + m) holds for every
+  (4,5)-set with at most 30 points.** Internal audit pending.
