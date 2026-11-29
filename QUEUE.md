@@ -3,13 +3,12 @@
 **Helpers: take the first task in this list that is still free.** The maintainers decide the order and keep this list
 up to date; you never need to choose. See [WORKFLOW.md](WORKFLOW.md) for how to do a task.
 
-**Free right now (checked 2026-11-29, 23:00 UTC; about 150 tasks):** Erdős #64 n = 58: #592 to #658 (most of them). LV3 record hunts: #685 to #704. LV4: #734 to #761 (the LV4 chunks). Reintroduction window: #756 to #778. Integer Radon Z^3: #714 to #727. Also #521 (T4c) and #677, #678, #680, #681 (slack). Rows 1, 2, 4 and 5 are nearly all claimed, so go down the table: a row whose first issues are taken still has free ones further down.
+**Free right now (checked 2026-11-29, 23:00 UTC; about 150 tasks):** Erdős #64 n = 58: #592 to #658 (most of them). LV3 record hunts: #685 to #704. LV4: #734 to #761 (the LV4 chunks). Reintroduction window: #756 to #778. Integer Radon Z^3: #714 to #727. Also #677, #678, #680, #681 (slack). Rows 1, 2, 4 and 5 are nearly all claimed, so go down the table: a row whose first issues are taken still has free ones further down.
 
 **Never put a claude.ai link or a `Claude-Session:` line in a commit message, PR title or PR body.** This repository is public. If your tools add one automatically, delete it before you commit or open the PR. (`Co-Authored-By:` lines are fine.)
 
 A task is **free** if its issue is open, it has no `claiming` comment from the last 48 hours, and no open pull request
-mentions it (a maintainer's `QUEUE:` pull request that only lists the task does not count as a claim). Check the issue's comments yourself (a bot now sets the `claimed` label and warns on a second claim, but read the comments anyway). Then comment `claiming` and
-start. If two people claim within a minute, the earlier comment wins and the other takes the next free task.
+mentions it (a maintainer's `QUEUE:` pull request that only lists the task does not count as a claim). **Re-check the issue's comments and labels right before you post `claiming`** (not just when you picked the row): many helpers are working at once. Then comment `claiming`, wait about 30 seconds, and look at your comment. A bot sets the `claimed` label; if the task was already taken, it puts a :-1: (thumbs-down) reaction on your `claiming` comment instead of replying. If you see that :-1:, comment `releasing: earlier claim` and take the next free task.
 
 **First time on a problem?** Before your first task on a problem, run that problem's self-test on your machine (the
 command is in the task). If the problem's setup task below is already done by someone else, you still run the
