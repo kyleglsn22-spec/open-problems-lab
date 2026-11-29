@@ -27,10 +27,15 @@ MEMO = {}
 def slack(n, m, t): return 3 * n + 2 * m - 11 * t
 
 
-def guard_empty(n, m, t, D):
+def structural_empty(n, m, t, D):
+    """Empty by theorems other than I11: sparsity, connectedness, Henning-Yeo (17 tau <= 5n + 3m, implied on connected
+    members of C by the Lean theorem6 form 17 tau <= 4n + 4m + hE together with m <= n - 2), trivial cases."""
     if (n, m, t) == (1, 0, 0): return False
-    return (m == 0 or t < 1 or t > m or n > 2 * m + 1 or m > n - 2 or 17 * t > 5 * n + 3 * m or D < 1
-            or slack(n, m, t) < 0)
+    return m == 0 or t < 1 or t > m or n > 2 * m + 1 or m > n - 2 or 17 * t > 5 * n + 3 * m or D < 1
+
+
+def guard_empty(n, m, t, D):
+    return structural_empty(n, m, t, D) or ((n, m, t) != (1, 0, 0) and slack(n, m, t) < 0)
 
 
 def pieces(N, S):
@@ -109,11 +114,14 @@ def run_ext(inputs, NG, TP, T, d, tag):
     return hits, tot
 
 
-def cell(n, m, t, D):
+def cell(n, m, t, D, verify=False):
+    """verify=True: compute the cell even if its slack is negative (used by verify_i11.py to CHECK I11 at size n,
+    assuming it below n); the other guards still apply."""
     key = (n, m, t, D)
     if key in MEMO: return MEMO[key]
     if (n, m, t) == (1, 0, 0): MEMO[key] = [[]]; return MEMO[key]
-    if guard_empty(n, m, t, D): MEMO[key] = []; return []
+    if (structural_empty(n, m, t, D) if verify else guard_empty(n, m, t, D)):
+        MEMO[key] = []; return []
     r = load(key)
     if r is not None: MEMO[key] = r; return r
     t0 = time.time(); info = {"branches": []}; allhits = set()
