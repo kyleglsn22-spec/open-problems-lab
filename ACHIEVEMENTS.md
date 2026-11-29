@@ -750,8 +750,8 @@ Words we use:
   but the first move of this bound that we know of. The method: redo the Henning–Yeo hypergraph argument with new
   weights (17000 τ ≤ 4009 n + 3990 m + 983 h) for the sparse hypergraphs that (4,5)-sets actually produce, with the
   new cases closed by computer-checked local checks. Lean-checked, standard axioms only. Internal audit: pass.
-  Appears to be first (no bound above 9/17 found in a 2026 literature search; erdosproblems.com itself still to be
-  checked by a person). Proof: PR #300,
+  Appears to be first: no bound above 9/17 in a 2026 literature search, and the erdosproblems.com page (checked by
+  Kyle) and Tao's optimization-constants table (constant 5b) still list 9/17. Proof: PR #300,
   [LowerBoundK.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Erdos757/LowerBoundK.lean),
   [Lab/HenningYeoK](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/HenningYeoK/),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-757.md) (claim 757-6).
