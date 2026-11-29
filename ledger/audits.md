@@ -1581,3 +1581,31 @@ In-house Auditor (independent subagent).
 - Notes (applied): shortlist row 19 and the ledger now say AFTD lists the paper's definitions and Thm 6.1 only; the
   module docstring says Lean proves `≤ w`, with equality from the paper and the script; unused binders and the unused
   `DecidableRel` binder removed; docstring notes only `m = n` is used.
+
+## 2026-11-29 · Claim LOV-1 (Lean: Lovász's 1975 matching-reduction conjecture is false for r = 3; line hypergraph of GP(11, 2); arXiv:2506.21286, first disproof arXiv:2505.05339) · **pass with notes**
+
+In-house Auditor (independent subagent).
+- Statement is faithful to Clow–Haxell–Mohar 2505.05339 Conj. 1.2 (= AGPS 2506.21286 Conj. 1). `IsPartiteUniform 3 E`
+  (some `f : Fin m → Fin 3` with `e.card = 3` and `e.image f = univ`) is "3-partite 3-uniform"; `matchingNumber` is the
+  sup of `card` over pairwise-disjoint subfamilies (finite, no junk value); `deleteVerts` keeps exactly the edges missing
+  `S`; `LovaszConjecture3` asks for `S.card ≤ 2`, weaker than "exactly 2", so its negation is at least as strong as
+  refuting the conjecture; `E.Nonempty` is the "at least one edge" hypothesis. `ge` is Definition 8 of 2506.21286
+  (n = 11, k = 2); `star`/`L` are the incidence sets and the line hypergraph; `col` is a proper Tait colouring.
+  Soundness does not depend on `L` being GP(11, 2): every step is proved about the concrete `L`.
+- `lake env lean -DautoImplicit=false` exits 0 (about 41 s); `#print axioms not_lovaszConjecture3` (scratch file
+  outside the repo): propext, Classical.choice, Quot.sound; `lake build Lab.LovaszRyser.Main` succeeds and
+  `lake env leanchecker Lab.LovaszRyser.Main` exits 0. No sorry, admit, axiom, native_decide, unsafe or
+  implemented_by; only `decide +kernel`.
+- Proof route checked: α ≤ 8 by double counting (each vertex in 5 of 11 five-rung segments; each segment is the `pv`
+  image of a 10-vertex pattern with α ≤ 4, a Bool check over 1024 cases; 5α ≤ 44); a matching of stars gives an
+  independent set of centres; 71 independent 8-sets cover all 33 × 33 edge pairs including i = j; the reduction from
+  `S` to `{i, j}` covers |S| = 0, 1, 2 and the monotonicity step is correct.
+- `audit/lovasz_check.py` passes (0.3 s) and is independent of `cands`, `seg`, `pv`, `col`: rebuilds GP(11, 2), finds a
+  3-edge-colouring, computes α = 8 and the minimum over edge pairs of α(G − endpoints) = 8 by branch and bound, and
+  checks star-disjointness ⇔ non-adjacency.
+- Novelty: AFTD has nothing on 2505.05339, 2506.21286 or the Lovász/Ryser matching conjecture; no Lean formalization
+  of this conjecture or a counterexample to it found. openai/math formalizes a separate claimed counterexample to
+  Ryser's conjecture for very large r, which says nothing about r = 3. Hygiene clean.
+- Notes (applied): ledger says Ryser is open for small r ≥ 4 with a 2026 preprint claiming counterexamples for very
+  large r; F168D and the Combinatorica reference added; script docstring item 4 reworded; two unused simp arguments
+  removed; shortlist novelty cell mentions the separate Ryser formalization.

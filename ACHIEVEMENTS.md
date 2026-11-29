@@ -544,6 +544,14 @@ Words we use:
   month from n = 60; we split each of their 5-vertex blocks into 3 + 1 vertices with swapped colours, so 4
   vertices per block are enough. Internal audit passed. This appears to be first. Proof: PR #251,
   [Bipartite.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/PathPartition/Bipartite.lean).
+- **LOV-1: Lovász's 1975 hypergraph matching conjecture is false for r = 3, checked in Lean** (2026-11-29). Lovász
+  guessed that in every "3-partite" hypergraph (a structure where each link joins three points, one from each of three
+  groups) you can always delete 2 points and lower the maximum number of non-overlapping links. Abiad, Garbe, Povill
+  and Spiegel (2025) showed a 33-point example built from the generalized Petersen graph GP(11, 2) where no choice of
+  2 points works; Lean now checks it completely. Standard axioms only, kernel re-check passed. This appears to be the
+  first formal proof. Internal audit: pass with notes (notes applied). Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/LovaszRyser/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lovasz-matching.md).
 
 - **2026-11-29, about 8 AM ET.** We proved in Lean the exact values f(20) = 12 and f(22) = 13 for Erdős
   problem #757: every 20-point (4,5)-set has a Sidon subset of 12 points (22 points: 13), and these numbers
