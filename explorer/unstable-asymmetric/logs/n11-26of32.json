@@ -1,0 +1,16 @@
+{
+ "script": "unstable-asymmetric/shard.py",
+ "version": "1",
+ "backend": "pynauty",
+ "n": 11,
+ "res": 26,
+ "mod": 32,
+ "graphs_read": 31277715,
+ "asymmetric_candidates": 24423154,
+ "asymmetric_stable": 24423154,
+ "asymmetric_unstable": 0,
+ "counterexamples": 0,
+ "hits": [],
+ "seconds": 11747.0,
+ "note": "merged from 16 sub-runs (every 16th graph of the geng stream each); sub-logs in logs/n11-parts/"
+}
