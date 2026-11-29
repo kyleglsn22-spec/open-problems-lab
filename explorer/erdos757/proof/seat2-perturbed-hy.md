@@ -99,6 +99,25 @@ proof method, not a counterexample: in every combined configuration I tried, a d
 * Outside work (seat 5's literature pass) reports Conjecture B checked by computer on the abstract sparse class
   for `n ≤ 27`. A proof of B would also have to get past this obstruction, since B is tight on `H₁₀`.
 
+## 5. A first repair attempt: take pendant leaves out of the strict tier (partial)
+
+Idea: since the pendant `H₁₀` is exactly tight, do not ask for strict slack on graphs whose only leaves sit in a
+pendant `H₁₀` (treat them like exceptional vertices). The cost moves to Claim 6: when deleting `x` leaves a leaf `y`
+that is the leaf of a pendant `H₁₀` in `H − x`, the strict tier is no longer available and another deletion is needed.
+
+* If the pendant is attached through a line `f` and two vertices `r, c` cover the gadget minus `f` and the leaf
+  edge, then `X = {r, c, y}` gives `(Δn, Δm) = (7, 7)`, drop `55993 ≥ 51000 + S`. The case where the pendant
+  hangs off the deleted line is handled by a 4-set, `(Δn, Δm) = (10, 8)`, drop 72010.
+* `perturbed-hy/h10check.py`: over the 30 gadgets and every possible attaching line (120 pairs), the 2-cover exists
+  in 96 cases. The other **24 all have `f` a centre line** of the F₇ copy (a line through the vertex of degree 3).
+* `perturbed-hy/center_attach.py`: for those 24, the best deletion inside the gadget plus `x`
+  (any `X` of up to 5 vertices) has drop `−18`, the same 18/17000 shortfall as before (old weights: exactly 0).
+
+So the repair fails exactly for `H₁₀`'s that hang off a centre line. Whether such a configuration really occurs in
+a minimal counterexample, and whether the global inequality fails there, is open: small gluings tried by hand
+(two gadgets sharing the centre line, with and without extra edges at the leaves) have large slack (≥ 30012).
+Any fix has to look outside the gadget, which is the case for a potential that counts pendant `H₁₀`'s.
+
 Files: `perturbed-hy/` (scripts, failure lists). Reproduce: from the repository root,
 `explorer/erdos757/proof/perturbed-hy/mkcopy.sh 4009 3990 983 1021 && python3 explorer/erdos757/proof/perturbed-hy/fixes.py && python3 explorer/erdos757/proof/perturbed-hy/sorryloop.py Lab.HYd.Theorem6`
 (about 15 minutes with the Mathlib cache; delete `Lab/HYd` afterwards).
