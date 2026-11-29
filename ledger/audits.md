@@ -1472,3 +1472,11 @@ Internal audit, outside review welcome. Reviewed at fff886c. No Lean changes; no
 
 - The chain log has exactly the 512 expected pairs (`pairs[0::8]`) in order, all UNSAT. I reran 8 sampled pairs from scratch (fresh conflicts, CaDiCaL): all UNSAT.
 - In the annealing logs, the slack arithmetic holds on every row and all values are ≥ 0. Minimum slackA / slackB: 3/1, 4/0, 4/1, 5/0. For the best sets, τ = 7, 7, 8, 8 by my own MaxSAT. Heuristic evidence only.
+
+## 2026-11-29 · open-problems-lab PR #116 (Petersen k = 15, shard 0/24, chunk #91) · **pass**
+
+- `geng -cu -D3 15 20:20 0/24` gives 2,439 (= log). A full rerun with `shard5.py` (split three ways) gave 2,439 / 2,439 / 2,384 with no hits, identical to the log.
+
+## 2026-11-29 · open-problems-lab PR #140 (QUEUE.md: Petersen k = 15 shards 1–23, issues #117–#139, docs only) · **pass** (after fixes)
+
+- Issue numbers (#116 + K) and commands match #91, and the #86 claims are correct. The first version said "about 45 minutes each", but geng shard sizes range from 937 to 24,749 poles (193,699 in total; shard 6 about 7.5 h). Fixed: each issue now gives its own pole count and estimate. #83 moved to done.
