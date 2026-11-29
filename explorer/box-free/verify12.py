@@ -15,3 +15,15 @@ for (a, b) in pairs:
             if len(s) == 1: mono += 1
 ones = sum(r.count('1') for r in rows)
 print(f'n={n} boxes={boxes} monochromatic={mono} ones={ones}')
+
+# Cross-check: the `rows` table in Lab/BoxFree/Cube12.lean encodes the same colouring
+# (rows[x][y] has bit z = colour of (x, y, z)).
+import os, re
+lean = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Lab', 'BoxFree', 'Cube12.lean')
+if os.path.exists(lean):
+    src = open(lean).read()
+    body = src[src.index('def rows'):]
+    body = body[body.index(':= [') + 4:body.index(']]') + 1]
+    table = [[int(v) for v in re.findall(r'\d+', r)] for r in re.findall(r'\[([^\]]*)\]', body)]
+    same = table == [[sum(int(c(x, y, z)) << z for z in range(n)) for y in range(n)] for x in range(n)]
+    print('Lean rows table matches:', same)

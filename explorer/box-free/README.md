@@ -20,7 +20,7 @@ The colouring was found by SAT (CaDiCaL, about 35 s). The search assumes the col
 - the coordinate rotation `(x, y, z) → (y, z, x)`.
 
 With these symmetries there are only 100 unknown bits (spec `n=12,q=12,shift=2,tflip=0,H=1,rot=1,neg=none` in
-`ansatz.py`). A Lean proof and the in-house audit are next. Until both are done, this is a computer result, not a claim.
+`ansatz.py`). Lean proof: `Lab/BoxFree/Cube12.lean` (`cube12_boxFree`; the kernel evaluates a bitmask checker over all 66 × 66 plane/line pairs, ~5 s). `verify12.py` also checks that the Lean `rows` table is the same colouring. In-house audit pending.
 
 ## Also found
 **BF-1: a box-free 11-cube described by 9 bits.** It is invariant under `x → x+1` and `x → u·x` with `u` a
