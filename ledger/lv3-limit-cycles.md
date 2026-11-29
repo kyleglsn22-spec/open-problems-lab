@@ -28,12 +28,14 @@ whom), because the signs of `a_ij` are fixed by the ecology.
 ## Claims
 | ID | Claim | Author (person + AI/model) | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| LV3-1 | Independent re-certification of the four weak-focus certificates of arXiv:2611.29524 (orders 5, 6, 7, 8: L1..L(k−1) = 0 with a transversal zero, L_k ≠ 0). Our own normal-form code and Krawczyk test, not theirs | Kyle + Claude Opus 5.5 | draft | `explorer/lv3-limit-cycles/certs/wsd2611_order*.json`, `cert.py` |
-| LV3-3 | Classic omnivory with only the resource self-limited (A22 = A33 = 0): also a weak focus of order 3, so 3 small limit cycles. Caveat: in this example the intermediate consumer has a positive intrinsic growth rate (not obligate) | Kyle + Claude Opus 5.5 | draft | `certs/omnivory_noself23_order3.json`, `cert.py` |
-| LV3-4 | Pattern `tri03` (species 1 is a mutualist of both 2 and 3; 2 and 3 compete; all self-limited): a weak focus of order 5, so **5 small limit cycles**. Ecologically, a plant with two rival mutualist partners | Kyle + Claude Opus 5.5 | draft | `certs/tri03_order5.json`, `cert.py` |
-| LV3-2 | Omnivory module (resource 1, consumer 2 eats 1, omnivore 3 eats 1 and 2; all self-limited): a weak focus of order 3, so **3 small limit cycles** around one coexistence equilibrium | Kyle + Claude Opus 5.5 | draft | `certs/omnivory_order3.json`, `cert.py` |
+| LV3-1 | Independent re-certification of the four weak-focus certificates of arXiv:2611.29524 (orders 5, 6, 7, 8: L1..L(k−1) = 0 with a transversal zero, L_k ≠ 0). Our own normal-form code and Krawczyk test, not theirs | Kyle + Claude Opus 5.5 | audited | `explorer/lv3-limit-cycles/certs/wsd2611_order*.json`, `cert.py` |
+| LV3-3 | Classic omnivory with only the resource self-limited (A22 = A33 = 0): also a weak focus of order 3, so 3 small limit cycles. Caveat: in this example the intermediate consumer has a positive intrinsic growth rate (not obligate) | Kyle + Claude Opus 5.5 | audited | `certs/omnivory_noself23_order3.json`, `cert.py` |
+| LV3-4 | Pattern `tri03` (species 1 is a mutualist of both 2 and 3; 2 and 3 compete; all self-limited): a weak focus of order 5, so **5 small limit cycles**. Ecologically, a plant with two rival mutualist partners | Kyle + Claude Opus 5.5 | audited | `certs/tri03_order5.json`, `cert.py` |
+| LV3-2 | Omnivory module (resource 1, consumer 2 eats 1, omnivore 3 eats 1 and 2; all self-limited): a weak focus of order 3, so **3 small limit cycles** around one coexistence equilibrium | Kyle + Claude Opus 5.5 | audited | `certs/omnivory_order3.json`, `cert.py` |
 
 ## Log
+- 2026-11-29: internal audit PASS for LV3-1 to LV3-4 (all 6 certificates reproduce; independent L1 and Taylor-integration drift checks agree).
+- 2026-11-29: caution for ecological reading. These small cycles sit in a very narrow parameter window, and the drift between them is extremely slow (rates around 1e-10 per time unit near the unfolded point). A remove-and-reintroduce simulation therefore had not settled after 400 time units. Robust, large-amplitude versions are an open follow-up.
 - 2026-11-29: hybrid search (doubles to order 4, then mpmath) reached order 5 in `tri03`; certified (`cert.py --rad 35 --prec 700`). Helper chunks #337 to #350 (parent #336) cover 14 patterns.
 - 2026-11-29: simulation (`confirm.py`, log `logs/confirm_omnivory_order3.txt`) of an unfolding of LV3-2 finds 3 cycles:
   attracting (y1 = 0.029), repelling (0.062), attracting (0.076); equilibrium itself weakly unstable. At the certified

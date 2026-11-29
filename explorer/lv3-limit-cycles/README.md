@@ -30,8 +30,8 @@ that the map from the parameters to (D − S·T, L1, …, L(k−1)) has an inver
 Bautin/Hopf unfolding gives **k small limit cycles** for nearby parameters: L1, …, L(k−1) are perturbed with
 alternating signs, and the equilibrium is moved off the Hopf surface. All entries keep their signs, because the sign
 conditions are open. arXiv:2611.29524 uses the same principle. We use D − S·T in place of the real part a of the
-eigenvalue pair; this is allowed because D − S·T = −2a((T′ + a)² + ω²), where T′ is the third eigenvalue of A, and
-that factor is nonzero.
+eigenvalue pair. Here A has eigenvalues a ± iω and T′, so the Jacobian −A has −a ± iω and −T′. This is allowed
+because D − S·T = −2a((T′ + a)² + ω²), and the second factor is positive.
 
 ## Files
 
