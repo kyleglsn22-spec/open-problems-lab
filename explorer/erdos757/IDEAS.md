@@ -138,6 +138,13 @@ about 9 orbits each, run as 54 chunks of 4 shards (chunk C = shards 4C to 4C + 3
 `--log`: if the machine restarts, run the same command again and it skips pairs already settled in the log.
 Result: (12, 12, 11) is closed. All 1,050 orbits are UNSAT (#84, #144).
 
+**(13, 13, 12) helper chunks, T4c (2026-11-29).** `pair_filter.py 13 13 12 6` gives 12,100 port pairs and 1,555 orbit
+representatives (the cycle test removes none). `results/chunks-13-13-12.json` is a frozen copy; never regenerate it.
+Timing shard: 4 orbits (shards 0, 400, 800, 1200 of 1555) took 95 to 238 s each with CaDiCaL and no limit, all UNSAT,
+so the mean is about 155 s per orbit and the class is about 67 core-hours. Cut into 128 strided shards (about 12 orbits each), run
+as 32 chunks of 4 shards (issues #507 to #538, parent #506).
+Command: `python3 ord_pair.py 13 13 12 0 SHARD 128 6 --pairs results/chunks-13-13-12.json --log ../logs/pair-13-13-12-orbits-shardSHARDof128.log`.
+
 Tasks: T4a–T4c. Kill rule: all port pairs UNSAT for `(12, 12, 11)` and `(11, 13, 11)` with potentials up to 6, and
 again with the full potential range, closes the class for period 20.
 
