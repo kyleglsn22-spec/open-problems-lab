@@ -11,7 +11,7 @@ and its linked notes as of 29 November 2026; check the ledger again before submi
 | --- | --- |
 | `lv3-catalogue.tex` | The paper source (plain `article` class, bibliography inline, no extra files needed) |
 | `lv3-catalogue.pdf` | Built PDF of the current draft |
-| `reproduce.sh` | Re-runs all 25 certificates cited in the paper (about 45 s; needs `pip install python-flint mpmath`) |
+| `reproduce.sh` | Re-runs all 26 certificates cited in the paper (about 45 s; needs `pip install python-flint mpmath`) |
 
 Build: `pdflatex lv3-catalogue.tex` twice.
 
