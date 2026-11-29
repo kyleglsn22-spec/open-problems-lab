@@ -35,6 +35,7 @@ These are the most small limit cycles certified around one coexistence point for
 | `tri03` | 1 mutualist of 2 and 3; 2 and 3 compete | **7** | LV3-5 | #337, #359 |
 | `tri05` | 1 and 2 mutualists; 1 eats 3; 2 and 3 compete | **6** | LV3-9 | Pattern `tri02` (1 eats 2; 1 and 3 compete; 2 and 3 compete; all self-limited): a weak focus of **order 6**, so **6 small limit cycles**. A moderate point (entries 0.13 to 2.1), with growth rates +2.98, +1.82, +3.63. Found by a helper search (#342, seed 4 start 0) | Kyle + Claude (helper seat, Sonnet 5.5) + Claude Opus 5.5 | draft | `certs/tri02_order6.json` (`cert.py --rad 40 --prec 800`, L6 = −105.63, T = 2.914) |
 | LV3-10 | Pattern `tri13` (1 eats 2 and 3; 2 and 3 are mutualists; all self-limited): a weak focus of **order 5**, so **5 small limit cycles**. Growth rates −20.3 (obligate predator), +17.9, −1.6. L5 is small (1.6e−7) but certified nonzero. Found by a helper search (#341) | Kyle + Claude (helper seat, Sonnet 5.5) + Claude Opus 5.5 | draft | `certs/tri13_order5.json` (`cert.py --rad 35 --prec 700`, L5 = +1.5917e−7, T = 1.747) |
+| LV3-12 | Pattern `tri08` (one predator, 1, eats two competing prey, 2 and 3; all self-limited): a weak focus of **order 4**, so **4 small limit cycles**. Caveat: an extreme point (entries up to about 2000), growth rates −701 (obligate predator), +34, +2267. Found by the maintainer's search (#389, seed 7) | Kyle + Claude Opus 5.5 | draft | `certs/tri08_order4.json` (`cert.py --rad 25 --prec 400`, L4 = −351.95, T = 6.504; second Auditor reran it) |
 | LV3-11 | Pattern `tri15` (intransitive predation loop: 1 eats 2, 2 eats 3, 3 eats 1; all self-limited): a weak focus of **order 3**, so **3 small limit cycles**. Growth rates +9.17, +0.92, +10.21. Found by a helper search (#347) | Kyle + Claude (helper seat, Sonnet 5.5) + Claude Opus 5.5 | draft | `certs/tri15_order3.json` (`cert.py --rad 25 --prec 400`, L3 = +0.0057905, T = 5.764) |
 | LV3-8 | #340, #390 |
 | `tri06` | two predators (1, 3) share prey 2 and compete | **4** | LV3-7 | #348, #391 |
@@ -43,7 +44,7 @@ These are the most small limit cycles certified around one coexistence point for
 | `tri02` | 1 eats 2; 1 and 3 compete; 2 and 3 compete | **6** | LV3-9 | #342, #394 |
 | `tri04` | 1 and 2 mutualists; 3 eats 1; 2 and 3 compete | open | | #344, #395 |
 | `tri07` | 1 eats 2; 1 and 3 compete; 2 eats 3 | open | | #345, #396 |
-| `tri08` | one predator (1), two competing prey | open | | #388, #389 |
+| `tri08` | one predator (1), two competing prey | **4** | LV3-12 | #388, #389 |
 | `tri11` | 1 and 2 mutualists; both eat 3 | open | | #343, #397 |
 | `tri12` | 1 and 2 mutualists; 1 eats 3; 3 eats 2 | open | | #349, #398 |
 | `tri13` | 1 eats 2 and 3; 2 and 3 mutualists | **5** | LV3-10 | #341, #399 |
@@ -62,7 +63,7 @@ These are the most small limit cycles certified around one coexistence point for
 | LV3-2 | Omnivory module (resource 1, consumer 2 eats 1, omnivore 3 eats 1 and 2; all self-limited): a weak focus of order 3, so **3 small limit cycles** around one coexistence equilibrium | Kyle + Claude Opus 5.5 | audited | `certs/omnivory_order3.json`, `cert.py` |
 
 ## Log
-- 2026-11-29: helper hits certified by the maintainer: tri02 order 6 (#342), tri13 order 5 (#341), tri15 order 3 (#347) (LV3-9 to LV3-11).
+- 2026-11-29: helper hits certified by the maintainer: tri02 order 6 (#342), tri13 order 5 (#341), tri15 order 3 (#347) (LV3-9 to LV3-11). Maintainer chunk tri08 seeds 5-8 (#389): best orders 3, 3, 4, 3; order 4 certified (LV3-12).
 - 2026-11-29: helper seat 10's tri05 log (#340) has an order-6 point; certified by the maintainer (LV3-8), awaiting internal audit.
 - 2026-11-29: helper seat 10 reached order 4 for tri06, two predators competing for one prey (#348), up from order 2 in our earlier surveys. Certified by the maintainer and the second Auditor (LV3-7).
 - 2026-11-29: helper seat 10 reached order 8 for tri10 (#339). Certified by the maintainer (L8 = −0.15750743, T = 1.914) and independently by the second Auditor (LV3-6). 8 is the generic maximum for a single weak focus (7 free parameters on the Hopf surface).
