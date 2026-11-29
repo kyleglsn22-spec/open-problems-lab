@@ -1524,3 +1524,7 @@ Internal audit, outside review welcome. Reviewed at fff886c. No Lean changes; no
 ## 2026-11-29 · open-problems-lab PR #160 (Mizzi n = 11, shards 8–11 of 32, merged from 16 sub-runs each) · **pass**
 
 - The sub-logs sum exactly to the merged logs. Sub-run j takes the 1-based geng lines ≡ j (mod 16), and all 64 per-sub counts match geng, so the 16 sub-runs partition each shard. Shard totals equal `geng -cu`. My independent rerun of the whole of shard 9 (nauty CLI tools plus my own CDC builder) gave 21,861,742 candidates (= log) and 0 unstable. 16 of 32 shards are done.
+
+## 2026-11-29 · open-problems-lab PR #163 (Erdős #757 chains (12, 12, 11): the 306 remaining orbits, chunk #144) · **pass**
+
+- The orbit logs hold exactly the 306 `pair_filter.py` representatives, all UNSAT (no time limit, PM = 6). In my own coverage check, the UNSAT pairs from the PM = 6 logs (shards 0–1 of 8 plus the orbit logs, pilots excluded) cover all 8,100 port pairs under the audited group. I reran 8 sampled representatives from scratch (CaDiCaL): all UNSAT. Result: there is no (12, 12) two-gadget chain with growth 11/20 within the `ord_pair.py` model (potentials ≤ PM = 6, A↔B swap for nA = nB).
