@@ -2074,3 +2074,13 @@ The curl identity curl(g×e) = (Dg)e − (tr Dg)e was verified symbolically (sym
 Required fix, now made: Step 6 also needs A_jj ≥ 0. The original (S) allowed a self-promoting species, and the counterexample A = [[−3,−.1,−.1],[−.1,1,−.1],[−.1,−.1,1]] then gives a curl of mixed sign.
 
 The Lipschitz Stokes lemma is accepted as a standard sketch (Federer 4.1). `balanced_check.py` reran with the same output. Novelty is not established, since the result may be folklore (Liang–Jiang 2002 has not been read).
+
+## 2026-11-29 · open-problems-lab PR #432 (RS-2: Lean disproof of the Rønjom–Sandrib Galois-ring lifting conjecture) · **pass**
+
+In-house Auditor, head 1479977. This formalizes a published disproof (Bartoli–Stănică, arXiv:2608.30808, Remark 6.3); the result is not ours.
+
+`Conjecture` matches the 2608.30808 §1 paraphrase and its definition of a coefficientwise lift. The original Rønjom–Sandrib text was not read.
+
+The witness is GR(4,5) = (ZMod 4)[X]/(X^5+X^2+1) with F = X+X^2+X^3+X^9+X^10+X^18+X^24 = R_32((x+x^8+x^16)^3).
+- CI: built, no sorry, standard axioms, leanchecker replayed all modules.
+- Independent Python check: F is bijective on GR(4,5), f is bijective with differential uniformity 2, and the modulus is irreducible.
