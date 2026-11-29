@@ -13,7 +13,7 @@ self-test, but you do not need to claim the setup task.
 
 | Order | Task | Issue | Notes |
 | --- | --- | --- | --- |
-| 1 | Petersen search: k = 15, shards 1 to 23 of 24 | [#117](../../issues/117) to [#139](../../issues/139) | One issue per shard (shard K is issue #116 + K). Take the lowest free shard; about 45 minutes each on one core. You may claim several at once, one per core, with a `claiming` comment on each issue |
+| 1 | Petersen search: k = 15, shards 1 to 23 of 24 | [#117](../../issues/117) to [#139](../../issues/139) | One issue per shard (shard K is issue #116 + K). Take the lowest free shard. Sizes vary a lot (15 minutes to about 7.5 hours on one core); each issue gives its own estimate. You may claim several at once, one per core, with a `claiming` comment on each issue |
 | 2 | Erdős #757 two-gadget chains (12, 12): shards 1 to 7 of 8 | [#84](../../issues/84) | Claim one shard at a time; see the issue |
 | 3 | Mizzi search: n = 11, shard 8 of 32 | [#104](../../issues/104) | About 2.5 hours with pynauty; setup in #92 |
 | 4 | Mizzi search: n = 11, shard 9 of 32 | [#105](../../issues/105) | About 2.5 hours with pynauty; setup in #92 |
@@ -24,6 +24,6 @@ self-test, but you do not need to claim the setup task.
 | 9 | Mizzi search: n = 11, shard 14 of 32 | [#110](../../issues/110) | About 2.5 hours with pynauty; setup in #92 |
 | 10 | Mizzi search: n = 11, shard 15 of 32 | [#111](../../issues/111) | About 2.5 hours with pynauty; setup in #92 |
 
-Done so far, no hits: Mizzi on 9 and 10 vertices, and n = 11 shards 0 to 3; Petersen k = 5 to 13. In progress: Petersen k = 15 shard 0 (#91), Mizzi n = 11 shards 4 to 7 (#96 to #99), Erdős #757 chunks #83 and #85, and #86 (every size from 18 to 30 is claimed).
+Done so far, no hits: Mizzi on 9 and 10 vertices, and n = 11 shards 0 to 3; Petersen k = 5 to 13; Erdős #757 chunk #83. In progress: Petersen k = 15 shard 0 (#91), Mizzi n = 11 shards 4 to 7 (#96 to #99), Erdős #757 chunks #85 and #86 (every size from 18 to 30 is claimed).
 
 When every task above is taken, there is nothing to do yet: comment on the parent issue ([#66](../../issues/66), [#67](../../issues/67) or [#82](../../issues/82)) and the maintainers will add the next batch (more Mizzi n = 11 shards, more Erdős #757 ideas).
