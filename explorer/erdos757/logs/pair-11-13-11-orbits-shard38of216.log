@@ -1,0 +1,11 @@
+PARAMS {"G": 11, "PM": 6, "nA": 11, "nB": 13, "nshards": 216, "pairs_file": "chunks-11-13-11.json", "shard": 38, "slice_len": 9, "slice_sha": "adbc048ddac43825", "tlim": null}
+nA=11 nB=13 G=11 portsA=(1, 2) portsB=(4, 11) -> UNSAT iters=1 conflicts=0 156.1s
+nA=11 nB=13 G=11 portsA=(1, 4) portsB=(5, 4) -> UNSAT iters=12 conflicts=22 48.4s
+nA=11 nB=13 G=11 portsA=(1, 6) portsB=(5, 9) -> UNSAT iters=10 conflicts=40 118.0s
+nA=11 nB=13 G=11 portsA=(1, 8) portsB=(5, 10) -> UNSAT iters=2 conflicts=42 56.9s
+nA=11 nB=13 G=11 portsA=(2, 3) portsB=(11, 3) -> UNSAT iters=1 conflicts=42 63.7s
+nA=11 nB=13 G=11 portsA=(2, 5) portsB=(11, 7) -> UNSAT iters=1 conflicts=42 96.6s
+nA=11 nB=13 G=11 portsA=(2, 7) portsB=(11, 10) -> UNSAT iters=1 conflicts=42 67.4s
+nA=11 nB=13 G=11 portsA=(3, 5) portsB=(6, 4) -> UNSAT iters=6 conflicts=52 79.2s
+nA=11 nB=13 G=11 portsA=(3, 7) portsB=(9, 1) -> UNSAT iters=1 conflicts=52 102.2s
+SUMMARY {"nA": 11, "nB": 13, "G": 11, "shard": 38, "nshards": 216, "PM": 6, "tlim": null, "port_pairs": 9, "UNSAT": 9, "TIMEOUT": 0, "FOUND": 0, "missing": 0}
