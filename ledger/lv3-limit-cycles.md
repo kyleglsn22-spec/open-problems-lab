@@ -24,6 +24,7 @@ whom), because the signs of `a_ij` are fixed by the ecology.
 | 3 competitors: 4 limit cycles in each of classes 26–31 | Gyllenberg–Yan 2009; Wang–Huang–Wu 2011; Yu–Han–Xiao 2016; Hu–Lu–Luo 2023 and arXiv:2603.24612 | no |
 | 3 competitors: **8** limit cycles (weak foci of order 5–8, ball-arithmetic proofs) | Wang–Shao–Dai, arXiv:2611.29524 (22 Nov 2026, preprint) | **focus part yes** (LV3-1) |
 | Balanced webs (`tri01`, `tri09`), self-limited: no periodic orbits at all, any growth rates | LV3-B1, proved in-house ([note](lv3-balanced-no-cycles.md)); method of Busenberg–van den Driessche 1993; may be folklore (Liang–Jiang 2002 not read) | internal audit passed |
+| Which of the 30 self-limited 3-species patterns can cycle at all: 12 never (balanced or predation forest), 18 can (certified) | LV3-B2, in-house ([note](lv3-which-webs-cycle.md)) | internal audit passed |
 | Omnivory (intraguild predation): 2 small limit cycles | Qual. Theory Dyn. Syst. 2019, "Hopf bifurcations in a predator–prey model with an omnivore" | not read (paywalled) |
 
 ## Module map (best certified count per interaction pattern)
