@@ -1,0 +1,12 @@
+{"spec": "n=13,q=12,shift=4,tflip=0,H=1,rot=0,neg=none", "result": "TIMEOUT", "secs": 375.1, "version": "box-free/ansatz.py v2", "chunk": 5}
+{"spec": "n=13,q=12,shift=4,tflip=0,H=5,rot=0,neg=none", "result": "UNSAT", "vars": 429, "clauses": 76808, "secs": 1.4, "version": "box-free/ansatz.py v2", "chunk": 5}
+{"spec": "n=13,q=12,shift=4,tflip=0,H=7,rot=0,neg=none", "result": "UNSAT", "vars": 424, "clauses": 79668, "secs": 1.8, "version": "box-free/ansatz.py v2", "chunk": 5}
+{"spec": "n=13,q=12,shift=4,tflip=0,H=11,rot=0,neg=none", "result": "TIMEOUT", "secs": 375.1, "version": "box-free/ansatz.py v2", "chunk": 5}
+{"spec": "n=14,q=14,shift=1,tflip=0,H=1,rot=1,neg=none", "result": "UNSAT", "vars": 66, "clauses": 17528, "secs": 145.6, "version": "box-free/ansatz.py v2", "chunk": 5}
+{"spec": "n=14,q=14,shift=1,tflip=1,H=1,rot=1,neg=none", "result": "TIMEOUT", "secs": 375.1, "version": "box-free/ansatz.py v2", "chunk": 5}
+{"spec": "n=14,q=14,shift=1,tflip=0,H=3,rot=1,neg=none", "result": "UNSAT", "vars": 14, "clauses": 1088, "secs": 1.5, "version": "box-free/ansatz.py v2", "chunk": 5}
+{"spec": "n=14,q=14,shift=1,tflip=1,H=3,rot=1,neg=none", "result": "UNSAT", "vars": 14, "clauses": 1988, "secs": 1.4, "version": "box-free/ansatz.py v2", "chunk": 5}
+{"spec": "n=14,q=14,shift=1,tflip=0,H=5,rot=1,neg=none", "result": "UNSAT", "vars": 14, "clauses": 1088, "secs": 1.6, "version": "box-free/ansatz.py v2", "chunk": 5}
+{"spec": "n=14,q=14,shift=1,tflip=1,H=5,rot=1,neg=none", "result": "UNSAT", "vars": 14, "clauses": 1988, "secs": 1.5, "version": "box-free/ansatz.py v2", "chunk": 5}
+{"spec": "n=14,q=14,shift=1,tflip=0,H=9,rot=1,neg=none", "result": "UNSAT", "vars": 26, "clauses": 5284, "secs": 1.7, "version": "box-free/ansatz.py v2", "chunk": 5}
+{"spec": "n=14,q=14,shift=1,tflip=1,H=9,rot=1,neg=none", "result": "UNSAT", "vars": 26, "clauses": 7542, "secs": 1.6, "version": "box-free/ansatz.py v2", "chunk": 5}

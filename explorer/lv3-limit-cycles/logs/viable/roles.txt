@@ -1,0 +1,20 @@
+
+== Remaining pair: no link
+  FOREVER   4: (N competes A; N is eaten by B), (N competes A; N eats B), (N is eaten by A; N competes B), (N eats A; N competes B)
+  RUNAWAY   4: (N mutualist A; N is eaten by B), (N mutualist A; N eats B), (N is eaten by A; N mutualist B), (N eats A; N mutualist B)
+  NEVER    17: (N none A; N none B), (N none A; N competes B), (N none A; N mutualist B), (N none A; N is eaten by B), (N none A; N eats B), (N competes A; N none B), (N competes A; N competes B), (N competes A; N mutualist B), (N mutualist A; N none B), (N mutualist A; N competes B), (N mutualist A; N mutualist B), (N is eaten by A; N none B), (N is eaten by A; N is eaten by B), (N is eaten by A; N eats B), (N eats A; N none B), (N eats A; N is eaten by B), (N eats A; N eats B)
+
+== Remaining pair: competitors
+  FOREVER  18: (N none A; N is eaten by B), (N none A; N eats B), (N competes A; N competes B), (N competes A; N is eaten by B), (N competes A; N eats B), (N mutualist A; N mutualist B), (N mutualist A; N is eaten by B), (N mutualist A; N eats B), (N is eaten by A; N none B), (N is eaten by A; N competes B), (N is eaten by A; N mutualist B), (N is eaten by A; N is eaten by B), (N is eaten by A; N eats B), (N eats A; N none B), (N eats A; N competes B), (N eats A; N mutualist B), (N eats A; N is eaten by B), (N eats A; N eats B)
+  RUNAWAY   0: 
+  NEVER     7: (N none A; N none B), (N none A; N competes B), (N none A; N mutualist B), (N competes A; N none B), (N competes A; N mutualist B), (N mutualist A; N none B), (N mutualist A; N competes B)
+
+== Remaining pair: mutualists
+  FOREVER  12: (N competes A; N mutualist B), (N competes A; N is eaten by B), (N competes A; N eats B), (N mutualist A; N competes B), (N mutualist A; N is eaten by B), (N mutualist A; N eats B), (N is eaten by A; N competes B), (N is eaten by A; N mutualist B), (N is eaten by A; N is eaten by B), (N eats A; N competes B), (N eats A; N mutualist B), (N eats A; N eats B)
+  RUNAWAY   6: (N none A; N is eaten by B), (N none A; N eats B), (N is eaten by A; N none B), (N is eaten by A; N eats B), (N eats A; N none B), (N eats A; N is eaten by B)
+  NEVER     7: (N none A; N none B), (N none A; N competes B), (N none A; N mutualist B), (N competes A; N none B), (N competes A; N competes B), (N mutualist A; N none B), (N mutualist A; N mutualist B)
+
+== Remaining pair: A eats B
+  FOREVER  16: (N none A; N competes B), (N competes A; N none B), (N competes A; N competes B), (N competes A; N mutualist B), (N competes A; N is eaten by B), (N competes A; N eats B), (N mutualist A; N competes B), (N mutualist A; N mutualist B), (N mutualist A; N eats B), (N is eaten by A; N competes B), (N is eaten by A; N mutualist B), (N is eaten by A; N is eaten by B), (N is eaten by A; N eats B), (N eats A; N competes B), (N eats A; N is eaten by B), (N eats A; N eats B)
+  RUNAWAY   4: (N none A; N mutualist B), (N mutualist A; N none B), (N mutualist A; N is eaten by B), (N eats A; N mutualist B)
+  NEVER     5: (N none A; N none B), (N none A; N is eaten by B), (N none A; N eats B), (N is eaten by A; N none B), (N eats A; N none B)

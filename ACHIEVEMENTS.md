@@ -702,6 +702,21 @@ Words we use:
   (tri11, reached by continuing from the order-6 point). Ball-arithmetic certificates, not Lean. Internal audit: see
   ledger. Proof: [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-V1 to V3: which food webs can cycle forever with every species persisting** (2026-11-29, about 6:10 PM ET).
+  Of the 18 kinds of 3-species web that can oscillate, 15 can have a stable cycle that the community returns to after
+  a disturbance, with no species going extinct or exploding (permanence). This includes the two smallest possible
+  webs: a predator eating one of two competitors, and a competitor that also eats a third species. The other 3 (two
+  mutualists joined to a third species only by predation) can only oscillate when the mutualism would run away on its
+  own (for tri12, proved for cycles born at a Hopf point). Also a "role table" for restoration: which newcomer roles can make a pair of species cycle. Proofs plus
+  ball-arithmetic certificates; internal audit: pass. Proof:
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-cycle-forever.md).
+- **LV3-24: eight nested cycles in a mutualism, predation and competition web, the mildest of our 8s** (2026-11-29, about 5:50 PM ET).
+  In the 3-species Lotka–Volterra web where 1 and 2 are mutualists, 3 eats 1, and 2 and 3 compete, we certify a weak
+  focus of order 8, so 8 small limit cycles (up from 7). Every interaction strength is between 0.27 and 1.97 and all
+  three species can grow on their own. Four of the 16 three-species webs now reach 8. Found by a helper search;
+  re-certified by the maintainer. Ball-arithmetic certificate, not Lean. Internal audit: see ledger. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri04_order8.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-23: eight nested cycles when a predator and its prey both compete with a third species** (2026-11-29, about 2:15 PM ET).
   In the 3-species Lotka–Volterra web where 1 eats 2 and species 3 competes with both, we certify a weak focus of
   order 8, so 8 small limit cycles (up from 6), as many as the free parameters can tune. As far as we can find, this is
@@ -774,6 +789,12 @@ Words we use:
   (independent rerun identical for n ≤ 27; independent Q8 checker agrees). Proof: PR #351,
   [cell25/README.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/cell25/README.md),
   [Q8.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/census/Q8.md).
+- **2026-11-29, about 5:30 PM ET. LV3-P4: 4 limit cycles in the last two-link web.** Two competitors, one of which
+  is eaten by a third species (all self-limited), can have a weak focus of order 4, so 4 small limit cycles. With this,
+  all four two-link webs that can oscillate have certified counts (6, 5, 5, 4). Found by a helper search.
+  Computer-certified (ball arithmetic); internal audit: see ledger. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/path_C_eaten_order4.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-which-webs-cycle.md).
 - **2026-11-29, about 3:50 PM ET. LV3-P3: 6 limit cycles in a web with only two links.** Two mutualists, one of
   which is eaten by a third species (all self-limited), can have a weak focus of order 6, so 6 small limit cycles: the
   most our certification method can reach in a two-link web. Caveat: all three species are obligate (none grows on
@@ -818,4 +839,50 @@ Words we use:
   symmetry ansatz, so the answer is now between 12 and 20. Lean checks every box; standard axioms only. Internal audit:
   pass. Proof:
   [Cube12.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube12.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+- **2026-11-29, about 6:10 PM ET. C64-3: no Erdős #64 counterexample among cubic Cayley graphs up to 5,000 vertices.**
+  We checked all 1,939,864 cubic Cayley graphs with at most 5,000 vertices (Potočnik's census) and every one has a
+  cycle of length 4, 8, 16 or 32 (19,556 need the 32; none needs 64). We found no earlier sweep of this census.
+  Computer search. Internal audit: pass (independent recomputation agreed exactly). Proof:
+  [search and logs](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos64/README.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-64.md).
+- **FB-1: swapping elements between two "bases" can get stuck, checked in Lean** (2026-11-29, about 5:50 PM ET). A
+  matroid abstracts "independent sets of vectors"; its bases are the maximal ones. White (1980) and Farber
+  conjectured that any two pairs of bases using the same elements overall can be turned into each other by
+  swapping one element at a time between the two bases (a "symmetric exchange"). Larson (arXiv:2607.02208, July 2026)
+  found a counterexample: a matroid of 18 vectors over the two-element field. Lean now checks it: the pairs split
+  into two groups that swaps never connect (a count `s` of split pairs stays at 3 and can never reach 7). Kernel
+  check over all 2^18 subsets, standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Farber/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/farber-white-exchange.md).
+- **RW: the reintroduction window, a deadline formula and "second windows"** (2026-11-29, about 5:50 PM ET). New
+  ecology problem: a species that keeps up its own habitat is removed, the habitat decays while it is gone, and a few
+  animals are released later. We found a formula for the deadline: the time for the habitat to fall to a "rebuild
+  threshold", minus the time the released group needs to grow to take-off size (within 1 to 3 % of simulation for one
+  species, median 4 % over 580 random 3-species webs, versus 116 % for the naive break-even rule; a conjecture, not
+  proved). We also found that success is not always one window: in some 3-species webs a release works, a slightly
+  later one fails, and a later one works again, because the remaining species are in a boom-bust swing. Independently
+  rechecked by the in-house Auditor. Evidence:
+  [explorer/reintroduction](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/reintroduction/README.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/reintroduction-window.md),
+  [PR #748](https://github.com/kyleglsn22-spec/open-problems-lab/pull/748).
+- **BF-4: a 14 × 14 × 14 grid can be 2-coloured with no single-colour box, checked in Lean** (2026-11-29, about
+  6 PM ET). Same question as BF-3: colour every cell of an n × n × n grid red or blue so that no "box" of 8 cells
+  {x₁,x₂} × {y₁,y₂} × {z₁,z₂} is all one colour. Alm and Miller (arXiv:2611.19635) proved n ≤ 20; the best colouring
+  we knew of was our 12-cube. A helper SAT search (issue #574) found a 14-cube, so the answer is now between 14 and
+  20 (and 13-cubes exist too). Lean checks every box; standard axioms only. Internal audit: pass. Proof:
+  [Cube14.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube14.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+- **2026-11-29, 5:50 PM ET.** We found a 4-species food web (two competing prey, a consumer that eats one of them, and a
+  top predator eating all three) with **9 small boom-bust cycles** around one coexistence point, one more than the best
+  known for any 3-species web (8). Rigorous ball-arithmetic certificate, internally audited (including an
+  independent simulation check): PR #729,
+  [ledger](ledger/lv4-limit-cycles.md) (LV4-2).
+- **BF-5: a 16 × 16 × 16 grid (so also 15 × 15 × 15) can be 2-coloured with no single-colour box, checked in Lean**
+  (2026-11-29, about 6 PM ET). Same question as BF-3/BF-4. The 14-cube of BF-4 turned out to be a "doubled" 7-cube
+  (shifting any one axis by 7 swaps every colour). Doubling an 8 × 8 × 8 array that has no box on which it is affine
+  over F2 gives a box-free 16-cube, found by SAT in 0.1 s. The answer is now between 16 and 20. Lean checks every box;
+  standard axioms only. Internal audit: pass (three Auditors). Proof:
+  [Cube16.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube16.lean),
+  [doubling](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/doubling/README.md),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
