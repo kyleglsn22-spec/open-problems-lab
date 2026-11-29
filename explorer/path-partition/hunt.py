@@ -143,7 +143,7 @@ if __name__=='__main__':
             t0=time.time(); best,cfg=bip_below(a.m,sd,a.iters)
             emit(a.log,{'unit':u,'best':best,'hit':best<48,'config':cfg if best<48 else None,'secs':round(time.time()-t0)})
     elif a.mode=='k8':
-        import gen
+        argv=sys.argv; sys.argv=[argv[0]]; import gen; sys.argv=argv
         from enumcl import enum
         gen.TL=a.tl
         i,N=map(int,a.shard.split('/'))
