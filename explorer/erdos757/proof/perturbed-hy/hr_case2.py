@@ -1,5 +1,6 @@
 import itertools
 import p2_cert as c
+c.DIV=2   # Claim 4 context: H may have other leaves, so only floor(N/2) is sound
 x,v1,v2,z=10,11,12,13
 base=[frozenset(s) for s in [(0,1,2),(0,3,4),(0,5,6),(2,4,6)]]
 worst=None
