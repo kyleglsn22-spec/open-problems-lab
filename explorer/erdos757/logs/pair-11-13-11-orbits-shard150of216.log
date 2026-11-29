@@ -1,0 +1,1 @@
+PARAMS {"G": 11, "PM": 6, "nA": 11, "nB": 13, "nshards": 216, "pairs_file": "chunks-11-13-11.json", "shard": 150, "slice_len": 9, "slice_sha": "60579765a6b435ef", "tlim": null}
