@@ -3,7 +3,7 @@ problem: Balanced 3-species Lotka–Volterra webs (patterns tri01, tri09) have n
 parent: ledger/lv3-limit-cycles.md
 result_id: LV3-B1
 lean_statement: none yet
-status: proof written, awaiting internal audit
+status: internal audit PASS after hypothesis fix (A_jj >= 0 added to (S))
 numerics: explorer/lv3-limit-cycles/balanced_check.py
 ---
 
@@ -30,8 +30,11 @@ on the open positive orthant, with arbitrary real `r_i` (the lab's normalised fo
 
 - **(B) balanced signs:** there is a sign vector `s ∈ {±1}^3` with `s_i s_j A_ij ≤ 0` for all `i ≠ j`
   (with `s = (1,1,1)` this says all off-diagonal interactions are mutualistic or absent);
-- **(S) self-limitation:** for each `i` there is some `j ≠ i` with `A_jj − s_i s_j A_ij > 0`. This holds whenever
-  all `A_jj > 0` (every species self-limited).
+- **(S) self-limitation:** `A_jj ≥ 0` for every `j` (no species promotes its own growth), and for each `i` there is
+  some `j ≠ i` with `A_jj − s_i s_j A_ij > 0`. Both hold whenever all `A_jj > 0` (every species self-limited).
+  (The termwise condition `A_jj ≥ 0` is needed: with a self-promoting species the curl in Step 6 can change sign.
+  Example from the audit: `s = (1,1,1)`, `A = [[−3,−.1,−.1],[−.1,1,−.1],[−.1,−.1,1]]`, curl `(0.022, −29.0, −29.0)` at
+  `x = (10, .01, .01)`.)
 
 Then the system has **no nonconstant periodic orbit** in the open orthant.
 
@@ -113,7 +116,7 @@ The sign depends on whether ψ|_J runs along Γ in or against the flow direction
 
     (curl G)_i = Σ_{j≠i} ( ∂g_i/∂w_j − ∂g_j/∂w_j ) = Σ_{j≠i} x_j ( A_jj − s_i s_j A_ij ).
 
-By (B) each term is `≥ 0`, and by (S) at least one term in each component is `> 0`. So every component of curl G is
+By (B) and `A_jj ≥ 0` each term is `≥ 0`, and by (S) at least one term in each component is `> 0`. So every component of curl G is
 strictly positive everywhere. With `N ∈ K \ {0}` a.e., the integrand `(curl G)·N` is strictly positive a.e. on Δ.
 Δ has positive area, so the integral is `> 0`. This contradicts Step 5. ∎
 
@@ -140,8 +143,9 @@ is the standard fact that Lipschitz push-forward of currents commutes with the b
   species (the explorer's setting `A_ii = 1`). It replaces the old entry "no Hopf point (Perron–Frobenius)". That
   entry only ruled out *small* cycles born at the equilibrium. LV3-B1 also rules out large cycles, cycles that do not
   surround a Hopf point, and cycles when there is no stable equilibrium at all.
-- No Hopf bifurcation and no weak focus of any order can exist in these patterns. Either would create a periodic
-  orbit nearby. (The old Perron–Frobenius argument is now a corollary.)
+- No Hopf bifurcation, centre, or weak focus of any order can exist in these patterns. A centre carries periodic
+  orbits itself, and a weak focus of finite order (or a Hopf point) produces periodic orbits in a nearby system of
+  the same pattern, which is still balanced with `A_ii > 0`. (The old Perron–Frobenius argument is now a corollary.)
 - Combined with the Poincaré–Bendixson theorem for 3-dimensional cooperative systems (Hirsch; Smith 1995, Ch. 3,
   §4), applied in the `w` coordinates: **every orbit whose limit set is compact in the open orthant (bounded, and
   bounded away from extinction) has an equilibrium in its limit set.** We do not claim more than this here.
