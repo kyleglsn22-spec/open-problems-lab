@@ -11,6 +11,7 @@ python3 explorer/erdos757/proof/perturbed-hy/fixes.py
 python3 explorer/erdos757/proof/perturbed-hy/lean-seat/apply_p0p1.py
 python3 explorer/erdos757/proof/perturbed-hy/lean-seat/apply_hs.py
 python3 explorer/erdos757/proof/perturbed-hy/sorryloop.py Lab.HYd.Theorem6
+patch -p1 < explorer/erdos757/proof/perturbed-hy/lean-seat/class-k.patch
 ```
 
 * **P0, proved** (`Pendant.lean`, `MinCex.no_pendant`, standard axioms only): a minimal
@@ -26,3 +27,13 @@ python3 explorer/erdos757/proof/perturbed-hy/sorryloop.py Lab.HYd.Theorem6
 * **Claim46:465 Hs, closed** (`apply_hs.py`): the step only needed the paper's count
   `h(Hs) ≤ 2(c − 3)`, which `card_nbr_sdiff_le` already gives; the stated bound is now
   `983 h + 11005 ≤ 3990 c`. Remaining: Claim46:318 Hr, Claim11b:109, Claim13:143, stub `p2`.
+* **Class K** (`class-k.patch`): the induction runs over linear, `F₇`-free hypergraphs with no
+  nonempty 3-regular sub-hypergraph (`No3Reg`; for real sets it follows from sparsity). `MinCex`
+  gets a field `K`, every reduction lemma takes `No3Reg E'`. Subset reductions use
+  `No3Reg.mono`; Claim 4.3's `H₂` uses `No3Reg.insert_fresh`; Claim 7.6 uses
+  `No3Reg.insert_of_deg` (each vertex of `S₀` has degree 2 after adding it). The final step is
+  now three lines: Claim 10 makes a minimal counterexample 3-regular, which `K` forbids, so
+  Claims 11–15 (and the gaps Claim11b:109, Claim13:143) are no longer used.
+  New stub `Leaf.H3_K` (Claim 4's `H₃` is in `K`) is open.
+* **Gaps `theorem6K` still depends on** (computed by walking its dependencies): `MinCex.p2`,
+  `Leaf.H3_K`, `FCfg.claim46` (the Hr step, Claim46:318). Nothing else.
