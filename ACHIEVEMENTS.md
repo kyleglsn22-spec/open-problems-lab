@@ -832,10 +832,10 @@ Words we use:
   pass. Proof:
   [Cube12.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube12.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
-- **2026-11-29, about 6 PM ET. C64-3: no Erdős #64 counterexample among cubic Cayley graphs up to 5,000 vertices.**
+- **2026-11-29, about 6:10 PM ET. C64-3: no Erdős #64 counterexample among cubic Cayley graphs up to 5,000 vertices.**
   We checked all 1,939,864 cubic Cayley graphs with at most 5,000 vertices (Potočnik's census) and every one has a
   cycle of length 4, 8, 16 or 32 (19,556 need the 32; none needs 64). We found no earlier sweep of this census.
-  Computer search; not yet audited. Proof:
+  Computer search. Internal audit: pass (independent recomputation agreed exactly). Proof:
   [search and logs](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos64/README.md),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-64.md).
 - **FB-1: swapping elements between two "bases" can get stuck, checked in Lean** (2026-11-29, about 5:50 PM ET). A
