@@ -145,3 +145,23 @@ Tools for the upper side (no record beaten yet):
   4-, 8- and 16-cycles in about 2 million tries.
 
 `check_cycles.py` now also reads the long graph6 header used for graphs with 63 or more vertices.
+
+### Gadget search on larger bases (helper chunks)
+
+`gsearch` now orders the base vertices by maximum-cardinality search, so base cycles close as early as possible; this
+made 14-vertex bases about 100 times faster. Results with the 5-gadget library `gadgets/lib4816.txt` and at most
+76 vertices (anything found would beat the record of 78):
+
+| Base graphs (connected cubic) | Count | Result | Log |
+| --- | --- | --- | --- |
+| 10 vertices | 19 | none ≤ 76 (and a 78 is re-found) | selftest |
+| 12 vertices | 85 | none ≤ 76 (agrees with Garcia, Prop. 6.1) | one-off run |
+| 14 vertices | 509 | none ≤ 76 | `logs/gadgets/b14-all-nmax76.txt` |
+| 16 vertices | 4,060 | running (maintainers) | |
+| 18 vertices | 41,301 | bases 0-59 maintainers; 60 onwards in helper chunks | `logs/gadgets/b18-*.json` |
+
+This is evidence about one design space (these gadgets on these bases), not a lower bound on f(4).
+Helpers: `python3 explorer/erdos64/gadgets/gadhunt.py selftest` (about 15 s), then the command in the issue, e.g.
+`python3 explorer/erdos64/gadgets/gadhunt.py run --base 18 --range 60:200 --log explorer/erdos64/logs/gadgets/b18-g00.json`.
+It is resumable (blocks of 10 bases). The work per base varies a lot: early bases (many short cycles) take minutes,
+late ones a fraction of a second. A `HIT` line is a cubic graph with no 4-, 8- or 16-cycle on at most 76 vertices.
