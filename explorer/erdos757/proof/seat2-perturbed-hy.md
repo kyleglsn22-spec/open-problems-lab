@@ -1,0 +1,104 @@
+# Erdős #757: can the Henning–Yeo proof be pushed past 9/17? (proof note, burst seat 2, 2026-11-29)
+
+Status: **notes only, no new bound.** This records a Lean-assisted test of the most direct route to a lower bound
+above 9/17 (task T5 of `../IDEAS.md`), what survives, and an obstruction that any repair has to get around.
+Paper arguments here have not been audited.
+
+Notation as in `../IDEAS.md`: a (4,5)-set gives a linear, F₇-free 3-uniform hypergraph `H` (points, three-term
+progressions) with `n` vertices, `m` edges, `h` isolated edges, and `τ` = transversal number. Henning–Yeo
+Theorem 6 (`Lab/HenningYeo/Theorem6.lean`): `17τ ≤ 4n + 4m + h`. With `m ≤ n − 2` this gives 9/17.
+
+## 1. The route: perturb the weight
+
+Any valid inequality `17000·τ ≤ A·n + B·m + C·h` with `A + B < 8000` (and `h` handled per component) gives
+`c ≥ 1 − (A + B)/17000 > 9/17` for (4,5)-sets, because every component of a real set has `m ≤ n − 2`.
+Write `A = 4000 + α`, `B = 4000 − β`. Beating 9/17 needs **α < β**. Three constraints are forced:
+
+* `C = 17000 − 3A − B` (an isolated edge `E₃` stays tight);
+* `10A + 7B ≥ 68000`, i.e. `10α ≥ 7β` (the tight graphs `H₁₀`, `H₁₀'` are real 10-point sets: the census seat
+  realised all 30 members of the family, so they must keep slack ≥ 0);
+* the strict part (graphs with a degree-1 vertex and no exceptional vertex) needs slack
+  `S = 17000 − A − 3B = 1000 + 3β − α`, because Claim 6 deletes a vertex of degree 3 and needs exactly that much.
+
+## 2. The Lean experiment
+
+`perturbed-hy/mkcopy.sh A B C S` copies `Lab/HenningYeo` to a scratch `Lab/HYd`, replaces the weight
+`4n + 4m + h` by `A n + B m + C h`, `17` by `17000`, and the strict inequality by `+ S ≤`. `perturbed-hy/fixes.py`
+applies two edits that are valid for every weight (after Claim 4 the minimal counterexample is not Good, so
+Claims 5 and 7.6 only need *good* deletions; the original used *favorable* ones because they had room).
+`perturbed-hy/sorryloop.py` then builds `Lab.HYd.Theorem6` and replaces each failing `omega` by `sorry`, logging it.
+So every step not listed below is re-checked by Lean with the new weight. (Lab/HYd is scratch, not committed.)
+
+| Weight (A, B, C, S) | Failing steps |
+| --- | --- |
+| (4007, 3990, 989, 1023), direction (7, −10) | 9 steps: Claims 4.1, 4.3, 4.6 (twice), 5, 7.x, 7.6, 11.1, 13 (`perturbed-hy/failures-4007-3990.txt`) |
+| **(4009, 3990, 983, 1021)**, direction (9, −10), with `fixes.py` | **4 steps**: Claim 4.6 `Hr` and `Hs`, Claim 11.1, Claim 13 (`perturbed-hy/failures-4009-3990.txt`) |
+
+The second weight would give `c ≥ 9001/17000`. A brute-force check of the perturbed statement (both parts) on
+small connected linear F₇-free 3-graphs (`perturbed-hy/strict_check.py`, a symmetry-reduced enumeration up to
+9 vertices, not certified complete) found no counterexample.
+
+What each remaining failure is:
+
+1. **Claim 4.6, `Hs`** (end of Claim 4): only loose counting. Lean bounds `h(Hs) ≤ 4c − 11`; the paper's
+   `h(Hs) ≤ 2(c − 3)` makes the arithmetic pass for every `c ≥ 3` (needs the paper's argument formalised).
+2. **Claims 11.1 and 13** fail only in the sub-case where the deletion leaves exactly one isolated edge. Both are
+   in the 3-regular part of the proof. Real sets never contain a 3-regular sub-hypergraph (every `k` points carry
+   at most `k − 2` progressions), so one can run the induction in the class
+   *K = linear, F₇-free, no 3-regular sub-hypergraph*: Claim 10 (the minimal counterexample is 3-regular) is then
+   already a contradiction, and Claims 11–15 are not needed. Closure of K under the edge additions: Claim 7.6
+   (`Hf + S₀`, `Hf + S₀'`) is automatic, because the vertices of `S₀` have degree 1 in `Hf`, so degree 2 after
+   the addition. In Claim 4, if `H₃ = (H − {v₁, v₂}) + S₀` contains a 3-regular sub-hypergraph `Q` (which must
+   use `S₀`), delete a vertex `s₀ ∈ S₀`: its degree in `H₃` is ≥ 3, the non-`Q` edges at `s₀` create at most
+   `deg − 3` isolated edges, and the drop `4A + 5B ≥ 2·17000 + S` passes (`35986 ≥ 35021`).
+3. **Claim 4.6, `Hr`** (deg `r` = 3, `h(Hr)` = 1): a real obstruction, see §3.
+
+## 3. The obstruction: an H₁₀ hanging off the leaf
+
+In the failing case of Claim 4.6 one line of the F₇ copy has all three vertices of degree 2. In the sub-case
+where `S₀` is that line and `|S| = 3`, the edges around the leaf `x` form exactly an `H₁₀` (with `x₁ = x`,
+`x₂ = v₁`, `x₃ = v₂`) attached to the rest of `H` only through the three vertices `b₁, b₂, b₃` of its line `M'`,
+each of which has degree ≥ 3 in `H` (otherwise the rest has a leaf and the strict part applies). Call this a
+**pendant H₁₀**. Its seven inner vertices `x, v₁, v₂, a₁, a₂, a₃, r` need exactly 3 transversal vertices and no
+choice of 3 helps outside, so
+
+  `τ(H) = 3 + τ(H')`, with `H'` = `H` minus the 7 inner vertices (`H'` still contains the edge `M'`).
+
+This is exact, so no better deletion exists. The strict slack of `H` is the slack of `H'` plus
+`7A + 6B − 51000` (old weight: `52 − 51 = 1`, exactly tight).
+
+**Incompatibility.** Take any vertex-degree weight `W = Σ_v ω(deg v) + C·h` with
+`ω(d) = 4 + 4d/3 + γ_d` (old units, `γ` small; the linear `(α, β)` weights are the case `γ_d = α − βd/3`), a
+strict tier `s` for leaf graphs and, if wanted, a tier `t` for all non-exceptional graphs. Write
+`Δ₂ = γ₂ − γ₁`, `Δ₃ = γ₃ − γ₂`. Then
+
+* Claim 6 with `H − x` connected and all six neighbours of `x` of degree 2 needs `s ≥ t + 1 − γ₃ − 6Δ₂`;
+  with only `y` of degree 2 it needs `s ≥ t + 1 − γ₃ − Δ₂ − 5Δ₃`;
+* the pendant `H₁₀` with `H'` leafless needs `s ≤ t + 1 + γ₁ + 4γ₂ + 2γ₃ + 3Δ₃`;
+* `H₁₀` itself needs `γ₁ + 7γ₂ + 2γ₃ ≥ 0`.
+
+The first and third give `5γ₁ − 7γ₂ − 6γ₃ ≤ 0`, the second and third give `3γ₂ ≤ 11γ₃`, and with the `H₁₀`
+condition these force `γ₃ ≥ 0`. But beating 9/17 needs `γ₃ < 0` (vertices of degree 3 must get cheaper).
+The tier `t` cancels, so adding tiers does not help.
+
+So: **no reweighting of the Henning–Yeo argument by vertex degrees can beat 9/17 as long as Claim 6 is the only
+tool in its case.** A proof above 9/17 needs a new argument in Claim 6's situation (`x` of degree 3 next to a
+vertex of degree 2, `H − x` connected) that exploits extra structure when the leaf side is small and tight, or a
+potential that sees more than degrees (for example, counts of pendant `H₁₀`'s). This is a statement about the
+proof method, not a counterexample: in every combined configuration I tried, a different deletion was better
+(for example, an `H₁₀` whose leaf is joined to a degree-3 vertex `z` has the deletion `{r, x, a₁}` with
+`(Δn, Δm) = (7, 7)`, slack 5 in old units). Every other tight spot met in this pass was short by the same
+18/17000 and had such a better deletion; the pendant is the one place where `τ` is exact.
+
+## 4. What this suggests next
+
+* The extremal structures for Henning–Yeo are built from `E₃` and `H₁₀`, both realisable. Any improvement must
+  come from the way `H₁₀`'s are glued, which is exactly where Claim 6 is weak. A Claim 6 replacement that, when
+  `H − x` is connected, looks one step further (does `H − x` contain a pendant `H₁₀` at a neighbour of `x`?) is
+  the concrete thing to try.
+* Outside work (seat 5's literature pass) reports Conjecture B checked by computer on the abstract sparse class
+  for `n ≤ 27`. A proof of B would also have to get past this obstruction, since B is tight on `H₁₀`.
+
+Files: `perturbed-hy/` (scripts, failure lists). Reproduce: from the repository root,
+`explorer/erdos757/proof/perturbed-hy/mkcopy.sh 4009 3990 983 1021 && python3 explorer/erdos757/proof/perturbed-hy/fixes.py && python3 explorer/erdos757/proof/perturbed-hy/sorryloop.py Lab.HYd.Theorem6`
+(about 15 minutes with the Mathlib cache; delete `Lab/HYd` afterwards).
