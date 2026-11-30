@@ -1139,5 +1139,5 @@ line = "False: the Diophantine triple {5, 115, c} with c ≈ 1.97·10^49 has an 
 status = ["Lean-checked"]
 novelty = "first-formal"
 note = "Counterexample: A. Jurasić and M. Jurasić, arXiv:2608.22635v2, §4 (k = 15); conjecture: Dujella, Diophantine m-Tuples and Elliptic Curves (2024), Conjecture 1.4.5, and Dujella's open problems list, Problem 4.8."
-prs = [0]
+prs = [1410]
 links = [["Main.lean", "Lab/Dujella/Main.lean"], ["ledger", "ledger/dujella-integral-points.md"]]
