@@ -128,5 +128,14 @@ import Lab.BoxFree.Cube14
 import Lab.OkTutte.Main
 import Lab.Sportiello.Main
 import Lab.Heinig.Main
+import Lab.Melnikov.Main
+import Lab.Santos.Main
+import Lab.Burckel.Main
+import Lab.Ingram.Main
+import Lab.CheegerNG.Main
+import Lab.Graffiti256.Main
+import Lab.EventualStability.Main
+import Lab.Ordowski.Main
+import Lab.Dujella.Main
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/
