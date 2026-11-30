@@ -702,6 +702,35 @@ Words we use:
   (tri11, reached by continuing from the order-6 point). Ball-arithmetic certificates, not Lean. Internal audit: see
   ledger. Proof: [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-28: seven nested cycles in a mild predation-and-competition web** (2026-11-29, about 8:50 PM ET).
+  In the 3-species Lotka–Volterra web where 1 eats 2, 2 eats 3, and 1 and 3 compete, we certify a weak focus of order 7,
+  so 7 small limit cycles (up from 6), with every species able to grow on its own and every interaction strength
+  between 0.18 and 1.76. Found by the helper searches (issue #696); reproduced and re-certified by the maintainer.
+  Ball-arithmetic certificate, not Lean. Internal audit: pass. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri07_order7.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-27: eight nested cycles when one predator eats two mutualists** (2026-11-29, about 8:20 PM ET).
+  In the 3-species Lotka–Volterra web where species 1 eats both 2 and 3, and 2 and 3 help each other, we certify a
+  weak focus of order 8, so 8 small limit cycles (up from 7). Six of the 16 three-species webs now reach 8.
+  Found by the helper searches (issue #692); reproduced and re-certified by the maintainer. Ball-arithmetic
+  certificate, not Lean. Internal audit: pass. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri13_order8.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-26: seven nested cycles in a web of two mutualists and a predation link each way** (2026-11-29, about 8:20 PM ET).
+  In the web where 1 and 2 are mutualists, 1 eats 3 and 3 eats 2, we certify a weak focus of order 7, so 7 small
+  limit cycles (up from 6). Caveat: here the mutualism would run away on its own (see LV3-V2), so the cycles do not
+  come with every species persisting. Found by the helper searches (issue #697); reproduced and re-certified by the
+  maintainer. Ball-arithmetic certificate, not Lean. Internal audit: pass. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri12_order7.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-25: eight nested cycles around a species that depends on two competing partners** (2026-11-29, about 7:45 PM ET).
+  In the 3-species Lotka–Volterra web where species 1 is a mutualist of both 2 and 3 and those two compete (for example
+  a plant that needs two rival pollinators), we certify a weak focus of order 8, so 8 small limit cycles (up from 7).
+  Here species 1 cannot grow on its own, so it is an obligate mutualist. Five of the 16 three-species webs now reach 8.
+  Found by the helper searches (issue #686); reproduced and re-certified by the maintainer. Ball-arithmetic
+  certificate, not Lean. Internal audit: pass. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri03_order8.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-V1 to V3: which food webs can cycle forever with every species persisting** (2026-11-29, about 6:10 PM ET).
   Of the 18 kinds of 3-species web that can oscillate, 15 can have a stable cycle that the community returns to after
   a disturbance, with no species going extinct or exploding (permanence). This includes the two smallest possible
@@ -873,7 +902,15 @@ Words we use:
   20 (and 13-cubes exist too). Lean checks every box; standard axioms only. Internal audit: pass. Proof:
   [Cube14.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube14.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
-- **2026-11-29, 5:50 PM ET.** We found a 4-species food web (two competing prey, a consumer that eats one of them, and a
+- **OK-1: removing a redundant link can make a network relatively *less* rich in acyclic orientations, checked in
+  Lean** (2026-11-29, about 6:45 PM ET). Ok (PhD thesis, DTU 2015, Conjecture 7.2.1) conjectured that deleting a
+  non-bridge edge from a connected graph never lowers the ratio (acyclic orientations) / (spanning trees). Chen
+  (hexagonmath 2610.00431, Oct 2026) gave a tiny counterexample: three vertices, one edge uv, four parallel edges uw
+  and five parallel edges vw; the ratio drops from 6/29 to 4/20. Lean now counts all four numbers from the
+  definitions; standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/OkTutte/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ok-tutte-deletion.md).
+- **2026-11-29, 6:14 PM ET.** We found a 4-species food web (two competing prey, a consumer that eats one of them, and a
   top predator eating all three) with **9 small boom-bust cycles** around one coexistence point, one more than the best
   known for any 3-species web (8). Rigorous ball-arithmetic certificate, internally audited (including an
   independent simulation check): PR #729,
@@ -886,3 +923,83 @@ Words we use:
   [Cube16.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube16.lean),
   [doubling](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/doubling/README.md),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+- **2026-11-29, about 7 PM ET.** The same 4-species food web (two competing prey, a consumer of one, a top predator
+  eating all three) at a different set of interaction strengths carries **11 small boom-bust cycles** around one
+  coexistence point, up from 9. Rigorous ball-arithmetic certificate, internally audited with an independent
+  simulation check: PR #829, [ledger](ledger/lv4-limit-cycles.md) (LV4-3).
+- **2026-11-29, about 7 PM ET. LV3-C2: first proved cap on cycles for food webs that can oscillate.** In the
+  rock-paper-scissors loop (1 eats 2, 2 eats 3, 3 eats 1) with all species equally self-limited and either equal
+  conversion efficiency or equal predation pressure, every Hopf point is supercritical except the perfectly symmetric
+  web (a centre). So when the equilibrium loses stability exactly one small stable cycle appears: **at most 1 small
+  limit cycle**. Local result (cycles born at the equilibrium). Exact computer algebra with certified root isolation;
+  one final location check uses 200-digit numerics. Internal audit: pass (with that qualifier). Proof: PR #818,
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-tri15-slice-cap.md).
+- **2026-11-29, about 7:40 PM ET. Erdős #757, claim 757-14: rule A holds for every set of up to 30 points.** We
+  extended our own check of the inequality I11 to 29 and 30 points (15 more cases where it could fail, all empty;
+  about 9 hours of computing). Together with f(25) = 15, this means rule A (9τ ≤ 3n + m, which would make 5/9 the exact
+  answer to Erdős #757) holds for every qualifying set of at most 30 numbers. Internal audit: pass (13 of the 15 cases
+  rerun independently). Proof: PR #835,
+  [cell25/README.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/cell25/README.md).
+- **SP-1: Sportiello's conjecture on coloured permutations in convex shapes is false, checked in Lean**
+  (2026-11-29, about 7:30 PM ET). At Oberwolfach in 2018, Sportiello conjectured that for every convex shape λ, the
+  red/blue-coloured permutations avoiding two coloured 12-patterns (B_λ) are at least as many as the permutations
+  avoiding a 123-pattern (A_λ). Patterns only count when their corner "crosses" land inside λ. Ferudun (zenodo
+  10.5281/zenodo.23006715, Sept 2026) found the band −3 ≤ y − x ≤ 4 in a 7 × 7 grid, with A = 536 > 515 = B. Lean
+  now checks that the band is digitally convex and counts both numbers from the definitions, using a pruned
+  enumerator proved correct in Lean. Standard axioms only. First formal check we know of. Internal audit: pass.
+  Proof: [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Sportiello/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/sportiello-coloured-permutations.md).
+- **2026-11-29, about 8:15 PM ET.** A second 4-species web gets past the 3-species best: a plant-pollinator style
+  module (species 1 helps and is helped by 2 and 3; 2 eats 3) plus a **specialist predator that eats only species 1**
+  carries **10 small boom-bust cycles** around one coexistence point. Found by a helper search seat. Rigorous ball-arithmetic certificate, internally audited with an independent
+  simulation check: PR #962, [ledger](ledger/lv4-limit-cycles.md) (LV4-4).
+- **2026-11-29, about 8:45 PM ET. "Prime" oscillating food webs at 4 and 5 species.** Kyle asked where the next
+  smallest "islands of oscillation" are after 3 species. Answer, for small cycles born at the coexistence point: at 4
+  species the only webs that can start cycling while no 3-species piece can are three square loops with negative
+  feedback round the loop (certified); the three positive-feedback squares, including the classic diamond food web,
+  provably never start oscillating for any interaction strengths. At 5 species there are exactly 20 such primes
+  (certified): 8 five-species loops and 12 "calm square plus one species" webs, where hanging one extra predator, prey
+  or competing consumer on a provably steady square lets it oscillate. Internal audit: pass (independent enumeration,
+  independent simulation checks). Proof: PR #980, [ledger](ledger/lv4-limit-cycles.md) (LV4-P1, LV4-P3).
+- **HE-1: Heinig's near-square question (Oberwolfach 2014) has a negative answer, checked in Lean** (2026-11-29,
+  about 8 PM ET). Heinig asked whether every graph on an odd number n ≥ 7 of vertices, with every vertex joined to
+  at least half the others, contains a spanning "near-square" of the n-cycle: the square of the cycle with every other
+  edge of the periphery removed until three consecutive vertices of degree 4 remain. Ferudun (zenodo
+  10.5281/zenodo.23004012, Sept 2026) showed the answer is no. Lean checks his n = 7 example, K₄,₃ plus two edges
+  inside the larger side, under both readings of "periphery". It searches all 5040 relabellings with the pruned
+  enumerator from SP-1. Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Heinig/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/heinig-near-square.md).
+- **ME-1: Melnikov's valency-variety conjecture is false, checked in Lean** (2026-11-29, about 8:20 PM ET).
+  Melnikov conjectured (recorded by Vizing in 1968, listed by Jensen and Toft) that a graph's chromatic number is
+  always more than ⌈⌊w/2⌋/(n − w)⌉, where n is the number of vertices and w the number of distinct degrees. Ferudun
+  (zenodo 10.5281/zenodo.23261539, 2026) found a 37-vertex graph with 30 distinct degrees, so the bound is
+  ⌈15/7⌉ = 3, yet the graph can be coloured with 3 colours. Lean checks the degree count and the colouring.
+  Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Melnikov/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/melnikov-valency-variety.md).
+- **2026-11-29, about 9:15 PM ET. 12 small boom-bust cycles in one 4-species food web (LV4-6), up from 11.** The
+  `tri02` module (a consumer eating one species while competing with a third) plus a top predator eating all three
+  carries 12 small limit cycles around one coexistence point; the 3-species best is 8. Three more webs reach 10 or 11
+  (three competitors plus a shared prey: 11; three competitors plus a mutualist: 10; two competing mutualists of one
+  species plus a top predator: 10), found by helper search seats. Rigorous ball-arithmetic certificates, internally
+  audited with independent simulation checks (drift exponent 25 = 2·12 + 1 for the record): PR #1025,
+  [ledger](ledger/lv4-limit-cycles.md) (LV4-6 to LV4-9).
+- **SA-1: Santos's dual-diameter question (Oberwolfach 2012) has a negative answer, checked in Lean** (2026-11-29,
+  about 9 PM ET). Santos asked whether every triangulated surface with boundary on n vertices has "dual diameter"
+  at most n − 3: you can walk between any two triangles, crossing shared edges, in at most n − 3 steps. Ferudun
+  (zenodo 10.5281/zenodo.23072344, Oct 2026) points out a 7-vertex surface, the projective plane minus two discs
+  with 10 triangles, where two triangles are 5 steps apart, beating the bound 4. The same complex already appears in
+  Holmes (2018), so his results implicitly answered the question; Ferudun was the first to notice it is a surface. Lean checks that it is a surface with boundary and that the
+  distance is exactly 5. Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Santos/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/santos-dual-diameter.md).
+- **BU-1: Burckel's higher-neighbourhood conjecture is false, checked in Lean** (2026-11-29, about 9:45 PM ET). A
+  conjecture in Sullivan's 2006 survey on the Caccetta–Häggkvist problem says: if a network of one-way links has no
+  loop of length k or less, some node has at least as many nodes exactly k steps away as k − 1 steps away. (For
+  k = 2 this is Seymour's famous second-neighbourhood conjecture, which stays open.) Ferudun (zenodo
+  10.5281/zenodo.23445795, Oct 2026) found that the 13-node network where each node x links to x + 1, x + 3 and
+  x + 4 (mod 13) breaks it for k = 3: every node has 5 nodes at distance 2 but only 4 at distance 3. Lean checks
+  this and the k = 4 case (21 nodes). Standard axioms only. First formal check we know of. Internal audit: pass.
+  Proof: [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Burckel/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/burckel-higher-neighbourhood.md).

@@ -37,6 +37,18 @@ links = [["LowerBoundK.lean", "Lab/Erdos757/LowerBoundK.lean"], ["Lab/HenningYeo
 
 [[result]]
 kind = "ours"
+date = "2026-11-29"
+title = "Erdős #757: f(25) = 15, and the 5/9 rule holds up to 30 points"
+line = "No (4,5)-set of 25 numbers has largest Sidon subset 14, so f(25) = 15 (listed as open); and the inequality 9τ ≤ 3n + m, which would make 5/9 the exact answer, holds for every (4,5)-set of at most 30 points."
+status = ["computer proof", "audited"]
+novelty = "new"
+note = "Exact enumeration of abstract progression structures with our own engine, plus exact realisability tests; uses our Lean Henning–Yeo bound. The inequality I11 (11τ ≤ 3n + 2m) was first checked for n ≤ 27 by hturcotte1/Erdos-757; we re-verified it independently and extended it to n ≤ 30. Audited: f(25) (PR 312), n ≤ 28 (PR 351), n = 29, 30 (PR 835). Also found Q8, an 8-point progression pattern no (4,5)-set contains."
+prs = [312, 351, 835]
+links = [["cell25/README.md", "explorer/erdos757/cell25/README.md"], ["Q8.md", "explorer/erdos757/census/Q8.md"], ["ledger", "ledger/erdos-757.md"]]
+
+
+[[result]]
+kind = "ours"
 date = "2026-11-28"
 title = "Non-Cancelling Intersections conjecture"
 line = "An explicit counterexample with 238,331 elements; the published refutation (Wilhelm, 2026) only shows one exists with about 10^15 elements."
@@ -142,7 +154,7 @@ line = "Two-colourings of 0..p−1 with share 479/4356 ≈ 0.10996 of one-colour
 status = ["computer proof", "audited"]
 novelty = "others-first"
 note = "Not a record: an unrefereed online project (Marquardt, Nov 2026) already reached ≈ 0.10964, and our colourings turned out to be a special case of his."
-prs = []
+prs = [818]
 links = [["explorer/erdos1186", "explorer/erdos1186/"], ["ledger", "ledger/erdos-1186.md"]]
 
 # ---------------------------------------------------------------- first formal proofs of others' work
@@ -155,7 +167,7 @@ line = "The answer to Erdős #757 is at most 5/9, proved in Lean for every size 
 status = ["Lean-checked", "audited"]
 novelty = "first-formal"
 note = "The construction is a reader's post online (Oct 2026). Before our check the all-sizes claim rested on AI referees only. Earlier the same day we also Lean-proved 7/12 (Gyárfás–Lehel) and 4/7 (Ma–Tang)."
-prs = []
+prs = [818]
 links = [["FiveNinths.lean", "Lab/Erdos757/FiveNinths.lean"], ["FourSevenths.lean", "Lab/Erdos757/FourSevenths.lean"], ["UpperBound.lean", "Lab/Erdos757/UpperBound.lean"], ["ledger", "ledger/erdos-757.md"]]
 
 [[result]]
@@ -166,7 +178,7 @@ line = "The lower bound 9/17 for Erdős #757 is Lean-checked with no assumptions
 status = ["Lean-checked", "audited with notes"]
 novelty = "first-formal"
 note = "Lower bound due to Ma–Tang. About 7,700 lines of Lean; we found and fixed two small issues in the published Henning–Yeo proof."
-prs = []
+prs = [818]
 links = [["Unconditional.lean", "Lab/Erdos757/Unconditional.lean"], ["Lab/HenningYeo", "Lab/HenningYeo/"], ["ledger", "ledger/erdos-757.md"]]
 
 [[result]]
@@ -188,7 +200,7 @@ line = "No Boolean function of degree at most 4 has sensitivity 10, via a short 
 status = ["Lean-checked", "audited"]
 novelty = "others-first"
 note = "Result due to Koshta (2026); Pinho published a short proof before ours. We have not seen an earlier Lean proof."
-prs = []
+prs = [818]
 links = [["Degree4.lean", "Lab/C37/Degree4.lean"], ["ledger", "ledger/c37-degree-sensitivity.md"]]
 
 [[result]]
@@ -199,7 +211,7 @@ line = "C44 ≥ 3/2, by checking the Chiarelli–Hatami–Saks construction for 
 status = ["Lean-checked", "audited"]
 novelty = "first-formal"
 note = "Chiarelli–Hatami–Saks, arXiv:1801.08564."
-prs = []
+prs = [818]
 links = [["LowerBound.lean", "Lab/C44/LowerBound.lean"], ["ledger", "ledger/c44-relevant-variables.md"]]
 
 [[result]]
@@ -210,7 +222,7 @@ line = "The conjecture D(C_n^r) = r(n−1)+1 is false: Gao–Geroldinger–Wang�
 status = ["Lean-checked", "audited"]
 novelty = "first-formal"
 note = "Gao–Geroldinger–Wang–Zeng, arXiv:2611.24775 (preprint, not yet refereed). Also the single case C_6^15 and the r ≥ 5n/2 family."
-prs = []
+prs = [818]
 links = [["FloorTerm.lean", "Lab/Davenport/FloorTerm.lean"], ["GeneralFamily.lean", "Lab/Davenport/GeneralFamily.lean"], ["VanEmdeBoasKruyswijk.lean", "Lab/Davenport/VanEmdeBoasKruyswijk.lean"], ["ledger", "ledger/davenport-vebk.md"]]
 
 [[result]]
@@ -718,7 +730,7 @@ line = "No block composition of known extremal pieces with up to 9 blocks (488 s
 status = ["computer search", "audited"]
 novelty = "negative"
 note = "Solver verdicts, not proofs. Beating the record needs a genuinely new building block."
-prs = []
+prs = [818]
 links = [["explorer/c44", "explorer/c44/"], ["ledger", "ledger/c44-relevant-variables.md"]]
 
 [[result]]
@@ -771,7 +783,7 @@ links = [["explorer/erdos64", "explorer/erdos64/README.md"], ["ledger", "ledger/
 kind = "ecology"
 date = "2026-11-29"
 title = "Limit cycles in 3-species Lotka–Volterra food webs"
-line = "Certified weak foci giving 8 small limit cycles in a mutualism-plus-predation web (tri10; as far as we can find the first 8 outside pure competition, matching the overall record), in a predation-plus-competition web at mild parameters (tri02), and in a web mixing all three interaction types (tri04; the mildest of our own order-8 points), 7 in three more webs mixing mutualism with competition or predation (tri03, tri11, tri13), 6 in three more (tri05, tri07, tri12), 5 for omnivory (tri14; best published count we found: 2), for two predators competing for one prey (tri06) and for one predator with two competing prey (tri08), and 3 for the predation loop (tri15)."
+line = "Certified weak foci giving 8 small limit cycles in a mutualism-plus-predation web (tri10; as far as we can find the first 8 outside pure competition, matching the overall record), in a predation-plus-competition web at mild parameters (tri02), in a web mixing all three interaction types (tri04; the mildest of our own order-8 points), in a web where one species depends on two competing partners (tri03), and in a web where one predator eats two mutualists (tri13), 7 in three more webs: two mixing mutualism with predation (tri11, tri12) and a predation-plus-competition web at mild parameters (tri07), 6 in one more (tri05), 5 for omnivory (tri14; best published count we found: 2), for two predators competing for one prey (tri06) and for one predator with two competing prey (tri08), and 3 for the predation loop (tri15)."
 status = ["certified numerics", "audited"]
 novelty = "new"
 note = "Weak-focus orders certified with ball arithmetic (Krawczyk test); not Lean. The order-8 and one order-7 point came from helper searches. We also independently re-certified the four weak-focus certificates of the 8-cycle competitive preprint arXiv:2611.29524."
@@ -788,6 +800,17 @@ novelty = "unknown"
 note = "Short Stokes/curl argument in log coordinates (method of Busenberg–van den Driessche 1993), with the spanning surface built from the periodic orbit, so no boundedness assumption is needed. May be folklore; not Lean-checked."
 prs = [429]
 links = [["proof", "ledger/lv3-balanced-no-cycles.md"], ["numerics", "explorer/lv3-limit-cycles/balanced_check.py"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "At most 1 small cycle in balanced predation loops (LV3-C2)"
+line = "Proved that in the rock-paper-scissors food web (1 eats 2, 2 eats 3, 3 eats 1) with equal self-limitation and either equal conversion efficiency or equal predation pressure, every Hopf bifurcation is supercritical except at the perfectly symmetric web: at most one small limit cycle is born, and it is stable. The first proved cycle cap for a web family that can oscillate."
+status = ["computer proof", "audited with notes"]
+novelty = "unknown"
+note = "Local result (small cycles at the equilibrium); two 3-parameter families inside tri15. Exact L1 (degree 11), sign via a 2-level cylindrical decomposition with certified root isolation, zeros via resultants; the last location check uses 200-digit numerics. The full tri15 cap of 3 (LV3-C1) remains a conjecture. Internal audit passed for both families (keeping the 200-digit qualifier)."
+prs = [818]
+links = [["proof", "ledger/lv3-tri15-slice-cap.md"], ["code", "explorer/lv3-limit-cycles/sliceE_cad.py"]]
 
 [[result]]
 kind = "ecology"
@@ -889,6 +912,17 @@ prs = [794]
 links = [["Cube14.lean", "Lab/BoxFree/Cube14.lean"], ["ledger", "ledger/box-free-cubes.md"]]
 
 [[result]]
+kind = "formal"
+date = "2026-11-29"
+title = "Ok's deletion-ratio conjecture (acyclic orientations vs spanning trees)"
+line = "False: deleting the edge uv from a 3-vertex multigraph lowers a/τ from 6/29 to 4/20."
+status = ["Lean-checked"]
+novelty = "first-formal"
+note = "Chen, hexagonmath 2610.00431 (AI-assisted, unrefereed); conjecture: Ok's PhD thesis, Conjecture 7.2.1."
+prs = [814]
+links = [["Main.lean", "Lab/OkTutte/Main.lean"], ["ledger", "ledger/ok-tutte-deletion.md"]]
+
+[[result]]
 kind = "ecology"
 date = "2026-11-29"
 title = "9 limit cycles in a 4-species food web (LV4-2)"
@@ -909,3 +943,102 @@ novelty = "unknown"
 note = "Permanence via Hofbauer/Jansen average-Lyapunov criterion, dissipativity via exact copositivity, Hopf points certified with cert.py. Includes a role table for restoration."
 prs = [801]
 links = [["proof", "ledger/lv3-cycle-forever.md"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "11 limit cycles in a 4-species food web (LV4-3)"
+line = "The same 4-species web as LV4-2 (two competing prey, a consumer of one, a top predator eating all three; all self-limited and able to grow on their own) can have 11 small limit cycles around one coexistence point."
+status = ["certified numerics", "audited"]
+novelty = "unknown"
+note = "Ball-arithmetic Krawczyk certificate (cert4.py), L11 = 2.8585e9 at rad 50 / prec 1300 and rad 70 / prec 1800; the Auditor's independent return-map simulation gives drift exponent 23 = 2*11+1. Both other eigenvalues stable. A lower bound only."
+prs = [829]
+links = [["certificate", "explorer/lv4-limit-cycles/certs/tri02_top_order11.json"], ["ledger", "ledger/lv4-limit-cycles.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-29"
+title = "Sportiello's coloured-permutation conjecture (Oberwolfach 2018)"
+line = "False: the band −3 ≤ y − x ≤ 4 in [7]² is digitally convex with A = 536 > 515 = B."
+status = ["Lean-checked"]
+novelty = "first-formal"
+note = "Ferudun, zenodo 10.5281/zenodo.23006715 (AI-assisted, unrefereed); conjecture: Sportiello, Oberwolfach Reports 15 (2018), p. 1456."
+prs = [949]
+links = [["Main.lean", "Lab/Sportiello/Main.lean"], ["ledger", "ledger/sportiello-coloured-permutations.md"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "10 limit cycles with a specialist predator (LV4-4)"
+line = "A 3-species mutualist module (species 1 helps and is helped by 2 and 3; 2 eats 3) plus a predator that eats only species 1, all self-limited, can have 10 small limit cycles around one coexistence point."
+status = ["certified numerics", "audited"]
+novelty = "unknown"
+note = "Ball-arithmetic Krawczyk certificate (cert4.py), L10 = -2.11177 at rad 45 / prec 1100 and rad 60 / prec 1500; the Auditor's independent return-map simulation gives drift exponent about 21 = 2*10+1. Both other eigenvalues stable. A lower bound only."
+prs = [962]
+links = [["certificate", "explorer/lv4-limit-cycles/certs/tri10_top1_order10.json"], ["ledger", "ledger/lv4-limit-cycles.md"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "Prime oscillating food webs at 4 and 5 species (LV4-P1, LV4-P3)"
+line = "Webs that can start oscillating (Hopf point with the other eigenvalues stable) although no smaller sub-web or one-link-fewer web can: exactly 3 at 4 species (square loops with negative feedback; the 3 positive-feedback squares, including the diamond, provably never have a Hopf point) and exactly 20 at 5 species (8 pentagons, 12 calm squares with one extra species)."
+status = ["certified numerics", "computer proof", "audited"]
+novelty = "unknown"
+note = "Exhaustive enumeration of sign patterns; ball-arithmetic Krawczyk certificates (cert4.py, cert5.py); exact AM-GM certificate that the Hurwitz quantity stays positive for the 3 Hopf-free squares. Local result (small cycles near the coexistence point). Attracting cycles certified for the 3 four-species primes and 14 of the 20 five-species primes."
+prs = [980]
+links = [["4-species script", "explorer/lv4-limit-cycles/primes4.py"], ["5-species script", "explorer/lv4-limit-cycles/primes5.py"], ["ledger", "ledger/lv4-limit-cycles.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-29"
+title = "Heinig's near-square question (Oberwolfach 2014)"
+line = "Negative: K_{4,3} plus a matching in the larger side has minimum degree 4 but no spanning near-square of C_7 (both readings)."
+status = ["Lean-checked"]
+novelty = "first-formal"
+note = "Ferudun, zenodo 10.5281/zenodo.23004012 (AI-assisted, unrefereed; all odd n >= 7 on paper, n = 7 in Lean); question: Heinig, Oberwolfach Reports 11 (2014), pp. 81-82."
+prs = [967]
+links = [["Main.lean", "Lab/Heinig/Main.lean"], ["ledger", "ledger/heinig-near-square.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-30"
+title = "Melnikov's valency-variety problem (Vizing 1968; Jensen–Toft)"
+line = "False: a 37-vertex graph with 30 distinct degrees has bound ceil(15/7) = 3 but chromatic number 3, not more."
+status = ["Lean-checked"]
+novelty = "first-formal"
+note = "Ferudun, zenodo 10.5281/zenodo.23261539 (AI-assisted, unrefereed); problem: Melnikov, recorded by Vizing (1968), Jensen-Toft, Graph Coloring Problems."
+prs = [1010]
+links = [["Main.lean", "Lab/Melnikov/Main.lean"], ["ledger", "ledger/melnikov-valency-variety.md"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "12 limit cycles in a 4-species food web (LV4-6)"
+line = "A 3-species module (one species eats a second and competes with a third, which also competes with the second) plus a top predator eating all three, all self-limited, can have 12 small limit cycles around one coexistence point."
+status = ["certified numerics", "audited"]
+novelty = "unknown"
+note = "Ball-arithmetic Krawczyk certificate (cert4.py), L12 = 3.1318e9 at rad 55 / prec 1500 and rad 70 / prec 2000; the Auditor's independent return-map simulation gives drift exponent 25 = 2*12+1. Both other eigenvalues stable. A lower bound only. Same PR: orders 11, 10, 10 in three other webs (LV4-7 to LV4-9)."
+prs = [1025]
+links = [["certificate", "explorer/lv4-limit-cycles/certs/tri02_top_order12.json"], ["ledger", "ledger/lv4-limit-cycles.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-30"
+title = "Santos's dual-diameter question for surfaces with boundary (Oberwolfach 2012)"
+line = "Negative: a 7-vertex triangulation of the projective plane minus two discs has dual diameter 5 > n - 3 = 4."
+status = ["Lean-checked"]
+novelty = "first-formal"
+note = "Ferudun, zenodo 10.5281/zenodo.23072344 (AI-assisted, unrefereed); the complex also appears in Holmes (2018), not identified as a surface; question: Santos, Oberwolfach Reports 9 (2012), p. 1480."
+prs = [1044]
+links = [["Main.lean", "Lab/Santos/Main.lean"], ["ledger", "ledger/santos-dual-diameter.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-30"
+title = "Burckel's exact-distance higher-neighbourhood conjecture (Sullivan's survey, Conj. 6.13)"
+line = "False for k = 3 and 4: Cay(Z/13, {1,3,4}) has no directed cycle of length <= 3 but every vertex has 5 vertices at distance 2 and only 4 at distance 3."
+status = ["Lean-checked"]
+novelty = "first-formal"
+note = "Ferudun, zenodo 10.5281/zenodo.23445795 (AI-assisted, unrefereed; all k >= 3 on paper, k = 3 and 4 in Lean); conjecture: Sullivan, arXiv:math/0605646, Conjecture 6.13. The case k = 2 (second-neighbourhood) is open."
+prs = [1111]
+links = [["Main.lean", "Lab/Burckel/Main.lean"], ["ledger", "ledger/burckel-higher-neighbourhood.md"]]

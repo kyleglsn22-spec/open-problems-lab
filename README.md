@@ -77,7 +77,7 @@ The same steps run on every pull request and push; see the [Actions tab](https:/
 
 ## How this was made
 
-This is a one-person project run with AI assistance: Claude (Anthropic) wrote the Lean proofs and
+This is a small project run with AI assistance: Claude (Anthropic) wrote the Lean proofs and
 search code, and a separate AI session reviewed each claim, checking that every Lean statement
 matches the problem as published and re-running computations with independently written code.
 The Lean kernel, not any AI or person, is the judge of correctness; the remaining human-trust
@@ -85,6 +85,13 @@ points are the *statements* (please check them).
 Since 2026-11-27 all work happens here in the open; see [WORKFLOW.md](WORKFLOW.md) for how. Notes
 dated before then that say "PR #n" refer to the earlier private working repository, not to this
 repository's pull requests.
+
+## Contributors
+
+- **Christopher Gilson**: lead.
+- **Ben Bailey (RocketSloth)** ([GitHub](https://github.com/RocketSloth)): helper searches.
+
+Results that the helper searches took part in credit both.
 
 ## Citing
 

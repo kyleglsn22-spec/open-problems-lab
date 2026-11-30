@@ -1,0 +1,48 @@
+CHECK (29, 14, 11, 3) slack -6 classes 0
+CHECK (29, 15, 11, 3) slack -4 classes 0
+CHECK (29, 16, 11, 3) slack -2 classes 0
+CHECK (29, 20, 12, 3) slack -5 classes 0
+CHECK (29, 21, 12, 3) slack -3 classes 0
+CHECK (29, 22, 12, 3) slack -1 classes 0
+CHECK (29, 26, 13, 3) slack -4 classes 0
+CELL (25, 15, 9, 3) classes 6849 secs 110.8 [d=2 tp=8 S=10 decs=187 in=2295 hits=55 nodes=197644] [d=3 tp=8 S=8 decs=104 in=9536 hits=495255 nodes=1139760880]
+CELL (26, 18, 10, 3) classes 29056 secs 2695.9 [d=3 tp=9 S=6 decs=92 in=896462 hits=1298933 nodes=33065227290]
+CELL (27, 21, 11, 3) classes 4553 secs 5672.8 [d=3 tp=10 S=4 decs=44 in=1233449 hits=165407 nodes=9739150172]
+CELL (28, 24, 12, 3) classes 0 secs 5781.4 [d=3 tp=11 S=2 decs=11 in=30645 hits=0 nodes=99488314]
+CELL (25, 23, 11, 3) classes 0 secs 10.8 [d=3 tp=10 S=2 decs=4 in=15429 hits=0 nodes=2659790]
+CELL (29, 27, 13, 3) classes 0 secs 5792.3 [d=3 tp=12 S=0 decs=3 in=3 hits=0 nodes=111]
+CHECK (29, 27, 13, 3) slack -2 classes 0
+I11 VERIFIED n=29 (8 negative cells, all empty)
+CELL (30, 15, 11, 3) classes 0 secs 2.9 [d=2 tp=10 S=3 decs=20 in=7 hits=0 nodes=12972] [d=3 tp=10 S=1 decs=4 in=2 hits=0 nodes=1192194]
+CHECK (30, 15, 11, 3) slack -1 classes 0
+CELL (30, 18, 12, 3) classes 0 secs 0.0 
+CHECK (30, 18, 12, 3) slack -6 classes 0
+CELL (27, 13, 9, 2) classes 3 secs 0.3 [d=2 tp=8 S=12 decs=100 in=190 hits=261 nodes=541434] [d=2 tp=9 S=1 decs=4 in=1 hits=0 nodes=9469]
+CELL (28, 15, 10, 2) classes 0 secs 0.9 [d=2 tp=9 S=8 decs=137 in=391 hits=0 nodes=324677]
+CELL (29, 17, 11, 2) classes 0 secs 0.9 [d=2 tp=10 S=4 decs=71 in=8 hits=0 nodes=751]
+CELL (30, 19, 12, 3) classes 0 secs 0.9 [d=2 tp=11 S=0 decs=12 in=0 hits=0 nodes=0]
+CHECK (30, 19, 12, 3) slack -4 classes 0
+CELL (27, 14, 9, 2) classes 133 secs 1.3 [d=2 tp=8 S=14 decs=297 in=1525 hits=13283 nodes=2285286] [d=2 tp=9 S=3 decs=20 in=7 hits=0 nodes=30601]
+CELL (28, 16, 10, 2) classes 0 secs 4.7 [d=2 tp=9 S=10 decs=293 in=2686 hits=0 nodes=839242]
+CELL (29, 18, 11, 2) classes 0 secs 5.2 [d=2 tp=10 S=6 decs=154 in=68 hits=0 nodes=1077]
+CELL (26, 17, 10, 2) classes 0 secs 0.1 [d=2 tp=9 S=6 decs=92 in=57 hits=0 nodes=94]
+CELL (23, 16, 9, 2) classes 0 secs 0.0 
+CELL (20, 15, 8, 2) classes 0 secs 0.0 
+CELL (17, 14, 7, 2) classes 0 secs 0.0 
+CELL (28, 14, 10, 3) classes 0 secs 10.8 [d=2 tp=9 S=6 decs=45 in=61 hits=0 nodes=111594] [d=3 tp=9 S=4 decs=11 in=18 hits=0 nodes=7909606]
+CELL (29, 17, 11, 3) classes 0 secs 17.6 [d=2 tp=10 S=4 decs=71 in=8 hits=0 nodes=751] [d=3 tp=10 S=2 decs=24 in=174 hits=0 nodes=32332500]
+CELL (30, 20, 12, 3) classes 0 secs 25.1 [d=2 tp=11 S=2 decs=38 in=0 hits=0 nodes=0] [d=3 tp=11 S=0 decs=12 in=18 hits=0 nodes=2417007]
+CHECK (30, 20, 12, 3) slack -2 classes 0
+CELL (30, 24, 13, 3) classes 0 secs 0.0 
+CHECK (30, 24, 13, 3) slack -5 classes 0
+CELL (30, 25, 13, 3) classes 0 secs 0.0 
+CHECK (30, 25, 13, 3) slack -3 classes 0
+CELL (25, 13, 8, 2) classes 630 secs 2.3 [d=2 tp=7 S=17 decs=311 in=1710 hits=60584 nodes=2159671] [d=2 tp=8 S=6 decs=42 in=60 hits=28920 nodes=198001]
+CELL (26, 15, 9, 2) classes 113 secs 5.6 [d=2 tp=8 S=13 decs=351 in=7069 hits=7235 nodes=2046049] [d=2 tp=9 S=2 decs=19 in=1 hits=0 nodes=740]
+CELL (26, 14, 9, 3) classes 232 secs 26.4 [d=2 tp=8 S=11 decs=190 in=952 hits=207 nodes=716921] [d=2 tp=9 S=0 decs=6 in=0 hits=0 nodes=0] [d=3 tp=8 S=9 decs=71 in=546 hits=38406 nodes=145190125]
+CELL (27, 17, 10, 3) classes 3111 secs 1459.6 [d=2 tp=9 S=9 decs=227 in=2051 hits=0 nodes=27578] [d=3 tp=9 S=7 decs=134 in=127125 hits=223464 nodes=14209293039]
+CELL (28, 20, 11, 3) classes 4498 secs 10270.9 [d=3 tp=10 S=5 decs=93 in=2094528 hits=236387 nodes=55646056224]
+CELL (29, 23, 12, 3) classes 45 secs 11943.2 [d=3 tp=11 S=3 decs=36 in=252026 hits=1640 nodes=3279048456]
+CELL (30, 26, 13, 3) classes 0 secs 11965.8 [d=3 tp=12 S=1 decs=8 in=2219 hits=0 nodes=8949577]
+CHECK (30, 26, 13, 3) slack -1 classes 0
+I11 VERIFIED n=30 (7 negative cells, all empty)
