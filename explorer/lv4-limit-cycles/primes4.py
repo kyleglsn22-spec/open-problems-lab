@@ -6,9 +6,15 @@ obtained by deleting one link. This script enumerates all 785 sign patterns of a
 and keeps those that are
   * not provably calm themselves, and
   * whose four 3-species sub-webs are all provably calm (LV3-B2: balanced, or predation-only forest).
-Provably calm ('NEVER'): balanced (some sign flip s gives s_i s_j A_ij <= 0, LV3-B1 argument works in any
-dimension), predation-only forest (Volterra's Lyapunov function), or disconnected into two 2-species webs
-(planar LV with self-limitation has no cycles).
+'NEVER' (no transversally stable Hopf point, for any magnitudes):
+  * balanced (some sign flip s gives s_i s_j A_ij <= 0): after the flip the Jacobian is a Metzler matrix, whose
+    rightmost eigenvalue is real (Perron-Frobenius), so a purely imaginary pair never comes with all other eigenvalues
+    stable. In 3 species balanced webs have no periodic orbit at all (LV3-B1, Stokes in R^3); in 4+ species that
+    global statement is NOT claimed (balanced connected webs are monotone systems: no stable periodic orbit, Hirsch);
+    balanced trees (competition/mutualism only, no loop) are symmetrizable, V = sum d_i r_i x_i - 1/2 x^T D A x is a
+    strict Lyapunov function in any dimension, so they are globally calm;
+  * predation-only forest (Volterra's Lyapunov function: globally stable equilibrium);
+  * disconnected into two 2-species webs (planar LV with self-limitation has no cycles).
 For each survivor it reports link-minimality and the certificate (cert4.py) or the numerical evidence.
 
     python3 primes4.py            # enumeration + certificate table
@@ -121,8 +127,8 @@ if __name__ == '__main__':
             B = [r[:] for r in A]; B[i][j] = B[j][i] = 0
             minimal &= never(B)
         cands.append((c, A, minimal))
-    print(f'{len(pats)} patterns up to relabelling; {nnever} provably calm; '
-          f'{len(cands)} not provably calm with every 3-species sub-web provably calm:')
+    print(f'{len(pats)} patterns up to relabelling; {nnever} excluded (NEVER); '
+          f'{len(cands)} not excluded with every 3-species sub-web excluded:')
     for c, A, minimal in sorted(cands, key=lambda x: desc(x[1])):
         g = links(A)
         line = f'  {len(g)} links | {"link-minimal" if minimal else "NOT link-minimal"} | {desc(A):55s} | '
