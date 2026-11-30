@@ -6,7 +6,7 @@ Everything this lab has done so far, in one place, newest first within each grou
 
 | New results found here | First formal proofs of published results | Ruled out by computer search | Ecology | Lean-checked in total |
 | ---: | ---: | ---: | ---: | ---: |
-| 14 | 52 | 8 | 14 | 64 |
+| 14 | 53 | 8 | 14 | 65 |
 
 **What the labels mean.** *Lean-checked*: the Lean proof checker verified every step (standard axioms only, re-checked by an independent kernel checker in CI). *Exact computer proof* / *certified numerics*: a computer calculation with exact or rigorously bounded arithmetic, not Lean. *Exhaustive search*: every case in the stated range was checked. *Computer search*: evidence, not a proof. *Audited*: a separate reviewer who did not write the work re-checked it (an in-house review; outside review is welcome). *New* / *first formal proof*: we searched and found nobody who did this before, but we may have missed something. *Others first*: someone else had it before us.
 
@@ -39,6 +39,7 @@ The mathematics is other people's; we gave what appears to be the first machine-
 
 | Date | Result | Status | Proof |
 | --- | --- | --- | --- |
+| 2026-11-30 | **Melnikov's valency-variety problem (Vizing 1968; Jensen–Toft).** False: a 37-vertex graph with 30 distinct degrees has bound ceil(15/7) = 3 but chromatic number 3, not more.<br>*Ferudun, zenodo 10.5281/zenodo.23261539 (AI-assisted, unrefereed); problem: Melnikov, recorded by Vizing (1968), Jensen-Toft, Graph Coloring Problems.* | Lean-checked<br>**first formal proof** | [Main.lean](Lab/Melnikov/Main.lean)<br>[ledger](ledger/melnikov-valency-variety.md)<br>[PR #1010](https://github.com/kyleglsn22-spec/open-problems-lab/pull/1010) |
 | 2026-11-29 | **Erdős #757: exact values f(20) = 12, f(22) = 13.** Every 20-point (4,5)-set has a 12-point Sidon subset (22 points: 13), and these numbers cannot be improved.<br>*The values were found first by others with computer searches (hturcotte1/Erdos-757, Salavatov). Our proof is a different short argument via Henning–Yeo and the first Lean proof we know of.* | Lean-checked<br>audited<br>**others first** | [ExactValues.lean](Lab/Erdos757/ExactValues.lean)<br>[ledger](ledger/erdos-757.md)<br>[PR #276](https://github.com/kyleglsn22-spec/open-problems-lab/pull/276) |
 | 2026-11-29 | **Hessian conjecture in five variables.** False: a degree-14 polynomial in five variables with Hessian determinant 128 whose gradient is not one-to-one.<br>*Meng–Yang, arXiv:2607.22198.* | Lean-checked<br>audited (with notes)<br>**first formal proof** | [Main.lean](Lab/Hessian/Main.lean)<br>[ledger](ledger/hessian-conjecture.md)<br>[PR #113](https://github.com/kyleglsn22-spec/open-problems-lab/pull/113) |
 | 2026-11-29 | **Gravier–Maffray–Mohar clique-partition conjecture (2003).** False: a 20-vertex ring of five 4-cliques where overlapping lists give fewer colour sets than any clique split.<br>*arXiv:2611.07924.* | Lean-checked<br>audited (with notes)<br>**first formal proof** | [Main.lean](Lab/CliquePartition/Main.lean)<br>[ledger](ledger/clique-partition.md)<br>[PR #261](https://github.com/kyleglsn22-spec/open-problems-lab/pull/261) |
