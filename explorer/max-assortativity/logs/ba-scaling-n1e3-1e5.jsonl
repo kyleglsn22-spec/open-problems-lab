@@ -1,0 +1,5 @@
+{"n": 1000, "seeds": 20, "rank_bound_median": 0.3661, "q10": 0.2631, "q90": 0.4741, "frac_below_0_3": 0.3, "exact_first2": [0.2899, 0.4665]}
+{"n": 3000, "seeds": 20, "rank_bound_median": 0.3607, "q10": 0.2485, "q90": 0.4784, "frac_below_0_3": 0.3, "exact_first2": [0.2808, 0.4944]}
+{"n": 10000, "seeds": 20, "rank_bound_median": 0.3274, "q10": 0.2355, "q90": 0.4427, "frac_below_0_3": 0.35, "exact_first2": [0.2371, 0.4697]}
+{"n": 30000, "seeds": 20, "rank_bound_median": 0.3043, "q10": 0.2296, "q90": 0.3974, "frac_below_0_3": 0.45, "exact_first2": [0.234, 0.4358]}
+{"n": 100000, "seeds": 20, "rank_bound_median": 0.273, "q10": 0.2134, "q90": 0.3436, "frac_below_0_3": 0.7, "exact_first2": []}
