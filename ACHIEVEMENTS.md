@@ -985,3 +985,72 @@ Words we use:
   species plus a top predator: 10), found by helper search seats. Rigorous ball-arithmetic certificates, internally
   audited with independent simulation checks (drift exponent 25 = 2·12 + 1 for the record): PR #1025,
   [ledger](ledger/lv4-limit-cycles.md) (LV4-6 to LV4-9).
+- **SA-1: Santos's dual-diameter question (Oberwolfach 2012) has a negative answer, checked in Lean** (2026-11-29,
+  about 9 PM ET). Santos asked whether every triangulated surface with boundary on n vertices has "dual diameter"
+  at most n − 3: you can walk between any two triangles, crossing shared edges, in at most n − 3 steps. Ferudun
+  (zenodo 10.5281/zenodo.23072344, Oct 2026) points out a 7-vertex surface, the projective plane minus two discs
+  with 10 triangles, where two triangles are 5 steps apart, beating the bound 4. The same complex already appears in
+  Holmes (2018), so his results implicitly answered the question; Ferudun was the first to notice it is a surface. Lean checks that it is a surface with boundary and that the
+  distance is exactly 5. Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Santos/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/santos-dual-diameter.md).
+- **BU-1: Burckel's higher-neighbourhood conjecture is false, checked in Lean** (2026-11-29, about 9:45 PM ET). A
+  conjecture in Sullivan's 2006 survey on the Caccetta–Häggkvist problem says: if a network of one-way links has no
+  loop of length k or less, some node has at least as many nodes exactly k steps away as k − 1 steps away. (For
+  k = 2 this is Seymour's famous second-neighbourhood conjecture, which stays open.) Ferudun (zenodo
+  10.5281/zenodo.23445795, Oct 2026) found that the 13-node network where each node x links to x + 1, x + 3 and
+  x + 4 (mod 13) breaks it for k = 3: every node has 5 nodes at distance 2 but only 4 at distance 3. Lean checks
+  this and the k = 4 case (21 nodes). Standard axioms only. First formal check we know of. Internal audit: pass.
+  Proof: [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Burckel/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/burckel-higher-neighbourhood.md).
+- **IN-1: Ingram's Conjecture 4 on Hénon maps is false as printed, checked in Lean** (2026-11-29, about 10:15 PM
+  ET). A 2024 problem list on Hénon maps (a classic simple model of chaotic dynamics in the plane) conjectured
+  that, apart from finitely many values of the "squash factor" δ, rational starting points can only repeat with
+  period 1 or 2. Ferudun (zenodo 10.5281/zenodo.23445974, Oct 2026) wrote down a period-3 rational orbit for
+  every δ. Lean checks this, refuting the literal statement, the "finitely many exceptional pairs" reading, and the "for every δ, finitely many exceptional c" reading (at δ = 1); the weaker "for all but finitely many δ" form of that last reading is only refuted on paper. Ferudun notes that the
+  printed version probably isn't what was intended, so this is a modest result. Standard axioms only. First formal
+  check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Ingram/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ingram-henon-periods.md).
+- **BF-6: proof that the doubling trick behind the 16-cube can never go further** (2026-11-29, about 10 PM ET).
+  BF-5 doubled an 8 × 8 × 8 array with no "affine" box. A pencil-and-paper proof shows no such array exists at size 9
+  or more: a counting argument rules out 10 and up, and at 9 the count is exactly tight, which forces a 9 × 9 ±1 matrix
+  whose determinant squared would be 2²⁴·17, not a perfect square. So 16 is the most doubling can give; an answer of 17
+  to 20 would need a different construction. Internal audit: pass. Proof:
+  [counting.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/doubling/counting.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+
+- **CNG-1: A 2026 Nordhaus–Gaddum conjecture for the Cheeger constant is false, checked in Lean** (2026-11-29,
+  about 10:10 PM ET). The Cheeger constant measures how hard it is to cut a network into two well-sized pieces.
+  Kempton, Muthuprakash and Zaitzeff (arXiv:2606.12751, June 2026) conjectured which network, together with its
+  "opposite" network, has the largest possible value. Özdemir (zenodo 10.5281/zenodo.23685915, Oct 2026) noticed
+  that the fully connected network on 5 nodes already beats it: 3/4 against the predicted maximum 5/7. Lean checks
+  this from the definition, and also for 7 and 9 nodes. In every known violator the "opposite" network falls
+  apart, so the version that requires both to be connected is still open. Standard axioms only. First formal check
+  we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/CheegerNG/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/cheeger-nordhaus-gaddum.md).
+- **2026-11-30, about 12:10 AM ET. Erdős #757, notes 757-15: one forbidden pattern seems to be all rule A needs.** We
+  compared every abstract "progression pattern" (class C) with the ones real sets can actually have, wherever rule A is
+  tight or nearly so. At every tight case up to 23 points, the real patterns are exactly those that avoid Q8, our
+  8-point forbidden pattern. This gives a clean, purely combinatorial target that would prove rule A (and so 5/9):
+  "A′: rule A holds for every Q8-free pattern in C". It is true up to 30 points. We also listed every minimal
+  forbidden pattern up to 12 points (1, 2, 5, 11, 100 of them, all with exact certificates), so in general there are
+  many, but for rule A only Q8 has mattered so far. Internal audit: pass. Proof/notes: PR #1363,
+  [TIGHT.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/tight/TIGHT.md).
+
+- **G256-1: Graffiti.pc Conjecture 256, open since 2007, is false, checked in Lean** (2026-11-29, about
+  10:25 PM ET). Graffiti.pc is a computer program that guesses graph-theory inequalities; Conjecture 256 bounds
+  how many "monitor" nodes a network needs so that every node has a monitor next to it. Newton (zenodo
+  10.5281/zenodo.24427698, Nov 2026) found a 14-node network where 3 monitors suffice but the conjecture
+  demands more than 28/9. Lean checks this from the definitions, under all three readings of "edge
+  neighbourhood". Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Graffiti256/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/graffiti-pc-256.md).
+- **2026-11-29, about 11 PM ET. 13 small boom-bust cycles in one 4-species food web (LV4-12), up from 12.** Same
+  web as the 12 (a consumer eating one species while competing with a third, plus a top predator eating all three).
+  Also: **four pure competitors** carry 11 small cycles (LV4-13), so competition alone is enough; the mutualist module
+  plus a top predator carries 11 (LV4-10); and the consumer module plus a fourth competitor carries 10 (LV4-11). Helper
+  search seats found the last three. Rigorous ball-arithmetic certificates, internally audited with an independent
+  simulation check (drift exponent 27 = 2·13 + 1 for the record): PR #1388, [ledger](ledger/lv4-limit-cycles.md)
+  (LV4-10 to LV4-13).
