@@ -1060,6 +1060,6 @@ Words we use:
   a point's preimages into boundedly many irreducible pieces, unless the point is periodic. Tucker and Zhu
   (arXiv:2610.28688, Oct 2026) noticed that z ↦ z⁶ and the point −1 break this: after n steps the equation
   z^(6ⁿ) = −1 splits into n + 1 irreducible factors over the rationals. Lean checks this using Mathlib's
-  cyclotomic polynomials. Standard axioms only. First formal check we know of. Internal audit: pending. Proof:
+  cyclotomic polynomials. Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/EventualStability/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/jones-levy-eventual-stability.md).
