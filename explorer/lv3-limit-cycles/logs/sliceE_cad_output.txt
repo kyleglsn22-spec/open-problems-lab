@@ -1,0 +1,5 @@
+disc_q factors besides D48: ['b', 'b - p + 2', 'b*p + 4', 'b^2 + 2*p']
+aux polys E3, Q4 positive on quadrant: ok
+critical b values: 22  b-samples: 23  103.0s
+2-cells sampled: 102  cells with a root: 0  103.3s
+RESULT: N(b,p) = 0 on every open cell, so l1 >= 0 on R.

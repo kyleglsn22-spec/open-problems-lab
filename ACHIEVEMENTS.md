@@ -873,6 +873,14 @@ Words we use:
   20 (and 13-cubes exist too). Lean checks every box; standard axioms only. Internal audit: pass. Proof:
   [Cube14.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube14.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+- **OK-1: removing a redundant link can make a network relatively *less* rich in acyclic orientations, checked in
+  Lean** (2026-11-29, about 6:45 PM ET). Ok (PhD thesis, DTU 2015, Conjecture 7.2.1) conjectured that deleting a
+  non-bridge edge from a connected graph never lowers the ratio (acyclic orientations) / (spanning trees). Chen
+  (hexagonmath 2610.00431, Oct 2026) gave a tiny counterexample: three vertices, one edge uv, four parallel edges uw
+  and five parallel edges vw; the ratio drops from 6/29 to 4/20. Lean now counts all four numbers from the
+  definitions; standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/OkTutte/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ok-tutte-deletion.md).
 - **2026-11-29, 6:14 PM ET.** We found a 4-species food web (two competing prey, a consumer that eats one of them, and a
   top predator eating all three) with **9 small boom-bust cycles** around one coexistence point, one more than the best
   known for any 3-species web (8). Rigorous ball-arithmetic certificate, internally audited (including an
@@ -890,3 +898,16 @@ Words we use:
   eating all three) at a different set of interaction strengths carries **11 small boom-bust cycles** around one
   coexistence point, up from 9. Rigorous ball-arithmetic certificate, internally audited with an independent
   simulation check: PR #829, [ledger](ledger/lv4-limit-cycles.md) (LV4-3).
+- **2026-11-29, about 7 PM ET. LV3-C2: first proved cap on cycles for food webs that can oscillate.** In the
+  rock-paper-scissors loop (1 eats 2, 2 eats 3, 3 eats 1) with all species equally self-limited and either equal
+  conversion efficiency or equal predation pressure, every Hopf point is supercritical except the perfectly symmetric
+  web (a centre). So when the equilibrium loses stability exactly one small stable cycle appears: **at most 1 small
+  limit cycle**. Local result (cycles born at the equilibrium). Exact computer algebra with certified root isolation;
+  one final location check uses 200-digit numerics. Internal audit: pass (with that qualifier). Proof: PR #818,
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-tri15-slice-cap.md).
+- **2026-11-29, about 7:40 PM ET. Erdős #757, claim 757-14: rule A holds for every set of up to 30 points.** We
+  extended our own check of the inequality I11 to 29 and 30 points (15 more cases where it could fail, all empty;
+  about 9 hours of computing). Together with f(25) = 15, this means rule A (9τ ≤ 3n + m, which would make 5/9 the exact
+  answer to Erdős #757) holds for every qualifying set of at most 30 numbers. Internal audit: pass (13 of the 15 cases
+  rerun independently). Proof: PR #835,
+  [cell25/README.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/cell25/README.md).
