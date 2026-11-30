@@ -1,0 +1,6 @@
+{"spec": "n=18,q=16,shift=8,tflip=0,H=9,rot=1,neg=none", "result": "UNSAT", "vars": 660, "clauses": 302801, "secs": 12.9, "version": "box-free/ansatz.py v2", "chunk": 23}
+{"spec": "n=18,q=16,shift=8,tflip=0,H=15,rot=0,neg=none", "result": "TIMEOUT", "secs": 750.1, "version": "box-free/ansatz.py v2", "chunk": 23}
+{"spec": "n=18,q=16,shift=8,tflip=0,H=15,rot=1,neg=none", "result": "TIMEOUT", "secs": 750.1, "version": "box-free/ansatz.py v2", "chunk": 23}
+{"spec": "n=17,q=17,shift=1,tflip=0,H=1,rot=0,neg=none", "result": "TIMEOUT", "secs": 750.1, "version": "box-free/ansatz.py v2", "chunk": 23}
+{"spec": "n=17,q=17,shift=1,tflip=0,H=1,rot=1,neg=none", "result": "TIMEOUT", "secs": 750.1, "version": "box-free/ansatz.py v2", "chunk": 23}
+{"spec": "n=17,q=17,shift=1,tflip=0,H=2,rot=0,neg=none", "result": "UNSAT", "vars": 37, "clauses": 17129, "secs": 7.7, "version": "box-free/ansatz.py v2", "chunk": 23}

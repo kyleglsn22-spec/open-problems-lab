@@ -702,24 +702,31 @@ Words we use:
   (tri11, reached by continuing from the order-6 point). Ball-arithmetic certificates, not Lean. Internal audit: see
   ledger. Proof: [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-29: six nested cycles for two predators sharing one prey** (2026-11-30, about 4:10 AM ET).
+  In the 3-species Lotka–Volterra web where two competing predators share one prey, we certify a weak focus of
+  order 6, so 6 small limit cycles (up from 5), with all three species able to grow on their own. Found by the
+  helper searches (issue #699, run by Ben Bailey (RocketSloth)); certified by the third Auditor and reproduced by the maintainer. Ball-arithmetic
+  certificate, not Lean. Internal audit: pass. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri06_order6.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-28: seven nested cycles in a mild predation-and-competition web** (2026-11-29, about 8:50 PM ET).
   In the 3-species Lotka–Volterra web where 1 eats 2, 2 eats 3, and 1 and 3 compete, we certify a weak focus of order 7,
   so 7 small limit cycles (up from 6), with every species able to grow on its own and every interaction strength
-  between 0.18 and 1.76. Found by the helper searches (issue #696); reproduced and re-certified by the maintainer.
+  between 0.18 and 1.76. Found by the helper searches (issue #696), helper team incl. Ben Bailey (RocketSloth); reproduced and re-certified by the maintainer.
   Ball-arithmetic certificate, not Lean. Internal audit: pass. Proof:
   [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri07_order7.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-27: eight nested cycles when one predator eats two mutualists** (2026-11-29, about 8:20 PM ET).
   In the 3-species Lotka–Volterra web where species 1 eats both 2 and 3, and 2 and 3 help each other, we certify a
   weak focus of order 8, so 8 small limit cycles (up from 7). Six of the 16 three-species webs now reach 8.
-  Found by the helper searches (issue #692); reproduced and re-certified by the maintainer. Ball-arithmetic
+  Found by the helper searches (issue #692), helper team incl. Ben Bailey (RocketSloth); reproduced and re-certified by the maintainer. Ball-arithmetic
   certificate, not Lean. Internal audit: pass. Proof:
   [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri13_order8.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-26: seven nested cycles in a web of two mutualists and a predation link each way** (2026-11-29, about 8:20 PM ET).
   In the web where 1 and 2 are mutualists, 1 eats 3 and 3 eats 2, we certify a weak focus of order 7, so 7 small
   limit cycles (up from 6). Caveat: here the mutualism would run away on its own (see LV3-V2), so the cycles do not
-  come with every species persisting. Found by the helper searches (issue #697); reproduced and re-certified by the
+  come with every species persisting. Found by the helper searches (issue #697), helper team incl. Ben Bailey (RocketSloth); reproduced and re-certified by the
   maintainer. Ball-arithmetic certificate, not Lean. Internal audit: pass. Proof:
   [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri12_order7.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
@@ -727,7 +734,7 @@ Words we use:
   In the 3-species Lotka–Volterra web where species 1 is a mutualist of both 2 and 3 and those two compete (for example
   a plant that needs two rival pollinators), we certify a weak focus of order 8, so 8 small limit cycles (up from 7).
   Here species 1 cannot grow on its own, so it is an obligate mutualist. Five of the 16 three-species webs now reach 8.
-  Found by the helper searches (issue #686); reproduced and re-certified by the maintainer. Ball-arithmetic
+  Found by the helper searches (issue #686), helper team incl. Ben Bailey (RocketSloth); reproduced and re-certified by the maintainer. Ball-arithmetic
   certificate, not Lean. Internal audit: pass. Proof:
   [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri03_order8.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
@@ -1030,3 +1037,97 @@ Words we use:
   we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/CheegerNG/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/cheeger-nordhaus-gaddum.md).
+- **2026-11-30, about 12:10 AM ET. Erdős #757, notes 757-15: one forbidden pattern seems to be all rule A needs.** We
+  compared every abstract "progression pattern" (class C) with the ones real sets can actually have, wherever rule A is
+  tight or nearly so. At every tight case up to 23 points, the real patterns are exactly those that avoid Q8, our
+  8-point forbidden pattern. This gives a clean, purely combinatorial target that would prove rule A (and so 5/9):
+  "A′: rule A holds for every Q8-free pattern in C". It is true up to 30 points. We also listed every minimal
+  forbidden pattern up to 12 points (1, 2, 5, 11, 100 of them, all with exact certificates), so in general there are
+  many, but for rule A only Q8 has mattered so far. Internal audit: pass. Proof/notes: PR #1363,
+  [TIGHT.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/tight/TIGHT.md).
+
+- **G256-1: Graffiti.pc Conjecture 256, open since 2007, is false, checked in Lean** (2026-11-29, about
+  10:25 PM ET). Graffiti.pc is a computer program that guesses graph-theory inequalities; Conjecture 256 bounds
+  how many "monitor" nodes a network needs so that every node has a monitor next to it. Newton (zenodo
+  10.5281/zenodo.24427698, Nov 2026) found a 14-node network where 3 monitors suffice but the conjecture
+  demands more than 28/9. Lean checks this from the definitions, under all three readings of "edge
+  neighbourhood". Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Graffiti256/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/graffiti-pc-256.md).
+- **2026-11-29, about 11 PM ET. 13 small boom-bust cycles in one 4-species food web (LV4-12), up from 12.** Same
+  web as the 12 (a consumer eating one species while competing with a third, plus a top predator eating all three).
+  Also: **four pure competitors** carry 11 small cycles (LV4-13), so competition alone is enough; the mutualist module
+  plus a top predator carries 11 (LV4-10); and the consumer module plus a fourth competitor carries 10 (LV4-11). Helper
+  search seats found the last three. Rigorous ball-arithmetic certificates, internally audited with an independent
+  simulation check (drift exponent 27 = 2·13 + 1 for the record): PR #1388, [ledger](ledger/lv4-limit-cycles.md)
+  (LV4-10 to LV4-13).
+
+
+
+- **MA-2/MA-3: some power-law networks can never be made strongly assortative, and a simple formula says how
+  far they can go** (2026-11-29, about 11:05 PM ET). Jeremy Alm (from Alm and Mack, arXiv:1606.08768) noticed that
+  greedy rewiring of 1000-node Barabási–Albert networks sometimes stalled below a degree correlation of 0.3. We
+  computed the exact maximum for 200 such networks: for 40 of them (20%), 0.3 is impossible under any wiring, and
+  the worst cannot pass 0.163. The greedy rewiring was ending within 0.008 of the true maximum. A short proof gives a
+  closed-form ceiling: a hub whose degree exceeds its rank cannot find enough partners as big as itself, so its
+  surplus links must go down to small nodes. That ceiling is within 0.0003 of the exact maximum on all 200
+  networks. The exact method is Winterbach–Van Mieghem et al. (2012); we have not found the finite-size ceiling
+  stated in the literature. Question suggested by J. F. Alm. Internal audit: pass. Proof and data:
+  [README](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/max-assortativity/README.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/max-assortativity.md).
+- **ES-1: The Jones–Levy "eventual stability" conjecture (2017) is false, checked in Lean** (2026-11-29, about
+  11:10 PM ET). Jones and Levy conjectured that repeatedly un-doing a polynomial map over a number field can only split
+  a point's preimages into boundedly many irreducible pieces, unless the point is periodic. Tucker and Zhu
+  (arXiv:2610.28688, Oct 2026) noticed that z ↦ z⁶ and the point −1 break this: after n steps the equation
+  z^(6ⁿ) = −1 splits into n + 1 irreducible factors over the rationals. Lean checks this using Mathlib's
+  cyclotomic polynomials. Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/EventualStability/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/jones-levy-eventual-stability.md).
+
+- **OR-1: Ordowski's prime-pattern conjecture (OEIS A371303, 2024) is false, checked in Lean** (2026-11-29, about
+  11:30 PM ET). Ordowski guessed that 9, 15 and 195 are the only numbers k where k ± 2, k ± 4, k ± 16, k ± 256, …
+  (adding and subtracting 2^(2^m) while that is below k) are all prime. Sai Kambampati (OEIS, Sep 2026) and Newton
+  (zenodo 10.5281/zenodo.24380486, Nov 2026) found 275105655: all ten of its numbers are prime. Lean checks the ten
+  primality proofs. A small result; standard axioms only. First formal check we know of. Internal audit: pass.
+  Proof: [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Ordowski/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ordowski-a371303.md).
+- **2026-11-30, about 12:30 AM ET. 12 small boom-bust cycles in a second 4-species food web (LV4-15).** The web is a
+  rock-paper-scissors predation loop (1 eats 2, 2 eats 3, 3 eats 1) plus one shared prey that all three eat. The loop
+  alone has at most 3 known small cycles; adding the shared resource gives 12, one below the record of 13 (LV4-12). It
+  was found from a random start by a helper search seat (#1335). Rigorous ball-arithmetic certificate, confirmed at
+  higher precision and certified independently by an internal Auditor: PR #1538,
+  [ledger](ledger/lv4-limit-cycles.md) (LV4-15).
+- **DU-1: Dujella's conjecture on integral points of Diophantine-triple curves is false, checked in Lean**
+  (2026-11-29, about 11:45 PM ET). Three numbers form a Diophantine triple when each pairwise product plus one is a
+  perfect square. Dujella conjectured exactly which whole-number points lie on the elliptic curve built from such a
+  triple, and asked (Problem 4.8) whether they always come from squares. A. and M. Jurasić (arXiv:2608.22635,
+  Sep 2026) found the triple {5, 115, c} with a 50-digit c and a point that breaks both. Lean checks the exact
+  arithmetic. Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Dujella/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/dujella-integral-points.md).
+- **ET-1: Esser–Totaro Conjecture 7.4 is false in dimension 159, checked in Lean** (2026-11-30, about 12:12 AM ET).
+  Esser and Totaro (2024) reduced the index of a record-setting Calabi–Yau variety to the claim that two explicit
+  numbers, m'_n and E_n, built from Sylvester's sequence, never share a factor. They checked it up to n = 30.
+  Jihao Liu (May 2026, AI-assisted; verified by Esser) found that for n = 159 both are divisible by 53. The numbers have far more digits
+  than could ever be written down, so Lean proves that every step of the construction commutes with reduction mod
+  53 (and mod 2, for the halvings) and the kernel does the arithmetic there. Standard axioms only. First formal
+  check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/EsserTotaro/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/esser-totaro-conj74.md).
+- **SQ-1: the perfect-square conjecture in OEIS A320043 is false, checked in Lean** (2026-11-30, about 1:22 AM ET).
+  Spezia (2018) guessed that a certain gcd-weighted sum a(n) is a perfect square only for n = 1, 6 and 96.
+  W. Zhang and H. Ma (Nov 2026, with their own Lean proof) and Spezia's write-up showed it fails: when n + 1 is a
+  prime p, a(n) = p²(p² − 1)/12, and the prime p = 708158977 solves p² − 12m² = 1, so a(708158976) is a square.
+  Our Lean proof is an independent re-formalization (closed form for every prime, primality, Pell identity).
+  A small result; standard axioms only. Not the first formal check (Zhang–Ma's is). Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/A320043/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/oeis-a320043-squares.md).
+- **HT-1: the path does not maximize the hitting time index, checked in Lean** (2026-11-30, about 1:50 AM ET).
+  Palacios (2025) scored a network by how long a random walker takes to get between each pair of nodes (the
+  hitting time index) and guessed that a simple chain (the path) always scores highest. Palacios, Tamura, Wiberg
+  and Petojević (Nov 2026) found that a 4-node cluster with a 2-node tail (the lollipop L(6,4)) scores 224 against
+  the path's 223. Lean proves the hitting times are pinned down uniquely by the first-step equations on any
+  connected graph, checks both tables and the two totals. A small result; standard axioms only. First formal
+  check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/HittingTime/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/hitting-time-index.md).

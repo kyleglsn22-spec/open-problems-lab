@@ -15,6 +15,7 @@ allseq : every graphical degree sequence of length n with all degrees >= 1 (shar
 """
 import sys, os, json, time, random, argparse, platform
 import numpy as np, networkx as nx
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # so `python3 -I` (no script dir on sys.path since 3.11) still finds maxr
 from maxr import max_assortativity, rank_bound, selftest as core_selftest, VERSION, r_from_S, solve_jdm
 
 def plaw_seq(n, tau, kmin, rng):
