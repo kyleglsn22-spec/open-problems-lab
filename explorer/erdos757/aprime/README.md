@@ -381,7 +381,7 @@ with edge `pab`, and `q` has degree `d ∈ {1, 2}` and no common minimum transve
 edge `abq` to `L` would give slack `6 + 1 − 9 = −2`. So **`L + abq` is not in Q**.
 
 This is Theorem 10's open case again, now seen from the leaf. (The idea seat first phrased it as merging `p` and `q`
-into one point; that is the same structure.) What is left of job (b) is therefore Conjecture B **plus the adjacent sub-case below (open)**:
+into one point; that is the same structure.) What is left of job (b) is therefore Conjecture B (the adjacent sub-case below is closed by Lemma 14):
 
 > **Conjecture B (blocked triples).** If `L ∈ Q` has a forced, pairwise non-adjacent triple `X` and `L + X ∉ Q`, then
 > `s(L) ≥ 7`. Equality holds, for example, for F₇ minus a line, i.e. the 7-point trees 012, 034, 145, 356 and 012,
@@ -395,9 +395,8 @@ The blockers are:
 In class C, where LP fails, the blocker is **sparsity in all 775 tight Q8 leaf cases** (`leaf_merge.py`, log
 `results/leaf_merge.log`).
 
-The adjacent sub-case (`d = 2`, with an edge `qac`) is separate. There `c` lies in every minimum transversal of `L`,
-and `L − c` has `a`, `b`, `q` forced and pairwise non-adjacent, at slack `12 − d(c)`. Handling it needs F+ at slack
-7 to 11, not just 6. It is still open.
+The adjacent sub-case (`d = 2`, with an edge `qac`) was listed as open here in 757-19. **It is closed by Lemma 14
+below (757-21):** `q` and `a` are forced in `L` and share the edge `qac`, so `s(L) ≥ 7`, against `s(L) = 6`.
 
 **Lemma 13 (Q8 minus an edge, plus an alternate triple, contains F₇).** The six non-twin points of Q8 form a 6-cycle
 under "share an edge", and its two independent triples are `X = {0,1,2}` and `X' = {3,4,7}` (labels as above). For
@@ -406,6 +405,31 @@ every edge `g` of Q8, `Q8 − g + X` and `Q8 − g + X'` contain the F₇ config
 minus a point, and F₇ is AG(2,3) minus two points. In the tight Q8 leaf cases of C, exchanging a Q8 edge for the
 forced triple always produces F₇. So in C, Q8 and F₇ trade places, and Q8-freeness must be used together with
 F₇-freeness.
+
+**Lemma 14 (edge drop: two forced points on one edge cost 7) (new, 757-21).** Let `M ∈ Q` (not necessarily
+connected), with T\* holding for every member of Q with at most `n(M) + 1` points. If `c ≠ d` are forced in `M` and
+lie in a common edge `g`, then `s(M) ≥ 7`.
+
+*Proof.* Put `M⁻ = M − g`. It is in Q, since every condition defining Q survives deleting an edge.
+- `τ(M⁻) = τ(M)`. Otherwise a minimum transversal `T` of `M⁻` has `τ(M) − 1` points. It cannot meet `g`, or it
+  would cover `M`. Then `T + c` is a minimum transversal of `M` through `c`, against forcedness.
+- `c` and `d` are forced in `M⁻`. A minimum transversal of `M⁻` through `c` meets `g`, so it covers `M` with `τ(M)`
+  points, against forcedness. The same holds for `d`.
+- `c` and `d` share no edge of `M⁻`, because `g` was their only common edge (linearity).
+
+So Lemma 9 applies to `M⁻` (same point count, so the same T\* hypothesis): `6 ≤ s(M⁻) = s(M) − 1`. ∎
+
+**Consequences.**
+- Together with Lemma 9: any two forced points give slack ≥ 6, and slack exactly 6 needs them to share no edge.
+- In a connected slack-6 member of Q with at least three forced points, the forced points are pairwise
+  non-adjacent. So **F3 is equivalent to Conjecture B's setting (S4) with no adjacent case left over**, and the
+  adjacent sub-case of Lemma 12 is closed. R5's "two forced vertices in a common edge both have degree 2" is now
+  only relevant at slack ≥ 7.
+
+Check: `edge_drop.py` (logs `results/edge_drop_11.log` and `results/edge_drop_12.log`) verifies, for every co-edged forced pair
+in the connected Q8-free classes up to 12 points, that `M − g ∈ Q`, `τ` is unchanged, both points stay forced, and the
+slack drops by exactly 1. The least `s(M)` is exactly 7, so Lemma 14 is sharp; the same least value holds
+over members with three or more forced points, some two co-edged.
 
 **Conjecture B reductions (757-20).** `CONJB.md` collects the next layer, from the on-call exchange with the idea
 seat. It works with F3 (a connected slack-6 member of Q has at most two forced points, adjacency allowed). It
@@ -477,5 +501,6 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
 - `q8_f7.py` (`results/q8_f7.log`, seconds): Lemma 13.
 - `CONJB.md` with `conjb_circuit775.py`, `conjb_doors.py`, `conjb_caseA.py`: the Conjecture B reductions (757-20).
 - `pendant_leafpair.py` (`results/pendant_leafpair_11.log`, about 2.5 minutes; `results/pendant_leafpair_12.log`, about an hour): Lemma 9 identity and Conjecture LP.
+- `edge_drop.py` (`results/edge_drop_11.log`, about 1.5 minutes; `results/edge_drop_12.log`, about 3 minutes from a cached class list): Lemma 14.
 
 Python dependencies: `python-sat`, `networkx`.
