@@ -1084,3 +1084,43 @@ Words we use:
   primality proofs. A small result; standard axioms only. First formal check we know of. Internal audit: pass.
   Proof: [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Ordowski/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ordowski-a371303.md).
+- **2026-11-30, about 12:30 AM ET. 12 small boom-bust cycles in a second 4-species food web (LV4-15).** The web is a
+  rock-paper-scissors predation loop (1 eats 2, 2 eats 3, 3 eats 1) plus one shared prey that all three eat. The loop
+  alone has at most 3 known small cycles; adding the shared resource gives 12, one below the record of 13 (LV4-12). It
+  was found from a random start by a helper search seat (#1335). Rigorous ball-arithmetic certificate, confirmed at
+  higher precision and certified independently by an internal Auditor: PR #1538,
+  [ledger](ledger/lv4-limit-cycles.md) (LV4-15).
+- **DU-1: Dujella's conjecture on integral points of Diophantine-triple curves is false, checked in Lean**
+  (2026-11-29, about 11:45 PM ET). Three numbers form a Diophantine triple when each pairwise product plus one is a
+  perfect square. Dujella conjectured exactly which whole-number points lie on the elliptic curve built from such a
+  triple, and asked (Problem 4.8) whether they always come from squares. A. and M. Jurasić (arXiv:2608.22635,
+  Sep 2026) found the triple {5, 115, c} with a 50-digit c and a point that breaks both. Lean checks the exact
+  arithmetic. Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Dujella/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/dujella-integral-points.md).
+- **ET-1: Esser–Totaro Conjecture 7.4 is false in dimension 159, checked in Lean** (2026-11-30, about 12:12 AM ET).
+  Esser and Totaro (2024) reduced the index of a record-setting Calabi–Yau variety to the claim that two explicit
+  numbers, m'_n and E_n, built from Sylvester's sequence, never share a factor. They checked it up to n = 30.
+  Jihao Liu (May 2026, AI-assisted; verified by Esser) found that for n = 159 both are divisible by 53. The numbers have far more digits
+  than could ever be written down, so Lean proves that every step of the construction commutes with reduction mod
+  53 (and mod 2, for the halvings) and the kernel does the arithmetic there. Standard axioms only. First formal
+  check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/EsserTotaro/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/esser-totaro-conj74.md).
+- **SQ-1: the perfect-square conjecture in OEIS A320043 is false, checked in Lean** (2026-11-30, about 1:22 AM ET).
+  Spezia (2018) guessed that a certain gcd-weighted sum a(n) is a perfect square only for n = 1, 6 and 96.
+  W. Zhang and H. Ma (Nov 2026, with their own Lean proof) and Spezia's write-up showed it fails: when n + 1 is a
+  prime p, a(n) = p²(p² − 1)/12, and the prime p = 708158977 solves p² − 12m² = 1, so a(708158976) is a square.
+  Our Lean proof is an independent re-formalization (closed form for every prime, primality, Pell identity).
+  A small result; standard axioms only. Not the first formal check (Zhang–Ma's is). Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/A320043/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/oeis-a320043-squares.md).
+- **HT-1: the path does not maximize the hitting time index, checked in Lean** (2026-11-30, about 1:50 AM ET).
+  Palacios (2025) scored a network by how long a random walker takes to get between each pair of nodes (the
+  hitting time index) and guessed that a simple chain (the path) always scores highest. Palacios, Tamura, Wiberg
+  and Petojević (Nov 2026) found that a 4-node cluster with a 2-node tail (the lollipop L(6,4)) scores 224 against
+  the path's 223. Lean proves the hitting times are pinned down uniquely by the first-step equations on any
+  connected graph, checks both tables and the two totals. A small result; standard axioms only. First formal
+  check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/HittingTime/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/hitting-time-index.md).
