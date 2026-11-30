@@ -1,0 +1,9 @@
+connected Q classes by n: [(3, 1), (5, 1), (6, 2), (7, 5), (8, 11), (9, 67), (10, 500), (11, 6359)]
+Lemma 9: 50941 non-co-edged forced pairs, identity failures 0, least s(M) 6
+leaf pair property, enumeration: 6 leaves, failures 0
+leaf pair property, near-tight slack-1 Q8-free classes: 136 leaves, failures 0
+ALL CHECKS OK
+
+real	2m29.433s
+user	2m27.884s
+sys	0m0.309s
