@@ -1,0 +1,6 @@
+mirror identity l1P(c,v,u) = -l1E(-c,-v,-u): ok
+walls: [(47, 30), (1, 0), (1, 1), (2, 1), (1, 1), (0, 1), (2, 3), (8, 4), (10, 4), (3, 1)]
+projection factors: 138  102s
+critical c values: 28  c-samples: 29
+open 2-cells in the base region sampled: 21  106s
+RESULT: l1P > 0 on every open cell, so l1P >= 0 on RP (L1 <= 0 on slice P).
