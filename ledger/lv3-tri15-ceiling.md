@@ -91,6 +91,10 @@ mechanisms:
 The script also builds fresh random members of each family at a Hopf point. For all of them L1..L4 come out at
 about 1e−50, which confirms numerically that both families are centres.
 
+## Proved special case (LV3-C2)
+
+In the 3-parameter sub-family with equal self-limitation and equal conversion efficiency, L1 < 0 at every Hopf point except the symmetric centre line, so the cap there is 1 (`ledger/lv3-tri15-slice-cap.md`). Exact L1 on that family has 157 terms (degree 11), and the proof is a 2-level cylindrical decomposition plus a critical-point check. The same pipeline is the natural route to larger slices that contain order-3 points.
+
 ## Why it is not proved yet, and what would prove it
 
 A proof must show that the real variety `{Hopf, L1 = L2 = L3 = 0}` lies inside (a) ∪ (b), within the sign region.
