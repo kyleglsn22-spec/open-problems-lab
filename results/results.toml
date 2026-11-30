@@ -1183,5 +1183,5 @@ line = "False: the lollipop L(6,4) has hitting time index 224, more than the pat
 status = ["Lean-checked"]
 novelty = "first-formal"
 note = "Disproof: Palacios, Tamura, Wiberg, Petojević, arXiv:2611.34295 (Nov 2026), Section 3. Conjecture: J. L. Palacios, MATCH Commun. Math. Comput. Chem. 93 (2025). Lean also proves the first-step equations have at most one solution on any connected graph."
-prs = [0]
+prs = [2080]
 links = [["Main.lean", "Lab/HittingTime/Main.lean"], ["ledger", "ledger/hitting-time-index.md"]]
