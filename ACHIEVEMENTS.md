@@ -1089,6 +1089,6 @@ Words we use:
   perfect square. Dujella conjectured exactly which whole-number points lie on the elliptic curve built from such a
   triple, and asked (Problem 4.8) whether they always come from squares. A. and M. Jurasić (arXiv:2608.22635,
   Sep 2026) found the triple {5, 115, c} with a 50-digit c and a point that breaks both. Lean checks the exact
-  arithmetic. Standard axioms only. First formal check we know of. Internal audit: pending. Proof:
+  arithmetic. Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Dujella/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/dujella-integral-points.md).
