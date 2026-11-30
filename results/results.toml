@@ -27,6 +27,17 @@
 [[result]]
 kind = "ours"
 date = "2026-11-29"
+title = "Maximum assortativity of power-law degree sequences"
+line = "For 40 of 200 Barabási–Albert(1000, 3) degree sequences no wiring reaches degree correlation 0.3 (exact maxima 0.163 to 0.663), and a proved closed-form rank bound matches the exact maximum within 0.0003 on all 200."
+status = ["computer proof", "audited"]
+novelty = "new"
+note = "Question from J. F. Alm (Alm and Mack, arXiv:1606.08768). Exact maximum via a degree-class integer program, as in Winterbach–Van Mieghem et al. 2012 (b-matching); each optimum is rebuilt as an explicit graph. Asymptotic vanishing of r_max is known (Menche–Valleriani–Lipowsky 2010); the finite-size rank bound was not found stated."
+prs = [1362]
+links = [["README", "explorer/max-assortativity/README.md"], ["ledger", "ledger/max-assortativity.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-11-29"
 title = "Erdős #757: lower bound 9001/17000"
 line = "Every (4,5)-set has a Sidon subset of at least 9001/17000 ≈ 0.52947 of its size, beating the published 9/17 ≈ 0.52941; Lean-checked with no assumptions."
 status = ["Lean-checked", "audited"]
@@ -1075,3 +1086,25 @@ novelty = "first-formal"
 note = "Counterexample: Özdemir, zenodo 10.5281/zenodo.23685915 (AI-assisted, unrefereed); conjecture: Kempton, Muthuprakash, Zaitzeff, arXiv:2606.12751v1, Conjecture 1. Every known violator has a disconnected complement; the reading requiring G and its complement connected is open."
 prs = [1350]
 links = [["Main.lean", "Lab/CheegerNG/Main.lean"], ["ledger", "ledger/cheeger-nordhaus-gaddum.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-30"
+title = "Graffiti.pc Conjecture 256 (total domination vs edge neighbourhoods)"
+line = "False: Newton's 14-vertex graph has total domination number 3, |N(A)| = 14 and largest edge neighbourhood 9, and 3 < 28/9."
+status = ["Lean-checked"]
+novelty = "first-formal"
+note = "Counterexample: T. Newton, zenodo 10.5281/zenodo.24427698 (Nov 2026, LLM-assisted, unrefereed); conjecture: DeLaViña, Written on the Wall II, Conjecture 256 (2007)."
+prs = [1382]
+links = [["Main.lean", "Lab/Graffiti256/Main.lean"], ["ledger", "ledger/graffiti-pc-256.md"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "13 limit cycles in a 4-species food web (LV4-12)"
+line = "The same 4-species web as LV4-6 (one species eats a second and competes with a third, plus a top predator eating all three; all self-limited) can have 13 small limit cycles around one coexistence point. Four pure competitors can have 11."
+status = ["certified numerics", "audited"]
+novelty = "unknown"
+note = "Ball-arithmetic Krawczyk certificate (cert4.py), L13 = -6.3505e7 at rad 60 / prec 1800 and rad 75 / prec 2400; the Auditor's independent return-map simulation gives drift exponent 27 = 2*13+1. Both other eigenvalues stable. A lower bound only. Same PR: four competitors order 11 (LV4-13), tri10 plus top predator order 11 (LV4-10), tri02 plus competitor order 10 (LV4-11)."
+prs = [1388]
+links = [["certificate", "explorer/lv4-limit-cycles/certs/tri02_top_order13.json"], ["ledger", "ledger/lv4-limit-cycles.md"]]
