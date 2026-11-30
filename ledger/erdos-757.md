@@ -167,3 +167,10 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   A complete census of edge-minimal forbidden patterns in C finds 1, 2, 5, 11, 100 of them on 8, 9, 10, 11, 12 points
   (all certified), so there is no short universal list. Proposed combinatorial target **A′: 9τ ≤ 3n + m on Q8-free
   members of C**, which implies rule A and holds for n ≤ 30. Internal audit: pass (PR 1363; census rerun identical for n ≤ 11).
+- 2026-11-30: Notes 757-16 (thread "Prove Q8-free sets are achievable"): structure of a smallest counterexample to A′
+  (`explorer/erdos757/aprime/README.md`). Paper lemmas: Q8 is exactly a pair of "twin" points (two points whose three
+  progressions each use the same six other points); a smallest counterexample to A′ has **no cut vertex**; a leaf in it
+  forces an **exactly tight structure with a leaf** two points smaller. Stronger target **T: 9τ ≤ 3n + m − [H has a
+  leaf]** on Q8-free members of C reduces to (a) leafless, cut-vertex-free hypergraphs and (b) tight structures with a
+  leaf. Data: over 9,401 near-tight classes, a tight class has a leaf exactly when it contains Q8; all six (25,23,11)
+  violators are a tight (23,21,10) Q8 structure plus a leaf edge. Not a proof of A′. Internal audit: pending.
