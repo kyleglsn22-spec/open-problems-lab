@@ -1161,5 +1161,5 @@ line = "False: for n = 159 the prime 53 divides both m'_159 and E_159, so the co
 status = ["Lean-checked"]
 novelty = "first-formal"
 note = "Counterexample: J. Liu, note 'On a conjecture of Esser, Totaro, and Wang' (May 2026; AI-assisted, per the note). Conjecture: L. Esser and B. Totaro, Manuscripta Math. 175 (2024), arXiv:2308.08034, Conjecture 7.4. Kernel computes the huge integers modulo 2 and 53 via ring homomorphisms."
-prs = [0]
+prs = [1961]
 links = [["Main.lean", "Lab/EsserTotaro/Main.lean"], ["ledger", "ledger/esser-totaro-conj74.md"]]
