@@ -1101,9 +1101,9 @@ Words we use:
 - **ET-1: Esser–Totaro Conjecture 7.4 is false in dimension 159, checked in Lean** (2026-11-30, about 12:12 AM ET).
   Esser and Totaro (2024) reduced the index of a record-setting Calabi–Yau variety to the claim that two explicit
   numbers, m'_n and E_n, built from Sylvester's sequence, never share a factor. They checked it up to n = 30.
-  J. Liu (May 2026, AI-assisted) found that for n = 159 both are divisible by 53. The numbers have far more digits
+  Jihao Liu (May 2026, AI-assisted; verified by Esser) found that for n = 159 both are divisible by 53. The numbers have far more digits
   than could ever be written down, so Lean proves that every step of the construction commutes with reduction mod
   53 (and mod 2, for the halvings) and the kernel does the arithmetic there. Standard axioms only. First formal
-  check we know of. Internal audit: pending. Proof:
+  check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/EsserTotaro/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/esser-totaro-conj74.md).

@@ -18,10 +18,13 @@ Math. 175 (2024) 865–895, arXiv:2308.08034 (checked against v4, 22 May 2026), 
 
 ## Counterexample (not ours)
 
-J. Liu, *On a conjecture of Esser, Totaro, and Wang* (note dated 21 May 2026, on the author's
-web page; Appendix B gives Python code): for `n = 159` (`r = 79`), `53 ∣ E₁₅₉` and `53 ∣ m'₁₅₉`.
+Jihao Liu, *On a conjecture of Esser, Totaro, and Wang* (note dated 21 May 2026,
+<https://jihaoliu.org/notes/ET74.pdf>; Appendix B gives Python code): for `n = 159` (`r = 79`), `53 ∣ E₁₅₉` and `53 ∣ m'₁₅₉`.
 The note states that the result was found by generative AI (ChatGPT) and re-verified by the
 Rethlas system; Liu's Construction A.1 matches ET24's definitions above.
+According to Liu's notes page, Louis Esser verified the counterexample and Totaro called it
+"essentially a counterexample". (Liu's prose for Proposition B.1 swaps the labels G and T; the code,
+and our values, have t₁ ≡ 34 and g₁ ≡ 46 mod 53.)
 
 ## What Lean checks
 
