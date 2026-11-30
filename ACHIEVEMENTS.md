@@ -890,3 +890,10 @@ Words we use:
   eating all three) at a different set of interaction strengths carries **11 small boom-bust cycles** around one
   coexistence point, up from 9. Rigorous ball-arithmetic certificate, internally audited with an independent
   simulation check: PR #829, [ledger](ledger/lv4-limit-cycles.md) (LV4-3).
+- **2026-11-29, about 7 PM ET. LV3-C2: first proved cap on cycles for food webs that can oscillate.** In the
+  rock-paper-scissors loop (1 eats 2, 2 eats 3, 3 eats 1) with all species equally self-limited and either equal
+  conversion efficiency or equal predation pressure, every Hopf point is supercritical except the perfectly symmetric
+  web (a centre). So when the equilibrium loses stability exactly one small stable cycle appears: **at most 1 small
+  limit cycle**. Local result (cycles born at the equilibrium). Exact computer algebra with certified root isolation;
+  one final location check uses 200-digit numerics. Internal audit: pass (with that qualifier). Proof: PR #818,
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-tri15-slice-cap.md).
