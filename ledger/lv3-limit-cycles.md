@@ -87,6 +87,7 @@ These are the most small limit cycles certified around one coexistence point for
 - 2026-11-29: tri04 order 8 (LV3-24) from helper chunk #491, re-certified by the maintainer; four triangle patterns now reach 8.
 - 2026-11-29: tri03 order 8 (LV3-25) from helper chunk #686, reproduced and re-certified by the maintainer; five triangle patterns now reach 8.
 - 2026-11-29: tri12 order 7 (LV3-26, helper chunk #697) and tri13 order 8 (LV3-27, helper chunk #692), both reproduced and re-certified by the maintainer; six triangle patterns now reach 8.
+- 2026-11-29: LV3-25 independently rediscovered by tri03 helper batch PR 973 (seed 301 start 92): the same point with species 2 and 3 swapped, L8 = 11663.91.
 - 2026-11-29: tri02 order 8 (LV3-23) from helper chunk #394 (PR 539), re-certified by the maintainer. `hetero.py` finds a boundary heteroclinic cycle with ν = 1.0045 (> 1) and L8 > 0, matched, so no extra cycle is forced (the carrying-simplex argument needs a competitive system anyway).
 - 2026-11-29: tri07 order 6 (LV3-22) from helper chunk #407 (PR 419); re-certified by the maintainer. All 16 triangle patterns now have a certified count.
 - 2026-11-29: tri08 order 5 (LV3-21) from helper logs in PR 419, found and certified by the second Auditor, re-certified by the maintainer.
