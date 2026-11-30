@@ -928,10 +928,7 @@ Words we use:
   enumerator proved correct in Lean. Standard axioms only. First formal check we know of. Internal audit: pass.
   Proof: [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Sportiello/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/sportiello-coloured-permutations.md).
-- **RW-1a: the reintroduction deadline formula, proved for one species** (2026-11-29, about 6:40 PM ET). For a
-  species that keeps up its own slowly decaying habitat, we proved when a small release succeeds: exactly when the
-  founding group can grow enough before the habitat slides past the "rebuild threshold". So the critical absence time
-  has an explicit formula in the slow-habitat limit. The proof locks in the outcome once the population enters one of
-  two trapping zones (guaranteed recovery or guaranteed collapse). Written proof, not Lean. Internal audit: pass.
-  Proof: [reintroduction-window-proof.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/reintroduction-window-proof.md),
-  [PR #821](https://github.com/kyleglsn22-spec/open-problems-lab/pull/821).
+- **2026-11-29, about 8:15 PM ET.** A second 4-species web gets past the 3-species best: a plant-pollinator style
+  module (species 1 helps and is helped by 2 and 3; 2 eats 3) plus a **specialist predator that eats only species 1**
+  carries **10 small boom-bust cycles** around one coexistence point. Found by a helper search seat. Rigorous ball-arithmetic certificate, internally audited with an independent
+  simulation check: PR #962, [ledger](ledger/lv4-limit-cycles.md) (LV4-4).
