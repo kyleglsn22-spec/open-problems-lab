@@ -133,5 +133,6 @@ import Lab.Santos.Main
 import Lab.Burckel.Main
 import Lab.Ingram.Main
 import Lab.CheegerNG.Main
+import Lab.Graffiti256.Main
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/
