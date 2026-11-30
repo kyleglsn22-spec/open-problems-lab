@@ -185,4 +185,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   has slack exactly 6 and all 3–4 gadget points are **forced** (in no minimum transversal). So job (b) reduces to
   **Conjecture F: three attachable forced points cost slack ≥ 7**. F and the stronger F+ (`s ≥ 1 + min(2k, 6)` per
   component with `k` forced points) hold on all 6,946 connected Q8-free members of C up to 11 points, sharply. In C they
-  fail because Q8's six non-twin points are all forced. Internal audit: pending.
+  fail because Q8's six non-twin points are all forced. Internal audit: pass (PR 3139).
