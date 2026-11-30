@@ -1,0 +1,1035 @@
+{
+ "script": "hunt64.py",
+ "version": "erdos64-hunt 1.0",
+ "params": {
+  "n": 60,
+  "forbidden": "4,8,16 during generation; every power of 2 up to n checked at the end",
+  "split_level": 14,
+  "split_mod": 256,
+  "res": "1:128",
+  "sub": null
+ },
+ "done": [
+  {
+   "res": 1,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 4661,
+   "secs": 16.6
+  },
+  {
+   "res": 2,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 6827,
+   "secs": 8.9
+  },
+  {
+   "res": 3,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 11754,
+   "secs": 17.2
+  },
+  {
+   "res": 4,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 6498,
+   "secs": 8.1
+  },
+  {
+   "res": 5,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 764,
+   "secs": 0.0
+  },
+  {
+   "res": 6,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 764,
+   "secs": 0.0
+  },
+  {
+   "res": 7,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 764,
+   "secs": 0.0
+  },
+  {
+   "res": 8,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 764,
+   "secs": 0.0
+  },
+  {
+   "res": 9,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 764,
+   "secs": 0.0
+  },
+  {
+   "res": 10,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 764,
+   "secs": 0.0
+  },
+  {
+   "res": 11,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 764,
+   "secs": 0.0
+  },
+  {
+   "res": 12,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 764,
+   "secs": 0.0
+  },
+  {
+   "res": 13,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 22268,
+   "secs": 42.5
+  },
+  {
+   "res": 14,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 23889,
+   "secs": 10.5
+  },
+  {
+   "res": 15,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 774,
+   "secs": 0.0
+  },
+  {
+   "res": 16,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 64697,
+   "secs": 36.3
+  },
+  {
+   "res": 17,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 7036,
+   "secs": 2.0
+  },
+  {
+   "res": 18,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 820,
+   "secs": 0.0
+  },
+  {
+   "res": 19,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 12352,
+   "secs": 4.3
+  },
+  {
+   "res": 20,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1157,
+   "secs": 0.1
+  },
+  {
+   "res": 21,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 774,
+   "secs": 0.0
+  },
+  {
+   "res": 22,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 773,
+   "secs": 0.0
+  },
+  {
+   "res": 23,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 769,
+   "secs": 0.0
+  },
+  {
+   "res": 24,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 769,
+   "secs": 0.0
+  },
+  {
+   "res": 25,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 769,
+   "secs": 0.0
+  },
+  {
+   "res": 26,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 765,
+   "secs": 0.0
+  },
+  {
+   "res": 27,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 32355,
+   "secs": 23.8
+  },
+  {
+   "res": 28,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 8740,
+   "secs": 2.7
+  },
+  {
+   "res": 29,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1513,
+   "secs": 0.3
+  },
+  {
+   "res": 30,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 7070,
+   "secs": 2.6
+  },
+  {
+   "res": 31,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1106,
+   "secs": 0.1
+  },
+  {
+   "res": 32,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1316,
+   "secs": 0.3
+  },
+  {
+   "res": 33,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 763,
+   "secs": 0.0
+  },
+  {
+   "res": 34,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 763,
+   "secs": 0.0
+  },
+  {
+   "res": 35,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 769,
+   "secs": 0.0
+  },
+  {
+   "res": 36,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 766,
+   "secs": 0.0
+  },
+  {
+   "res": 37,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 766,
+   "secs": 0.0
+  },
+  {
+   "res": 38,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 767,
+   "secs": 0.0
+  },
+  {
+   "res": 39,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 766,
+   "secs": 0.0
+  },
+  {
+   "res": 40,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 766,
+   "secs": 0.0
+  },
+  {
+   "res": 41,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 763,
+   "secs": 0.0
+  },
+  {
+   "res": 42,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 763,
+   "secs": 0.0
+  },
+  {
+   "res": 43,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 16805,
+   "secs": 7.1
+  },
+  {
+   "res": 44,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 2588,
+   "secs": 0.6
+  },
+  {
+   "res": 45,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 912,
+   "secs": 0.1
+  },
+  {
+   "res": 46,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1662,
+   "secs": 0.3
+  },
+  {
+   "res": 47,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 107120,
+   "secs": 65.7
+  },
+  {
+   "res": 48,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 11158,
+   "secs": 3.1
+  },
+  {
+   "res": 49,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1770,
+   "secs": 0.3
+  },
+  {
+   "res": 50,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 16364,
+   "secs": 5.4
+  },
+  {
+   "res": 51,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1785,
+   "secs": 0.3
+  },
+  {
+   "res": 52,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 12077,
+   "secs": 3.8
+  },
+  {
+   "res": 53,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1172,
+   "secs": 0.2
+  },
+  {
+   "res": 54,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 2589,
+   "secs": 0.6
+  },
+  {
+   "res": 55,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 812,
+   "secs": 0.0
+  },
+  {
+   "res": 56,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 776,
+   "secs": 0.0
+  },
+  {
+   "res": 57,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 769,
+   "secs": 0.0
+  },
+  {
+   "res": 58,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 769,
+   "secs": 0.0
+  },
+  {
+   "res": 59,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 765,
+   "secs": 0.0
+  },
+  {
+   "res": 60,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 774,
+   "secs": 0.0
+  },
+  {
+   "res": 61,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 769,
+   "secs": 0.0
+  },
+  {
+   "res": 62,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 2423,
+   "secs": 0.5
+  },
+  {
+   "res": 63,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 950,
+   "secs": 0.1
+  },
+  {
+   "res": 64,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 10601,
+   "secs": 4.5
+  },
+  {
+   "res": 65,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 986,
+   "secs": 0.1
+  },
+  {
+   "res": 66,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1707,
+   "secs": 0.6
+  },
+  {
+   "res": 67,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 2906,
+   "secs": 0.8
+  },
+  {
+   "res": 68,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 884,
+   "secs": 0.1
+  },
+  {
+   "res": 69,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1331,
+   "secs": 0.2
+  },
+  {
+   "res": 70,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 2396,
+   "secs": 0.5
+  },
+  {
+   "res": 71,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1736,
+   "secs": 0.3
+  },
+  {
+   "res": 72,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1213,
+   "secs": 0.2
+  },
+  {
+   "res": 73,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 880,
+   "secs": 0.1
+  },
+  {
+   "res": 74,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 767,
+   "secs": 0.0
+  },
+  {
+   "res": 75,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 766,
+   "secs": 0.0
+  },
+  {
+   "res": 76,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1100,
+   "secs": 0.1
+  },
+  {
+   "res": 77,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 809,
+   "secs": 0.0
+  },
+  {
+   "res": 78,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1209,
+   "secs": 0.1
+  },
+  {
+   "res": 79,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 852,
+   "secs": 0.1
+  },
+  {
+   "res": 80,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 785,
+   "secs": 0.0
+  },
+  {
+   "res": 81,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 802,
+   "secs": 0.0
+  },
+  {
+   "res": 82,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 785,
+   "secs": 0.0
+  },
+  {
+   "res": 83,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 847,
+   "secs": 0.1
+  },
+  {
+   "res": 84,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 40204,
+   "secs": 39.9
+  },
+  {
+   "res": 85,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 16983,
+   "secs": 6.6
+  },
+  {
+   "res": 86,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1279,
+   "secs": 0.2
+  },
+  {
+   "res": 87,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1081,
+   "secs": 0.2
+  },
+  {
+   "res": 88,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 764,
+   "secs": 0.0
+  },
+  {
+   "res": 89,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 764,
+   "secs": 0.0
+  },
+  {
+   "res": 90,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 764,
+   "secs": 0.0
+  },
+  {
+   "res": 91,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 24173,
+   "secs": 10.7
+  },
+  {
+   "res": 92,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 2469,
+   "secs": 0.6
+  },
+  {
+   "res": 93,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1429,
+   "secs": 0.2
+  },
+  {
+   "res": 94,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 765,
+   "secs": 0.0
+  },
+  {
+   "res": 95,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 765,
+   "secs": 0.0
+  },
+  {
+   "res": 96,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 765,
+   "secs": 0.0
+  },
+  {
+   "res": 97,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1630,
+   "secs": 0.3
+  },
+  {
+   "res": 98,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 874,
+   "secs": 0.1
+  },
+  {
+   "res": 99,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 116159,
+   "secs": 50.0
+  },
+  {
+   "res": 100,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 9131,
+   "secs": 2.5
+  },
+  {
+   "res": 101,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 5228,
+   "secs": 1.4
+  },
+  {
+   "res": 102,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1298,
+   "secs": 0.2
+  },
+  {
+   "res": 103,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 764,
+   "secs": 0.0
+  },
+  {
+   "res": 104,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 764,
+   "secs": 0.0
+  },
+  {
+   "res": 105,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 764,
+   "secs": 0.0
+  },
+  {
+   "res": 106,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 764,
+   "secs": 0.0
+  },
+  {
+   "res": 107,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 4691,
+   "secs": 1.2
+  },
+  {
+   "res": 108,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 821,
+   "secs": 0.0
+  },
+  {
+   "res": 109,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 764,
+   "secs": 0.0
+  },
+  {
+   "res": 110,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 824,
+   "secs": 0.0
+  },
+  {
+   "res": 111,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 764,
+   "secs": 0.0
+  },
+  {
+   "res": 112,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1258,
+   "secs": 0.2
+  },
+  {
+   "res": 113,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 794,
+   "secs": 0.0
+  },
+  {
+   "res": 114,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 4009,
+   "secs": 1.0
+  },
+  {
+   "res": 115,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 919,
+   "secs": 0.1
+  },
+  {
+   "res": 116,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1045,
+   "secs": 0.1
+  },
+  {
+   "res": 117,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 37349,
+   "secs": 14.3
+  },
+  {
+   "res": 118,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 2518,
+   "secs": 0.6
+  },
+  {
+   "res": 119,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1600,
+   "secs": 0.3
+  },
+  {
+   "res": 120,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1105,
+   "secs": 0.1
+  },
+  {
+   "res": 121,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 182122,
+   "secs": 299.3
+  },
+  {
+   "res": 122,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 174805,
+   "secs": 86.8
+  },
+  {
+   "res": 123,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 85244,
+   "secs": 26.7
+  },
+  {
+   "res": 124,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 369578,
+   "secs": 153.8
+  },
+  {
+   "res": 125,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 55654,
+   "secs": 10.4
+  },
+  {
+   "res": 126,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 786,
+   "secs": 0.0
+  },
+  {
+   "res": 127,
+   "sub": null,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 775,
+   "secs": 0.0
+  }
+ ],
+ "hits": [],
+ "complete": true,
+ "started_utc": "2026-11-30T02:53:33Z",
+ "finished_utc": "2026-11-30T03:09:55Z",
+ "total_nodes": 1608393
+}
