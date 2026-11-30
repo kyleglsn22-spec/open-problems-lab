@@ -121,7 +121,7 @@ if __name__ == "__main__":
         for k, E in enumerate(classes):
             if SH and k % int(SH.split("/")[1]) != int(SH.split("/")[0]): continue
             E = [tuple(sorted(e)) for e in E]
-            if realisable(n, E) is not None:  # fast path; a realisable class contains no certified configuration
+            if os.environ.get("REALFIRST") and realisable(n, E) is not None:  # optional fast path
                 cnt["REAL"] += 1
                 print("CLASS", (n, m, t), k, "REAL", "-", "", " ".join("%d.%d.%d" % e for e in E), flush=True); continue
             hit = next((j for j, X in enumerate(minimal["mono"]) if contains(E, X)), None)
