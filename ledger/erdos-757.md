@@ -195,7 +195,7 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
 - 2026-11-30: Notes 757-19 (same thread, with the internal idea seat): **Lemma 11**. In a slack-1 member of Q, a pair
   of points with no common edge and no common minimum transversal has degree sum ≤ 3. So **PAIR-E (any two points with
   no common edge are co-optimal) holds for every leafless slack-1 member**, given T\* below. PAIR-E holds on all 1,136
-  near-tight slack-1 classes (up to 28 points). The leaf case of PAIR-E, LP and job (b) all reduce to **Conjecture B**:
+  near-tight slack-1 classes (up to 28 points). The leaf case of PAIR-E, LP and job (b) all reduce to **Conjecture B** plus an adjacent sub-case (open):
   a forced, pairwise non-adjacent triple whose edge is blocked from Q costs slack ≥ 7. In C the blocker is always
   sparsity. Lemma 13: Q8 minus any edge plus an alternate triple contains F₇. F and F+ are checked on all 118,969
-  connected classes up to 12 points. Internal audit: pending.
+  connected classes up to 12 points. Internal audit: pass (PR 3495).

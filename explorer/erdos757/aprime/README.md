@@ -381,7 +381,7 @@ with edge `pab`, and `q` has degree `d ∈ {1, 2}` and no common minimum transve
 edge `abq` to `L` would give slack `6 + 1 − 9 = −2`. So **`L + abq` is not in Q**.
 
 This is Theorem 10's open case again, now seen from the leaf. (The idea seat first phrased it as merging `p` and `q`
-into one point; that is the same structure.) What is left of job (b) is therefore exactly:
+into one point; that is the same structure.) What is left of job (b) is therefore Conjecture B **plus the adjacent sub-case below (open)**:
 
 > **Conjecture B (blocked triples).** If `L ∈ Q` has a forced, pairwise non-adjacent triple `X` and `L + X ∉ Q`, then
 > `s(L) ≥ 7`. Equality holds, for example, for F₇ minus a line, i.e. the 7-point trees 012, 034, 145, 356 and 012,
