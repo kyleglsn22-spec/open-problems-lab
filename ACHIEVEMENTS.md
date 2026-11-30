@@ -702,24 +702,31 @@ Words we use:
   (tri11, reached by continuing from the order-6 point). Ball-arithmetic certificates, not Lean. Internal audit: see
   ledger. Proof: [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-29: six nested cycles for two predators sharing one prey** (2026-11-30, about 4:10 AM ET).
+  In the 3-species Lotka–Volterra web where two competing predators share one prey, we certify a weak focus of
+  order 6, so 6 small limit cycles (up from 5), with all three species able to grow on their own. Found by the
+  helper searches (issue #699, run by Ben Bailey (RocketSloth)); certified by the third Auditor and reproduced by the maintainer. Ball-arithmetic
+  certificate, not Lean. Internal audit: pass. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri06_order6.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-28: seven nested cycles in a mild predation-and-competition web** (2026-11-29, about 8:50 PM ET).
   In the 3-species Lotka–Volterra web where 1 eats 2, 2 eats 3, and 1 and 3 compete, we certify a weak focus of order 7,
   so 7 small limit cycles (up from 6), with every species able to grow on its own and every interaction strength
-  between 0.18 and 1.76. Found by the helper searches (issue #696); reproduced and re-certified by the maintainer.
+  between 0.18 and 1.76. Found by the helper searches (issue #696), helper team incl. Ben Bailey (RocketSloth); reproduced and re-certified by the maintainer.
   Ball-arithmetic certificate, not Lean. Internal audit: pass. Proof:
   [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri07_order7.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-27: eight nested cycles when one predator eats two mutualists** (2026-11-29, about 8:20 PM ET).
   In the 3-species Lotka–Volterra web where species 1 eats both 2 and 3, and 2 and 3 help each other, we certify a
   weak focus of order 8, so 8 small limit cycles (up from 7). Six of the 16 three-species webs now reach 8.
-  Found by the helper searches (issue #692); reproduced and re-certified by the maintainer. Ball-arithmetic
+  Found by the helper searches (issue #692), helper team incl. Ben Bailey (RocketSloth); reproduced and re-certified by the maintainer. Ball-arithmetic
   certificate, not Lean. Internal audit: pass. Proof:
   [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri13_order8.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-26: seven nested cycles in a web of two mutualists and a predation link each way** (2026-11-29, about 8:20 PM ET).
   In the web where 1 and 2 are mutualists, 1 eats 3 and 3 eats 2, we certify a weak focus of order 7, so 7 small
   limit cycles (up from 6). Caveat: here the mutualism would run away on its own (see LV3-V2), so the cycles do not
-  come with every species persisting. Found by the helper searches (issue #697); reproduced and re-certified by the
+  come with every species persisting. Found by the helper searches (issue #697), helper team incl. Ben Bailey (RocketSloth); reproduced and re-certified by the
   maintainer. Ball-arithmetic certificate, not Lean. Internal audit: pass. Proof:
   [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri12_order7.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
@@ -727,7 +734,7 @@ Words we use:
   In the 3-species Lotka–Volterra web where species 1 is a mutualist of both 2 and 3 and those two compete (for example
   a plant that needs two rival pollinators), we certify a weak focus of order 8, so 8 small limit cycles (up from 7).
   Here species 1 cannot grow on its own, so it is an obligate mutualist. Five of the 16 three-species webs now reach 8.
-  Found by the helper searches (issue #686); reproduced and re-certified by the maintainer. Ball-arithmetic
+  Found by the helper searches (issue #686), helper team incl. Ben Bailey (RocketSloth); reproduced and re-certified by the maintainer. Ball-arithmetic
   certificate, not Lean. Internal audit: pass. Proof:
   [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri03_order8.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
@@ -1107,3 +1114,30 @@ Words we use:
   check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/EsserTotaro/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/esser-totaro-conj74.md).
+- **SQ-1: the perfect-square conjecture in OEIS A320043 is false, checked in Lean** (2026-11-30, about 1:22 AM ET).
+  Spezia (2018) guessed that a certain gcd-weighted sum a(n) is a perfect square only for n = 1, 6 and 96.
+  W. Zhang and H. Ma (Nov 2026, with their own Lean proof) and Spezia's write-up showed it fails: when n + 1 is a
+  prime p, a(n) = p²(p² − 1)/12, and the prime p = 708158977 solves p² − 12m² = 1, so a(708158976) is a square.
+  Our Lean proof is an independent re-formalization (closed form for every prime, primality, Pell identity).
+  A small result; standard axioms only. Not the first formal check (Zhang–Ma's is). Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/A320043/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/oeis-a320043-squares.md).
+- **HT-1: the path does not maximize the hitting time index, checked in Lean** (2026-11-30, about 1:50 AM ET).
+  Palacios (2025) scored a network by how long a random walker takes to get between each pair of nodes (the
+  hitting time index) and guessed that a simple chain (the path) always scores highest. Palacios, Tamura, Wiberg
+  and Petojević (Nov 2026) found that a 4-node cluster with a 2-node tail (the lollipop L(6,4)) scores 224 against
+  the path's 223. Lean proves the hitting times are pinned down uniquely by the first-step equations on any
+  connected graph, checks both tables and the two totals. A small result; standard axioms only. First formal
+  check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/HittingTime/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/hitting-time-index.md).
+- **BE-1: an 8-vertex counterexample to the Begin–End conjecture, found by our own search and checked in Lean**
+  (2026-11-30, about 4:50 AM ET). Sambinelli, Nunes da Silva and Lee (2018) guessed exactly which networks of
+  one-way links can always be split into chains that each start or end at a chosen "independent" node: those
+  without a certain bad odd loop (an induced blocking odd cycle). Cai, Guo, Lei and Yang showed in 2026 that this
+  is false. Our SAT search finds that no counterexample has 7 or fewer nodes, and gives an explicit 8-node one
+  (14 links, 3 of them two-way); without two-way links there is none on 8 nodes. Lean checks the 8-node example
+  fully: no induced blocking odd cycle, and the stable set {0, 1, 2} has no valid split into chains. The size
+  bound and minimality are computer search only (not Lean). Standard axioms only. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BeginEnd/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/begin-end-conjecture.md).
