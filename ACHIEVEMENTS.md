@@ -1012,3 +1012,10 @@ Words we use:
   check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Ingram/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ingram-henon-periods.md).
+- **BF-6: proof that the doubling trick behind the 16-cube can never go further** (2026-11-29, about 10 PM ET).
+  BF-5 doubled an 8 × 8 × 8 array with no "affine" box. A pencil-and-paper proof shows no such array exists at size 9
+  or more: a counting argument rules out 10 and up, and at 9 the count is exactly tight, which forces a 9 × 9 ±1 matrix
+  whose determinant squared would be 2²⁴·17, not a perfect square. So 16 is the most doubling can give; an answer of 17
+  to 20 would need a different construction. Internal audit: pass. Proof:
+  [counting.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/doubling/counting.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
