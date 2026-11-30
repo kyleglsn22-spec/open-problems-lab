@@ -828,7 +828,7 @@ kind = "ecology"
 date = "2026-11-30"
 title = "Symmetric rings of species: at most 1 small cycle (LV4-C2)"
 line = "Proved that in any ring of species where every species plays the same role (circulant interactions, any size, any mix of competition, predation and mutualism), the first Lyapunov coefficient has the closed form L1 = -w Re(lambda_2k)/|lambda_2k + 2iw|^2: every Hopf point is an order-1 focus or a centre, so at most one small cycle is born, and it is stable whenever everything else is stable."
-status = ["written proof", "computer proof", "not audited"]
+status = ["written proof", "computer proof", "audited"]
 novelty = "unknown"
 note = "Local result (small cycles at the symmetric equilibrium). Hand proof via Fourier modes in Kuznetsov's formula; for n = 4 also an independent exact computation over Q(a,b)(i); sign cross-checked against the normal-form code for n = 4..8. Centres exactly when 3k = 0 mod n (e.g. all 3-species rings). The certified 4-species records (10 to 13 cycles) are far from symmetric."
 prs = [3113]
@@ -839,7 +839,7 @@ kind = "ecology"
 date = "2026-11-30"
 title = "Equal growth rates cost exactly one species (LV4-C1)"
 line = "Proved that when all n species have the same intrinsic growth rate, the web's proportions follow an (n-1)-species Lotka–Volterra web with exactly the same number of small cycles, and every (n-1)-species web arises (even from n competitors): so 4 equal-rate species can reach 8 small cycles and 5 can reach 13; with enough species that act on the others equally (one, at 4 species) there are no limit cycles at all."
-status = ["written proof", "not audited"]
+status = ["written proof", "audited"]
 novelty = "unknown"
 note = "Built from classical facts (Lotka–Volterra/replicator correspondence; no limit cycles in planar Lotka–Volterra systems, Hofbauer–Sigmund 1998). The first statement is an exact equivalence, not a numerical cap: no 3-species cap is known. The second is a global cap of 0. Numerical cross-checks in equal_growth.py."
 prs = [3113]

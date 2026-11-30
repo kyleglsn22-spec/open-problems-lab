@@ -1141,3 +1141,12 @@ Words we use:
   bound and minimality are computer search only (not Lean). Standard axioms only. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BeginEnd/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/begin-end-conjecture.md).
+- **2026-11-30, about 8:20 AM ET. LV4-C1, LV4-C2: first proved cycle caps for food webs with 4 or more species.**
+  (1) If all n species share one intrinsic growth rate, the web's proportions follow an (n−1)-species web with exactly
+  the same number of small cycles, and every (n−1)-species web arises, even from n competitors. So equal growth rates
+  cost exactly one species: four equal-rate competitors can carry 8 small cycles and five can carry 13. With enough
+  species that act on all others equally (one, at 4 species), there are no limit cycles at all. This combines
+  classical facts (the radial projection and Hofbauer 1981); novelty is not claimed. (2) In any ring of species where
+  every species plays the same role, a closed formula for the first Lyapunov coefficient shows at most 1 small cycle,
+  stable whenever everything else is stable. Internal audit: pass. Proof: PR #3113,
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv4-cycle-caps.md).

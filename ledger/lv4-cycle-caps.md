@@ -3,7 +3,7 @@ problem: Proved caps on limit cycles for 4-species Lotka–Volterra food webs
 parent: ledger/lv4-limit-cycles.md
 result_id: LV4-C1, LV4-C2 (proposed ids; the 4-species hunt thread owns LV4 numbering)
 lean_statement: none
-status: LV4-C1 proved on paper (classical ingredients), LV4-C2 exact computer algebra; both with numerical cross-checks; awaiting internal audit
+status: proved (LV4-C1 on paper from classical ingredients; LV4-C2 hand proof plus exact n = 4 computation); internal audit PASS at 7323a8d (notes applied)
 code: explorer/lv4-limit-cycles/equal_growth.py, ring_cap.py, exact_l1n.py
 ---
 
@@ -78,7 +78,7 @@ equilibrium, and the image of the web with reference species 4 is `(r', A')`. It
 **Corollary 1.** Taken over all equal-growth 4-species webs, or only over equal-growth webs of four competitors, the
 largest weak-focus order equals the largest over all 3-species Lotka–Volterra webs, whatever their sign patterns. It
 is at least 8. The certified points `tri02_order8` and `tri10_order8` lift by (c) to four competitors with equal
-growth rates and order 8. Cyclicity inside the equal-growth class matches too.
+growth rates and order 8. Cyclicity inside the equal-growth class matches too: the parameter map `(A) ↦ (r', A')` is a linear surjection onto 3-species webs and the lift (c) is a local right inverse, so perturbation families correspond, and by (b) so do their small cycles.
 
 **(d) No limit cycles with a non-selective species.** Assume moreover that some species k has the same effect on all
 the others, `a_ik = κ` for every `i ≠ k`. Then the system has **no isolated periodic orbit** in the open orthant, so
@@ -138,8 +138,8 @@ cross γ. So the matrix is nonsingular, and there is a Dulac function `B = z_1^{
 Bendixson–Dulac rules out γ. If δ = 0, `B F_Z` is divergence-free on the simply connected quadrant, so it has a first
 integral H. H is constant on orbits, and ∇H ≠ 0 on γ because γ contains no equilibrium. Near a compact regular level
 component the level sets are closed curves without equilibria, so they are periodic orbits. **So γ lies in a
-continuous family of periodic orbits.** At a Hopf point the trace of the Jacobian is 0, which forces δ = 0, so the
-point is a centre.
+continuous family of periodic orbits.** At a Hopf point the trace of the Jacobian is 0. Since `F_Z(z*) = 0`, `δ = tr J(z*)`, so δ = 0. H then has a
+non-degenerate extremum at z* (det J > 0), so the point is a centre.
 
 *Step 2: lifting through one projection.* Take a periodic orbit Γ of a system with equal growth rates, and its image
 `γ = π(Γ)`. If γ were an equilibrium, Γ would lie on one ray, where (*) is a monotone 1-D flow. That is impossible,
@@ -274,7 +274,9 @@ configurations. On V the system is a 3-species ring, with circulant entries `c'_
 contains the Hopf pair. A 3-species ring has equal growth rates (equal row sums), so its Hopf point is a centre by
 centre mechanism (a) of `ledger/lv3-tri15-ceiling.md` (this is LV4-C1 with n = 3). Its third eigenvalue is
 `−λ_0 ≠ 0`, by hyperbolicity. The centre manifold of the 3-species ring lies in V, is tangent to the n-species
-centre eigenspace, is locally invariant, and is filled with periodic orbits. So the n-species point is a centre. ∎
+centre eigenspace, is locally invariant, and is filled with periodic orbits. Small bounded orbits lie on every centre
+manifold (Kuznetsov 2004, §5.1), so these periodic orbits lie on any centre manifold W^c of the n-species point, which
+therefore coincides near the point with the 3-ring's manifold. So the n-species point is a centre. ∎
 
 **Checks** (`ring_cap.py`, about 25 s; they do not replace the proof):
 - n = 4: an independent exact computation over `Q(a, b)(i)` with the general code `exact_l1n.py`, which uses
@@ -288,7 +290,7 @@ centre eigenspace, is locally invariant, and is filled with periodic orbits. So 
 *Scope.* This is local: it counts cycles born at the symmetric equilibrium. Cycles far from it, and other equilibria,
 are not covered.
 
-## Numerical cross-checks (`explorer/lv4-limit-cycles/equal_growth.py`, about 30 s)
+## Numerical cross-checks (`explorer/lv4-limit-cycles/equal_growth.py`, about 30 s; needs python-flint, mpmath, sympy)
 
 These do not replace the proof. They guard against a sign or indexing slip.
 
