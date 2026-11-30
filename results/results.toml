@@ -1132,6 +1132,17 @@ prs = [1403]
 links = [["Main.lean", "Lab/Ordowski/Main.lean"], ["ledger", "ledger/ordowski-a371303.md"]]
 
 [[result]]
+kind = "ecology"
+date = "2026-11-30"
+title = "12 limit cycles in a predation loop plus shared prey (LV4-15)"
+line = "A 4-species web made of a rock-paper-scissors predation loop plus one shared prey eaten by all three (all self-limited) can have 12 small limit cycles around one coexistence point. The loop alone has at most 3 known."
+status = ["certified numerics", "audited"]
+novelty = "unknown"
+note = "Ball-arithmetic Krawczyk certificate (cert4.py), L12 = -2.4395e22 at rad 45 / prec 1500 and rad 60 / prec 2000; both other eigenvalues stable. Found from a random start by helper chunk #1335. A lower bound only."
+prs = [1538]
+links = [["certificate", "explorer/lv4-limit-cycles/certs/tri15_prey_order12.json"], ["ledger", "ledger/lv4-limit-cycles.md"]]
+
+[[result]]
 kind = "formal"
 date = "2026-11-30"
 title = "Dujella's conjecture on integral points of Diophantine-triple elliptic curves (and Problem 4.8)"

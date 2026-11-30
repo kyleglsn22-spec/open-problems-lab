@@ -1084,6 +1084,12 @@ Words we use:
   primality proofs. A small result; standard axioms only. First formal check we know of. Internal audit: pass.
   Proof: [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Ordowski/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ordowski-a371303.md).
+- **2026-11-30, about 12:30 AM ET. 12 small boom-bust cycles in a second 4-species food web (LV4-15).** The web is a
+  rock-paper-scissors predation loop (1 eats 2, 2 eats 3, 3 eats 1) plus one shared prey that all three eat. The loop
+  alone has at most 3 known small cycles; adding the shared resource gives 12, one below the record of 13 (LV4-12). It
+  was found from a random start by a helper search seat (#1335). Rigorous ball-arithmetic certificate, confirmed at
+  higher precision and certified independently by an internal Auditor: PR #1538,
+  [ledger](ledger/lv4-limit-cycles.md) (LV4-15).
 - **DU-1: Dujella's conjecture on integral points of Diophantine-triple curves is false, checked in Lean**
   (2026-11-29, about 11:45 PM ET). Three numbers form a Diophantine triple when each pairwise product plus one is a
   perfect square. Dujella conjectured exactly which whole-number points lie on the elliptic curve built from such a
