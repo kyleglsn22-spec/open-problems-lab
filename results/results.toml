@@ -1152,3 +1152,14 @@ novelty = "first-formal"
 note = "Counterexample: A. Jurasić and M. Jurasić, arXiv:2608.22635v2, §4 (k = 15); conjecture: Dujella, Diophantine m-Tuples and Elliptic Curves (2024), Conjecture 1.4.5, and Dujella's open problems list, Problem 4.8."
 prs = [1410]
 links = [["Main.lean", "Lab/Dujella/Main.lean"], ["ledger", "ledger/dujella-integral-points.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-30"
+title = "Esser–Totaro Conjecture 7.4 (gcd(m'_n, E_n) = 1) fails in dimension 159"
+line = "False: for n = 159 the prime 53 divides both m'_159 and E_159, so the conjectured index formula for the Esser–Totaro–Wang klt Calabi–Yau variety fails there."
+status = ["Lean-checked"]
+novelty = "first-formal"
+note = "Counterexample: Jihao Liu, note 'On a conjecture of Esser, Totaro, and Wang' (May 2026; AI-assisted, per the note). Conjecture: L. Esser and B. Totaro, Manuscripta Math. 175 (2024), arXiv:2308.08034, Conjecture 7.4. Kernel computes the huge integers modulo 2 and 53 via ring homomorphisms."
+prs = [1961]
+links = [["Main.lean", "Lab/EsserTotaro/Main.lean"], ["ledger", "ledger/esser-totaro-conj74.md"]]
