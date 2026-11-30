@@ -1107,3 +1107,20 @@ Words we use:
   check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/EsserTotaro/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/esser-totaro-conj74.md).
+- **SQ-1: the perfect-square conjecture in OEIS A320043 is false, checked in Lean** (2026-11-30, about 1:22 AM ET).
+  Spezia (2018) guessed that a certain gcd-weighted sum a(n) is a perfect square only for n = 1, 6 and 96.
+  W. Zhang and H. Ma (Nov 2026, with their own Lean proof) and Spezia's write-up showed it fails: when n + 1 is a
+  prime p, a(n) = p²(p² − 1)/12, and the prime p = 708158977 solves p² − 12m² = 1, so a(708158976) is a square.
+  Our Lean proof is an independent re-formalization (closed form for every prime, primality, Pell identity).
+  A small result; standard axioms only. Not the first formal check (Zhang–Ma's is). Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/A320043/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/oeis-a320043-squares.md).
+- **HT-1: the path does not maximize the hitting time index, checked in Lean** (2026-11-30, about 1:50 AM ET).
+  Palacios (2025) scored a network by how long a random walker takes to get between each pair of nodes (the
+  hitting time index) and guessed that a simple chain (the path) always scores highest. Palacios, Tamura, Wiberg
+  and Petojević (Nov 2026) found that a 4-node cluster with a 2-node tail (the lollipop L(6,4)) scores 224 against
+  the path's 223. Lean proves the hitting times are pinned down uniquely by the first-step equations on any
+  connected graph, checks both tables and the two totals. A small result; standard axioms only. First formal
+  check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/HittingTime/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/hitting-time-index.md).
