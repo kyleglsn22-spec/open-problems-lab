@@ -10,16 +10,16 @@ Notation is as in `CONJB.md` and `README.md`.
 ## Status labels (C7)
 
 - **Proved by hand (unaudited until this PR's audit):** FD; (B2) dead; (B3) down to (B3′); Lemma SP; Pasch dead;
-  the star for s = 3, 4, 5 down to (S-a)/(S-b); PD_s (s ≤ 5); the (B1) regime table; the six-point count; REPLACE;
+  the star for s = 3, 4, 5 down to (S-a)/(S-b); PD_s (s ≤ 5); the (B1) regime table; REPLACE;
   the σ formula.
 - **Data only** (pieces or hulls up to 12 points):
   - (B1) regimes II–IV are empty;
   - regime (I) is stars only (Conjecture GAD), apart from Pasch, which SP kills;
   - (S-b) has no instance.
 - **Data at 20 points.** There is no F3 counterexample at 20 points in which H+ has a degree-3 point v with
-  H+ − v in Q. (By Lemma V such a base H+ − v has slack 1 and lies in cell (19,16,8).) This assumes the base is
-  connected, as the near-tight log lists connected classes, and it relies on that log being complete for the
-  cell. It covers (A), (B3′) and (S-a) at 20 points.
+  H+ − v in Q. (By Lemma V such a base H+ − v has slack 1 and lies in cell (19,16,8).) The base is automatically
+  connected (audit: a second component would be a 14-point block plus a 5-point part of slack 1, which is
+  impossible). The result relies on the near-tight log being complete for the cell. It covers (A), (B3′) and (S-a) at 20 points.
 
 What remains of the sparsity blocker (under (K1), (K2), c ≠ 14):
 - the tight families (A), (B3′), (S-a) at 9k + 2 ≥ 29 points (Conjecture TIGHT-ALL, section 10.3);
@@ -72,7 +72,8 @@ Profile of R seen from the hull: cost τ(R) if both links are covered, τ(R) + 1
 otherwise (y covers both links). The two bare points {y, p} have exactly the same
 profile and the same slack 6. So L' = L0 + {d1,d2,y} + {d3,y,p} (R replaced by two
 points) has slack 6 with X forced, is sparse, and is smaller unless R = {y, p}.
-If L' is in Q (caveat: no F7 / Q8 through y; p is a leaf so it is in none), then by
+L' is in Q (audit: F7 and Q8 have minimum degree 2, so the leaf p lies in no copy, hence neither does
+{d3, y, p}, and y then has degree ≤ 1 in any copy, so it lies in none either). By
 minimality R = {y, p}:
 
     L = Y + {d1, d2, y} + {d3, y, p},   n = c + 3,  m = c + 1 (L is tight).
@@ -110,7 +111,7 @@ the run for (A), because here the degree pattern of H+ is different (p has degre
 Smallest F3 counterexample, sparsity-blocked, K1, K2, c ≠ 14: one of
  (A) L = hull, 9k + 2 points;
  (B1) one outside piece joined by three one-door links;
- (B3') L = hull + {d1,d2,y} + {d3,y,p}, 9k + 2 points (needs L' in Q).
+ (B3') L = hull + {d1,d2,y} + {d3,y,p}, 9k + 2 points.
 
 ## 8. After the 20:06 data
 
@@ -146,14 +147,15 @@ Regime (I) in detail. No pair is forced (Lemma 9 needs slack ≥ 6), no minimum
 transversal of R meets two pairs, but one extra point lets all three be met.
 - R + leaf on P_i has slack s + 4 and has P_j ∪ P_l forced (≥ 3 forced points), so
   s + 4 ≥ 7: s is 3, 4 or 5.
-- SIX-POINT COUNT. Delete all points of P1 ∪ P2 ∪ P3 (N of them, 3 ≤ N ≤ 6). A minimum
+- SIX-POINT COUNT (HEURISTIC, audit: the τ-drop bound δ ≤ 2 below is not proved; used only to shape the
+  search, and nothing later depends on it). Delete all points of P1 ∪ P2 ∪ P3 (N of them, 3 ≤ N ≤ 6). A minimum
   transversal of R meets at most one pair, so τ drops by at most 2, and
   0 ≤ s(R − set) = s − 3N − E + 9δ, where E = number of edges of R meeting the set.
   So δ = 2 and E ≤ s + 18 − 3N. For N = 6 (disjoint pairs): at most s ≤ 5 edges of R
   touch the six link endpoints, although each endpoint has degree ≥ 1. So the
   endpoints have degree 1 or 2 in R and sit on ≤ 5 edges, and R minus the six
   points has slack s − E ≤ 3.
-- Triple version: u_i in P_i pairwise non-adjacent gives deg u1 + deg u2 + deg u3 ≤ s.
+- Triple version (HEURISTIC, audit: needs τ(R − {u1,u2,u3}) ≥ τ − 1, not proved; not used later): u_i in P_i pairwise non-adjacent gives deg u1 + deg u2 + deg u3 ≤ s.
 
 So in regime (I) the piece is "a near-tight core (slack ≤ 3) plus six endpoints on at
 most five edges". That is a small search.
@@ -185,7 +187,7 @@ containing the three pairs.
 ### 9.2 Pasch (s = 4, N = 6) dies by SP
 
 Pasch has 4 edges on 6 points, and 4 > 6 − 3. So hull + Pasch + three links is not
-sparse. More generally no (B1) piece can be tight, or within one edge of tight.
+sparse. More generally no (B1) piece can be tight (SP still allows e = |R| − 3; audit correction).
 
 ### 9.3 The star (s = 5, pairs {y, x_i}) dies by replacement, unless the doors are collinear
 
@@ -360,7 +362,7 @@ C6. Section 9.3 sparsity of the swapped graph L': full check. For S with old par
     (Without y no link is inside S.) So L' is sparse.
 C7. Status labels. PROVED by hand (unaudited): Lemma 14 check, FD, (B2), (B3) down
     to (B3'), SP, Pasch, star for s = 3, 4, 5 down to (S-a)/(S-b), PD_s, the regime
-    table, the six-point count, REPLACE, the σ formula. DATA ONLY (≤ 12-point pieces
+    table, REPLACE, the σ formula (the six-point count is heuristic, see 8.3). DATA ONLY (≤ 12-point pieces
     or hulls): (B1) regimes II–IV empty; regime (I) = stars (GAD); (S-b) has no
     instance; (A), (B3'), (S-a) dead at 20 points. Each of the last three also
     depends on a degree-3 point v of the hull with H+ − v in Q (K1 at v).

@@ -47,7 +47,6 @@ for n, E in classes():
     deg = collections.Counter(v for e in E for v in e)
     pairs = [p for p in combinations(range(n), 2) if frozenset(p) not in adj]
     mask = {p: sum(1 << i for i, S in enumerate(I) if p[0] in S and p[1] in S) for p in pairs}
-    pairs = [p for p in pairs if mask[p]]  # a pair in no maximum independent set never helps
     for i, p in enumerate(pairs):
         for j in range(i + 1, len(pairs)):
             q = pairs[j]
