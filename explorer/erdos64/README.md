@@ -89,3 +89,79 @@ the finished shards are skipped. If it prints `HIT`, stop and post the line in t
   degree ≥ 4) every edge has an end of degree 3, but it need not be cubic. `cubgen` only covers cubic graphs. A
   generator for degrees 3 and 4 is an open tooling task.
 - Structured families beyond exhaustive reach (Cayley graphs, voltage lifts of small base graphs): not started.
+
+## Structured families: vertex-transitive, symmetric and Cayley graphs (`vt/`)
+
+Exhaustive search cannot reach the sizes where long power-of-2 cycles (32, 64, …) start to matter, so we also
+checked every graph in three published censuses of highly symmetric cubic graphs. In a vertex-transitive graph every
+vertex looks the same, so it is enough to look for cycles through vertex 0. `vt/vtcyc.c` does exactly that: for
+L = 4, 8, 16, 32, … up to the number of vertices it runs a depth-first search for an L-cycle through vertex 0 (with a
+distance bound), and stops at the first length it finds. A graph where no length is found would be a counterexample.
+
+| Census | Graphs | Result | First power of 2 found (4 / 8 / 16 / 32) | Log |
+| --- | --- | --- | --- | --- |
+| Cubic Cayley graphs, orders 4 to 5,000 (Potočnik, graphsym.net, `CubicCayUpTo5000.zip`) | 1,939,864 | **every one has a 4-, 8-, 16- or 32-cycle** | 39,585 / 185,799 / 1,694,924 / 19,556 | `logs/cayley/cayley-5000-by-order.txt` |
+| Cubic vertex-transitive graphs, up to 1,280 vertices (Potočnik–Spiga–Verret) | 111,360 | every one has a 4-, 8-, 16- or 32-cycle | 5,756 / 16,624 / 88,880 / 100 | `logs/cayley/vt-census-1280-by-order.txt`, `vt-census-need-C32.txt` |
+| Cubic symmetric graphs, up to 2,048 vertices (Conder) | 796 | every one has a 4-, 8-, 16- or 32-cycle | 3 / 55 / 715 / 23 | `logs/cayley/conder-symmetric-2048.txt` |
+
+The graph totals match the census authors' counts exactly (1,939,864 and 111,360). No graph needed a 64-cycle check,
+and the search never ran out of budget (no `?` results). The smallest Cayley graph and the smallest vertex-transitive
+graph with no 4-, 8- or 16-cycle both have 180 vertices. The vertex-transitive and symmetric sweeps repeat
+checks others have already published (hipotures/conjectures on Zenodo; mcolsen/erdos-gyarfas on GitHub; Conder's
+census up to 10,000 by both), and our numbers agree with theirs (100 vertex-transitive graphs need a 32-cycle;
+the smallest has 180 vertices). **As far as we know, nobody had published a sweep of the Cayley census up to 5,000.**
+On the theory side, Burkhart (arXiv:2611.05060, Nov 2026) proved the conjecture for every odd-order Cayley graph and
+every Cayley graph of a nilpotent group.
+
+Reproduce: `cc -O2 -o vt/vtcyc vt/vtcyc.c`, download the census, then
+`sh vt/cay_sweep.sh CubicCayUpTo5000.zip 0 1 out/` (about 15 minutes on 3 cores for all 1.94 million graphs;
+the zip is 15.7 GB). For the other two censuses, `vt/census2lines.py` and `vt/conder2lines.py` convert the files to
+`vtcyc` input. The sparse6 reader in `vtcyc -s6` was checked against networkx-written sparse6 for all 796 Conder
+graphs: identical output to the plain adjacency-list input.
+
+## Near misses: the smallest cubic graph with no 4-, 8- or 16-cycle (`gadgets/`, `anneal/`, `lifts/`)
+
+Write f(4) for the smallest number of vertices of a cubic graph with no cycle of length 4, 8 or 16. Exoo
+(arXiv:1403.5636) showed f(4) ≤ 78 and quoted 54 ≤ f(4) from an unpublished computation of Markström; Garcia
+(arXiv:2609.04686) repaired details of Exoo's constructions. The exhaustive runs above show directly that f(4) > 52
+(every cubic graph on at most 52 vertices has a 4-, 8- or 16-cycle), and each larger size the helpers finish raises this.
+
+Tools for the upper side (no record beaten yet):
+
+- `gadgets/`: Exoo-style **gadget substitution**. Every vertex of a small cubic base graph is replaced by a
+  3-terminal gadget (a cubic graph minus one vertex). The cycle lengths of the result are exactly the cycle lengths
+  inside the gadgets, together with, for every cycle C of the base, |C| plus one path length per gadget on C (a cycle
+  visits a gadget at most once, since each visit uses 2 of its 3 terminals). `gadlib.c` builds the gadget library from
+  `cubgen -f none -o` output, `mklib.py` keeps gadgets whose own cycles avoid the forbidden lengths, `gsearch.c`
+  searches bases × gadgets × terminal orders, and `expand.py` writes the actual graph for an independent check with
+  `check_cycles.py`. It re-finds a 78-vertex graph (9 copies of Exoo's 7-vertex gadget and one 15-vertex gadget on a
+  10-vertex base); `check_cycles.py` confirms no 4-, 8- or 16-cycle. Among all gadgets with at most 17 vertices, only
+  5 kinds avoid 4-, 8- and 16-cycles inside (sizes 1, 3, 7, 7 and 15).
+- `anneal/anneal64.c`: simulated annealing over cubic graphs with degree-preserving edge swaps, counting forbidden
+  cycles incrementally. It finds the 24-vertex graphs with no 4- or 8-cycle easily, but for {4, 8, 16} on 72 to 78
+  vertices it gets stuck at one forbidden cycle. `-i FILE -s 1` starts from a given graph after removing two adjacent
+  vertices.
+- `lifts/lift64.c`: random cyclic covers of small base multigraphs. On up to 200 vertices it found no graph without
+  4-, 8- and 16-cycles in about 2 million tries.
+
+`check_cycles.py` now also reads the long graph6 header used for graphs with 63 or more vertices.
+
+### Gadget search on larger bases (helper chunks)
+
+`gsearch` now orders the base vertices by maximum-cardinality search, so base cycles close as early as possible; this
+made 14-vertex bases about 100 times faster. Results with the 5-gadget library `gadgets/lib4816.txt` and at most
+76 vertices (anything found would beat the record of 78):
+
+| Base graphs (connected cubic) | Count | Result | Log |
+| --- | --- | --- | --- |
+| 10 vertices | 19 | none ≤ 76 (and a 78 is re-found) | selftest |
+| 12 vertices | 85 | none ≤ 76 (agrees with Garcia, Prop. 6.1) | one-off run |
+| 14 vertices | 509 | none ≤ 76 | `logs/gadgets/b14-all-nmax76.txt` |
+| 16 vertices | 4,060 | running (maintainers) | |
+| 18 vertices | 41,301 | bases 0-59 maintainers; 60 onwards in helper chunks | `logs/gadgets/b18-*.json` |
+
+This is evidence about one design space (these gadgets on these bases), not a lower bound on f(4).
+Helpers: `python3 explorer/erdos64/gadgets/gadhunt.py selftest` (about 15 s), then the command in the issue, e.g.
+`python3 explorer/erdos64/gadgets/gadhunt.py run --base 18 --range 60:200 --log explorer/erdos64/logs/gadgets/b18-g00.json`.
+It is resumable (blocks of 10 bases). The work per base varies a lot: early bases (many short cycles) take minutes,
+late ones a fraction of a second. A `HIT` line is a cubic graph with no 4-, 8- or 16-cycle on at most 76 vertices.

@@ -2255,3 +2255,56 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 - PR 316 at 0fe44c8: #757 slack anneal n=33 seeds 1-4 (#497), no HIT, exact τ=12, slackA 11/10/9/10, slackB 7/5/3/5, matching. PASS.
 - PR 563 at f98f409: #757 T4c (13,13,12) chunks 13 and 21 (#520, #528), shards 52-55 and 84-87, 96 pairs all UNSAT; shard 85 pair 5 reran UNSAT. PASS.
 - PR 313 at 5b6d3f7: #64 n=56 c29-c31 (#480-#482), exact units, complete, no hits; 249/5 reran identically. PASS.
+- PR 581 at 53b4562: box-free 13-cube helper chunks (ansatz.py v2 reads chunks.json; 15 chunks, 150 distinct specs, chunks 0-2 = the prior timeouts, the rest never run). Selftest passes, a chunk smoke test runs, issues #565-#580 match. PASS.
+- (batch 21) PR 582 at 1f5dae3: T4c chunk 1 (#508), shards 4-7, 52 pairs all UNSAT. PASS, but it duplicates PR 412's shards 4-7 (identical verdicts, an independent replication); one should close.
+- PR 583 at b2b46bd: claims.yml claim-label bot. No security issue (issues: write only; comment body used as data in github-script; default-branch workflow). A first version let any release clear the active claim; fixed with a claim stack (matched by order, since seats share one account). PASS.
+- PR 586 at 5b7ac13: QUEUE re-order (box-free row to 7, tri04 hunt title says order 8, header wording). Only renumbering and the one title changed. PASS (note: tri02 hunt issues #488/#489 still say order 7; tri02 is at 8).
+- (batch 22) PR 562 at 1b68fdb: T4c chunks 22 (shards 88-91) and 5 (#512, shards 20-23), 96 pairs all UNSAT; shard 90 pair 7 and shard 21 pair 4 reran UNSAT. PASS.
+- (batch 22) PR 587 at fb5abf6: T4c chunks 2 and 4 (#509, #511), shards 8-11 and 16-19, 103 pairs all UNSAT (shard 19 has 12 pairs); shard 17 pair 3 reran UNSAT. PASS.
+- (batch 22) PR 585 at 6a6aeae: #757 slack anneal n=37 seeds 1-4 (#501), no HIT; exact τ=13, slackA 15/14/13/13, slackB 10/8/6/6, matching. PASS.
+- PR 674 at 0ea7a82: LV3 catalogue paper draft. All 25 cited certificates certify; Tables 1-3 match the ledger and cert files; theorem statements match the ledger proofs. PASS with wording fixes: the abstract and contribution 4 overclaim 5-6 cycles for all two-link webs (path_C_eaten ≥ 1 until PR 709), 'each of the 16 triangles' should be 14, and the audit description should say the Kuznetsov check was for order-1 witnesses only.
+- PR 674 re-check at 6713444: PASS (all three wording fixes made; review 6105135274).
+- PR 710 at 066f1fc, re-pass at 93843a3 (adds a no-claude.ai-links rule and fixes the row-9 title): queue refill, PASS (116 issues open+labelled; thresholds = certified+1; tri02 handled via #488/#489 at order 9; nit on "below 8" wording; review 6105135879).
+- PR 711 at 9c8cd1b: radon-z3 tools + shortlist, PASS (independent LP/bipartition checker agrees on 100 random sets; W Radon-free; no claim).
+- LV3-P4, PR 709 at be82411: path_C_eaten order 4, PASS (cert rad30/600 and rad40/900; L4=-117.1346; drift exponent 9.02, negative).
+- PR 782 at f83a818: QUEUE rows LV4/reintroduction/Radon, PASS (issues verified; follow-up: LV4 hit threshold 9 -> 10 once LV4-2 audited).
+- FB-1, PR 712 at 302c2dd: Farber/White 12(2) Lean disproof (Larson), PASS (matrix diffed vs PDF; own BFS: 864 pairs reachable, B7 not; axioms std; leanchecker ok).
+- PR 782 re-check at f91dacc: two-link thresholds per web (C_eaten 5, C_eats/M_eats 6, M_eaten 7), issue bodies match. PASS.
+- PR 789 at 5b96c5b: #757 random-greedy notes, PASS (deletion lemma B_c correct; experiments and negative LP result clearly labelled; no claim).
+- LV4-1/LV4-2, PR 729 at 613ef4c: second independent check, PASS (certs rerun; Orlando/Hurwitz argument checked; own n-species drift: 17.09 for order 8, 18.99 for order 9, both positive; follow-up: LV4 hit threshold 9 -> 10).
+- PR 790 at 4439157: LV3 catalogue path_C_eaten row -> 4 (matches the LV3-P4 cert; reproduce.sh now 26). PASS.
+- LV3-24, PR 793 at 7d80bcd: tri04 order 8, PASS with required wording fix ('mildest point on the map' false: WSD o8 and tri03 o7 milder; mildest of our order-8 points). cert rad50/1100 L8=-42.815; drift exponent 17.20, negative.
+- PR 797 at f1fdc3e: QUEUE ungating, LV4 hit order 10, 13-cube row withdrawn (justified by 14-cube). PASS; follow-up tri04 thresholds -> 9 after 793.
+- BF-4, PR 794 at f3cf5de: box-free 14-cube Lean, PASS (cert byte-identical to #785; Lean rows == cert; own count 0 boxes, random control 6481; axioms propext+Quot.sound; leanchecker ok).
+- (batch 23) PR 603 at 1b99bfe: T4c shards 24-27, shard 26 pair reran UNSAT. PASS.
+- (batch 23) PR 745 at 31e2d25: T4c #515 shards 32-35, shard 33 pair reran UNSAT. PASS.
+- (batch 23) PR 787 at 8570318: T4c #523 shards 64-67, shard 66 pair reran UNSAT. PASS.
+- (batch 23) PR 791 at e726f61: T4c #518 shards 44-47, shard 45 pair reran UNSAT (same iters/conflicts). PASS.
+- (batch 23) PR 796 at 68d861b: T4c #521 shards 56-59, shard 57 pair reran UNSAT. PASS.
+- (batch 23) PR 553 at e1b6ea0: #757 slack anneal n=35 (#499), CP-SAT τ=13 all seeds, slackA 11/10/11/8, slackB 8/6/8/2. PASS.
+- (batch 23) PR 784 at b941807: box-free ansatz chunks 3-6 (#569-#572), no SAT; 9 INCONSISTENT trivially correct (n=13, q=12, tflip=1 fixed cell flipped), 11 TIMEOUTs at 375 s are open, 5 spec reruns identical. PASS.
+- (batch 23) PR 729 at 7177c7d: second Auditor's check of LV4-1/LV4-2: certs reproduce (LV4-2 also rad 60/1400), own Taylor drift 19.11/19.18/19.32 -> 19, positive; LV4-1 ~17; predator-entry wording fixed. PASS.
+- LV3-V1/V2/V3, PR 801 at 08e0889: V1 PASS (15 Hopf certs + arb permanence/dissipativity rerun; openness ok); V2 identities and m=0 Volterra ok, REQUIRED fix: runaway lemma shows non-dissipativity, not non-permanence (path_M_eaten, tri12); V3 roles rerun identical. PASS pending fix.
+- PR 801 re-check at 9591639: V2 restated as non-dissipativity, path_M_eats non-permanence remark correct, tri12 footnote. PASS.
+- PR 797 re-check at a913c7e: pinned free-tasks note only. PASS (#521 already in PR 796).
+- BF-5, PR 799 at 0b83c09: box-free 16-cube (and 15) Lean, PASS (own count 0 boxes for 16 and 15; rows==txt; doubling of f8 verified; f8 has 0 affine boxes; doubling lemma checked). Required: add #print axioms lines for cube16_boxFree / exists_boxFree_15.
+
+## 2026-11-29 · open-problems-lab PR #729 (LV4-1 order 8, LV4-2 order 9 in 4-species webs) · **pass**
+- Internal Auditor review on PR 729 (GitHub review, 2026-11-29 5:43 PM ET). selftest4.py PASS; check_l1.py agrees with Kuznetsov to 1e-14.
+- LV4-2: cert4.py certified at rad 40/prec 1000 and rad 60/prec 1400, L9 = +146281.6124. Independent check without focusn.py (mpmath Taylor integration, Poincaré return map): drift exponents 19.11, 19.18, 19.32, 19.55, tending to 19, positive. Control (A44 shifted by 1e-15) shows linear drift.
+- LV4-1: certified at rad 40/prec 900, L8 = +0.2047; drift exponent 16.8, positive.
+- Wording fix requested (predator entries read the wrong way round in the ledger); fixed by the claim owner before merge.
+- PR 797 re-check at b2a6b19: claims.yml duplicate claim -> -1 reaction (no email), docs updated. PASS.
+- PR 809 at 4e84942: LV3 catalogue tri04 -> 8 (rows match LV3-24 cert; tallies right; mildest wording corrected). PASS.
+- (batch 24) PR 796 at 68d861b: T4c #521 shards 56-59, shard 57 pair reran UNSAT. PASS (merged b545e8e).
+- (batch 24) PR 561 at 15db515: Fasi–Higham diag m=107-113 (#324), all positive (N = 60m+200); exact m=107 rerun identical (positive, 6620). PASS.
+- (batch 24) PR 803 at 87dc11b: C64-3, all 1,939,864 cubic Cayley graphs ≤ 5000 (Potočnik census) have a 4/8/16/32-cycle; log sums over 2,499 orders; independent networkx + half-path recount matches per-order split for orders 4-360, 720, 2400, 5000; VT ≤ 1280 and Conder ≤ 2048 logs total correctly. PASS.
+- (batch 24) PR 800: LV4 wsd2611 chunks (all order 0): FAIL as evidence; every start dies at the first Newton step (residual ~1e13 at eps 0.05; eps 0.001 works). Rerun requested; do not merge.
+- PR 811 at ec8a0b1: LV3-V1..V3 bookkeeping, PASS with required tri12 qualifier ('can only oscillate' proved for tri12 only for Hopf-born cycles).
+- PR 813 at f3fd92a: QUEUE row 9 LV4 code on main (v1.1). PASS.
+- (batch 25) PR 673 at 77aebf7: #64 n=58 c69-c74, c76, c77 (#660-#665, #667, #668) exact units, complete, 0 hits; c77 res 121 and c74 res 250 sub 2 reran identically. #757 slack n=40 seeds 1,2,4: CP-SAT τ=14, slackA 14/15/14, slackB 6/8/6, no hit; seed 3 timed out (#504 stays open). PASS.
+- PR 816 at 82ae322: LV3 paper author line, references verified (9 spot-checked via Crossref/arXiv, all match), 3D history fix, LV4 section matches LV4-2. PASS (nits: YHX classes, WSD conjecture attribution).
+| 2026-11-29 | PR #820 (1b78ebe) | #757 slack annealing n=39 seeds 1-4 (#503), helper log | PASS: 4 logs match spec; slack identities hold; tau recomputed (RC2) for every best agrees; no HIT |
+| 2026-11-29 | PR #821 (931331e, ffa356f) | RW-1a one-species reintroduction deadline theorem (written proof) | PASS: all lemmas, Lemma 4 sign, Prop 5 omega-limits, comparison bounds checked by hand; numerics reproduced. Corollary uniformity gap (h_T -> 0) found at 931331e, fixed by Lemma 6 at ffa356f |
+| 2026-11-29 | PR #818 (1ebced1) | LV3-C2 tri15 slice E: L1 <= 0, zero only on symmetric line (cyclicity 1 off it) | PASS with qualifier: all 3 scripts reproduced; Hopf, independent Kuznetsov L1 sign (300 pts), resultant factorisations checked; final root location is 200-digit numerics (not interval), keep that in status; nit: big() also drops (b-2), covered since b=2 is a candidate |
+| 2026-11-29 | PR #817 (36faef5) | #421 tri00 seeds 409-416, helper log (second Auditor, batch 26) | PASS: best orders 4/4/6/4/4/6/5/6; hetero.py rerun matches every class-27 record, no hit; three order-6 records certified (rad 30/45) |
