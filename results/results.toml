@@ -894,7 +894,7 @@ kind = "ours"
 date = "2026-11-30"
 title = "Doubling cannot beat 16 for box-free cubes (Alm–Miller)"
 line = "No 9 × 9 × 9 (or larger) F2-array avoids affine 2 × 2 × 2 boxes, so the doubling construction behind the box-free 16-cube cannot give 18 or 20; paper proof."
-status = ["written proof", "not audited"]
+status = ["written proof", "audited"]
 novelty = "new"
 note = "Counting rules out k ≥ 10; at k = 9 equality forces a ±1 matrix with MMᵀ = 8I + J (the Barba equality case), impossible since 2·9 − 1 = 17 is not a square."
 prs = [1342]
