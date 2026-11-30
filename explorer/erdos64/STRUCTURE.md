@@ -181,8 +181,9 @@ edge sets (no shared code) and agrees for `h ≤ 7`.
 
 So in this range `e(Γ) ≈ 1.5h`, not `2h` (for odd `h` a windmill of triangles sharing one vertex is extremal). By M7 this gives
 `n ≥ 3h + s(h)`: for example a minimal counterexample on ≤ 39 vertices has `h ≤ 10` (M4 gives 12). This is below
-the 40-vertex SAT bound, so it does not change any search. Forbidding only 4- and 8-cycles gives the same numbers up
-to `h = 12`, so the small-case pattern comes from short cycles and says nothing reliable about large `h`.
+the 40-vertex SAT bound, so it does not change any search. On at most 12 vertices there is no room for a 16-cycle, so in
+this range only the 4- and 8-cycle bans matter: the pattern comes from short cycles and says nothing reliable about
+large `h`.
 
 ### 6.3 Why a bounded number of high-degree vertices is out of reach with these tools
 

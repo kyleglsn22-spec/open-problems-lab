@@ -12,4 +12,4 @@ python3 check_small.py 7      # independent brute force over all edge sets, h <=
 ```
 
 Results (smallest deficiency `s(h) = 2h − e`): 3, 4, 4, 5, 5, 5, 6, 6, 7, 7 for `h = 3..12`. The brute force agrees
-for `h ≤ 7`. With only 4- and 8-cycles forbidden the minimum deficiencies are the same for `h ≤ 12`.
+for `h ≤ 7`. For `h ≤ 12` only the 4- and 8-cycle bans can matter (no room for a 16-cycle).
