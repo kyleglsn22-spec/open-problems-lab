@@ -1,0 +1,6 @@
+    (10, 'cut3', 'no such side', 'min (slack,size) of a side', (1, 3)) 41
+    (10, 'least cut > 3', 'no such side', 'min (slack,size) of a side', None) 25
+    (17, 'cut3', 'has 10/12-pt slack<=1 side', 'min (slack,size) of a side', (1, 10)) 266
+    (17, 'cut3', 'has 10/12-pt slack<=1 side', 'min (slack,size) of a side', (1, 3)) 3076
+    (17, 'cut3', 'no such side', 'min (slack,size) of a side', (1, 3)) 451
+    (17, 'least cut > 3', 'no such side', 'min (slack,size) of a side', None) 22

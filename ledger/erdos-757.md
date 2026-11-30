@@ -170,3 +170,68 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
 - 2026-11-30: Notes 757-15 addendum (burst seat 3): the tight cell (28,24,12) has 56 classes in C, all containing Q8,
   so "realisable = Q8-free" holds at every A-tight cell up to 28 points (`explorer/erdos757/tight/results/tight_28_24_12.log`).
   (30,27,13) not finished (sub-cells of several million classes exceed this machine's memory). Internal audit: pass (PR 2592; the 56 classes checked independently, completeness rests on the audited engine).
+- 2026-11-30: Notes 757-16 (thread "Prove Q8-free sets are achievable"): structure of a smallest counterexample to A′
+  (`explorer/erdos757/aprime/README.md`). Paper lemmas: Q8 is exactly a pair of "twin" points (two points whose three
+  progressions each use the same six other points); a smallest counterexample to A′ has **no cut vertex**; a leaf in it
+  forces an **exactly tight structure with a leaf** two points smaller. Stronger target **T: 9τ ≤ 3n + m − [H has a
+  leaf]** on Q8-free members of C reduces to (a) leafless, cut-vertex-free hypergraphs and (b) tight structures with a
+  leaf. Data: over 9,401 near-tight classes, a tight class has a leaf exactly when it contains Q8; all six (25,23,11)
+  violators are a tight (23,21,10) Q8 structure plus a leaf edge. Lemma 5: a leaf is removed by deleting 3 points and
+  adding one edge unless every candidate edge is blocked. Theorem 6: sharper target **T\*: every connected Q8-free member
+  of C other than the nine 14-point blocks has slack ≥ 1**. In a smallest counterexample to T\*, the leaf case shrinks to
+  one narrow situation (slack-1 K plus a two-edge gadget); the d(a) = 3 case is impossible (pair property of the blocks).
+  Lemmas toward A′, not a proof of A′. Internal audit: pass (PR 3115).
+- 2026-11-30: Notes 757-17 (same thread): Theorem 7. In the leaf case of a smallest counterexample to T\*, `L = H − {u,a,b}`
+  has slack exactly 6 and all 3–4 gadget points are **forced** (in no minimum transversal). So job (b) reduces to
+  **Conjecture F: three attachable forced points cost slack ≥ 7**. F and the stronger F+ (`s ≥ 1 + min(2k, 6)` per
+  component with `k` forced points) hold on all 6,946 connected Q8-free members of C up to 11 points, sharply. In C they
+  fail because Q8's six non-twin points are all forced. Internal audit: pass (PR 3139).
+- 2026-11-30: Notes 757-18 (same thread): Lemma 9 (a pendant edge `cdz` on two forced points that share no edge stays in
+  Q and costs exactly 5, so `s ≥ 6`), plus reductions R1–R5 from an internal review note. Theorem 10: a connected
+  counterexample to the `k ≥ 3` case of F+ has slack exactly 6. Job (b) now reduces to **Conjecture LP (leaf pair
+  property)**: in a connected slack-1 member of Q with a leaf `b` in edge `bef`, every point outside `bef` shares a minimum
+  transversal with `b`. LP holds at all 136 leaves of the slack-1 Q8-free classes in the near-tight log and at all leaves of connected
+  slack-1 classes up to 12 points (12-point log in 757-19). Internal audit: pass (PR 3378).
+- 2026-11-30: Notes 757-19 (same thread, with the internal idea seat): **Lemma 11**. In a slack-1 member of Q, a pair
+  of points with no common edge and no common minimum transversal has degree sum ≤ 3. So **PAIR-E (any two points with
+  no common edge are co-optimal) holds for every leafless slack-1 member**, given T\* below. PAIR-E holds on all 1,136
+  near-tight slack-1 classes (up to 28 points). The leaf case of PAIR-E, LP and job (b) all reduce to **Conjecture B** plus an adjacent sub-case (open):
+  a forced, pairwise non-adjacent triple whose edge is blocked from Q costs slack ≥ 7. In C the blocker is always
+  sparsity. Lemma 13: Q8 minus any edge plus an alternate triple contains F₇. F and F+ are checked on all 118,969
+  connected classes up to 12 points. Internal audit: pass (PR 3495).
+- 2026-11-30: Notes 757-20 (`aprime/CONJB.md`, with the internal idea seat). The next layer of Conjecture B, in the
+  form F3: a connected slack-6 member of Q has at most two forced points. Contents: bridge lemma, circuit lemma, bounds
+  C0 and C1, and Theorems I to III. In a smallest F3 counterexample:
+  - the sparsity blocker leaves only (A) a saturated 9k + 2 point shape or (B) three used doors;
+  - the F₇ and Q8 blockers need at least 4 and 5 one-door links.
+
+  Case (A) is empty at 20 points (one-point extension of the (19,16,8) cell). Hand proofs. Internal audit: pass (PR 3801; Lemmas VX and ID not audited).
+- 2026-11-30: Notes 757-21 (`aprime/README.md`, Lemma 14, edge drop). Two forced points on a common edge give slack
+  ≥ 7: deleting that edge keeps τ, keeps both points forced, lowers slack by 1, and Lemma 9 applies. So in an F3
+  counterexample the forced points are pairwise non-adjacent, and **the adjacent sub-case of Conjecture B is closed**.
+  What is left of job (b) is Conjecture B proper. Checked on every co-edged forced pair in the connected classes up to
+  12 points (175,399 pairs, `edge_drop.py`); the bound 7 is sharp. Internal audit: pass (PR 3829).
+- 2026-11-30: Notes 757-22 (`aprime/CASEB.md`, with the internal idea seat). Case (B) of Theorem I:
+  - (B2) is dead and (B3) reduces to a tight family (B3′);
+  - in (B1), Pasch dies by sparsity across the hull (Lemma SP), and the star dies by replacement (REPLACE), except
+    for a tight family (S-a) and stars with collinear doors (S-b).
+  - Data up to 12 points: (B1) regimes II–IV are empty; regime (I) is stars only; (S-b) has no instance.
+  - Data at 20 points: no F3 counterexample with a degree-3 point v such that H+ − v is in Q.
+
+  Left: the tight families at 9k + 2 ≥ 29 points, plus (B1) and (S-b) beyond 12 points. Internal audit: pass (PR 3833; the six-point count is heuristic only).
+- 2026-11-30: Notes 757-23 (`aprime/JOBA.md`, with the internal idea seat). Job (a), the leafless case:
+  - Lemma EC: every edge of a smallest counterexample is critical.
+  - Lemma D2 (a degree-2 move) and D2-T (its triangle shape). On data a D2 move raises slack by exactly 1, and
+    leafless D2 expansions of slack-1 parents raise τ only when they produce a block (269,216 expansions up to 12
+    points; none from 17 points).
+  - Theorem CUT: with F3 below, a smallest T* counterexample has no ≤ 2-edge cut. So job (a) reduces to atoms; the
+    slack ≤ 1 atoms in the near-tight log stop at 14 points.
+  - Negative: small local replacements never gain structurally.
+
+  Internal audit: pass (PR 3848, at 984960036).
+- 2026-11-30: Notes 757-24 (`aprime/EDGE3.md`, with the internal idea seat). Lemma EDGE3: in a smallest T*
+  counterexample, an edge of three degree-2 points has τ(H) = τ(B) + 1 + t with t ∈ {1, 2}. At t = 1 the rest B is a
+  regime-(I) piece (s(B) = 5 + s(H)); at t = 2, 11 ≤ s(B) ≤ 14. Conditional on GAD, t = 1 forces a T7 star. Data: the
+  blocks match line by line; 3-edge-cut data for atoms of slack ≤ 2. Closes no case.
+
+  Internal audit: pass (PR 3851).

@@ -1,0 +1,6 @@
+== blocks: classes with an unblocked structural gain >= 0 move: {False: 9}
+== leafless slack-1: classes with an unblocked structural gain >= 0 move: {False: 1000}
+
+real	5m19.146s
+user	5m18.478s
+sys	0m0.004s

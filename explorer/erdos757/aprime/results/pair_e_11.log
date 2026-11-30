@@ -1,0 +1,22 @@
+connected slack-1 classes up to 11 points:
+  1 classes: n=3 leaf=True non-co-optimal pairs=3 (inside an edge: 3)
+  2 classes: n=10 leaf=False non-co-optimal pairs=0 (inside an edge: 0)
+  3 classes: n=10 leaf=True non-co-optimal pairs=2 (inside an edge: 2)
+near-tight slack-1 Q8-free classes:
+  2 classes: n=10 leaf=False non-co-optimal pairs=0 (inside an edge: 0)
+  3 classes: n=10 leaf=True non-co-optimal pairs=2 (inside an edge: 2)
+  87 classes: n=12 leaf=False non-co-optimal pairs=0 (inside an edge: 0)
+  40 classes: n=12 leaf=False non-co-optimal pairs=1 (inside an edge: 1)
+  18 classes: n=12 leaf=False non-co-optimal pairs=2 (inside an edge: 2)
+  1 classes: n=12 leaf=False non-co-optimal pairs=3 (inside an edge: 3)
+  58 classes: n=12 leaf=True non-co-optimal pairs=2 (inside an edge: 2)
+  15 classes: n=12 leaf=True non-co-optimal pairs=3 (inside an edge: 3)
+  10 classes: n=17 leaf=False non-co-optimal pairs=0 (inside an edge: 0)
+  722 classes: n=19 leaf=False non-co-optimal pairs=0 (inside an edge: 0)
+  120 classes: n=19 leaf=False non-co-optimal pairs=1 (inside an edge: 1)
+  60 classes: n=19 leaf=True non-co-optimal pairs=2 (inside an edge: 2)
+ALL CHECKS OK
+
+real	2m12.159s
+user	2m10.434s
+sys	0m0.213s

@@ -2426,3 +2426,91 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 | 2026-11-30 | #64 n60 c57 h01-h04 (#2109-#2112) + QUEUE LV4 seed-3/4 (#2190-#2201) | PR 2181 | PASS | params match; no hits; rerun sub2 5 248,683 identical; LV4 commands start cleanly on main |
 | 2026-11-30 | BE-1 Begin–End conjecture 8-vertex counterexample (Lean) | PR 2438 | PASS | defs match Freitas–Lee arXiv:2111.12168 Conj. 4; own brute force: D8 no induced blocking odd cycle, {0,1,2} has no S-BE partition, D8 minimal; n≤5 exhaustive; n=6,7 SAT only (labelled); standard axioms, kernel re-check passed |
 | 2026-11-30 | #64 n58 c24 h13-h15 + n60 c57 h08 (#2102-#2104, #2116) + QUEUE n=64 row 7a3 (#2238-#2588), c26 split (#2265-#2297), c59 re-cut (#2204-#2236) | PR 2465 | PASS | logs complete, no hits; n58 h15 sub2=31 rerun 189,638 identical; 299 n=64 issues = plan.py 64 c00-c299 (c26 excepted); c26 and c59 children tile exactly |
+| 2026-11-30 | #64 seat 12: n60 c59 h00-h07 (#2204-#2211), n62 c83-c86 (#1502-#1505), c153/154/156-158 (#1573-#1578) | PR 2608 | PASS | 17 logs complete, no hits, params match; full n62 c84 rerun identical (8 units) |
+| 2026-11-30 | #64 n=64 c00-c08 (#2238-#2246), first n=64 logs | PR 2943 | PASS | params = issues = plan.py 64; complete, no hits; c00 u1 and c03 u1 reruns identical |
+| 2026-11-30 | #64 n=62 c104, c145 (#1523, #1565) | PR 2877 | PASS | complete, no hits; c104 u4 and c145 u4 reruns identical |
+| 2026-11-30 | #64 n=62 c11, c12 (#1430, #1431) | PR 2797 | PASS | complete, no hits; c11 u34 rerun identical |
+| 2026-11-30 | #64 n=62 c100, c102 (#1519, #1521) + undocumented n=64 c09-c11 | PR 2865 | PASS (notes) | all 5 logs complete, no hits, params match; c102 u7 and n64 c09 u1 reruns identical; asked to add Closes #2247-#2249 and drop a claude.ai project link from the body |
+| 2026-11-30 | Erdős #757 notes 757-15 addendum: tight cell (28,24,12) = 56 classes, all contain Q8 | PR 2592 | PASS (limit) | own networkx/min-cut check: all 56 in C (linear, F7-free, e(S)≤|S|−2 tight, τ=12, Δ≤4, connected), pairwise non-isomorphic, all contain Q8; completeness rests on the audited engine (from-scratch rerun stopped at the 2 h job limit during D3 sub-cells) |
+| 2026-11-30 | QUEUE: n=64 batch 2 (c300-c599, #2612-#3073), c382/c383 heavy pre-split, c57 rest split (#2895-#2926), g13 re-cut (#3074-#3108) | PR 3109 | PASS | 300 issues = plan.py 64; c382/c383 children tile 22:4096:0:18; c57 rest 448 cells once; g13 tiles 8240:8900 |
+| 2026-11-30 | #64 n=58 c24 h12 (#2101), completes c24 piece 0 | PR 3131 | PASS | complete, no hits; sub2=24 rerun 174,614 identical |
+| 2026-11-30 | QUEUE row 7a3 fix: c382 children #2700-#2764 | PR 3109 (6414c1a) | PASS | one-number fix; #2764 is part 252-255 |
+| 2026-11-30 | QUEUE upkeep + 317 empty n=64 chunk logs + n60 c57 r2p4-r2p7 (#2920-#2926 evens) | PR 3465 | PASS | own level-22 counts 793/437/150/1 (shards 226/232/198/0) give exactly 451 empty chunks = row 7a3 list; all 317 logs in that set, params = plan, 2307/1588 nodes per unit; 5 boundary/sample residues rerun identical; c24/c107/c146 re-cuts tile parents exactly; body says 312 logs (actual 317); stray issue #3175 |
+| 2026-11-30 | #64 n=64 c383 p16 parts 188-211 (#2817-#2822) | PR 3123 | PASS | log names = issue --log; complete, no hits; part 196 rerun 87,085 identical |
+| 2026-11-30 | #64 n=64 empty chunks c484-c487, c529, c538, c550, c551 | PR 3134 | PASS | residues ≥916 > 793 level-22 nodes; 2307 nodes/unit; rerun identical |
+| 2026-11-30 | #64 n=64 c463-c470 (#2936-#2942, #2944) | PR 3171 | PASS | complete, no hits; c469 r787 and c470 r790 reruns identical |
+| 2026-11-30 | #64 n=60 c57 rest r1p0, r1p1, r2p0, r2p1 (#2895, #2897, #2912, #2914) | PR 3206 | PASS | complete, no hits; r2p0 unit rerun 22,018 identical |
+| 2026-11-30 | Erdős #757 notes 757-19: Lemma 11 (PAIR-E leafless), Lemma 12 (leaf case = Conjecture B), Lemma 13 (Q8−g+X ⊇ F7), R3/R4 routing, 12-pt logs | PR 3495 | PASS (wording fix) | Lemma 11 Hall/sparsity/Fact P proof checked line by line; Lemma 12, R3/R4, Lemma 9 correct; own networkx Lemma 13 12/12; B examples τ=2 s=7; pair_e (both) and leaf_merge reruns identical; 12-pt logs not rerun; asked to note adjacent sub-case is outside B in README and ledger |
+| 2026-11-30 | #64 n=62 c67 (#1486) + c146 parts (#3454-#3462) | PR 3504 | PASS | log names = issues; complete, no hits; r5p05 sub2=41 rerun 31,184 identical |
+| 2026-11-30 | #64 n=64 c459-c462 (#2932-#2935) | PR 3562 | PASS | log names = issues; complete, no hits; c462 r721 rerun 25,366 identical |
+| 2026-11-30 | #64 n=60 c57 r2p3 (#2918) | PR 3570 | PASS | complete, no hits; unit (2,25) rerun 75,974 identical |
+| 2026-11-30 | #64 n=58 c24 pieces (16) + n=64 c874-c876 | PR 3279 | PASS | 17 issue logs match; c875/c876 match plan.py (no issues); r8p15 sub2=31 and c876 r113 reruns identical |
+| 2026-11-30 | #64 n=62 c166, c168, c344, c385 (#1586, #1588, #1766, #1807) | PR 3262 | PASS | complete, no hits; c166 r125, c344 r165, c385 r3 reruns identical |
+| 2026-11-30 | #64 logs: 10 issue logs + c938,c941,c944,c945,c939,c948,c942,c947 | PR 3694 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 229 --sub 22:1024:508:509 = 298873 identical |
+| 2026-11-30 | #64 logs: 4 issue logs | PR 3549 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 199 --sub 22:128:45:46 = 43976 identical |
+| 2026-11-30 | #64 logs: 3 issue logs | PR 3547 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 235 --sub 22:128:4:5 = 148508 identical |
+| 2026-11-30 | #64 logs: 4 issue logs | PR 3493 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 199 --sub 22:128:23:24 = 62097 identical |
+| 2026-11-30 | #64 logs: 7 issue logs | PR 3469 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 221 --sub 22:256:187:188 = 87565 identical |
+| 2026-11-30 | #64 logs: 3 issue logs | PR 3295 | PASS | names/params/coverage/complete/no hits; rerun --n 60 --res 226 --sub 22:512:6:7 --sub2 30:64:23:24 = 13049 identical |
+| 2026-11-30 | #64 logs: 12 issue logs | PR 3172 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 198 --sub 22:256:7:8 = 6810 identical |
+| 2026-11-30 | #64 logs: 59 issue logs | PR 3141 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 226 --sub 22:4096:943:944 = 2307 identical |
+| 2026-11-30 | #64 logs: 15 issue logs | PR 3129 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 226 --sub 22:4096:1658:1659 = 2307 identical |
+| 2026-11-30 | #64 logs: 8 issue logs | PR 3128 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 226 --sub 22:4096:1554:1555 = 2307 identical |
+| 2026-11-30 | #64 logs: 14 issue logs | PR 3127 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 221 --sub 22:64:58:59 = 180141 identical |
+| 2026-11-30 | #64 logs: 8 issue logs | PR 3125 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 226 --sub 22:4096:1734:1735 = 2307 identical |
+| 2026-11-30 | #64 logs: 5 issue logs | PR 3117 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 221 --sub 22:256:54:55 = 95442 identical |
+| 2026-11-30 | #64 logs: 6 issue logs | PR 3112 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 221 --sub 22:256:157:158 = 147041 identical |
+| 2026-11-30 | #64 n=64 c28-c54: 21 complete + 3 partial (c31, c32, c43; issues left open) | PR 3494 | PASS | complete logs checked vs issues; partial logs honestly marked, params = plan; c33 r44 rerun identical |
+| 2026-11-30 | QUEUE: n=64 batch 3 (#3476-#3626), c326 re-cut (#3627-#3773), no-completion-comments rule | PR 3774 | PASS | 425 chunks = plan.py lines, no dups; c326 144 issues tile 22:512:0:9 x 64 parts; c886-c900 gap closed by #3775-#3780 (head 6d5667d) |
+| 2026-11-30 | #64 n=64 logs from PRs 3141 (Ben Bailey (RocketSloth)) and 3128 (seat 16), minus c487/c529/c538/c555 already on main | PR 3777 | PASS | carries 63 audited logs unchanged; replaces conflicting 3141/3128 |
+| 2026-11-30 | Erdős #757 notes 757-20 (CONJB.md): Lemma V, BR, CI, C0, C1, exact formula, Theorems I-III, case (A) empty at 20 pts | PR 3801 | PASS (2 write-up gaps) | BR/CI/C0/C1/Theorem I charging checked line by line; gaps: β(∅)=s(P+)−6 needs k=1 justification, Theorem II β≥1+k−4q needs its proof (both verified); own F7 a-table matches; doors, circuit775, caseA reruns identical; VX/ID unaudited |
+| 2026-11-30 | #64 logs: 17 issue logs | PR 3808 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 229 --sub 22:512:2:3 --sub2 30:64:62:63 = 123549 identical |
+| 2026-11-30 | #64 logs: 7 issue logs | PR 3789 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 229 --sub 22:1024:343:344 = 419208 identical |
+| 2026-11-30 | #64 logs: 4 issue logs | PR 3812 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 229 --sub 22:1024:470:471 = 237458 identical |
+| 2026-11-30 | QUEUE c146 2-part tasks + c26 parked | PR 3814 | PASS | overlap (#3415 vs #3798-3800) fixed at 6013db5: #3415 closed, #3815 parts 38-39 added |
+| 2026-11-30 | #64 n=64 c24, c25 complete; c26 h00/h01/h03 partial | PR 3813 | PASS | c24 unit rerun 35686 nodes match; c26 partial units not rerun (2-5 h each) |
+| 2026-11-30 | #64 logs: 3 issue logs | PR 3811 | PASS | names/params/coverage/complete/no hits; rerun --n 58 --res 198 --sub 22:16:2:3 = 36985 identical |
+| 2026-11-30 | #64 n=62 c326 r4p08-r5p07 (16 complete) + c146 piece 0 partial | PR 3802 | PASS | r4p08 unit rerun 54348 nodes match; c146 parts 8,16,24 done (logs r0p01-03, issues re-cut) |
+| 2026-11-30 | #64 logs: 6 issue logs | PR 3810 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 223 --sub 22:16:10:11 = 349652 identical |
+| 2026-11-30 | #64 logs: 1 issue logs | PR 3807 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 226 --sub 22:1024:23:24 = 167212 identical |
+| 2026-11-30 | #64 logs: 4 issue logs | PR 3806 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:129:130 = 79638 identical |
+| 2026-11-30 | #64 logs: 1 issue logs + c917,c918,c868,c903,c916,c921,c902,c920,c870,c901,c869,c919 | PR 3805 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 229 --sub 22:1024:357:358 = 189874 identical |
+| 2026-11-30 | #64 logs: 3 issue logs | PR 3804 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:39:40 = 41435 identical |
+| 2026-11-30 | #64 logs: 3 issue logs | PR 3803 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 232 --sub 22:1024:186:187 = 167256 identical |
+| 2026-11-30 | #64 logs: 16 issue logs | PR 3746 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 229 --sub 22:512:4:5 --sub2 30:64:1:2 = 58005 identical |
+| 2026-11-30 | #64 logs: 6 issue logs | PR 3730 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 222 --sub 22:64:44:45 = 204092 identical |
+| 2026-11-30 | LV4 seed-4 random starts tri10+top (best 9), tri07+prey (best 10, uncertified) | PR 3130 | PASS | patterns match webs; tri07 start 1 resumed rerun identical theta/L_k (order 5) |
+| 2026-11-30 | Box-free: doubled-cube extension experiments (notes, no claim) | PR 3823 | PASS | fixes at a32f8b3, cube16_nondoubled.txt box-free (brute force), non-doubled; own SAT encoder + brute-force box check: cube16 (1,1,0)/(1,1,1)/(3,0,0) UNSAT; 14-core (2,2,2) SAT non-doubled 16-cube, (4,2,2) SAT, (3,3,0) UNSAT; wording fixes |
+| 2026-11-30 | #64 logs: 3 issue logs | PR 3822 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:153:154 = 45084 identical |
+| 2026-11-30 | #64 n=64 c78-c86 (7 complete, c80/c84 partial) | PR 3819 | PASS | c86 unit rerun 100213 match; partials honest, #2355/#2361 open |
+| 2026-11-30 | #64 n=64 #3492 c883, c884 | PR 3824 | PASS | c884 unit rerun 141324 match; c885 pending, #3492 open |
+| 2026-11-30 | #64 logs: 8 issue logs | PR 3821 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 224 --sub 22:512:64:65 = 150943 identical |
+| 2026-11-30 | #64 logs: 8 issue logs | PR 3820 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 227 --sub 22:128:83:84 = 272423 identical |
+| 2026-11-30 | #64 logs: 48 issue logs | PR 3818 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 229 --sub 22:512:7:8 --sub2 30:64:36:37 = 51543 identical |
+| 2026-11-30 | Erdős #757 757-21: Lemma 14 (edge drop), adjacent sub-case closed | PR 3829 | PASS | proof checked; own brute-force tau/forced + own Q tests: 17060 co-edged pairs to n=11, 0 failures, least s 7 |
+| 2026-11-30 | LV4 random-start partials #1946 #1948 #2194 #2195 | PR 3828 | PASS | patterns match patterns.py + role; tri08 s2 start 1 resumed rerun identical (order 4) |
+| 2026-11-30 | #64 logs: 5 issue logs | PR 3827 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 224 --sub 22:512:193:194 = 85596 identical |
+| 2026-11-30 | #64 logs: 3 issue logs | PR 3826 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:164:165 = 66976 identical |
+| 2026-11-30 | #64 logs: 1 issue logs | PR 3825 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 232 --sub 22:1024:135:136 = 92981 identical |
+| 2026-11-30 | #64 n=62 c326 r1p01-r2p00 (16) | PR 3816 | PASS | per-issue params/complete/0 hits; r1p01 unit rerun 271912 match |
+| 2026-11-30 | #64 n=64 c877-c882, n=62 c146 r0q10/r0q11, LV4 tri07 s3 | PR 3830 | PASS | per-issue checks; c879 unit rerun 310069 match; LV4 patterns ok |
+| 2026-11-30 | QUEUE free-list refresh (20:45 UTC counts) | PR 3834 | PASS | recount of ready unclaimed issues matches within 1 (479 total) |
+| 2026-11-30 | QUEUE two-lane rule (long: seats 14/15/23/25/27) | PR 3835 | PASS | consistent with 3834 free list; optional wording on c146 2-part vs long |
+| 2026-11-30 | Erdős #757 757-22: CASEB (B2 dead, B3->B3', SP, Pasch, star/REPLACE, PD_s, regimes, sigma) | PR 3833 | PASS (one step relabel) | six-point count/triple version unproved (unused); own sigma brute force + own F7/Q8 on 1804x19 Z-g at 20 pts; ext20 rerun without pair pruning identical |
+| 2026-11-30 | QUEUE: c148 #1568 to long lane | PR 3836 | PASS | no c148 log on main (text says resumable); add c148 to short-lane ban; suggest --sub2 re-cut |
+| 2026-11-30 | QUEUE: #3542/#3544 heavy-unit bundles to long lane | PR 3841 | PASS | heavy units inside c1037/c1044 per plan.py; both issues still labelled claimed |
+| 2026-11-30 | QUEUE: c146 timing fix, piece 1 to short lane | PR 3845 | FAIL then PASS at 5a0a866 (piece 1 kept long) | piece-dependent: piece 0 ~1.5 h/unit, pieces 3-5 1-3 min; piece-1 unit >10 min (own timing), no piece-1 log; keep piece 1 long |
+| 2026-11-30 | Erdős #757 757-23: JOBA (EC, D2, D2-T, CUT2, Theorem CUT) | PR 3848 | PASS | all hand proofs checked, case split complete; 3 scripts rerun identical; own CUT2 tally to 11 pts agrees; wording: define e(U), label chain remark |
+| 2026-11-30 | #64 logs: 1 issue logs + c1011,c1031,c1014,c990,c984,c976,c1005,c985,c1001,c1008,c1012,c978,c1026,c1010,c986,c996,c1020,c1029,c999,c981,c1022,c1016,c980,c979,c1021,c1030,c1004,c1017,c983,c1018,c988,c977,c1027,c1025,c1009,c1024,c993,c1007,c1028,c1013,c982,c1023,c992,c1003,c1002,c998,c994,c991,c1015,c1019,c1000,c1032,c987,c989,c997,c995,c1006 | PR 3849 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 230 --sub 22:32:17:18 = 226952 identical |
+| 2026-11-30 | #64 logs: 2 issue logs | PR 3846 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:225:226 = 23040 identical |
+| 2026-11-30 | #64 n=64 bundles #3542-#3545 (c1037/c1044 partial) | PR 3847 | PASS | c1043 unit rerun 50517 match; partials honest; only #3543 closed |
+| 2026-11-30 | #64 n=62 c146 r2p06-r3p02, n=64 c1060-c1065, c859 | PR 3844 | PASS | per-issue checks; unit rerun match; #3483 open |
+| 2026-11-30 | Box-free: more growth experiments (notes) | PR 3838 | PASS | own encoder: nondoubled16 one-axis only; ext_12 4-4-4 box-free non-doubled; joint2 d<=4 SAT; shrink reproduces 5 layers |
+| 2026-11-30 | #64 logs: 6 issue logs | PR 3843 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 226 --sub 22:1024:2:3 --sub2 30:64:18:19 = 123919 identical |
+| 2026-11-30 | #64 logs: 7 issue logs | PR 3842 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 229 --sub 22:1024:624:625 = 113837 identical |
+| 2026-11-30 | #64 logs: 16 issue logs | PR 3840 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 221 --sub 22:64:1:2 --sub2 30:64:2:3 = 21308 identical |
+| 2026-11-30 | #64 logs: 1 issue logs | PR 3839 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 227 --sub 22:128:13:14 = 313844 identical |
+| 2026-11-30 | Erdős #757 757-24: Lemma EDGE3 (corollary conditional on GAD) | PR 3851 | PASS | (1)-(3) checked; GAD label accurate; 3 scripts rerun identical; own formula (1) check on 1984 edges to 11 pts |
+| 2026-11-30 | #64 logs: 11 issue logs | PR 3858 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 232 --sub 22:1024:385:386 = 232806 identical |
+| 2026-11-30 | #64 logs: 1 issue logs + c1066,c1071,c892,c893,c890,c1068,c894,c891,c1070,c1067,c1069,c889 | PR 3832 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 229 --sub 22:1024:211:212 = 95897 identical |
+| 2026-11-30 | #64 logs: 3 issue logs | PR 3831 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:201:202 = 24581 identical |

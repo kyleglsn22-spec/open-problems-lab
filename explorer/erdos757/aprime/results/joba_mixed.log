@@ -1,0 +1,5 @@
+[((0, True, 'mixed'), 723), ((0, True, 'p1 in Q2'), 283), ((0, True, 'r2 in P1'), 434), ((0, True, '{p1}+Q2 is an edge'), 0), ((1, False, 'mixed'), 908), ((1, False, 'p1 in Q2'), 426), ((1, False, 'r2 in P1'), 482), ((1, False, '{p1}+Q2 is an edge'), 0), ((1, True, 'mixed'), 74), ((1, True, 'p1 in Q2'), 33), ((1, True, 'r2 in P1'), 24), ((1, True, '{p1}+Q2 is an edge'), 0), ((2, False, 'mixed'), 1580), ((2, False, 'p1 in Q2'), 594), ((2, False, 'r2 in P1'), 550), ((2, False, '{p1}+Q2 is an edge'), 0), ((2, True, 'mixed'), 95), ((2, True, 'p1 in Q2'), 47), ((2, True, 'r2 in P1'), 21), ((2, True, '{p1}+Q2 is an edge'), 0)]
+
+real	0m9.210s
+user	0m9.128s
+sys	0m0.044s
