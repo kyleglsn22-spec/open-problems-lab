@@ -133,6 +133,67 @@ place where adding an edge, and so Q8-freeness of the result, enters. `leaf_redu
 - Whenever a candidate is not blocked, the reduced hypergraph has slack exactly 0 and the class has slack exactly 2.
   So Lemma 5 is sharp.
 
+## Theorem 6. Sharper target T*: only the 14-point blocks are exactly tight (new)
+
+Let 𝔅 be the nine isomorphism classes of the ten known 14-point record sets (`../slack/blocks.py`). Each has
+n = 14, m = 12, τ = 6, so slack 0, and minimum degree 2. For `H ∈ Q`, let `nb(H)` count the components of `H` (an
+isolated vertex counts as a component) that are **not** in 𝔅.
+
+> **T\*.** Every `H ∈ Q` has slack `s(H) ≥ nb(H)`. Equivalently: every connected member of Q has slack ≥ 1,
+> except the nine 14-point blocks, which have slack 0.
+
+T\* implies T, because a component with a leaf is not a block, and T implies A′. T\* holds for all of Q up to 28
+points (TIGHT.md and PR 2592: the only connected Q8-free tight classes are the nine blocks). It is the analogue of
+the Heckman–Thomas correction term. Extra components that are not blocks give extra slack, and that makes the
+case analysis much tighter.
+
+**Fact P (pair property, `block_pairs.py`).** In each of the ten 14-point sets, any two points lie together in some
+minimum transversal (size 6). Triples do not: about 35 triples per block are in none.
+
+**Statement.** Let `H` be a smallest counterexample to T\*. Then `H` is connected, is not a block, has `s(H) ≤ 0`
+and has no cut vertex. If `H` has a leaf `u` (edge `uab`), then all of the following hold:
+1. `s(H) = 0`, `d(a) = d(b) = 2`, and the other edges `acd` at `a` and `bef` at `b` exist.
+2. `K = H − {u, a}` is **connected**, has slack exactly 1, and contains `c` and `d` (it has leaf `b`).
+3. `b` lies in some minimum transversal of `K`, but **no minimum transversal of `K` contains `b` and meets `{c, d}`**.
+4. If `c ∉ bef`, then `d_K(c) ≤ 3`. The same holds for `d`.
+5. The same statements hold with `a` and `b` swapped, and the leaf is blocked in the sense of Lemma 5.
+
+In particular **case (b2) of Theorem 4 (`d(a) = d(b) = 3`) cannot occur**.
+
+*Proof.* Components satisfy T\*, and slack and `nb` add up, so `H` is connected and not a block.
+Deletion now reads: if `S ⊆ Y ≠ ∅` and `S` meets every edge meeting `Y`, then
+`3|Y| + e(Y) + nb(H − Y) ≤ 9|S| + s(H) ≤ 9|S|` (from `W − s(H) = 9τ(H) ≤ 9|S| + 9τ(H − Y)` and T\* for `H − Y`).
+
+*A vertex outside every minimum transversal costs slack.* If T\* holds below `K` and `v` lies in no minimum
+transversal of `K`, then `τ(K − v) = τ(K)` and `s(K) ≥ 3 + d_K(v) + nb(K − v) ≥ 4`.
+
+*No cut vertex.* Run the proof of Lemma 2 with slacks. If `v` lies in a minimum transversal of both sides, then
+`s(H) ≥ 6`. Otherwise `s(H) ≥ s(H₁) + d₂(v) + nb(H₂ − v) ≥ 1`.
+
+*Leaf.* `d(a) = 1` is impossible (`Y = {u,a,b}`, `S = {b}`). With `Y = {u,a}`, `S = {a}`:
+`d(a) + nb(H − {u,a}) ≤ 3`.
+- **`d(a) = 3`.** Then `nb(H − {u,a}) = 0`, so `H − {u,a}` is a disjoint union of `k` blocks. Let `acd`, `ac'd'` be the
+  other edges at `a`. Every block contains one of `b, c, d, c', d'`, because `H` is connected. If all five lie in one
+  block, then `k = 1`, `n = 16` and `m = 15 > n − 2`, so `H` is not sparse. Otherwise some point of `{c,d,c',d'}`, say
+  in the pair `P₁`, lies in a block other than `b`'s block. Make that block responsible for `P₁`, make `b`'s
+  block responsible for `b`, and make any block meeting `P₂` responsible for `P₂`. Each block is then responsible
+  for at most two points, and by Fact P it has a minimum transversal containing them. So `τ(H) = 6k`, and
+  `s(H) = 3(14k + 2) + 12k + 3 − 54k = 9`. Contradiction.
+- **`d(a) = 2`.** By the same argument for `b`, `d(b) ≠ 3`, so `d(b) = 2`. Then `b` is a leaf of `H − {u,a}`, so its
+  component `K` is not a block, `nb(H − {u,a}) = 1`, `s(H) = 0`, and every other component is a block. From
+  `9τ(H) ≤ 9 + 9τ(H − {u,a})` we get `s(K) ≤ 1`, so `s(K) = 1`. By the cost of missing every minimum transversal,
+  `b` lies in a minimum transversal of `K`. If `c` (or `d`) lies in a block, then a minimum transversal of `K`
+  through `b` plus one of that block through `c` plus any for the other blocks gives `s(H) ≥ 9`. So `c, d ∈ K`,
+  and by connectivity `H − {u,a} = K`. Tightness means `τ(H) = τ(K) + 1`, which gives item 3. For item 4: a minimum
+  transversal of `K − {b,c}` plus `{b, c}` would contradict item 3 if it were smaller than `τ(K) − 1`, so
+  `9τ(K) − 9 ≤ W(K) − 6 − e_K({b,c})`. With `9τ(K) = W(K) − 1` this gives `e_K({b,c}) = 1 + d_K(c) ≤ 4`. ∎
+
+So **all of job (b) is now one narrow situation.** A slack-1 structure `K` has a leaf `b` and two points `c`, `d`
+(degree ≤ 3) such that `b` is in some optimal cover, but never together with `c` or `d`. Then `H` is `K` plus two
+points `a`, `u` and edges `acd`, `uab`. In class C, where T\* fails, 775 of the 784 leaves of tight Q8 classes
+have this outer shape: `d(a) = d(b) = 2`, `acd` and `bef` sharing a point, and the Lemma 5 edge blocked by
+sparsity. So this is exactly the place where Q8-freeness has to be used.
+
 ## Data (`structure.py`, log `results/structure.log`)
 
 Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connected members of C; from
@@ -162,8 +223,8 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
   Their proof shows a stronger linear inequality in `n` and `m`, with correction terms for exceptional pieces, by
   a long smallest-counterexample case analysis. T is our version of "add a correction term so the induction closes".
   Expect a proof of A′ to be of that size, not a one-page argument.
-- **Job (b)** is the natural next step, and the one where Q8 must be used. Lemma 5 already forces every (b1) leaf
-  to be blocked. In (b1), `H − {u,a}` is a slack-1
+- **Job (b)** is the natural next step, and the one where Q8 must be used. Under T\* it is reduced to the single
+  situation at the end of Theorem 6, and Lemma 5 forces that leaf to be blocked. In (b1), `H − {u,a}` is a slack-1
   structure with a leaf. In the data, every such Q8-free structure has exactly one leaf, which suggests the next
   correction term (two leaves ⇒ slack ≥ 2). That strengthening has its own new base case, slack 1 with two leaves.
 - **Job (a)** cannot be done by deletion alone (2-regular parts are never reducible, `../proof/README.md` §3). It
@@ -182,5 +243,6 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
   random 8-vertex cases.
 - `structure.py` (`results/structure.log`, about 3 minutes): the data section above.
 - `leaf_reduction.py` (`results/leaf_reduction.log`, about 1 minute): Lemma 5 on data.
+- `block_pairs.py` (`results/block_pairs.log`, seconds): Fact P for the ten 14-point sets.
 
 Python dependency: `python-sat`.

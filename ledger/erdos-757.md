@@ -173,4 +173,8 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   forces an **exactly tight structure with a leaf** two points smaller. Stronger target **T: 9τ ≤ 3n + m − [H has a
   leaf]** on Q8-free members of C reduces to (a) leafless, cut-vertex-free hypergraphs and (b) tight structures with a
   leaf. Data: over 9,401 near-tight classes, a tight class has a leaf exactly when it contains Q8; all six (25,23,11)
-  violators are a tight (23,21,10) Q8 structure plus a leaf edge. Not a proof of A′. Internal audit: pending.
+  violators are a tight (23,21,10) Q8 structure plus a leaf edge. Lemma 5: a leaf is removed by deleting 3 points and
+  adding one edge unless every candidate edge is blocked. Theorem 6: sharper target **T\*: every connected Q8-free member
+  of C other than the nine 14-point blocks has slack ≥ 1**. In a smallest counterexample to T\*, the leaf case shrinks to
+  one narrow situation (slack-1 K plus a two-edge gadget); the d(a) = 3 case is impossible (pair property of the blocks).
+  Not a proof of A′. Internal audit: pending.
