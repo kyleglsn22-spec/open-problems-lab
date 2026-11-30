@@ -831,7 +831,7 @@ line = "Proved that in any ring of species where every species plays the same ro
 status = ["written proof", "computer proof", "not audited"]
 novelty = "unknown"
 note = "Local result (small cycles at the symmetric equilibrium). Hand proof via Fourier modes in Kuznetsov's formula; for n = 4 also an independent exact computation over Q(a,b)(i); sign cross-checked against the normal-form code for n = 4..8. Centres exactly when 3k = 0 mod n (e.g. all 3-species rings). The certified 4-species records (10 to 13 cycles) are far from symmetric."
-prs = []
+prs = [3113]
 links = [["proof", "ledger/lv4-cycle-caps.md"], ["script", "explorer/lv4-limit-cycles/ring_cap.py"]]
 
 [[result]]
@@ -842,7 +842,7 @@ line = "Proved that when all n species have the same intrinsic growth rate, the 
 status = ["written proof", "not audited"]
 novelty = "unknown"
 note = "Built from classical facts (Lotka–Volterra/replicator correspondence; no limit cycles in planar Lotka–Volterra systems, Hofbauer–Sigmund 1998). The first statement is an exact equivalence, not a numerical cap: no 3-species cap is known. The second is a global cap of 0. Numerical cross-checks in equal_growth.py."
-prs = []
+prs = [3113]
 links = [["proof", "ledger/lv4-cycle-caps.md"], ["checks", "explorer/lv4-limit-cycles/equal_growth.py"]]
 
 [[result]]
