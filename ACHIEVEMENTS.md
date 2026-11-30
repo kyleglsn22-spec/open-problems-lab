@@ -1115,3 +1115,12 @@ Words we use:
   A small result; standard axioms only. Not the first formal check (Zhang–Ma's is). Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/A320043/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/oeis-a320043-squares.md).
+- **HT-1: the path does not maximize the hitting time index, checked in Lean** (2026-11-30, about 1:50 AM ET).
+  Palacios (2025) scored a network by how long a random walker takes to get between each pair of nodes (the
+  hitting time index) and guessed that a simple chain (the path) always scores highest. Palacios, Tamura, Wiberg
+  and Petojević (Nov 2026) found that a 4-node cluster with a 2-node tail (the lollipop L(6,4)) scores 224 against
+  the path's 223. Lean proves the hitting times are pinned down uniquely by the first-step equations on any
+  connected graph, checks both tables and the two totals. A small result; standard axioms only. First formal
+  check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/HittingTime/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/hitting-time-index.md).
