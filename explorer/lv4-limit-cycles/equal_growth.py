@@ -72,6 +72,34 @@ def check_lifts(names):
               f'max |L_j/L_{k}| (j<{k}) = {tiny:.1e}, sign L_{k}: 3sp {"+" if s3>0 else "-"} 4sp {"+" if s4>0 else "-"}  {"OK" if good else "FAIL"}')
     return ok
 
+def check_lifts5(names):
+    """4-species certified foci lifted to FIVE competitors with equal growth rates (the n -> n-1 version)."""
+    flint.ctx.prec = 1200
+    R = AcbRing(1200)
+    ok = True
+    for nm in names:
+        d = json.load(open(os.path.join(HERE, 'certs', nm)))
+        k = d['order']
+        A4 = [[acb(arb(v)) for v in r] for r in d['A']]
+        r4 = [sum(A4[i]) for i in range(4)]
+        K = max(abs(float(v.real)) for r in A4 for v in r) + 1
+        a55 = max(abs(float(v.real)) for v in r4) + 2
+        row = [acb(K)] * 4 + [acb(a55)]
+        A5 = [[A4[i][j] + row[j] for j in range(4)] + [row[4] - r4[i]] for i in range(4)] + [row]
+        rows = [sum(A5[i]) for i in range(5)]
+        eq = max(abs(float((rows[i] - rows[4]).real)) for i in range(4)) < 1e-100
+        allpos = all(float(v.real) > 0 for r in A5 for v in r)
+        H, w2, c = hopf4(A4)                       # omega is unchanged by the lift (p_5 = 1)
+        L4 = focus_quantities(A4, k, R, omega2=w2)
+        L5 = focus_quantities(A5, k, R, omega2=w2)
+        s4 = float(L4[k - 1].real.mid()); s5 = float(L5[k - 1].real.mid())
+        tiny = max(abs(float(L5[j].real.mid())) / abs(s5) for j in range(k - 1))
+        good = eq and allpos and (s4 > 0) == (s5 > 0) and tiny < 1e-15
+        ok &= good
+        print(f'2b. {nm:26s} order {k}: five competitors, equal growth rates {eq}, all entries > 0 {allpos}, '
+              f'max |L_j/L_{k}| (j<{k}) = {tiny:.1e}, sign L_{k} agrees {(s4 > 0) == (s5 > 0)}  {"OK" if good else "FAIL"}')
+    return ok
+
 def check_uniform(n=5, seed=7):
     import numpy as np
     flint.ctx.prec = 300
@@ -124,5 +152,6 @@ def check_uniform(n=5, seed=7):
 if __name__ == '__main__':
     ok = check_identity()
     ok &= check_lifts(['tri02_order8.json', 'tri10_order8.json', 'tri03_order7.json', 'tri15_order3.json'])
+    ok &= check_lifts5(['tri02_top1_order8.json', 'tri02_top_order13.json'])
     ok &= check_uniform()
     print('ALL OK' if ok else 'SOME CHECK FAILED')

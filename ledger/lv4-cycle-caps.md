@@ -156,12 +156,37 @@ system Z. By Step 1 that orbit is in a continuous family. Step 2, applied twice,
 not isolated. Centres: a Hopf point of the 4-species web projects by (b), twice, to a Hopf point of Z, which is a
 centre by Step 1. So it is a centre itself. ∎(d)
 
-**Remarks.** (1) The proof of (a)–(c) works for any number of species n ≥ 3: equal growth rates turn an n-species
-web into an (n−1)-species web. For n = 3, (b) together with Step 1 is centre mechanism (a) of
-`ledger/lv3-tri15-ceiling.md`. (2) The ingredients are classical: the Lotka–Volterra/replicator correspondence and
-the absence of limit cycles in planar Lotka–Volterra systems (Hofbauer–Sigmund 1998, Ch. 5 and 7). We record the food-web
-consequences for our catalogue and have not searched for this exact statement in the literature. **Novelty is not
-claimed.**
+## Any number of species (LV4-C1 for n ≥ 3)
+
+Nothing in the proofs of (a)–(d) uses the number 4. For n ≥ 3 species, all with the same growth rate ρ:
+
+**(a_n)–(c_n).** The ratios `x_i/x_k` follow an (n−1)-species Lotka–Volterra web, with `r'_i = a_kk − a_ik` and
+`a'_ij = a_ij − a_kj`. The weak-focus orders, the signs and the centres are the same. Every (n−1)-species web arises
+this way from a web of n competitors with equal growth rates: in (c), replace "3" by "n−1" and take the new species'
+row equal to `(K, …, K, a_nn)`. The proofs are word for word the same, because the radial eigenvalue is again −ρ and
+`Dπ(p)` again has kernel `span(p)`.
+
+**Corollary 2 (a ladder).** The largest number of small cycles over equal-growth n-species webs equals the largest
+over all (n−1)-species webs. So equal growth rates cost exactly one species. In particular, **five competitors with
+equal growth rates can carry 13 small cycles**. The certified 4-species record LV4-12 (`tri02_top_order13`) lifts to
+five competitors with equal growth rates (all 25 entries positive). Its 5-species L1..L12 vanish to the precision of
+the certificate, and L13 has the 4-species sign (−). This is a numerical check of the lift, and (b_n) is what proves the
+order is exactly 13.
+
+**(d_n) No limit cycles after enough non-selective species.** Reduce step by step. After using reference species k_1,
+the image has equal growth rates exactly when `a_{i k_1}` is the same for all `i ≠ k_1`, that is, when k_1 is
+non-selective. In the image, the effect of species m on species i is `a_im − a_{k_1 m}`. So the next image has equal
+growth rates when some species k_2 has the same effect on every species other than k_1 and k_2. Its effect on k_1 is
+free. Keep going down to 2 species. **If all n growth rates are equal, and there are species k_1, …, k_{n−3} such that
+each k_t has the same effect on every species not among k_1, …, k_t, then the n-species web has no limit cycle at all,
+and every Hopf point is a centre.** The proof is Steps 1 and 2 of (d), with Step 2 applied n−2 times. For n = 4 this
+is (d), which needs one non-selective species. For n = 5 it needs two: one that treats all four others alike, and
+another that treats the remaining three alike.
+
+**Remarks.** (1) For n = 3, (b) together with Step 1 is centre mechanism (a) of `ledger/lv3-tri15-ceiling.md`.
+(2) The ingredients are classical: the Lotka–Volterra/replicator correspondence and the absence of limit cycles in
+planar Lotka–Volterra systems (Hofbauer–Sigmund 1998, Ch. 5 and 7). We record the food-web consequences for our
+catalogue and have not searched for this exact statement in the literature. **Novelty is not claimed.**
 
 ## Theorem LV4-C2: symmetric rings have at most one small cycle (any number of species)
 
@@ -250,6 +275,7 @@ These do not replace the proof. They guard against a sign or indexing slip.
 | `tri02_order8` lifted by (c) to four competitors, 4-species L1..L8 at 1200 bits | L1..L7 vanish (ratio to L8 below 1e−37); L8 has the 3-species sign (+) |
 | `tri10_order8` lifted the same way | L1..L7 vanish (below 5e−37); L8 sign agrees (−) |
 | `tri03_order7`, `tri15_order3` lifted | orders 7 and 3, signs agree |
+| 4-species `tri02_top1_order8` and record `tri02_top_order13` (LV4-12) lifted to five competitors with equal growth rates, 1200 bits | orders 8 and 13; signs agree |
 | 5 random (d)-webs at a Hopf point, 300 bits | L1..L4 all below 1e−64 (centres) |
 | control: the same webs with the non-selective column broken | L1 of order 0.6 to 18 (ordinary weak foci) |
 
@@ -259,6 +285,7 @@ These do not replace the proof. They guard against a sign or indexing slip.
 | --- | --- | --- |
 | any growth rates (e.g. `tri02` + top predator) | none | 13 (LV4-12) |
 | equal growth rates | equals the 3-species maximum (unknown) | 8 (lift of `tri02_order8`, by (c)) |
+| 5 species, equal growth rates | equals the 4-species maximum (unknown) | 13 (lift of LV4-12) |
 | equal growth rates + one non-selective species | **0, globally** | 0 |
 | symmetric rings of any size (rotation symmetry, any signs) | **1** (stable when born from a stable point) | 1 |
 
