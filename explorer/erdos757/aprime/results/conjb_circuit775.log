@@ -1,0 +1,8 @@
+6 |S0|=8 circuit edges=7 circuit-degree counts=((2, 3), (3, 5)) doors=3 edges leaving S0=2 all at doors=True max leaving edges per point=1
+724 |S0|=8 circuit edges=7 circuit-degree counts=((2, 3), (3, 5)) doors=3 edges leaving S0=2 all at doors=True max leaving edges per point=2
+45 |S0|=9 circuit edges=8 circuit-degree counts=((2, 3), (3, 6)) doors=3 edges leaving S0=2 all at doors=True max leaving edges per point=1
+TOTAL 775
+
+real	0m17.970s
+user	0m17.667s
+sys	0m0.034s

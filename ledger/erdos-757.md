@@ -199,3 +199,10 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   a forced, pairwise non-adjacent triple whose edge is blocked from Q costs slack ≥ 7. In C the blocker is always
   sparsity. Lemma 13: Q8 minus any edge plus an alternate triple contains F₇. F and F+ are checked on all 118,969
   connected classes up to 12 points. Internal audit: pass (PR 3495).
+- 2026-11-30: Notes 757-20 (`aprime/CONJB.md`, with the internal idea seat). The next layer of Conjecture B, in the
+  form F3: a connected slack-6 member of Q has at most two forced points. Contents: bridge lemma, circuit lemma, bounds
+  C0 and C1, and Theorems I to III. In a smallest F3 counterexample:
+  - the sparsity blocker leaves only (A) a saturated 9k + 2 point shape or (B) three used doors;
+  - the F₇ and Q8 blockers need at least 4 and 5 one-door links.
+
+  Case (A) is empty at 20 points (one-point extension of the (19,16,8) cell). Hand proofs. Internal audit: pending.

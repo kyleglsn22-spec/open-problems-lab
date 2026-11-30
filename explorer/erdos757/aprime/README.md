@@ -407,6 +407,13 @@ minus a point, and F₇ is AG(2,3) minus two points. In the tight Q8 leaf cases 
 forced triple always produces F₇. So in C, Q8 and F₇ trade places, and Q8-freeness must be used together with
 F₇-freeness.
 
+**Conjecture B reductions (757-20).** `CONJB.md` collects the next layer, from the on-call exchange with the idea
+seat. It works with F3 (a connected slack-6 member of Q has at most two forced points, adjacency allowed). It
+contains a bridge lemma, the circuit lemma for the sparsity blocker with bounds C0 and C1, the exact slack formula,
+and Theorems I to III. In a smallest F3 counterexample, these cut the sparsity blocker down to (A) a saturated 9k + 2
+point shape or (B) three used doors. They also cut the F₇ and Q8 blockers down to at least 4 and 5 one-door links.
+Case (A) is empty at 11 and 20 points (data). These are hand proofs, pending audit.
+
 **12-point data.** `forced_vertices.py 12` (log `results/forced_vertices_12.log`, 55 minutes) confirms F and F+ on
 all 118,969 connected Q8-free classes up to 12 points. Both are still sharp: the least slack with an attachable
 all-forced gadget is 7.
@@ -468,6 +475,7 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
 - `pair_e.py` (`results/pair_e_11.log`, about 2 minutes): Conjecture PAIR-E on data.
 - `leaf_merge.py` (`results/leaf_merge.log`, seconds): which class rule blocks `L + abq` in the tight Q8 leaf cases of C.
 - `q8_f7.py` (`results/q8_f7.log`, seconds): Lemma 13.
+- `CONJB.md` with `conjb_circuit775.py`, `conjb_doors.py`, `conjb_caseA.py`: the Conjecture B reductions (757-20).
 - `pendant_leafpair.py` (`results/pendant_leafpair_11.log`, about 2.5 minutes; `results/pendant_leafpair_12.log`, about an hour): Lemma 9 identity and Conjecture LP.
 
 Python dependencies: `python-sat`, `networkx`.
