@@ -166,4 +166,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   the realisable classes are exactly the Q8-free ones. Slack-1 cells need 8 minimal forbidden patterns, slack-2 cells 11.
   A complete census of edge-minimal forbidden patterns in C finds 1, 2, 5, 11, 100 of them on 8, 9, 10, 11, 12 points
   (all certified), so there is no short universal list. Proposed combinatorial target **A′: 9τ ≤ 3n + m on Q8-free
-  members of C**, which implies rule A and holds for n ≤ 30. Internal audit pending.
+  members of C**, which implies rule A and holds for n ≤ 30. Internal audit: pass (PR 1363; census rerun identical for n ≤ 11).
