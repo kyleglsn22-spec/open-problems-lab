@@ -74,3 +74,17 @@ three with a positive loop product (no Hopf point for any magnitudes).
 `cert5.py` certifies a Hopf point of a 5-species web: a Krawczyk box for Re p(iw) = Im p(iw)/w = 0 in one entry and
 w^2 (transversal crossing), the other three eigenvalues off the axis (and Hurwitz-stable), and L1 != 0.
 `primes5.py` enumerates the 26 candidate webs, re-certifies `certs/primes5/`, and tests link-minimality (20 primes).
+
+## Equal growth rates (`equal_growth.py`, claim LV4-C1)
+
+Cross-checks for the proved statements in `ledger/lv4-cycle-caps.md`: with equal growth rates a 4-species web
+projects onto a 3-species web with the same weak-focus order, and with one non-selective species it has no limit
+cycles. `python3 equal_growth.py` (about 30 s) checks the projection identity symbolically, lifts certified
+3-species weak foci (orders 3, 7, 8, 8) to four competitors with equal growth rates and recomputes their order at
+1200 bits, and checks that random webs with a non-selective species have L1..L4 = 0 at a Hopf point.
+
+## Symmetric rings (`ring_cap.py`, `exact_l1n.py`, claim LV4-C2)
+
+`exact_l1n.py` computes the first Lyapunov coefficient of an n-species web exactly (Kuznetsov's formula over
+`Q(params)(i ω)`, reusing `exact_focus.Field`). `ring_cap.py` applies it to 4-species rings with rotation symmetry and
+checks the factorised formula for `sign L1`, plus agreement with `focusn.py` at 400 random points (a few seconds).
