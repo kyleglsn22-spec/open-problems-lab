@@ -1003,3 +1003,12 @@ Words we use:
   this and the k = 4 case (21 nodes). Standard axioms only. First formal check we know of. Internal audit: pass.
   Proof: [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Burckel/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/burckel-higher-neighbourhood.md).
+- **IN-1: Ingram's Conjecture 4 on Hénon maps is false as printed, checked in Lean** (2026-11-29, about 10:15 PM
+  ET). A 2024 problem list on Hénon maps (a classic simple model of chaotic dynamics in the plane) conjectured
+  that, apart from finitely many values of the "squash factor" δ, rational starting points can only repeat with
+  period 1 or 2. Ferudun (zenodo 10.5281/zenodo.23445974, Oct 2026) wrote down a period-3 rational orbit for
+  every δ. Lean checks this, and refutes all three reasonable readings of the statement. Ferudun notes that the
+  printed version probably isn't what was intended, so this is a modest result. Standard axioms only. First formal
+  check we know of. Internal audit: pending. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Ingram/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ingram-henon-periods.md).

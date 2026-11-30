@@ -1042,3 +1042,14 @@ novelty = "first-formal"
 note = "Ferudun, zenodo 10.5281/zenodo.23445795 (AI-assisted, unrefereed; all k >= 3 on paper, k = 3 and 4 in Lean); conjecture: Sullivan, arXiv:math/0605646, Conjecture 6.13. The case k = 2 (second-neighbourhood) is open."
 prs = [1111]
 links = [["Main.lean", "Lab/Burckel/Main.lean"], ["ledger", "ledger/burckel-higher-neighbourhood.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-30"
+title = "Ingram's Conjecture 4 on rational periodic points of Hénon maps"
+line = "False as printed, for every Jacobian: for each δ ≠ 1 an explicit c gives a rational 3-cycle of (x, y) -> (y, y² + c − δx), and δ = 1 has infinitely many such c."
+status = ["Lean-checked"]
+novelty = "first-formal"
+note = "Ferudun, zenodo 10.5281/zenodo.23445974 (AI-assisted, unrefereed; he notes the printed statement contradicts its own section, so novelty is modest); conjecture: Ingram, Arnold Math. J. 10 (2024), Hénon problem list, Conjecture 4. All three readings refuted."
+prs = [0]
+links = [["Main.lean", "Lab/Ingram/Main.lean"], ["ledger", "ledger/ingram-henon-periods.md"]]
