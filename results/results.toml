@@ -1051,5 +1051,5 @@ line = "False as printed, for every Jacobian: for each δ ≠ 1 an explicit c gi
 status = ["Lean-checked"]
 novelty = "first-formal"
 note = "Ferudun, zenodo 10.5281/zenodo.23445974 (AI-assisted, unrefereed; he notes the printed statement contradicts its own section, so novelty is modest); conjecture: Ingram, Arnold Math. J. 10 (2024), Hénon problem list, Conjecture 4. All three readings refuted."
-prs = [0]
+prs = [1343]
 links = [["Main.lean", "Lab/Ingram/Main.lean"], ["ledger", "ledger/ingram-henon-periods.md"]]
