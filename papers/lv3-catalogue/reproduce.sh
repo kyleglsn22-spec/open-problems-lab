@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Re-runs every certificate cited in the paper (Table 1 and Table 2).
-# Needs: pip install python-flint mpmath
+# Needs: pip install python-flint mpmath (and numpy scipy for the four-species certificate)
 # Usage (from the repository root): bash papers/lv3-catalogue/reproduce.sh
 # Prints one line per certificate: name, "certified" flag, L_k enclosure, seconds.
 set -u
@@ -41,3 +41,11 @@ path_M_eats_order5 30 600
 witness/path_C_eaten_order1 25 400
 path_C_eaten_order4 30 600
 LIST
+# Four-species certificate (Section "Beyond three species"), about 20 s.
+cd ../lv4-limit-cycles
+t0=$(date +%s.%N)
+out=$(python3 cert4.py certs/tri02_top_order9.json --rad 40 --prec 1000 2>&1)
+t1=$(date +%s.%N)
+ok=$(printf '%s' "$out" | grep -o '"certified": [a-z]*' | head -1)
+lk=$(printf '%s' "$out" | grep -o '"Lk": "[^"]*"' | head -1)
+printf '%-28s rad=%-3s prec=%-5s %-20s %s  %.1fs\n' "lv4/tri02_top_order9" 40 1000 "$ok" "$lk" "$(echo "$t1 - $t0" | bc)"
