@@ -281,7 +281,8 @@ with at most `n(M) + 1` points. If `c ≠ d` are forced in `M` and lie in no com
 So `1 ≤ s(M') = s(M) + 4 − 9`. ∎
 
 Check: `pendant_leafpair.py` (log `results/pendant_leafpair_11.log`) verifies `M' ∈ Q` and `s(M') = s(M) − 5` for
-all 50,941 non-co-edged forced pairs in the connected classes up to 11 points. The least `s(M)` is exactly 6, so
+all 50,941 non-co-edged forced pairs in the connected classes up to 11 points (709,817 up to 12 points,
+`results/pendant_leafpair_12.log`). The least `s(M)` is exactly 6, so
 Lemma 9 is sharp.
 
 **R1–R5 (from an internal review note, re-derived here).** Let `M ∈ Q` be connected with `k ≥ 3` forced vertices and

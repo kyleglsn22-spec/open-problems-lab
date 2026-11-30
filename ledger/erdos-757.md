@@ -191,7 +191,7 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   counterexample to the `k ≥ 3` case of F+ has slack exactly 6. Job (b) now reduces to **Conjecture LP (leaf pair
   property)**: in a connected slack-1 member of Q with a leaf `b` in edge `bef`, every point outside `bef` shares a minimum
   transversal with `b`. LP holds at all 136 leaves of the slack-1 Q8-free classes in the near-tight log and at all leaves of connected
-  slack-1 classes up to 12 points (12-point log in 757-18b). Internal audit: pass (PR 3378).
+  slack-1 classes up to 12 points (12-point log in 757-19). Internal audit: pass (PR 3378).
 - 2026-11-30: Notes 757-19 (same thread, with the internal idea seat): **Lemma 11**. In a slack-1 member of Q, a pair
   of points with no common edge and no common minimum transversal has degree sum ≤ 3. So **PAIR-E (any two points with
   no common edge are co-optimal) holds for every leafless slack-1 member**, given T\* below. PAIR-E holds on all 1,136
