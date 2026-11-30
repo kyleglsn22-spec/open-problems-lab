@@ -23,7 +23,8 @@ printed statement fails for every `δ`:
 
 A point `P` has period dividing `2` exactly when `f²(P) = P`. We refute three readings that
 Ferudun lists (§1.1): (R1) finitely many exceptional `δ` (the literal one); (R3) finitely many
-exceptional pairs `(c, δ)`; (R2) for every `δ`, finitely many exceptional `c` (refuted at `δ = 1`).
+exceptional pairs `(c, δ)`; and (R2) in its "for every `δ`" form, finitely many exceptional `c` (refuted at
+`δ = 1`). The weaker form of (R2), "for all but finitely many `δ`", is not covered here.
 -/
 
 namespace OpenProblemsLab.Ingram

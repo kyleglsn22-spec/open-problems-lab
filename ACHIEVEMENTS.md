@@ -1007,8 +1007,8 @@ Words we use:
   ET). A 2024 problem list on Hénon maps (a classic simple model of chaotic dynamics in the plane) conjectured
   that, apart from finitely many values of the "squash factor" δ, rational starting points can only repeat with
   period 1 or 2. Ferudun (zenodo 10.5281/zenodo.23445974, Oct 2026) wrote down a period-3 rational orbit for
-  every δ. Lean checks this, and refutes all three reasonable readings of the statement. Ferudun notes that the
+  every δ. Lean checks this, refuting the literal statement, the "finitely many exceptional pairs" reading, and the "for every δ, finitely many exceptional c" reading (at δ = 1); the weaker "for all but finitely many δ" form of that last reading is only refuted on paper. Ferudun notes that the
   printed version probably isn't what was intended, so this is a modest result. Standard axioms only. First formal
-  check we know of. Internal audit: pending. Proof:
+  check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Ingram/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ingram-henon-periods.md).
