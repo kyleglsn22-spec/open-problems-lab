@@ -1038,3 +1038,12 @@ Words we use:
   forbidden pattern up to 12 points (1, 2, 5, 11, 100 of them, all with exact certificates), so in general there are
   many, but for rule A only Q8 has mattered so far. Internal audit: pass. Proof/notes: PR #1363,
   [TIGHT.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/tight/TIGHT.md).
+
+- **G256-1: Graffiti.pc Conjecture 256, open since 2007, is false, checked in Lean** (2026-11-29, about
+  10:25 PM ET). Graffiti.pc is a computer program that guesses graph-theory inequalities; Conjecture 256 bounds
+  how many "monitor" nodes a network needs so that every node has a monitor next to it. Newton (zenodo
+  10.5281/zenodo.24427698, Nov 2026) found a 14-node network where 3 monitors suffice but the conjecture
+  demands more than 28/9. Lean checks this from the definitions, under all three readings of "edge
+  neighbourhood". Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Graffiti256/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/graffiti-pc-256.md).
