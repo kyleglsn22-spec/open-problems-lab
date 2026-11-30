@@ -1064,3 +1064,14 @@ novelty = "first-formal"
 note = "Ferudun, zenodo 10.5281/zenodo.23445974 (AI-assisted, unrefereed; he notes the printed statement contradicts its own section, so novelty is modest); conjecture: Ingram, Arnold Math. J. 10 (2024), Hénon problem list, Conjecture 4. Lean refutes the literal reading, the finitely-many-pairs reading and the per-δ reading (at δ = 1); the all-but-finitely-many-δ form of the per-δ reading is refuted only on paper (Ferudun Cor. 1.3)."
 prs = [1343]
 links = [["Main.lean", "Lab/Ingram/Main.lean"], ["ledger", "ledger/ingram-henon-periods.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-30"
+title = "Kempton–Muthuprakash–Zaitzeff Nordhaus–Gaddum conjecture for the Cheeger constant"
+line = "False: the complete graph K₅ has Cheeger constant 3/4, above the conjectured maximum 5/7 = h(K₃ ∨ E₂); likewise K₇ and K₉."
+status = ["Lean-checked"]
+novelty = "first-formal"
+note = "Counterexample: Özdemir, zenodo 10.5281/zenodo.23685915 (AI-assisted, unrefereed); conjecture: Kempton, Muthuprakash, Zaitzeff, arXiv:2606.12751v1, Conjecture 1. Every known violator has a disconnected complement; the reading requiring G and its complement connected is open."
+prs = [1350]
+links = [["Main.lean", "Lab/CheegerNG/Main.lean"], ["ledger", "ledger/cheeger-nordhaus-gaddum.md"]]
