@@ -23,7 +23,7 @@
    "accepted": 0,
    "hits": 0,
    "nodes": 514600,
-   "secs": 664.3
+   "secs": 509.2
   },
   {
    "res": 200,
@@ -31,12 +31,12 @@
    "accepted": 0,
    "hits": 0,
    "nodes": 577538,
-   "secs": 275.3
+   "secs": 208.5
   }
  ],
  "hits": [],
  "complete": true,
- "started_utc": "2026-11-30T03:45:23Z",
- "finished_utc": "2026-11-30T04:01:03Z",
+ "started_utc": "2026-11-30T03:55:42Z",
+ "finished_utc": "2026-11-30T04:07:39Z",
  "total_nodes": 1092138
 }
