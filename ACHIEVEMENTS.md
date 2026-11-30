@@ -873,7 +873,7 @@ Words we use:
   20 (and 13-cubes exist too). Lean checks every box; standard axioms only. Internal audit: pass. Proof:
   [Cube14.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube14.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
-- **2026-11-29, 5:50 PM ET.** We found a 4-species food web (two competing prey, a consumer that eats one of them, and a
+- **2026-11-29, 6:14 PM ET.** We found a 4-species food web (two competing prey, a consumer that eats one of them, and a
   top predator eating all three) with **9 small boom-bust cycles** around one coexistence point, one more than the best
   known for any 3-species web (8). Rigorous ball-arithmetic certificate, internally audited (including an
   independent simulation check): PR #729,
@@ -886,3 +886,14 @@ Words we use:
   [Cube16.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube16.lean),
   [doubling](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/doubling/README.md),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+- **2026-11-29, about 7 PM ET.** The same 4-species food web (two competing prey, a consumer of one, a top predator
+  eating all three) at a different set of interaction strengths carries **11 small boom-bust cycles** around one
+  coexistence point, up from 9. Rigorous ball-arithmetic certificate, internally audited with an independent
+  simulation check: PR #829, [ledger](ledger/lv4-limit-cycles.md) (LV4-3).
+- **2026-11-29, about 7 PM ET. LV3-C2: first proved cap on cycles for food webs that can oscillate.** In the
+  rock-paper-scissors loop (1 eats 2, 2 eats 3, 3 eats 1) with all species equally self-limited and either equal
+  conversion efficiency or equal predation pressure, every Hopf point is supercritical except the perfectly symmetric
+  web (a centre). So when the equilibrium loses stability exactly one small stable cycle appears: **at most 1 small
+  limit cycle**. Local result (cycles born at the equilibrium). Exact computer algebra with certified root isolation;
+  one final location check uses 200-digit numerics. Internal audit: pass (with that qualifier). Proof: PR #818,
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-tri15-slice-cap.md).
