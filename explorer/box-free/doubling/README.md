@@ -78,5 +78,6 @@ complement (F_8 = F_2[a]/(a³+a+1)). So the 8-block is, up to these choices:
 
 `trace.py 3` checks it: 0 affine boxes out of 21,952. The same formula fails for q = 4 and q = 16 (q = 16 must
 fail: it would give a 32-cube). The structured families give 3, 4, 7, 8 and stop there; the multiplier −1 is
-fatal every time it is present, and it is forced in odd characteristic for the larger multiplier groups. An
-affine-box-free 9-cube, if any, is irregular: that is what `affcc2.py` searches.
+fatal every time it is present (empirical within these families), and any multiplier group of even order
+contains it. An affine-box-free 9-cube, if any, has none of the symmetries tested here; `affcc2.py` searches
+without them.

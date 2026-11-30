@@ -29,6 +29,7 @@ for g in range(2,q) if q>2 else [1]:
 T=[add(i,1) for i in range(q)]
 order=q-1
 if mode=='full': h=g
+elif mode=='transl': h=1
 else:
     d=int(mode); assert order%d==0; h=1
     for _ in range(order//d): h=mul(h,g)   # element of order d
