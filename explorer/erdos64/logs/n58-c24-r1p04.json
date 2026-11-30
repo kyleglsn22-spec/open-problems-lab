@@ -19,8 +19,8 @@
    "level": 30,
    "mod": 32,
    "res": [
-    4,
-    6
+    8,
+    10
    ]
   }
  },
@@ -30,23 +30,23 @@
    "sub": 1,
    "accepted": 0,
    "hits": 0,
-   "nodes": 322844,
-   "secs": 459.5,
-   "sub2": 4
+   "nodes": 257249,
+   "secs": 343.0,
+   "sub2": 8
   },
   {
    "res": 226,
    "sub": 1,
    "accepted": 0,
    "hits": 0,
-   "nodes": 286737,
-   "secs": 409.0,
-   "sub2": 5
+   "nodes": 263530,
+   "secs": 358.3,
+   "sub2": 9
   }
  ],
  "hits": [],
  "complete": true,
  "started_utc": "2026-11-30T13:34:03Z",
- "finished_utc": "2026-11-30T13:48:32Z",
- "total_nodes": 609581
+ "finished_utc": "2026-11-30T13:45:45Z",
+ "total_nodes": 520779
 }
