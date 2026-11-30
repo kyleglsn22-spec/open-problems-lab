@@ -1030,3 +1030,12 @@ Words we use:
   we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/CheegerNG/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/cheeger-nordhaus-gaddum.md).
+
+- **G256-1: Graffiti.pc Conjecture 256, open since 2007, is false, checked in Lean** (2026-11-29, about
+  10:25 PM ET). Graffiti.pc is a computer program that guesses graph-theory inequalities; Conjecture 256 bounds
+  how many "monitor" nodes a network needs so that every node has a monitor next to it. Newton (zenodo
+  10.5281/zenodo.24427698, Nov 2026) found a 14-node network where 3 monitors suffice but the conjecture
+  demands more than 28/9. Lean checks this from the definitions, under all three readings of "edge
+  neighbourhood". Standard axioms only. First formal check we know of. Internal audit: pending. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Graffiti256/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/graffiti-pc-256.md).
