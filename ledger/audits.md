@@ -2479,3 +2479,22 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 | 2026-11-30 | #64 logs: 3 issue logs | PR 3803 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 232 --sub 22:1024:186:187 = 167256 identical |
 | 2026-11-30 | #64 logs: 16 issue logs | PR 3746 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 229 --sub 22:512:4:5 --sub2 30:64:1:2 = 58005 identical |
 | 2026-11-30 | #64 logs: 6 issue logs | PR 3730 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 222 --sub 22:64:44:45 = 204092 identical |
+| 2026-11-30 | LV4 seed-4 random starts tri10+top (best 9), tri07+prey (best 10, uncertified) | PR 3130 | PASS | patterns match webs; tri07 start 1 resumed rerun identical theta/L_k (order 5) |
+| 2026-11-30 | Box-free: doubled-cube extension experiments (notes, no claim) | PR 3823 | PASS | fixes at a32f8b3, cube16_nondoubled.txt box-free (brute force), non-doubled; own SAT encoder + brute-force box check: cube16 (1,1,0)/(1,1,1)/(3,0,0) UNSAT; 14-core (2,2,2) SAT non-doubled 16-cube, (4,2,2) SAT, (3,3,0) UNSAT; wording fixes |
+| 2026-11-30 | #64 logs: 3 issue logs | PR 3822 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:153:154 = 45084 identical |
+| 2026-11-30 | #64 n=64 c78-c86 (7 complete, c80/c84 partial) | PR 3819 | PASS | c86 unit rerun 100213 match; partials honest, #2355/#2361 open |
+| 2026-11-30 | #64 n=64 #3492 c883, c884 | PR 3824 | PASS | c884 unit rerun 141324 match; c885 pending, #3492 open |
+| 2026-11-30 | #64 logs: 8 issue logs | PR 3821 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 224 --sub 22:512:64:65 = 150943 identical |
+| 2026-11-30 | #64 logs: 8 issue logs | PR 3820 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 227 --sub 22:128:83:84 = 272423 identical |
+| 2026-11-30 | #64 logs: 48 issue logs | PR 3818 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 229 --sub 22:512:7:8 --sub2 30:64:36:37 = 51543 identical |
+| 2026-11-30 | Erdős #757 757-21: Lemma 14 (edge drop), adjacent sub-case closed | PR 3829 | PASS | proof checked; own brute-force tau/forced + own Q tests: 17060 co-edged pairs to n=11, 0 failures, least s 7 |
+| 2026-11-30 | LV4 random-start partials #1946 #1948 #2194 #2195 | PR 3828 | PASS | patterns match patterns.py + role; tri08 s2 start 1 resumed rerun identical (order 4) |
+| 2026-11-30 | #64 logs: 5 issue logs | PR 3827 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 224 --sub 22:512:193:194 = 85596 identical |
+| 2026-11-30 | #64 logs: 3 issue logs | PR 3826 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:164:165 = 66976 identical |
+| 2026-11-30 | #64 logs: 1 issue logs | PR 3825 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 232 --sub 22:1024:135:136 = 92981 identical |
+| 2026-11-30 | #64 n=62 c326 r1p01-r2p00 (16) | PR 3816 | PASS | per-issue params/complete/0 hits; r1p01 unit rerun 271912 match |
+| 2026-11-30 | #64 n=64 c877-c882, n=62 c146 r0q10/r0q11, LV4 tri07 s3 | PR 3830 | PASS | per-issue checks; c879 unit rerun 310069 match; LV4 patterns ok |
+| 2026-11-30 | QUEUE free-list refresh (20:45 UTC counts) | PR 3834 | PASS | recount of ready unclaimed issues matches within 1 (479 total) |
+| 2026-11-30 | QUEUE two-lane rule (long: seats 14/15/23/25/27) | PR 3835 | PASS | consistent with 3834 free list; optional wording on c146 2-part vs long |
+| 2026-11-30 | Erdős #757 757-22: CASEB (B2 dead, B3->B3', SP, Pasch, star/REPLACE, PD_s, regimes, sigma) | PR 3833 | PASS (one step relabel) | six-point count/triple version unproved (unused); own sigma brute force + own F7/Q8 on 1804x19 Z-g at 20 pts; ext20 rerun without pair pruning identical |
+| 2026-11-30 | QUEUE: c148 #1568 to long lane | PR 3836 | PASS | no c148 log on main (text says resumable); add c148 to short-lane ban; suggest --sub2 re-cut |
