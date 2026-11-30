@@ -873,7 +873,6 @@ Words we use:
   20 (and 13-cubes exist too). Lean checks every box; standard axioms only. Internal audit: pass. Proof:
   [Cube14.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube14.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
-<<<<<<< HEAD
 - **OK-1: removing a redundant link can make a network relatively *less* rich in acyclic orientations, checked in
   Lean** (2026-11-29, about 6:45 PM ET). Ok (PhD thesis, DTU 2015, Conjecture 7.2.1) conjectured that deleting a
   non-bridge edge from a connected graph never lowers the ratio (acyclic orientations) / (spanning trees). Chen
@@ -882,10 +881,7 @@ Words we use:
   definitions; standard axioms only. First formal check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/OkTutte/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ok-tutte-deletion.md).
-- **2026-11-29, 5:50 PM ET.** We found a 4-species food web (two competing prey, a consumer that eats one of them, and a
-=======
 - **2026-11-29, 6:14 PM ET.** We found a 4-species food web (two competing prey, a consumer that eats one of them, and a
->>>>>>> origin/main
   top predator eating all three) with **9 small boom-bust cycles** around one coexistence point, one more than the best
   known for any 3-species web (8). Rigorous ball-arithmetic certificate, internally audited (including an
   independent simulation check): PR #729,
