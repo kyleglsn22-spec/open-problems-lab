@@ -1000,6 +1000,17 @@ prs = [967]
 links = [["Main.lean", "Lab/Heinig/Main.lean"], ["ledger", "ledger/heinig-near-square.md"]]
 
 [[result]]
+kind = "formal"
+date = "2026-11-30"
+title = "Melnikov's valency-variety problem (Vizing 1968; Jensen–Toft)"
+line = "False: a 37-vertex graph with 30 distinct degrees has bound ceil(15/7) = 3 but chromatic number 3, not more."
+status = ["Lean-checked"]
+novelty = "first-formal"
+note = "Ferudun, zenodo 10.5281/zenodo.23261539 (AI-assisted, unrefereed); problem: Melnikov, recorded by Vizing (1968), Jensen-Toft, Graph Coloring Problems."
+prs = [1010]
+links = [["Main.lean", "Lab/Melnikov/Main.lean"], ["ledger", "ledger/melnikov-valency-variety.md"]]
+
+[[result]]
 kind = "ecology"
 date = "2026-11-29"
 title = "12 limit cycles in a 4-species food web (LV4-6)"
