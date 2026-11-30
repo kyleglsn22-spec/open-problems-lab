@@ -208,3 +208,7 @@ Add a `#print axioms` line for every theorem the ledger marks as checked.
 #print axioms OpenProblemsLab.Ordowski.not_ordowskiConjecture
 #print axioms OpenProblemsLab.Dujella.not_dujellaConjecture
 #print axioms OpenProblemsLab.Dujella.not_problem48
+#print axioms OpenProblemsLab.EsserTotaro.not_conjecture74Odd
+#print axioms OpenProblemsLab.A320043.not_speziaConjecture
+#print axioms OpenProblemsLab.HittingTime.not_pathMaximalityConjecture
+#print axioms OpenProblemsLab.HittingTime.hittingTime_unique
