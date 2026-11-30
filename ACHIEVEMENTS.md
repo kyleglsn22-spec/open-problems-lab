@@ -705,28 +705,28 @@ Words we use:
 - **LV3-29: six nested cycles for two predators sharing one prey** (2026-11-30, about 4:10 AM ET).
   In the 3-species Lotka–Volterra web where two competing predators share one prey, we certify a weak focus of
   order 6, so 6 small limit cycles (up from 5), with all three species able to grow on their own. Found by the
-  helper searches (issue #699); certified by the third Auditor and reproduced by the maintainer. Ball-arithmetic
+  helper searches (issue #699, run by Ben Bailey (RocketSloth)); certified by the third Auditor and reproduced by the maintainer. Ball-arithmetic
   certificate, not Lean. Internal audit: pass. Proof:
   [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri06_order6.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-28: seven nested cycles in a mild predation-and-competition web** (2026-11-29, about 8:50 PM ET).
   In the 3-species Lotka–Volterra web where 1 eats 2, 2 eats 3, and 1 and 3 compete, we certify a weak focus of order 7,
   so 7 small limit cycles (up from 6), with every species able to grow on its own and every interaction strength
-  between 0.18 and 1.76. Found by the helper searches (issue #696); reproduced and re-certified by the maintainer.
+  between 0.18 and 1.76. Found by the helper searches (issue #696), helper team incl. Ben Bailey (RocketSloth); reproduced and re-certified by the maintainer.
   Ball-arithmetic certificate, not Lean. Internal audit: pass. Proof:
   [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri07_order7.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-27: eight nested cycles when one predator eats two mutualists** (2026-11-29, about 8:20 PM ET).
   In the 3-species Lotka–Volterra web where species 1 eats both 2 and 3, and 2 and 3 help each other, we certify a
   weak focus of order 8, so 8 small limit cycles (up from 7). Six of the 16 three-species webs now reach 8.
-  Found by the helper searches (issue #692); reproduced and re-certified by the maintainer. Ball-arithmetic
+  Found by the helper searches (issue #692), helper team incl. Ben Bailey (RocketSloth); reproduced and re-certified by the maintainer. Ball-arithmetic
   certificate, not Lean. Internal audit: pass. Proof:
   [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri13_order8.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-26: seven nested cycles in a web of two mutualists and a predation link each way** (2026-11-29, about 8:20 PM ET).
   In the web where 1 and 2 are mutualists, 1 eats 3 and 3 eats 2, we certify a weak focus of order 7, so 7 small
   limit cycles (up from 6). Caveat: here the mutualism would run away on its own (see LV3-V2), so the cycles do not
-  come with every species persisting. Found by the helper searches (issue #697); reproduced and re-certified by the
+  come with every species persisting. Found by the helper searches (issue #697), helper team incl. Ben Bailey (RocketSloth); reproduced and re-certified by the
   maintainer. Ball-arithmetic certificate, not Lean. Internal audit: pass. Proof:
   [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri12_order7.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
@@ -734,7 +734,7 @@ Words we use:
   In the 3-species Lotka–Volterra web where species 1 is a mutualist of both 2 and 3 and those two compete (for example
   a plant that needs two rival pollinators), we certify a weak focus of order 8, so 8 small limit cycles (up from 7).
   Here species 1 cannot grow on its own, so it is an obligate mutualist. Five of the 16 three-species webs now reach 8.
-  Found by the helper searches (issue #686); reproduced and re-certified by the maintainer. Ball-arithmetic
+  Found by the helper searches (issue #686), helper team incl. Ben Bailey (RocketSloth); reproduced and re-certified by the maintainer. Ball-arithmetic
   certificate, not Lean. Internal audit: pass. Proof:
   [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri03_order8.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
