@@ -2466,3 +2466,16 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 | 2026-11-30 | Erdős #757 notes 757-20 (CONJB.md): Lemma V, BR, CI, C0, C1, exact formula, Theorems I-III, case (A) empty at 20 pts | PR 3801 | PASS (2 write-up gaps) | BR/CI/C0/C1/Theorem I charging checked line by line; gaps: β(∅)=s(P+)−6 needs k=1 justification, Theorem II β≥1+k−4q needs its proof (both verified); own F7 a-table matches; doors, circuit775, caseA reruns identical; VX/ID unaudited |
 | 2026-11-30 | #64 logs: 17 issue logs | PR 3808 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 229 --sub 22:512:2:3 --sub2 30:64:62:63 = 123549 identical |
 | 2026-11-30 | #64 logs: 7 issue logs | PR 3789 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 229 --sub 22:1024:343:344 = 419208 identical |
+| 2026-11-30 | #64 logs: 4 issue logs | PR 3812 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 229 --sub 22:1024:470:471 = 237458 identical |
+| 2026-11-30 | QUEUE c146 2-part tasks + c26 parked | PR 3814 | PASS | overlap (#3415 vs #3798-3800) fixed at 6013db5: #3415 closed, #3815 parts 38-39 added |
+| 2026-11-30 | #64 n=64 c24, c25 complete; c26 h00/h01/h03 partial | PR 3813 | PASS | c24 unit rerun 35686 nodes match; c26 partial units not rerun (2-5 h each) |
+| 2026-11-30 | #64 logs: 3 issue logs | PR 3811 | PASS | names/params/coverage/complete/no hits; rerun --n 58 --res 198 --sub 22:16:2:3 = 36985 identical |
+| 2026-11-30 | #64 n=62 c326 r4p08-r5p07 (16 complete) + c146 piece 0 partial | PR 3802 | PASS | r4p08 unit rerun 54348 nodes match; c146 parts 8,16,24 done (logs r0p01-03, issues re-cut) |
+| 2026-11-30 | #64 logs: 6 issue logs | PR 3810 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 223 --sub 22:16:10:11 = 349652 identical |
+| 2026-11-30 | #64 logs: 1 issue logs | PR 3807 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 226 --sub 22:1024:23:24 = 167212 identical |
+| 2026-11-30 | #64 logs: 4 issue logs | PR 3806 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:129:130 = 79638 identical |
+| 2026-11-30 | #64 logs: 1 issue logs + c917,c918,c868,c903,c916,c921,c902,c920,c870,c901,c869,c919 | PR 3805 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 229 --sub 22:1024:357:358 = 189874 identical |
+| 2026-11-30 | #64 logs: 3 issue logs | PR 3804 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:39:40 = 41435 identical |
+| 2026-11-30 | #64 logs: 3 issue logs | PR 3803 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 232 --sub 22:1024:186:187 = 167256 identical |
+| 2026-11-30 | #64 logs: 16 issue logs | PR 3746 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 229 --sub 22:512:4:5 --sub2 30:64:1:2 = 58005 identical |
+| 2026-11-30 | #64 logs: 6 issue logs | PR 3730 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 222 --sub 22:64:44:45 = 204092 identical |
