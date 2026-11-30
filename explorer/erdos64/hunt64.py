@@ -13,6 +13,9 @@ Wraps the C generator cubgen.c (in this folder).  Commands:
   python3 hunt64.py run --n 56 --res 37 --sub 22:16:0:8 --log logs/n56-r037-s0.json
       Runs top shard 37 only, cut further at vertex 22 into 16 pieces, pieces 0..7.
 
+  python3 hunt64.py run --n 58 --res 226 --sub 22:256:0:1 --sub2 30:32:0:4 --log logs/n58-c24-s00.json
+      For a piece that is still too heavy: cut it again at a deeper vertex (here 30) into 32 pieces, pieces 0..3.
+
 Exit code 2 and a line starting with "HIT" means a counterexample candidate was found:
 stop and post the graph6 string in the issue.
 """
@@ -102,6 +105,13 @@ def selftest():
     if sub != whole:
         print("SELFTEST FAIL sub-split sums to %d, expected %d" % (sub, whole))
         sys.exit(1)
+    # nested split: a second, deeper split of one sub piece must partition that piece
+    piece = run_cubgen([30, "-f", "4,8", "-s", 8, "-m", 3, "-r", 2, "-S", "14:5:1"])[0]
+    nested = sum(run_cubgen([30, "-f", "4,8", "-s", 8, "-m", 3, "-r", 2, "-S", "14:5:1", "-S", "20:7:%d" % k])[0]
+                 for k in range(7))
+    if nested != piece:
+        print("SELFTEST FAIL nested split sums to %d, expected %d" % (nested, piece))
+        sys.exit(1)
     print("SELFTEST PASS %s (%d known counts, shard checks) in %.0f s" % (VERSION, len(KNOWN), time.time() - t0))
 
 
@@ -142,29 +152,45 @@ def run(a):
         units = [(r, k) for r in shards for k in range(s0, s1)]
     else:
         units = [(r, None) for r in shards]
+    sub2 = None
+    if a.sub2:
+        if not sub:
+            sys.exit("--sub2 needs --sub")
+        lvl2, mod2, t0_, t1_ = [int(x) for x in a.sub2.split(":")]
+        if lvl2 <= sub["level"]:
+            sys.exit("--sub2 level must be deeper than the --sub level")
+        sub2 = {"level": lvl2, "mod": mod2, "res": [t0_, t1_]}
+    units = [(r, k, None) for r, k in units] if sub2 is None else [(r, k, j) for r, k in units for j in range(t0_, t1_)]
     params = {"n": a.n, "forbidden": "4,8,16 during generation; every power of 2 up to n checked at the end",
               "split_level": SPLIT_LEVEL, "split_mod": SPLIT_MOD, "res": a.res, "sub": sub}
+    if sub2:
+        params["sub2"] = sub2
     log = load_log(a.log)
     if log is None:
         log = {"script": "hunt64.py", "version": VERSION, "params": params, "done": [], "hits": [],
                "complete": False, "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     elif log["params"] != params:
         sys.exit("log file %s was made with different parameters; use a new --log name" % a.log)
-    done = {(d["res"], d.get("sub")) for d in log["done"]}
-    for r, k in units:
-        if (r, k) in done:
+    done = {(d["res"], d.get("sub"), d.get("sub2")) for d in log["done"]}
+    for r, k, j in units:
+        if (r, k, j) in done:
             continue
         args = [a.n, "-f", "4,8,16", "-s", SPLIT_LEVEL, "-m", SPLIT_MOD, "-r", r]
         if k is not None:
             args += ["-S", "%d:%d:%d" % (sub["level"], sub["mod"], k)]
+        if j is not None:
+            args += ["-S", "%d:%d:%d" % (sub2["level"], sub2["mod"], j)]
         t0 = time.time()
         acc, hits, nodes, _ = run_cubgen(args)
         secs = round(time.time() - t0, 1)
         entry = {"res": r, "sub": k, "accepted": acc, "hits": len(hits), "nodes": nodes, "secs": secs}
+        if j is not None:
+            entry["sub2"] = j
         log["done"].append(entry)
         log["hits"].extend(hits)
         save_log(a.log, log)
-        print("shard %d%s: %d nodes, %.1f s, hits %d" % (r, "" if k is None else "/%d" % k, nodes, secs, len(hits)),
+        print("shard %d%s%s: %d nodes, %.1f s, hits %d" % (r, "" if k is None else "/%d" % k, "" if j is None else "/%d" % j,
+                                                       nodes, secs, len(hits)),
               flush=True)
         for h in hits:
             print("HIT", h, flush=True)
@@ -175,7 +201,8 @@ def run(a):
     log["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     log["total_nodes"] = sum(d["nodes"] for d in log["done"])
     save_log(a.log, log)
-    print("CHUNK COMPLETE n=%d res=%s%s, %d units, no hits" % (a.n, a.res, "" if not sub else " sub=" + a.sub,
+    print("CHUNK COMPLETE n=%d res=%s%s%s, %d units, no hits" % (a.n, a.res, "" if not sub else " sub=" + a.sub,
+                                                               "" if not sub2 else " sub2=" + a.sub2,
                                                              len(log["done"])))
 
 
@@ -187,6 +214,7 @@ def main():
     r.add_argument("--n", type=int, required=True)
     r.add_argument("--res", required=True, help="top shards: A:B (B excluded), A, or a comma list of those")
     r.add_argument("--sub", help="LEVEL:MOD:A:B extra split of each top shard")
+    r.add_argument("--sub2", help="LEVEL:MOD:A:B second, deeper split inside each --sub piece")
     r.add_argument("--log", required=True)
     a = ap.parse_args()
     if a.cmd == "selftest":
