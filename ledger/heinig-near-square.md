@@ -2,7 +2,7 @@
 problem: Heinig's Question 2 (Oberwolfach 2014): does every n-vertex graph (n odd, n ≥ 7) with minimum degree ≥ ⌈n/2⌉ contain a spanning copy of the "near-square" of C_n?
 source: P. Heinig, problem session, Oberwolfach workshop Combinatorics (January 2014), Oberwolfach Reports 11 (2014), pp. 81–82; negative answer: A. Ferudun, "Dirac Graphs Without a Spanning Near-Square of an Odd Cycle: A Negative Answer to a Question of Heinig", zenodo 10.5281/zenodo.23004012 (eulersolve OWR-12861-021, Sept 2026, AI-assisted, unrefereed), Theorem 1.1
 lean_statement: Lab/Heinig/Defs.lean (`SqAdj`, `Del1`, `Del2`, `H1`, `H2`, `HasSpanningCopy`, `HeinigQuestion`, `G7`; our own definitions); proof Lab/Heinig/Main.lean
-status: negative answer (formalized for n = 7, both readings), internal audit pending
+status: negative answer (formalized for n = 7, both readings), internal audit pass (2026-11-30, PR 967 review)
 ---
 
 # Heinig: spanning near-squares of odd cycles at the Dirac threshold
@@ -28,7 +28,7 @@ Two readings (Ferudun §2), `n = 2s + 1`:
 ## Claims
 | ID | Claim | Author (person + AI) | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| HE-1 | Lean: `¬ HeinigQuestion H1` and `¬ HeinigQuestion H2`, via `G7` (`K_{4,3}` + matching `{0,1},{2,3}`, 4-regular, no spanning copy of `H1 7` or `H2 7`) | Kyle + Claude (Opus 5.5), 2026-11-30 (mathematics: Ferudun) | proved, internal audit pending | `not_heinigQuestion_R1`, `not_heinigQuestion_R2` in `Lab/Heinig/Main.lean`; Python `explorer/heinig/check.py` |
+| HE-1 | Lean: `¬ HeinigQuestion H1` and `¬ HeinigQuestion H2`, via `G7` (`K_{4,3}` + matching `{0,1},{2,3}`, 4-regular, no spanning copy of `H1 7` or `H2 7`) | Kyle + Claude (Opus 5.5), 2026-11-30 (mathematics: Ferudun) | proved, internal audit pass (2026-11-30, PR 967 review) | `not_heinigQuestion_R1`, `not_heinigQuestion_R2` in `Lab/Heinig/Main.lean`; Python `explorer/heinig/check.py` |
 
 Statement notes for the Auditor:
 - `HasSpanningCopy H G` is: some bijection `φ` of the vertex set maps every `H`-edge to a `G`-edge.

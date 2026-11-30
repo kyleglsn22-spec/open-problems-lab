@@ -934,6 +934,6 @@ Words we use:
   edge of the periphery removed until three consecutive vertices of degree 4 remain. Ferudun (zenodo
   10.5281/zenodo.23004012, Sept 2026) showed the answer is no. Lean checks his n = 7 example, K₄,₃ plus two edges
   inside the larger side, under both readings of "periphery". It searches all 5040 relabellings with the pruned
-  enumerator from SP-1. Standard axioms only. First formal check we know of. Internal audit: pending. Proof:
+  enumerator from SP-1. Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Heinig/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/heinig-near-square.md).
