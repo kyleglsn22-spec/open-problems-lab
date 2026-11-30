@@ -58,3 +58,26 @@ cubes 0, 80, 150 each ran past 600 s, so a chunk is 2 cubes at 2400 s each (80 m
 
 A SAT line means an affine-box-free 9-cube: the doubled 18-cube is re-checked box by box and saved in the log.
 All 165 cubes UNSAT would prove that doubling cannot give 18 (it says nothing about other 18-cubes).
+
+## A formula for the 8-block (field symmetry)
+
+`agl.py q mode` asks for an affine-box-free f that depends only on the orbit of `(x, y, z)` under the diagonal
+affine maps `x → a·x + b` of the field F_q (`mode = full`, or `d` for multipliers of order `d`). Results (CaDiCaL):
+
+| q | full AGL(1,q) | subgroups |
+| --- | --- | --- |
+| 3, 4, 8 | SAT (5, 6, 10 vars) | |
+| 5 | UNSAT | translations only: SAT; with −1: UNSAT |
+| 7 | UNSAT | multipliers of order 3: SAT (this is the 14-cube's symmetry); order 2 or 6: UNSAT |
+| 9 | UNSAT | translations F_3^2 only: UNSAT (19 s); with −1, order 4, or Frobenius: UNSAT |
+
+`enum8.py` lists all 12 AGL(1,8)-invariant solutions. On distinct triples every one is `Tr((y−x)/(z−x))` or its
+complement (F_8 = F_2[a]/(a³+a+1)). So the 8-block is, up to these choices:
+
+  f(x,y,z) = Tr((y − x)/(z − x)) for distinct x, y, z; f = 1 if y = z ≠ x; f = 0 otherwise.
+
+`trace.py 3` checks it: 0 affine boxes out of 21,952. The same formula fails for q = 4 and q = 16 (q = 16 must
+fail: it would give a 32-cube). The structured families give 3, 4, 7, 8 and stop there; the multiplier −1 is
+fatal every time it is present (empirical within these families), and any multiplier group of even order
+contains it. An affine-box-free 9-cube, if any, has none of the symmetries tested here; `affcc2.py` searches
+without them.
