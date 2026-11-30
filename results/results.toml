@@ -967,6 +967,17 @@ prs = [949]
 links = [["Main.lean", "Lab/Sportiello/Main.lean"], ["ledger", "ledger/sportiello-coloured-permutations.md"]]
 
 [[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "10 limit cycles with a specialist predator (LV4-4)"
+line = "A 3-species mutualist module (species 1 helps and is helped by 2 and 3; 2 eats 3) plus a predator that eats only species 1, all self-limited, can have 10 small limit cycles around one coexistence point."
+status = ["certified numerics", "audited"]
+novelty = "unknown"
+note = "Ball-arithmetic Krawczyk certificate (cert4.py), L10 = -2.11177 at rad 45 / prec 1100 and rad 60 / prec 1500; the Auditor's independent return-map simulation gives drift exponent about 21 = 2*10+1. Both other eigenvalues stable. A lower bound only."
+prs = [962]
+links = [["certificate", "explorer/lv4-limit-cycles/certs/tri10_top1_order10.json"], ["ledger", "ledger/lv4-limit-cycles.md"]]
+
+[[result]]
 kind = "formal"
 date = "2026-11-29"
 title = "Heinig's near-square question (Oberwolfach 2014)"

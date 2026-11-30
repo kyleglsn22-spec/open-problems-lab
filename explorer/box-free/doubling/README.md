@@ -42,3 +42,19 @@ bound (every 21-cube has a monochromatic box). The k = 9 and k = 10 searches are
 
 Usage: `python3 affine.py k` (plain); `python3 affsym.py k s tflip rot` (diagonal shift by `s` mod `k`,
 `tflip = 1` swaps colours under the shift, `rot = 1` adds `(x,y,z) → (y,z,x)`).
+
+## Helper chunks for k = 9 (an 18-cube)
+
+`affcc2.py` splits the k = 9 search into 165 cubes, using only symmetries that are exact:
+adding a function of one coordinate keeps a function affine-box-free, so WLOG `f(x,0,0) = f(0,y,0) = f(0,0,z) = 0`;
+permuting `z ∈ {1..8}` keeps that, so WLOG `f(1,1,z) = [z ≤ p]`; inside the two blocks of `z` we may still permute,
+so WLOG `f(2,2,·)` is 1 on the first `a` of block 1 and the first `b` of block 2. Cube = `(p, a, b)`. Calibration:
+cubes 0, 80, 150 each ran past 600 s, so a chunk is 2 cubes at 2400 s each (80 min). Chunk `j` = cubes `2j, 2j+1`,
+`j = 0..82`.
+
+    cd explorer/box-free/doubling
+    python3 affcc2.py selftest
+    python3 affcc2.py chunk --id J --log ../logs/k9-chunk-J.jsonl
+
+A SAT line means an affine-box-free 9-cube: the doubled 18-cube is re-checked box by box and saved in the log.
+All 165 cubes UNSAT would prove that doubling cannot give 18 (it says nothing about other 18-cubes).
