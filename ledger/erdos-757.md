@@ -186,3 +186,9 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   **Conjecture F: three attachable forced points cost slack ≥ 7**. F and the stronger F+ (`s ≥ 1 + min(2k, 6)` per
   component with `k` forced points) hold on all 6,946 connected Q8-free members of C up to 11 points, sharply. In C they
   fail because Q8's six non-twin points are all forced. Internal audit: pass (PR 3139).
+- 2026-11-30: Notes 757-18 (same thread): Lemma 9 (a pendant edge `cdz` on two forced points that share no edge stays in
+  Q and costs exactly 5, so `s ≥ 6`), plus reductions R1–R5 from an internal review note. Theorem 10: a connected
+  counterexample to the `k ≥ 3` case of F+ has slack exactly 6. Job (b) now reduces to **Conjecture LP (leaf pair
+  property)**: in a connected slack-1 member of Q with a leaf `b` in edge `bef`, every point outside `bef` shares a minimum
+  transversal with `b`. LP holds on all 136 slack-1 Q8-free leaf classes in the near-tight log and on everything up to 12 points.
+  Internal audit: pending.
