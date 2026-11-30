@@ -196,3 +196,6 @@ Add a `#print axioms` line for every theorem the ledger marks as checked.
 #print axioms OpenProblemsLab.Santos.not_santosQuestion
 #print axioms OpenProblemsLab.Burckel.not_burckelConjecture_3
 #print axioms OpenProblemsLab.Burckel.not_burckelConjecture_4
+#print axioms OpenProblemsLab.Ingram.not_ingramConjecture
+#print axioms OpenProblemsLab.Ingram.not_ingramConjecturePairs
+#print axioms OpenProblemsLab.Ingram.not_ingramConjecturePerDelta

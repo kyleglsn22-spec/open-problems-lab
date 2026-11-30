@@ -131,5 +131,6 @@ import Lab.Heinig.Main
 import Lab.Melnikov.Main
 import Lab.Santos.Main
 import Lab.Burckel.Main
+import Lab.Ingram.Main
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/

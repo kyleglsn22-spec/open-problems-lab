@@ -43,7 +43,10 @@ bound (every 21-cube has a monochromatic box). The k = 9 and k = 10 searches are
 Usage: `python3 affine.py k` (plain); `python3 affsym.py k s tflip rot` (diagonal shift by `s` mod `k`,
 `tflip = 1` swaps colours under the shift, `rot = 1` adds `(x,y,z) → (y,z,x)`).
 
-## Helper chunks for k = 9 (an 18-cube)
+## Helper chunks for k = 9 (an 18-cube): superseded
+
+**No affine-box-free 9-cube exists** (`counting.md`), so these chunks are closed. The doubling lemma gives at most 16.
+
 
 `affcc2.py` splits the k = 9 search into 165 cubes, using only symmetries that are exact:
 adding a function of one coordinate keeps a function affine-box-free, so WLOG `f(x,0,0) = f(0,y,0) = f(0,0,z) = 0`;
