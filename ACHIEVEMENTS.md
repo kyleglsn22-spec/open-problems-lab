@@ -707,7 +707,7 @@ Words we use:
   a plant that needs two rival pollinators), we certify a weak focus of order 8, so 8 small limit cycles (up from 7).
   Here species 1 cannot grow on its own, so it is an obligate mutualist. Five of the 16 three-species webs now reach 8.
   Found by the helper searches (issue #686); reproduced and re-certified by the maintainer. Ball-arithmetic
-  certificate, not Lean. Internal audit: see ledger. Proof:
+  certificate, not Lean. Internal audit: pass. Proof:
   [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri03_order8.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-V1 to V3: which food webs can cycle forever with every species persisting** (2026-11-29, about 6:10 PM ET).
