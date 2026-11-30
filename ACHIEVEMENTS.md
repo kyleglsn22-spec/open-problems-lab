@@ -702,6 +702,14 @@ Words we use:
   (tri11, reached by continuing from the order-6 point). Ball-arithmetic certificates, not Lean. Internal audit: see
   ledger. Proof: [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-V1 to V3: which food webs can cycle forever with every species persisting** (2026-11-29, about 6:10 PM ET).
+  Of the 18 kinds of 3-species web that can oscillate, 15 can have a stable cycle that the community returns to after
+  a disturbance, with no species going extinct or exploding (permanence). This includes the two smallest possible
+  webs: a predator eating one of two competitors, and a competitor that also eats a third species. The other 3 (two
+  mutualists joined to a third species only by predation) can only oscillate when the mutualism would run away on its
+  own (for tri12, proved for cycles born at a Hopf point). Also a "role table" for restoration: which newcomer roles can make a pair of species cycle. Proofs plus
+  ball-arithmetic certificates; internal audit: pass. Proof:
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-cycle-forever.md).
 - **LV3-24: eight nested cycles in a mutualism, predation and competition web, the mildest of our 8s** (2026-11-29, about 5:50 PM ET).
   In the 3-species Lotka–Volterra web where 1 and 2 are mutualists, 3 eats 1, and 2 and 3 compete, we certify a weak
   focus of order 8, so 8 small limit cycles (up from 7). Every interaction strength is between 0.27 and 1.97 and all
@@ -865,8 +873,27 @@ Words we use:
   20 (and 13-cubes exist too). Lean checks every box; standard axioms only. Internal audit: pass. Proof:
   [Cube14.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube14.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
-- **2026-11-29, 5:50 PM ET.** We found a 4-species food web (two competing prey, a consumer that eats one of them, and a
+- **2026-11-29, 6:14 PM ET.** We found a 4-species food web (two competing prey, a consumer that eats one of them, and a
   top predator eating all three) with **9 small boom-bust cycles** around one coexistence point, one more than the best
   known for any 3-species web (8). Rigorous ball-arithmetic certificate, internally audited (including an
   independent simulation check): PR #729,
   [ledger](ledger/lv4-limit-cycles.md) (LV4-2).
+- **BF-5: a 16 × 16 × 16 grid (so also 15 × 15 × 15) can be 2-coloured with no single-colour box, checked in Lean**
+  (2026-11-29, about 6 PM ET). Same question as BF-3/BF-4. The 14-cube of BF-4 turned out to be a "doubled" 7-cube
+  (shifting any one axis by 7 swaps every colour). Doubling an 8 × 8 × 8 array that has no box on which it is affine
+  over F2 gives a box-free 16-cube, found by SAT in 0.1 s. The answer is now between 16 and 20. Lean checks every box;
+  standard axioms only. Internal audit: pass (three Auditors). Proof:
+  [Cube16.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube16.lean),
+  [doubling](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/doubling/README.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+- **2026-11-29, about 7 PM ET.** The same 4-species food web (two competing prey, a consumer of one, a top predator
+  eating all three) at a different set of interaction strengths carries **11 small boom-bust cycles** around one
+  coexistence point, up from 9. Rigorous ball-arithmetic certificate, internally audited with an independent
+  simulation check: PR #829, [ledger](ledger/lv4-limit-cycles.md) (LV4-3).
+- **2026-11-29, about 7 PM ET. LV3-C2: first proved cap on cycles for food webs that can oscillate.** In the
+  rock-paper-scissors loop (1 eats 2, 2 eats 3, 3 eats 1) with all species equally self-limited and either equal
+  conversion efficiency or equal predation pressure, every Hopf point is supercritical except the perfectly symmetric
+  web (a centre). So when the equilibrium loses stability exactly one small stable cycle appears: **at most 1 small
+  limit cycle**. Local result (cycles born at the equilibrium). Exact computer algebra with certified root isolation;
+  one final location check uses 200-digit numerics. Internal audit: pass (with that qualifier). Proof: PR #818,
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-tri15-slice-cap.md).

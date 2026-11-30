@@ -3,7 +3,7 @@ problem: Proved cap on small limit cycles for a 3-parameter family of predation 
 parent: ledger/lv3-tri15-ceiling.md
 result_id: LV3-C2 (proposed id; the food-web thread owns LV3 numbering)
 lean_statement: none
-status: proved (exact computer algebra + certified root isolation; one step uses 200-digit numerics, see Step 2); internal audit: slice E PASS (with this qualifier), slice P pending
+status: proved (exact computer algebra + certified root isolation; one step uses 200-digit numerics, see Step 2); internal audit PASS for slices E and P (with this qualifier)
 code: explorer/lv3-limit-cycles/exact_focus.py, slice_E.py, sliceE_l1.py, sliceE_cad.py, sliceE_zeros.py, sliceP_l1.py, sliceP_cad.py, sliceP_zeros.py
 ---
 
@@ -150,7 +150,7 @@ Every other Hopf point is supercritical, and at most 1 small cycle is born.
   web; this is a one-level exact check. Off the line, the candidates are the negative roots `b* = -c`
   of the same gcd as in slice E. Each is checked at 200 digits; none lands in RP.
 
-The same rigor note as for slice E applies to the last check.
+The same rigor note as for slice E applies to the last check. The zeros step also uses that the dropped factor `b^2 + 2p = c^2 - 2v` is nonzero on RP; it is, since `c^2 - 2v > 8/c` there (from `U > 0`).
 
 ## Evidence beyond the proof
 

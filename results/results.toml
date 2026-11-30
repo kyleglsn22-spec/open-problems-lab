@@ -796,7 +796,7 @@ title = "At most 1 small cycle in balanced predation loops (LV3-C2)"
 line = "Proved that in the rock-paper-scissors food web (1 eats 2, 2 eats 3, 3 eats 1) with equal self-limitation and either equal conversion efficiency or equal predation pressure, every Hopf bifurcation is supercritical except at the perfectly symmetric web: at most one small limit cycle is born, and it is stable. The first proved cycle cap for a web family that can oscillate."
 status = ["computer proof", "audited with notes"]
 novelty = "unknown"
-note = "Local result (small cycles at the equilibrium); two 3-parameter families inside tri15. Exact L1 (degree 11), sign via a 2-level cylindrical decomposition with certified root isolation, zeros via resultants; the last location check uses 200-digit numerics. The full tri15 cap of 3 (LV3-C1) remains a conjecture. Internal audit passed for the equal-efficiency family (keeping the 200-digit qualifier); the equal-pressure family audit is pending."
+note = "Local result (small cycles at the equilibrium); two 3-parameter families inside tri15. Exact L1 (degree 11), sign via a 2-level cylindrical decomposition with certified root isolation, zeros via resultants; the last location check uses 200-digit numerics. The full tri15 cap of 3 (LV3-C1) remains a conjecture. Internal audit passed for both families (keeping the 200-digit qualifier)."
 prs = [818]
 links = [["proof", "ledger/lv3-tri15-slice-cap.md"], ["code", "explorer/lv3-limit-cycles/sliceE_cad.py"]]
 
@@ -880,6 +880,17 @@ links = [["explorer/reintroduction", "explorer/reintroduction/"], ["ledger", "le
 [[result]]
 kind = "ours"
 date = "2026-11-29"
+title = "Box-free 16 × 16 × 16 grid (Alm–Miller)"
+line = "A 2-colouring of the 16 × 16 × 16 grid (and so of the 15 × 15 × 15 grid) with no monochromatic 2 × 2 × 2 box, so the largest box-free cube has side between 16 and 20; Lean-checked."
+status = ["Lean-checked", "audited"]
+novelty = "new"
+note = "Doubling construction: the 14-cube turned out to be a doubled 7-cube; doubling an 8 × 8 × 8 array with no affine box gives 16. No source claims 13 or more besides this lab (Alm–Miller v1: 10..20; Jac0xb: 11)."
+prs = [799]
+links = [["Cube16.lean", "Lab/BoxFree/Cube16.lean"], ["doubling", "explorer/box-free/doubling/README.md"], ["ledger", "ledger/box-free-cubes.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-11-29"
 title = "Box-free 14 × 14 × 14 grid (Alm–Miller)"
 line = "A 2-colouring of the 14 × 14 × 14 grid with no monochromatic 2 × 2 × 2 box, so the largest box-free cube has side between 14 and 20; Lean-checked."
 status = ["Lean-checked", "audited"]
@@ -898,3 +909,25 @@ novelty = "unknown"
 note = "Ball-arithmetic Krawczyk certificate (cert4.py), L9 = 146281.6 at rad 40 / prec 1000 and rad 60 / prec 1400; the Auditor's independent Poincare-map simulation gives drift exponent tending to 19 = 2*9+1. Both other eigenvalues stable. A lower bound only."
 prs = [729]
 links = [["certificate", "explorer/lv4-limit-cycles/certs/tri02_top_order9.json"], ["ledger", "ledger/lv4-limit-cycles.md"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "Which 3-species food webs can cycle forever with every species persisting (LV3-V1 to V3)"
+line = "15 of the 18 kinds of 3-species web that can oscillate can have a stable cycle with no species going extinct or exploding (permanence), including the two smallest possible webs; the other 3, where two mutualists meet a third species only through predation, can only oscillate when the mutualism runs away (for tri12, proved for cycles born at a Hopf point)."
+status = ["written proof", "certified numerics", "audited"]
+novelty = "unknown"
+note = "Permanence via Hofbauer/Jansen average-Lyapunov criterion, dissipativity via exact copositivity, Hopf points certified with cert.py. Includes a role table for restoration."
+prs = [801]
+links = [["proof", "ledger/lv3-cycle-forever.md"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "11 limit cycles in a 4-species food web (LV4-3)"
+line = "The same 4-species web as LV4-2 (two competing prey, a consumer of one, a top predator eating all three; all self-limited and able to grow on their own) can have 11 small limit cycles around one coexistence point."
+status = ["certified numerics", "audited"]
+novelty = "unknown"
+note = "Ball-arithmetic Krawczyk certificate (cert4.py), L11 = 2.8585e9 at rad 50 / prec 1300 and rad 70 / prec 1800; the Auditor's independent return-map simulation gives drift exponent 23 = 2*11+1. Both other eigenvalues stable. A lower bound only."
+prs = [829]
+links = [["certificate", "explorer/lv4-limit-cycles/certs/tri02_top_order11.json"], ["ledger", "ledger/lv4-limit-cycles.md"]]
