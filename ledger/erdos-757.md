@@ -186,3 +186,16 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   **Conjecture F: three attachable forced points cost slack ≥ 7**. F and the stronger F+ (`s ≥ 1 + min(2k, 6)` per
   component with `k` forced points) hold on all 6,946 connected Q8-free members of C up to 11 points, sharply. In C they
   fail because Q8's six non-twin points are all forced. Internal audit: pass (PR 3139).
+- 2026-11-30: Notes 757-18 (same thread): Lemma 9 (a pendant edge `cdz` on two forced points that share no edge stays in
+  Q and costs exactly 5, so `s ≥ 6`), plus reductions R1–R5 from an internal review note. Theorem 10: a connected
+  counterexample to the `k ≥ 3` case of F+ has slack exactly 6. Job (b) now reduces to **Conjecture LP (leaf pair
+  property)**: in a connected slack-1 member of Q with a leaf `b` in edge `bef`, every point outside `bef` shares a minimum
+  transversal with `b`. LP holds at all 136 leaves of the slack-1 Q8-free classes in the near-tight log and at all leaves of connected
+  slack-1 classes up to 12 points (12-point log in 757-19). Internal audit: pass (PR 3378).
+- 2026-11-30: Notes 757-19 (same thread, with the internal idea seat): **Lemma 11**. In a slack-1 member of Q, a pair
+  of points with no common edge and no common minimum transversal has degree sum ≤ 3. So **PAIR-E (any two points with
+  no common edge are co-optimal) holds for every leafless slack-1 member**, given T\* below. PAIR-E holds on all 1,136
+  near-tight slack-1 classes (up to 28 points). The leaf case of PAIR-E, LP and job (b) all reduce to **Conjecture B** plus an adjacent sub-case (open):
+  a forced, pairwise non-adjacent triple whose edge is blocked from Q costs slack ≥ 7. In C the blocker is always
+  sparsity. Lemma 13: Q8 minus any edge plus an alternate triple contains F₇. F and F+ are checked on all 118,969
+  connected classes up to 12 points. Internal audit: pass (PR 3495).
