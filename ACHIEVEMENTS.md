@@ -1039,3 +1039,12 @@ Words we use:
   neighbourhood". Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Graffiti256/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/graffiti-pc-256.md).
+
+- **ES-1: The Jones–Levy "eventual stability" conjecture (2017) is false, checked in Lean** (2026-11-29, about
+  11:10 PM ET). Jones and Levy conjectured that repeatedly un-doing a polynomial map over a number field can only split
+  a point's preimages into boundedly many irreducible pieces, unless the point is periodic. Tucker and Zhu
+  (arXiv:2610.28688, Oct 2026) noticed that z ↦ z⁶ and the point −1 break this: after n steps the equation
+  z^(6ⁿ) = −1 splits into n + 1 irreducible factors over the rationals. Lean checks this using Mathlib's
+  cyclotomic polynomials. Standard axioms only. First formal check we know of. Internal audit: pending. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/EventualStability/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/jones-levy-eventual-stability.md).
