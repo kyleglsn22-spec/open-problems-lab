@@ -936,17 +936,6 @@ links = [["certificate", "explorer/lv4-limit-cycles/certs/tri02_top_order9.json"
 [[result]]
 kind = "ecology"
 date = "2026-11-29"
-title = "Reintroduction deadline theorem, one species (RW-1a)"
-line = "Proved that for a species maintaining its own slowly decaying habitat, a release of exp(-theta/eps) individuals at habitat level h succeeds for all small eps exactly when h is above the rebuild threshold h_s and a ln(h/h_s) + b (h - h_s) > theta, which gives the critical absence time to leading order."
-status = ["written proof", "audited"]
-novelty = "unknown"
-note = "Two forward-invariant trapping regions, a Dulac function and comparison bounds; no slow-manifold theory. May follow from known slow-passage (entry-exit) results; not Lean-checked."
-prs = [821]
-links = [["proof", "ledger/reintroduction-window-proof.md"], ["ledger", "ledger/reintroduction-window.md"]]
-
-[[result]]
-kind = "ecology"
-date = "2026-11-29"
 title = "Which 3-species food webs can cycle forever with every species persisting (LV3-V1 to V3)"
 line = "15 of the 18 kinds of 3-species web that can oscillate can have a stable cycle with no species going extinct or exploding (permanence), including the two smallest possible webs; the other 3, where two mutualists meet a third species only through predation, can only oscillate when the mutualism runs away (for tri12, proved for cycles born at a Hopf point)."
 status = ["written proof", "certified numerics", "audited"]
