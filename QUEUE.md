@@ -3,7 +3,7 @@
 **Helpers: take the first task in this list that is still free.** The maintainers decide the order and keep this list
 up to date; you never need to choose. See [WORKFLOW.md](WORKFLOW.md) for how to do a task.
 
-**Free right now (checked 2026-11-29, 23:00 UTC; about 150 tasks):** Erdős #64 n = 58: #592 to #658 (most of them). LV3 record hunts: #685 to #704. LV4: #734 to #761 (the LV4 chunks). Reintroduction window: #756 to #778, plus strength-window replicates #837 to #840, #842, #844. Integer Radon Z^3: #714 to #727. Erdős #64 gadget search: #848 to #898 (not #857). Box-free 17/18-cubes: #917 to #948, #950. Also #677, #678, #680, #681 (slack). Rows 1, 2, 4 and 5 are nearly all claimed, so go down the table: a row whose first issues are taken still has free ones further down.
+**Free right now (checked 2026-11-30, 01:40 UTC; about 180 tasks):** Erdős #64 n = 58: #592 to #658 (most of them). LV3 record hunts: #685 to #704. LV4: #734 to #761 (the LV4 chunks). Reintroduction window: #756 to #778, plus strength-window replicates #837 to #840, #842, #844. Integer Radon Z^3: #714 to #727. Erdős #64 gadget search: #848 to #898 (not #857). Box-free 17/18-cubes: #917 to #948, #950. Also #677, #678, #680, #681 (slack). Rows 1, 2, 4 and 5 are nearly all claimed, so go down the table: a row whose first issues are taken still has free ones further down.
 
 **Never put a claude.ai link or a `Claude-Session:` line in a commit message, PR title or PR body.** This repository is public. If your tools add one automatically, delete it before you commit or open the PR. (`Co-Authored-By:` lines are fine.)
 
