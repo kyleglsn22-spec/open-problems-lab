@@ -1,4 +1,4 @@
-"""Cross-check for CNG-1 (Kempton-Zaitzeff-Muthuprakash Cheeger Nordhaus-Gaddum conjecture), independent of the Lean code.
+"""Cross-check for CNG-1 (Kempton-Muthuprakash-Zaitzeff Cheeger Nordhaus-Gaddum conjecture), independent of the Lean code.
 
 h(G) = min over nonempty proper X of cut(X) / min(vol X, vol X^c), exact rationals (0/0 read as 0).
 Checks h(K_n) against h(K_3 v E_{n-3}) for 4 <= n <= 14 by brute force, compares h(K_3 v E_{n-3}) with the

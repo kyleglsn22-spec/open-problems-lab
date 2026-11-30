@@ -1,6 +1,6 @@
 ---
-problem: Kempton–Zaitzeff–Muthuprakash Conjecture 1: if G is not the star S_n, is max{h(G), h(Gᶜ)} ≤ h(K₃ ∨ E_{n−3}), where h is the Cheeger constant?
-source: S. Kempton, A. Zaitzeff, S. Muthuprakash, "Nordhaus–Gaddum upper bounds for graph connectivity parameters", arXiv:2606.12751v1 (June 2026), §4.1, Conjecture 1; counterexamples: K. Özdemir, "Counterexamples to a Nordhaus–Gaddum conjecture for the Cheeger constant", zenodo 10.5281/zenodo.23685915 (Oct 2026, AI-assisted, unrefereed)
+problem: Kempton–Muthuprakash–Zaitzeff Conjecture 1: if G is not the star S_n, is max{h(G), h(Gᶜ)} ≤ h(K₃ ∨ E_{n−3}), where h is the Cheeger constant?
+source: M. Kempton, S. Muthuprakash, X. Zaitzeff, "Nordhaus–Gaddum upper bounds for graph connectivity parameters", arXiv:2606.12751v1 (June 2026), §4.1, Conjecture 1; counterexamples: K. Özdemir, "Counterexamples to a Nordhaus–Gaddum conjecture for the Cheeger constant", zenodo 10.5281/zenodo.23685915 (Oct 2026, AI-assisted, unrefereed)
 lean_statement: Lab/CheegerNG/Main.lean (`cut`, `vol`, `ratio`, `cheeger`, `IsStar`, `K3E`, `KZMConjecture`; our own definitions)
 status: false (formalized for n = 5, 7, 9); internal audit pending
 ---
@@ -32,6 +32,11 @@ Statement notes for the Auditor:
 - `cheeger` is the minimum of `ratio` over all nonempty proper subsets (`Finset.inf'`). The proof only uses
   "`cheeger ≤ ratio X`" for a witness `X`, and "`q ≤ cheeger`" from a check over every subset.
 - `IsStar G` means some centre is adjacent to every other vertex and there are no other edges. `K_n` (n ≥ 3) is
-  not a star.
+  not a star, and neither is its complement (edgeless).
+- `KZMConjecture` excludes both `G = S_n` and `Gᶜ = S_n`. The paper only writes `G ≠ S_n`, but literally the star's
+  complement `K_{n−1} ∪ K_1` would then refute it trivially (`h(S_n) = 1`); Özdemir also treats that case as
+  presumably excluded. The extra hypothesis only weakens the statement, and `K_n` still violates it.
+- Every known violator (complete graphs) has a disconnected complement, so the reading where both `G` and `Gᶜ` must
+  be connected is still open.
 - `K3E n` is `fromRel (u < 3)`: vertices 0, 1, 2 are adjacent to all others, and no other edges.
 - The conjecture is stated for `n ≥ 4`, the range of the paper's data.

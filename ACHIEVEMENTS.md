@@ -1015,10 +1015,11 @@ Words we use:
 
 - **CNG-1: A 2026 Nordhaus–Gaddum conjecture for the Cheeger constant is false, checked in Lean** (2026-11-29,
   about 10:10 PM ET). The Cheeger constant measures how hard it is to cut a network into two well-sized pieces.
-  Kempton, Zaitzeff and Muthuprakash (arXiv:2606.12751, June 2026) conjectured which network, together with its
+  Kempton, Muthuprakash and Zaitzeff (arXiv:2606.12751, June 2026) conjectured which network, together with its
   "opposite" network, has the largest possible value. Özdemir (zenodo 10.5281/zenodo.23685915, Oct 2026) noticed
   that the fully connected network on 5 nodes already beats it: 3/4 against the predicted maximum 5/7. Lean checks
-  this from the definition, and also for 7 and 9 nodes. Standard axioms only. First formal check we know of.
-  Internal audit: pending. Proof:
+  this from the definition, and also for 7 and 9 nodes. In every known violator the "opposite" network falls
+  apart, so the version that requires both to be connected is still open. Standard axioms only. First formal check
+  we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/CheegerNG/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/cheeger-nordhaus-gaddum.md).
