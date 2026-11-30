@@ -1172,5 +1172,5 @@ line = "False: a(708158976) = 144767444036350576², so a(n) is a perfect square 
 status = ["Lean-checked"]
 novelty = "first-formal"
 note = "Disproof: S. Spezia, notes attached to OEIS A320043 (Nov 2026), via p = n+1 prime solving p² − 12m² = 1. Conjecture: S. Spezia, OEIS A320043 (2018)."
-prs = [0]
+prs = [1992]
 links = [["Main.lean", "Lab/A320043/Main.lean"], ["ledger", "ledger/oeis-a320043-squares.md"]]
