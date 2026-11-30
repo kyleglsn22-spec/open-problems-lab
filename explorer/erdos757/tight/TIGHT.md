@@ -59,7 +59,7 @@ another pattern from the census below. (13,8,5) and (20,14,8) are empty.
 
 **4. No class was INDUCED-BAD.** Every unrealisable class we met fails for monotone reasons: shared middles,
 collisions or 4-point sums. All 119 certificates below use only those three kinds of kill; none needed the
-"progression sharing two points" rule.
+"progression sharing two points" rule. That rule stays in `cert.py` and `verify_certs.py`, so later certificates may use it.
 
 **5. There is no short universal list.** `census_min.py` scans *all* connected members of C up to 12 points and keeps
 every edge-minimal MONO-BAD configuration (`minimal_list.txt`, logs in `results/census_minimal_*.log`):
