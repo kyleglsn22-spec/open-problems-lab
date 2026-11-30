@@ -978,3 +978,10 @@ Words we use:
   Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Melnikov/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/melnikov-valency-variety.md).
+- **2026-11-29, about 9:15 PM ET. 12 small boom-bust cycles in one 4-species food web (LV4-6), up from 11.** The
+  `tri02` module (a consumer eating one species while competing with a third) plus a top predator eating all three
+  carries 12 small limit cycles around one coexistence point; the 3-species best is 8. Three more webs reach 10 or 11
+  (three competitors plus a shared prey: 11; three competitors plus a mutualist: 10; two competing mutualists of one
+  species plus a top predator: 10), found by helper search seats. Rigorous ball-arithmetic certificates, internally
+  audited with independent simulation checks (drift exponent 25 = 2·12 + 1 for the record): PR #1025,
+  [ledger](ledger/lv4-limit-cycles.md) (LV4-6 to LV4-9).
