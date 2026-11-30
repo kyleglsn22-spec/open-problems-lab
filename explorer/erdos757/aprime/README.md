@@ -457,6 +457,11 @@ CASEB §8.3, or costs two, in which case the rest has slack between 11 and 14. C
 transversal of a T7 star. Plus 3-edge-cut data for atoms. This links GAD to job (a) but closes no case. The open core
 of job (a) is now "an atom above 14 points has slack ≥ 1".
 
+**Negative results (757-25).** `NEGATIVE.md` records routes for job (a) that fail, each with a witness: a slack-1
+atom on 21 points (so "slack-1 atoms stop at 12 points" and "atoms gain slack with size" are false), the counting
+reason case P4 is absent from small data (it needs 7m ≥ 6n), and a mixed-graph induction MIX(3, 6) that holds up to
+11 points but fails at 17 points through leaf-edges. It also lists positive leftovers, labelled as data.
+
 **12-point data.** `forced_vertices.py 12` (log `results/forced_vertices_12.log`, 55 minutes) confirms F and F+ on
 all 118,969 connected Q8-free classes up to 12 points. Both are still sharp: the least slack with an attachable
 all-forced gadget is 7.
@@ -523,6 +528,7 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
 - `CASEB.md` and its scripts (`conjb_ext20.py`, `conjb_b1_search.py`, `conjb_b1_union.py`, `conjb_gadgets.py`, `conjb_dooredge.py`, `conjb_sb.py`, `pair_e_slack.py`, `make_classes_pkl.py`): notes 757-22, see the data section of `CASEB.md`.
 - `JOBA.md` and its scripts (`joba_d2.py`, `joba_d2_shapes.py`, `joba_r3.py`, `joba_r3s.py`, `joba_q56.py`, `joba_expand.py`, `joba_nest.py`, `joba_cuts.py`, `joba_cuts2.py`, `joba_mixed.py`): notes 757-23, see the data section of `JOBA.md`.
 - `EDGE3.md` and its scripts (`joba_edge3.py`, `joba_f123.py`, `joba_cuts3.py`, `joba_cuts3b.py`): notes 757-24, see the data section of `EDGE3.md`.
+- `NEGATIVE.md` and its scripts (`joba_g1.py`, `joba_g2.py`, `joba_p4.py`, `joba_h123.py`, `joba_h1b.py`, `joba_k2.py`, `joba_k2_verify21.py`, `joba_k3.py`, `joba_mix.py`, `joba_moves.py`, `joba_t1.py`, `joba_t3.py`, `joba_t4.py`, `joba_x1.py`, `joba_x2.py`): notes 757-25.
 - `edge_drop.py` (`results/edge_drop_11.log`, about 1.5 minutes; `results/edge_drop_12.log`, about 3 minutes from a cached class list): Lemma 14.
 
 Python dependencies: `python-sat`, `networkx`.

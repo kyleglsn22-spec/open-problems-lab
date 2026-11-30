@@ -1,0 +1,105 @@
+M1: connected Q8-free classes up to 11 points, all independent I
+    ('least MIX-slack', 0) 98
+    ('least MIX-slack', 1) 536
+    ('least MIX-slack', 2) 1611
+    ('least MIX-slack', 3) 1937
+    ('least MIX-slack', 4) 1978
+    ('least MIX-slack', 5) 574
+    ('least MIX-slack', 6) 157
+    ('least MIX-slack', 7) 37
+    ('least MIX-slack', 8) 11
+    ('least MIX-slack', 9) 7
+M1 violators (|I|, m3, m2, m1, MIX-slack) -> count:
+M1 violator examples:
+M1 tight cases with I nonempty (n, |I|, m2, m1) -> count:
+    (3, 1, 1, 0) 3
+    (3, 2, 0, 1) 3
+    (5, 1, 2, 0) 1
+    (5, 2, 1, 1) 4
+    (5, 3, 0, 2) 4
+    (6, 3, 0, 3) 1
+    (6, 3, 3, 0) 1
+    (7, 1, 3, 0) 1
+    (7, 2, 2, 1) 7
+    (7, 3, 1, 2) 16
+    (7, 3, 3, 1) 2
+    (7, 4, 0, 3) 12
+    (8, 2, 2, 0) 1
+    (8, 3, 1, 3) 1
+    (8, 3, 3, 2) 1
+    (8, 3, 4, 0) 1
+    (8, 4, 0, 4) 3
+    (8, 4, 3, 1) 2
+    (9, 1, 4, 0) 1
+    (9, 2, 2, 1) 1
+    (9, 2, 3, 1) 9
+    (9, 2, 4, 0) 1
+    (9, 3, 2, 2) 31
+    (9, 3, 3, 3) 1
+    (9, 3, 4, 1) 2
+    (9, 3, 6, 0) 1
+    (9, 4, 0, 5) 1
+    (9, 4, 1, 3) 48
+    (9, 4, 3, 2) 5
+    (9, 5, 0, 4) 28
+    (10, 1, 1, 0) 3
+    (10, 2, 2, 0) 4
+    (10, 2, 3, 0) 2
+    (10, 2, 4, 1) 1
+    (10, 3, 2, 1) 4
+    (10, 3, 2, 3) 2
+    (10, 3, 4, 0) 2
+    (10, 3, 4, 2) 2
+    (10, 3, 5, 0) 2
+    (10, 3, 6, 1) 1
+    (10, 4, 0, 6) 1
+    (10, 4, 1, 4) 10
+    (10, 4, 3, 3) 7
+    (10, 4, 4, 1) 9
+    (10, 4, 6, 0) 1
+    (10, 5, 0, 5) 13
+    (10, 5, 3, 2) 10
+    (11, 1, 5, 0) 1
+    (11, 2, 2, 1) 4
+    (11, 2, 3, 1) 2
+    (11, 2, 4, 1) 12
+    (11, 2, 5, 0) 2
+    (11, 3, 2, 2) 5
+    (11, 3, 3, 2) 58
+    (11, 3, 4, 1) 10
+    (11, 3, 4, 3) 1
+    (11, 3, 5, 1) 4
+    (11, 3, 6, 2) 1
+    (11, 3, 7, 0) 1
+    (11, 4, 1, 5) 2
+    (11, 4, 2, 3) 141
+    (11, 4, 3, 4) 5
+    (11, 4, 4, 0) 1
+    (11, 4, 4, 2) 21
+    (11, 4, 6, 1) 5
+    (11, 5, 0, 6) 7
+    (11, 5, 1, 4) 172
+    (11, 5, 3, 3) 28
+    (11, 5, 6, 0) 1
+    (11, 6, 0, 5) 84
+M4 (small classes):
+    ('essential v', 's + 2d', 12) 1
+    ('essential v', 's + 2d', 13) 9
+    ('essential v', 's + 2d', 14) 64
+    ('essential v', 's + 2d', 15) 63
+    ('essential v', 's + 2d', 16) 159
+    ('essential v', 's + 2d', 17) 462
+    ('essential v', 's + 2d', 18) 388
+    ('essential v', 's + 2d', 19) 623
+    ('essential v', 's + 2d', 20) 1433
+    ('essential v', 's + 2d', 21) 1710
+    ('essential v', 's + 2d', 22) 636
+    ('essential v', 's + 2d', 23) 1563
+    ('essential v', 's + 2d', 24) 5
+    ('essential v', 's + 2d', 25) 2
+    ('essential v', 's + 2d', 26) 2
+    ('essential v', 's + 2d', 27) 5
+    ('essential v', 's + 2d', 28) 3
+
+(Run stopped during M3 on 2026-11-30: MIX(3, 6) was refuted at 17 points by joba_x1.py, so M3 was moot. M1 and the
+small-class M4 above are complete.)
