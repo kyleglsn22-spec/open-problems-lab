@@ -197,6 +197,73 @@ points `a`, `u` and edges `acd`, `uab`. In class C, where T\* fails, 775 of the 
 have this outer shape: `d(a) = d(b) = 2`, `acd` and `bef` sharing a point, and the Lemma 5 edge blocked by
 sparsity. So this is exactly the place where Q8-freeness has to be used.
 
+## Theorem 7. Job (b) is exactly a statement about "forced" points (new)
+
+A vertex of `M` is **forced** if it lies in every maximum independent set (largest Sidon subset) of `M`, that is,
+in no minimum transversal. (The single-vertex fact in Theorem 6 says a forced vertex costs slack.)
+
+**Statement.** In the leaf case of Theorem 6, let `L = H − {u, a, b}`, and let `X` be the attachment points of the gadget:
+`X = {c, d, e, f}` (edges `acd`, `bef` disjoint) or `X = {c, d, f}` (edges `acd`, `bcf`). Then `s(L) = 6` exactly, and
+**every point of `X` is forced in `L`**.
+
+*Proof.* From Theorem 6, `s(K) = 1` and `τ(H) = τ(K) + 1`. `b` lies in a minimum transversal `T` of `K`, and `T − b`
+covers `L = K − b`, so `τ(L) = τ(K) − 1`. Deleting `b` (degree 1 in `K`) removes one vertex and one edge, so
+`W(L) = W(K) − 4` and `s(L) = s(K) + 5 = 6`. If a minimum transversal `T''` of `L` met `X`, then `τ(H) ≤ τ(L) + 1`:
+- disjoint shape: add `b` if `T''` meets `{c,d}`, else add `a`;
+- shared shape: add `u` if `c ∈ T''`, `b` if `d ∈ T''`, `a` if `f ∈ T''`.
+
+But `τ(H) = τ(K) + 1 = τ(L) + 2`. So no minimum transversal of `L` meets `X`. ∎
+
+> **Conjecture F.** If `L ∈ Q` (with T\* holding for `L` and everything smaller) has at least three forced
+> vertices on which the gadget can be attached inside Q, then `s(L) ≥ 7`.
+
+**F implies that a smallest counterexample to T\* has no leaf**, so job (b) would be done, and T\* (hence A′)
+would come down to job (a). F is a statement about one hypergraph `L`, with no leaf gadget left in it.
+
+Conversely, F is no stronger than job (b). If `L` broke F, then `H = L + gadget` would be in Q with
+`τ(H) = τ(L) + 2` (adding `a` and `b` always works, and adding one point never does), so
+`s(H) = s(L) + 12 − 18 ≤ 0`, while `H` has a leaf. So **F holds for every `L` with at most 25 points**, because T\* holds up
+to 28 (conditional on PR 2592). What F adds is the right *shape* for an induction: a credit for forced vertices
+(F+ below).
+
+**Evidence (`forced_vertices.py`, logs `results/forced_vertices_11.log` and `results/forced_c_counts_11.log`).** The script
+enumerates every connected Q8-free member of C with at most 11 points: 6,946 classes. The same code without the Q8
+filter reproduces the census counts 9, 12, 70, 517, 6,516 for C. Results:
+- F holds for all of them, and **sharply**. The least slack of an `L` with an attachable all-forced gadget is exactly 7,
+  at 7 points (edges 012, 034, 145, 356, forced 2, 4, 6).
+- The stronger per-component form **F+: `s(M) ≥ 1 + min(2k, 6)` for connected `M` with `k ≥ 1` forced vertices** also
+  holds, with equality at `k = 3, 4`. An isolated vertex (k = 1, s = 3) and a 14-point block with one pendant edge that
+  adds one new point (n = 15, k = 1, s = 4; a pendant edge with two new points gives s = 7) also satisfy it. F+ on each component gives F for disconnected `L`: three forced vertices spread over
+  several components cost at least 3 + 5 or 3 + 3 + 3.
+- In class C, F fails, and the reason is Q8. Q8 has τ = 2 with the unique minimum transversal {its two twins}, so its
+  other six points are all forced, at slack 12 for 8 points. In all 775 tight Q8 leaves of the data section (with
+  `d(a) = d(b) = 2`), `L` is connected, has slack 6, contains Q8, and all of the gadget's points are forced in `L`
+  (`leaf_L_check.py`, `results/leaf_L_check.log`).
+
+**Lemma 8 (F+ for one or two forced vertices, and the split cases of F).** Assume T\* holds for everything smaller
+than a connected `M ∈ Q`.
+- (k ≥ 1) If `v` is forced, then `s(M) ≥ 3 + d(v) + nb(M − v)`: this is the single-vertex fact. So `s(M) ≥ 3`, and
+  `s(M) ≥ 4` unless `M` is a single vertex.
+- (k ≥ 2) If `v ≠ w` are both forced, then `s(M) ≥ 5`. *Proof.* If `d(v) ≥ 2`, the first bullet gives ≥ 5. If
+  `d(v) = 1` (edge `vxy`) and `M − v` has a component that is not a block, it gives `3 + 1 + 1`. Otherwise `M − v` is a
+  union of blocks (at most two, those containing `x`, `y`), and `w` lies in one of them. By Fact P, choose in `w`'s
+  block a minimum transversal containing `w` and also `x` or `y` if they are there, and a minimum transversal of
+  any other block containing the remaining one of `x`, `y`. The union is a transversal of `M` of size `τ(M − v) ≤ τ(M)`
+  that contains `w`, so `w` is not forced. ∎
+
+Consequently, in Conjecture F the gadget points can only sit in one component of `L` together: if they are spread
+over two or more components, those components already have slack at least 3 + 5, 3 + 3 + 3, 5 + 5 or 3 + 3 + 3 + 3.
+So **F reduces to: a connected `M ∈ Q` with at least three forced vertices has `s(M) ≥ 7`** (the case `k ≥ 3` of F+).
+Two easy sub-cases of that are also settled. If some forced `v` has `d(v) + nb(M − v) ≥ 4`, the first bullet gives 7.
+If two forced `v, w` have `α(M − {v,w}) = α(M) − 2`, then `τ(M − {v,w}) = τ(M)` and T\* gives
+`s(M) ≥ 6 + e({v,w}) ≥ 7`. What is left is the case where every forced vertex has `d(v) + nb(M − v) ≤ 3` and every
+forced pair loses only 1 from α. The 7-point example (012, 034, 145, 356) shows this case is tight.
+
+**What a proof of F needs.** F+ is the natural next strengthening of the induction, in the Heckman–Thomas spirit:
+T\* plus a credit of 2 per forced vertex, capped at 6 per component. Its smallest counterexample would again be
+attacked by deletion. The single-vertex case (`s ≥ 3 + d(v) + nb(M − v)`) is already proved above. The step to two
+and three forced vertices is the new work.
+
 ## Data (`structure.py`, log `results/structure.log`)
 
 Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connected members of C; from
@@ -248,5 +315,8 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
 - `structure.py` (`results/structure.log`, about 3 minutes): the data section above.
 - `leaf_reduction.py` (`results/leaf_reduction.log`, about 1 minute): Lemma 5 on data.
 - `block_pairs.py` (`results/block_pairs.log`, seconds): Fact P for the ten 14-point sets.
+- `leaf_L_check.py` (`results/leaf_L_check.log`, about 10 minutes): the structure of `L` at the tight Q8 leaves.
+- `forced_vertices.py` (`results/forced_vertices_11.log`, `results/forced_c_counts_11.log`, a few minutes each):
+  enumeration of connected Q8-free members of C up to 11 points, and Conjectures F and F+ on them. Needs `networkx`.
 
-Python dependency: `python-sat`.
+Python dependencies: `python-sat`, `networkx`.
