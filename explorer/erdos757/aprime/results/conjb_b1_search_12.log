@@ -1,0 +1,16 @@
+{'classes I': 689, 'classes II': 132, 'classes III': 1549, 'classes IV': 308}
+regime I: 14 survivors
+   (s, N, E) counts: [((4, 6, 4), 1), ((5, 4, 4), 8), ((5, 4, 5), 4), ((5, 4, 6), 1)]
+   single-pair k patterns: [((0, 0, 0), 14)]
+   example (4, 6, 4, (2, 2, 2, 2, 2, 2), (0, 0, 0), 6, ((0, 1, 2), (0, 3, 4), (1, 4, 5), (2, 3, 5)), ((0, 5), (1, 3), (2, 4)))
+   example (5, 4, 4, (2, 1, 2, 1, 1, 1), (0, 0, 0), 11, ((0, 1, 2), (0, 3, 4), (0, 5, 7), (1, 4, 8), (1, 7, 9), (2, 8, 9), (3, 5, 6), (5, 8, 10)), ((3, 10), (4, 10), (6, 10)))
+   example (5, 4, 4, (2, 1, 2, 1, 1, 1), (0, 0, 0), 11, ((0, 1, 2), (0, 3, 4), (0, 5, 7), (1, 4, 8), (1, 7, 9), (2, 8, 9), (3, 5, 6), (4, 7, 10)), ((3, 10), (5, 10), (6, 10)))
+regime II: 0 survivors
+   (s, N, E) counts: []
+   single-pair k patterns: []
+regime III: 0 survivors
+   (s, N, E) counts: []
+   single-pair k patterns: []
+regime IV: 0 survivors
+   (s, N, E) counts: []
+   single-pair k patterns: []

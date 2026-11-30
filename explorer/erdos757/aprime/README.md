@@ -438,6 +438,13 @@ and Theorems I to III. In a smallest F3 counterexample, these cut the sparsity b
 point shape or (B) three used doors. They also cut the F₇ and Q8 blockers down to at least 4 and 5 one-door links.
 Case (A) is empty at 11 and 20 points (data). These are hand proofs, pending audit.
 
+**Case (B) and the star pieces (757-22).** `CASEB.md` collects the next layer, from on-call answers 19–24 of the
+idea seat. In it, (B2) dies and (B3) reduces to a tight family (B3′). In (B1) the Pasch piece dies by a sparsity
+lemma SP across the hull, and the star piece by replacement with a 4-point gadget, except for the tight family (S-a)
+and stars whose doors form an edge (S-b). On data up to 12 points, (B1) regimes II–IV are empty, regime (I) is
+stars only, and (S-b) has no instance. At 20 points no F3 counterexample has a degree-3 point v with H+ − v in Q.
+These are hand proofs (pending audit) plus data, with each part labelled in the file.
+
 **12-point data.** `forced_vertices.py 12` (log `results/forced_vertices_12.log`, 55 minutes) confirms F and F+ on
 all 118,969 connected Q8-free classes up to 12 points. Both are still sharp: the least slack with an attachable
 all-forced gadget is 7.
@@ -501,6 +508,7 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
 - `q8_f7.py` (`results/q8_f7.log`, seconds): Lemma 13.
 - `CONJB.md` with `conjb_circuit775.py`, `conjb_doors.py`, `conjb_caseA.py`: the Conjecture B reductions (757-20).
 - `pendant_leafpair.py` (`results/pendant_leafpair_11.log`, about 2.5 minutes; `results/pendant_leafpair_12.log`, about an hour): Lemma 9 identity and Conjecture LP.
+- `CASEB.md` and its scripts (`conjb_ext20.py`, `conjb_b1_search.py`, `conjb_b1_union.py`, `conjb_gadgets.py`, `conjb_dooredge.py`, `conjb_sb.py`, `pair_e_slack.py`, `make_classes_pkl.py`): notes 757-22, see the data section of `CASEB.md`.
 - `edge_drop.py` (`results/edge_drop_11.log`, about 1.5 minutes; `results/edge_drop_12.log`, about 3 minutes from a cached class list): Lemma 14.
 
 Python dependencies: `python-sat`, `networkx`.
