@@ -951,5 +951,5 @@ line = "False: the band −3 ≤ y − x ≤ 4 in [7]² is digitally convex with
 status = ["Lean-checked"]
 novelty = "first-formal"
 note = "Ferudun, zenodo 10.5281/zenodo.23006715 (AI-assisted, unrefereed); conjecture: Sportiello, Oberwolfach Reports 15 (2018), p. 1456."
-prs = [0]
+prs = [949]
 links = [["Main.lean", "Lab/Sportiello/Main.lean"], ["ledger", "ledger/sportiello-coloured-permutations.md"]]
