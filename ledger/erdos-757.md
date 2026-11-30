@@ -234,4 +234,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   regime-(I) piece (s(B) = 5 + s(H)); at t = 2, 11 ≤ s(B) ≤ 14. Conditional on GAD, t = 1 forces a T7 star. Data: the
   blocks match line by line; 3-edge-cut data for atoms of slack ≤ 2. Closes no case.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 3851).
