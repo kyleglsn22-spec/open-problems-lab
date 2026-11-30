@@ -1095,5 +1095,5 @@ line = "False: z^6 over Q with the non-periodic point -1; z^(6^n) + 1 has at lea
 status = ["Lean-checked"]
 novelty = "first-formal"
 note = "Counterexample: Tucker–Zhu, arXiv:2610.28688v1, Theorem 1.2; conjecture: Jones–Levy, Int. J. Number Theory 13 (2017), arXiv:1603.00673v2, Conjecture 1.2(1). Lean states the special case K = Q, polynomial phi, finite alpha."
-prs = [0]
+prs = [1395]
 links = [["Main.lean", "Lab/EventualStability/Main.lean"], ["ledger", "ledger/jones-levy-eventual-stability.md"]]
