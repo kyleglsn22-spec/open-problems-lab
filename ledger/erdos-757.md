@@ -229,3 +229,9 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   - Negative: small local replacements never gain structurally.
 
   Internal audit: pass (PR 3848, at 984960036).
+- 2026-11-30: Notes 757-24 (`aprime/EDGE3.md`, with the internal idea seat). Lemma EDGE3: in a smallest T*
+  counterexample, an edge of three degree-2 points has τ(H) = τ(B) + 1 + t with t ∈ {1, 2}. At t = 1 the rest B is a
+  regime-(I) piece (s(B) = 5 + s(H)); at t = 2, 11 ≤ s(B) ≤ 14. Conditional on GAD, t = 1 forces a T7 star. Data: the
+  blocks match line by line; 3-edge-cut data for atoms of slack ≤ 2. Closes no case.
+
+  Internal audit: pending.
