@@ -1194,5 +1194,5 @@ line = "An 8-vertex digraph with no induced blocking odd cycle that is not BE-di
 status = ["Lean-checked", "computer search"]
 novelty = "unknown"
 note = "Conjecture: Sambinelli, Nunes da Silva, Lee (2018). First disproof: Cai, Guo, Lei, Yang, Discrete Math. 349 (2026) 115085 (a family; we have not seen its smallest member). The 8-vertex example and the size bound are from our own search; the bound is not Lean-checked."
-prs = [0]
+prs = [2438]
 links = [["Main.lean", "Lab/BeginEnd/Main.lean"], ["search", "explorer/begin-end/README.md"], ["ledger", "ledger/begin-end-conjecture.md"]]
