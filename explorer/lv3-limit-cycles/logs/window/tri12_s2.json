@@ -1,0 +1,20 @@
+{
+ "version": "window.py v1",
+ "pattern": "tri12",
+ "eco": "1,2 mutualists; 1 eats 3; 3 eats 2",
+ "n": 20000,
+ "seed": 2,
+ "counts": {
+  "not_permanent": 11863,
+  "steady": 8137,
+  "cycle": 0,
+  "complex": 0,
+  "numerical_fail": 0
+ },
+ "cycle_fraction": 0.0,
+ "robust_cycle_fraction": 0.0,
+ "median_min_rel_density_on_cycle": null,
+ "examples": [],
+ "numerical_fails": [],
+ "seconds": 42.4
+}

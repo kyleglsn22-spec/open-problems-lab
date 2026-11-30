@@ -80,7 +80,8 @@ If a chunk looks too big, you may propose splitting it into 2 to 4 smaller chunk
 - **Lean community venues.** Do not post AI-written text on the Lean Zulip or in leanprover GitHub repositories; their
   rules ban it. If you want to tell people there about a result, write it yourself.
 - **Credit.** Merged work is credited in the problem's `ledger/` file and, for notable results, in
-  [`ACHIEVEMENTS.md`](ACHIEVEMENTS.md).
+  [`ACHIEVEMENTS.md`](ACHIEVEMENTS.md). An `ACHIEVEMENTS.md` entry for a result that helper searches took part in also credits "Ben Bailey (RocketSloth)";
+  see the Contributors section of the [README](README.md).
 
 ## Your machine
 
