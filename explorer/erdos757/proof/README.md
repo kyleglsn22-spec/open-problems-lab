@@ -92,3 +92,6 @@ adds. Tight examples (the ten 14-point blocks) have minimum degree 2 and maximum
   linear, F₇-free, sparse, Q8-free.
 - Separate record: `c ≥ 9001/17000` (reweighted Henning–Yeo on linear, F₇-free hypergraphs with no 3-regular
   sub-hypergraph; seat 2 notes in `seat2-perturbed-hy.md`; Lean-checked, `nine001_le_sSup` in `Lab/Erdos757/LowerBoundK.lean`, PR 300).
+- **Structure of a smallest counterexample to A′** (`../aprime/README.md`): no cut vertex; a leaf forces an exactly
+  tight Q8-free structure with a leaf; the stronger target T (`9τ ≤ 3n + m − [leaf]`) reduces to leafless,
+  cut-vertex-free hypergraphs plus "tight with a leaf". In class C, tight-with-a-leaf is exactly where Q8 appears.

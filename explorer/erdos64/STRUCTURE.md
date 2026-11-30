@@ -136,3 +136,70 @@ as the cubic one, and our cubic results (no cubic counterexample on ≤ 52 verti
 all graphs. The best known bound is `h ≤ n/3 − 1` (M4). By M6 and the proof of M4, improving it comes down to showing
 that the degree-3 vertices with two high-degree neighbours, viewed as edges of a graph on `H`, number noticeably
 fewer than `2h`. We did not find a proof; this is the open question to hand to anyone who wants to try.
+
+## 6. Can we prove there are only a few vertices of degree ≥ 4? (2026-11-30, honest answer: not yet)
+
+Second structure thread. Goal: a theorem saying a minimal counterexample has a bounded number of vertices of degree
+≥ 4 (or at least `h ≤ n/k` with `k > 3`, the Ducoffe–Dumitru question). Result: **we could not prove either.**
+What we did get is a precise reduction, small exact data, and an explanation of why a bounded-`h` theorem needs a new
+idea. Nothing here is a new record; it is a map for whoever tries next.
+
+### 6.1 The reduction (M7)
+
+Let `Γ` be the graph on `H` with one edge `uv` for every degree-3 vertex adjacent to both `u` and `v` (the graph
+already used in the proof of M4). Split `L` into `L0`, `L1`, `L2` by the number of `H`-neighbours (0, 1, 2; never 3
+by M2).
+
+**M7.** (a) `Γ` is simple, has no cycle whose length is a power of 2, and has no subgraph of minimum degree ≥ 3
+(so it is 2-degenerate). (b) `ℓ ≥ 4h − e(Γ)`, hence `n ≥ 5h − e(Γ)`.
+
+*Proof.* (a) Two degree-3 vertices both adjacent to `u` and `v` give a 4-cycle. Replacing each edge of `Γ` by its
+degree-3 midpoint turns a `k`-cycle of `Γ` into a `2k`-cycle of `G` (midpoints are distinct, and not in `H`), so
+`Γ` has no power-of-2 cycle. A subgraph of `Γ` with minimum degree ≥ 3 has fewer than `n` vertices, so by
+minimality it has a power-of-2 cycle, which doubles to one in `G`. (b) Every `H`-vertex has ≥ 4 neighbours, all in
+`L` (M1), so `|L1| + 2|L2| ≥ 4h`, and `|L2| = e(Γ)`. Then `ℓ ≥ |L1| + |L2| ≥ 4h − e(Γ)`. ∎
+
+So every bound of the form `e(Γ) ≤ βh` gives `h ≤ n/(5 − β)`. Ducoffe–Dumitru's M4 is the case `β = 2` (from
+2-degeneracy, `e(Γ) ≤ 2h − 3`). Their open question (`k > 3`) would follow from:
+
+> **Conjecture Γ.** There is `ε > 0` such that every 2-degenerate graph on `h` vertices with no cycle whose length
+> is a power of 2 has at most `(2 − ε)h` edges.
+
+The reduction is lossless in the sense that the counting in (b) is tight when every degree-3 vertex has two
+`H`-neighbours or one, so without new information about `G` this is the whole question.
+
+### 6.2 Exact small cases
+
+`gamma/gamma_density.c` finds, for each `h`, the smallest *deficiency* `s(h) = 2h − e` over all 2-degenerate graphs
+on `h` vertices with no 4-, 8-, 16-, 32- or 64-cycle (exhaustive: it builds every such graph by adding vertices with
+at most two earlier neighbours, no symmetry pruning). `gamma/check_small.py` is an independent brute force over all
+edge sets (no shared code) and agrees for `h ≤ 7`.
+
+| `h` | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `s(h)` (min `2h − e`) | 3 | 4 | 4 | 5 | 5 | 5 | 6 | 6 | 7 | 7 |
+
+So in this range `e(Γ) ≈ 1.5h`, not `2h` (for odd `h` a windmill of triangles sharing one vertex is extremal). By M7 this gives
+`n ≥ 3h + s(h)`: for example a minimal counterexample on ≤ 39 vertices has `h ≤ 10` (M4 gives 12). This is below
+the 40-vertex SAT bound, so it does not change any search. On at most 12 vertices there is no room for a 16-cycle, so in
+this range only the 4- and 8-cycle bans matter: the pattern comes from short cycles and says nothing reliable about
+large `h`.
+
+### 6.3 Why a bounded number of high-degree vertices is out of reach with these tools
+
+- **Only two kinds of reduction preserve "no power-of-2 cycle":** deleting things (M0) and uniform doubling (a
+  subdivision with every edge replaced by a path of the same length `2^j`, as in M7(a)). Every local replacement we
+  tried (contracting the triangle of M5's corollary, replacing it by edges, splitting a degree-4 vertex) shifts some
+  cycle lengths by 1, 2 or 3, which can turn a power of 2 into a non-power and vice versa, so minimality gives
+  nothing. Deletion and doubling only ever produce *density* statements (`h ≤ n/k`), never `h = O(1)`.
+- **The near-extremal shape is not locally contradictory.** Counting (M5, M6, M7) is tight for a configuration where
+  almost every high-degree vertex has degree 4 and sits in a triangle with two degree-3 vertices whose third
+  neighbours are other high-degree vertices. Such triangles give "±1 flexibility" to cycles (a path can go round the
+  triangle the short or the long way), which intuitively makes power-of-2 cycles easier to hit, but turning that
+  into a proof needs a theorem that graphs of average degree about 4 contain cycles in every long enough interval of
+  lengths. The best results of that kind (Liu–Montgomery) need a very large average degree.
+- **Conjecture Γ is itself an Erdős-#64-type statement** (it forbids all power-of-2 cycles in a sparse graph), so
+  proving it is likely about as hard as the bounded-degree cases of the original problem.
+
+Recommendation: park the bounded-`h` goal. If someone returns to it, attack Conjecture Γ directly (it is a cleaner
+problem than the original, and any `ε > 0` answers Ducoffe–Dumitru's question).
