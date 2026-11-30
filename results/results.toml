@@ -1007,5 +1007,5 @@ line = "False: a 37-vertex graph with 30 distinct degrees has bound ceil(15/7) =
 status = ["Lean-checked"]
 novelty = "first-formal"
 note = "Ferudun, zenodo 10.5281/zenodo.23261539 (AI-assisted, unrefereed); problem: Melnikov, recorded by Vizing (1968), Jensen-Toft, Graph Coloring Problems."
-prs = [0]
+prs = [1010]
 links = [["Main.lean", "Lab/Melnikov/Main.lean"], ["ledger", "ledger/melnikov-valency-variety.md"]]
