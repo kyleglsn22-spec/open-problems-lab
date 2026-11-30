@@ -917,6 +917,6 @@ Words we use:
   avoiding a 123-pattern (A_λ). Patterns only count when their corner "crosses" land inside λ. Ferudun (zenodo
   10.5281/zenodo.23006715, Sept 2026) found the band −3 ≤ y − x ≤ 4 in a 7 × 7 grid, with A = 536 > 515 = B. Lean
   now checks that the band is digitally convex and counts both numbers from the definitions, using a pruned
-  enumerator proved correct in Lean. Standard axioms only. First formal check we know of. Internal audit: pending.
+  enumerator proved correct in Lean. Standard axioms only. First formal check we know of. Internal audit: pass.
   Proof: [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Sportiello/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/sportiello-coloured-permutations.md).

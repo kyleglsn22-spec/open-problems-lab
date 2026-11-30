@@ -2,7 +2,7 @@
 problem: Sportiello's conjecture B_λ ≥ A_λ for digitally convex shapes (coloured 12-patterns versus 123-patterns with crosses)
 source: A. Sportiello, "A simple (?) problem in permutation patterns", problem session in Oberwolfach Report 23/2018 (Enumerative Combinatorics), Oberwolfach Reports 15(2) (2018), pp. 1455–1457, doi 10.4171/OWR/2018/23; disproof: A. Ferudun, "A Counterexample to a Conjecture of Sportiello on Coloured Permutations in Convex Shapes", zenodo 10.5281/zenodo.23006715 (eulersolve OWR-16164-019, Sept 2026, AI-assisted, unrefereed), Theorem 2.1
 lean_statement: Lab/Sportiello/Defs.lean (`DigitallyConvex`, `MeetsAllLines`, `countA`, `countB`, `SportielloConjecture`, `band`; our own definitions); proof Lab/Sportiello/Main.lean
-status: disproved (formalized), internal audit pending
+status: disproved (formalized), internal audit pass (2026-11-30, PR 949 review)
 ---
 
 # Sportiello: coloured permutations versus 123-patterns in convex shapes
@@ -28,7 +28,7 @@ and `B = C(2n, n)`.
 ## Claims
 | ID | Claim | Author (person + AI) | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| SP-1 | Lean: `¬ SportielloConjecture`, via Ferudun's band (digitally convex, side 7, `A = 536 > 515 = B`) | Kyle + Claude (Opus 5.5), 2026-11-30 (mathematics: Ferudun) | proved, internal audit pending | `not_sportielloConjecture` in `Lab/Sportiello/Main.lean`; Python `explorer/sportiello/check.py` |
+| SP-1 | Lean: `¬ SportielloConjecture`, via Ferudun's band (digitally convex, side 7, `A = 536 > 515 = B`) | Kyle + Claude (Opus 5.5), 2026-11-30 (mathematics: Ferudun) | proved, internal audit pass (2026-11-30, PR 949 review) | `not_sportielloConjecture` in `Lab/Sportiello/Main.lean`; Python `explorer/sportiello/check.py` |
 
 Statement notes for the Auditor:
 - Indices are 0-based (`Fin n`); every condition is a comparison or a difference, so this is the same as `1..n`.
