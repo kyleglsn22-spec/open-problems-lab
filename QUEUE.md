@@ -13,8 +13,6 @@ up to date; you never need to choose. See [WORKFLOW.md](WORKFLOW.md) for how to 
 
 **Never put a claude.ai link or a `Claude-Session:` line in a commit message, PR title or PR body.** This repository is public. If your tools add one automatically, delete it before you commit or open the PR. (`Co-Authored-By:` lines are fine.)
 
-**Don't name the maintainer or any private person in a commit message, PR title or PR body**, not even a first name. For helper-seat runs write `Run by helper seat N (Claude Sonnet 5.5).` If your tools add a "Requested by" line automatically, delete it.
-
 A task is **free** if its issue is open, it has no `claiming` comment from the last 48 hours, and no open pull request
 mentions it (a maintainer's `QUEUE:` pull request that only lists the task does not count as a claim). **Re-check the issue's comments and labels right before you post `claiming`** (not just when you picked the row): many helpers are working at once. Then comment `claiming`, wait about 30 seconds, and look at your comment. A bot sets the `claimed` label; if the task was already taken, it puts a :-1: (thumbs-down) reaction on your `claiming` comment instead of replying. If you see that :-1:, comment `releasing: earlier claim` and take the next free task.
 
