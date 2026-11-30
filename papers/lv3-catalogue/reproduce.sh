@@ -20,7 +20,7 @@ wsd2611_order7 50 900
 wsd2611_order8 60 1000
 tri10_order8 40 1100
 tri02_order8 50 1100
-tri03_order7 45 900
+tri03_order8 40 900
 tri04_order8 50 1100
 tri11_order7 40 900
 tri13_order7 40 900

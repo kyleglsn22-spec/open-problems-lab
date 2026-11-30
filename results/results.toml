@@ -783,7 +783,7 @@ links = [["explorer/erdos64", "explorer/erdos64/README.md"], ["ledger", "ledger/
 kind = "ecology"
 date = "2026-11-29"
 title = "Limit cycles in 3-species Lotka–Volterra food webs"
-line = "Certified weak foci giving 8 small limit cycles in a mutualism-plus-predation web (tri10; as far as we can find the first 8 outside pure competition, matching the overall record), in a predation-plus-competition web at mild parameters (tri02), in a web mixing all three interaction types (tri04; the mildest of our own order-8 points), and in a web where one species depends on two competing partners (tri03), 7 in two more webs mixing mutualism with predation (tri11, tri13), 6 in three more (tri05, tri07, tri12), 5 for omnivory (tri14; best published count we found: 2), for two predators competing for one prey (tri06) and for one predator with two competing prey (tri08), and 3 for the predation loop (tri15)."
+line = "Certified weak foci giving 8 small limit cycles in a mutualism-plus-predation web (tri10; as far as we can find the first 8 outside pure competition, matching the overall record), in a predation-plus-competition web at mild parameters (tri02), in a web mixing all three interaction types (tri04; the mildest of our own order-8 points), in a web where one species depends on two competing partners (tri03), and in a web where one predator eats two mutualists (tri13), 7 in two more webs mixing mutualism with predation (tri11, tri12), 6 in two more (tri05, tri07), 5 for omnivory (tri14; best published count we found: 2), for two predators competing for one prey (tri06) and for one predator with two competing prey (tri08), and 3 for the predation loop (tri15)."
 status = ["certified numerics", "audited"]
 novelty = "new"
 note = "Weak-focus orders certified with ball arithmetic (Krawczyk test); not Lean. The order-8 and one order-7 point came from helper searches. We also independently re-certified the four weak-focus certificates of the 8-cycle competitive preprint arXiv:2611.29524."
@@ -965,3 +965,25 @@ novelty = "first-formal"
 note = "Ferudun, zenodo 10.5281/zenodo.23006715 (AI-assisted, unrefereed); conjecture: Sportiello, Oberwolfach Reports 15 (2018), p. 1456."
 prs = [949]
 links = [["Main.lean", "Lab/Sportiello/Main.lean"], ["ledger", "ledger/sportiello-coloured-permutations.md"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "10 limit cycles with a specialist predator (LV4-4)"
+line = "A 3-species mutualist module (species 1 helps and is helped by 2 and 3; 2 eats 3) plus a predator that eats only species 1, all self-limited, can have 10 small limit cycles around one coexistence point."
+status = ["certified numerics", "audited"]
+novelty = "unknown"
+note = "Ball-arithmetic Krawczyk certificate (cert4.py), L10 = -2.11177 at rad 45 / prec 1100 and rad 60 / prec 1500; the Auditor's independent return-map simulation gives drift exponent about 21 = 2*10+1. Both other eigenvalues stable. A lower bound only."
+prs = [962]
+links = [["certificate", "explorer/lv4-limit-cycles/certs/tri10_top1_order10.json"], ["ledger", "ledger/lv4-limit-cycles.md"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "Prime oscillating food webs at 4 and 5 species (LV4-P1, LV4-P3)"
+line = "Webs that can start oscillating (Hopf point with the other eigenvalues stable) although no smaller sub-web or one-link-fewer web can: exactly 3 at 4 species (square loops with negative feedback; the 3 positive-feedback squares, including the diamond, provably never have a Hopf point) and exactly 20 at 5 species (8 pentagons, 12 calm squares with one extra species)."
+status = ["certified numerics", "computer proof", "audited"]
+novelty = "unknown"
+note = "Exhaustive enumeration of sign patterns; ball-arithmetic Krawczyk certificates (cert4.py, cert5.py); exact AM-GM certificate that the Hurwitz quantity stays positive for the 3 Hopf-free squares. Local result (small cycles near the coexistence point). Attracting cycles certified for the 3 four-species primes and 14 of the 20 five-species primes."
+prs = [980]
+links = [["4-species script", "explorer/lv4-limit-cycles/primes4.py"], ["5-species script", "explorer/lv4-limit-cycles/primes5.py"], ["ledger", "ledger/lv4-limit-cycles.md"]]
