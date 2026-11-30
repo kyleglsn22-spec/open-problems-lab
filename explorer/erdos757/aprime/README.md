@@ -220,6 +220,12 @@ But `τ(H) = τ(K) + 1 = τ(L) + 2`. So no minimum transversal of `L` meets `X`.
 **F implies that a smallest counterexample to T\* has no leaf**, so job (b) would be done, and T\* (hence A′)
 would come down to job (a). F is a statement about one hypergraph `L`, with no leaf gadget left in it.
 
+Conversely, F is no stronger than job (b). If `L` broke F, then `H = L + gadget` would be in Q with
+`τ(H) = τ(L) + 2` (adding `a` and `b` always works, and adding one point never does), so
+`s(H) = s(L) + 12 − 18 ≤ 0`, while `H` has a leaf. So **F holds for every `L` with at most 25 points**, because T\* holds up
+to 28 (conditional on PR 2592). What F adds is the right *shape* for an induction: a credit for forced vertices
+(F+ below).
+
 **Evidence (`forced_vertices.py`, logs `results/forced_vertices_11.log` and `results/forced_c_counts_11.log`).** The script
 enumerates every connected Q8-free member of C with at most 11 points: 6,946 classes. The same code without the Q8
 filter reproduces the census counts 9, 12, 70, 517, 6,516 for C. Results:
