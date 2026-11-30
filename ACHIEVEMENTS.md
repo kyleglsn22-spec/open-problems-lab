@@ -978,3 +978,12 @@ Words we use:
   Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Melnikov/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/melnikov-valency-variety.md).
+- **SA-1: Santos's dual-diameter question (Oberwolfach 2012) has a negative answer, checked in Lean** (2026-11-29,
+  about 9 PM ET). Santos asked whether every triangulated surface with boundary on n vertices has "dual diameter"
+  at most n − 3: you can walk between any two triangles, crossing shared edges, in at most n − 3 steps. Ferudun
+  (zenodo 10.5281/zenodo.23072344, Oct 2026) points out a 7-vertex surface, the projective plane minus two discs
+  with 10 triangles, where two triangles are 5 steps apart, beating the bound 4. The same complex appeared in work of
+  Holmes (2018) without being recognised as a surface. Lean checks that it is a surface with boundary and that the
+  distance is exactly 5. Standard axioms only. First formal check we know of. Internal audit: pending. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Santos/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/santos-dual-diameter.md).

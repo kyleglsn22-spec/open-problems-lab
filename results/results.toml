@@ -1009,3 +1009,14 @@ novelty = "first-formal"
 note = "Ferudun, zenodo 10.5281/zenodo.23261539 (AI-assisted, unrefereed); problem: Melnikov, recorded by Vizing (1968), Jensen-Toft, Graph Coloring Problems."
 prs = [1010]
 links = [["Main.lean", "Lab/Melnikov/Main.lean"], ["ledger", "ledger/melnikov-valency-variety.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-30"
+title = "Santos's dual-diameter question for surfaces with boundary (Oberwolfach 2012)"
+line = "Negative: a 7-vertex triangulation of the projective plane minus two discs has dual diameter 5 > n - 3 = 4."
+status = ["Lean-checked"]
+novelty = "first-formal"
+note = "Ferudun, zenodo 10.5281/zenodo.23072344 (AI-assisted, unrefereed); the complex also appears in Holmes (2018), not identified as a surface; question: Santos, Oberwolfach Reports 9 (2012), p. 1480."
+prs = [0]
+links = [["Main.lean", "Lab/Santos/Main.lean"], ["ledger", "ledger/santos-dual-diameter.md"]]
