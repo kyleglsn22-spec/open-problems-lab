@@ -1,0 +1,17 @@
+(8, 5, 3) real 2 bad 0 covered by {}
+(10, 7, 4) real 4 bad 1 covered by {'P10.1': 1}
+(14, 12, 6) real 9 bad 2 covered by {'P8.1': 2}
+(17, 13, 7) real 10 bad 0 covered by {}
+(12, 10, 5) real 195 bad 26 covered by {'P10.1': 16, 'P9.2': 3, 'P12.98': 1, 'P12.97': 1, 'P12.99': 1, 'P8.1': 2, 'P12.100': 1, 'P12.96': 1}
+(15, 11, 6) real 30 bad 0 covered by {}
+(21, 18, 9) real 0 bad 12 covered by {'P8.1': 12}
+(19, 16, 8) real 778 bad 178 covered by {'P10.1': 108, 'P9.2': 12, 'P12.96': 4, 'P8.1': 54}
+(23, 21, 10) real 0 bad 699 covered by {'P8.1': 699}
+(10, 8, 4) real 15 bad 4 covered by {'P10.1': 2, 'P10.5': 1, 'P8.1': 1}
+(17, 14, 7) real 1674 bad 172 covered by {'P10.1': 129, 'P10.5': 2, 'P9.2': 13, 'P8.1': 25, 'P9.1': 1, 'P12.96': 1, 'P10.4': 1}
+(10, 8, 4) real 17 bad 1 covered by {'P9.2': 1}
+(17, 14, 7) real 1657 bad 189 covered by {'P10.1': 145, 'P9.2': 10, 'P8.1': 32, 'P10.5': 1, 'P12.96': 1}
+(10, 8, 4) real 17 bad 1 covered by {'P9.1': 1}
+(17, 14, 7) real 1657 bad 188 covered by {'P10.1': 131, 'P10.4': 2, 'P9.2': 7, 'P9.1': 2, 'P8.1': 42, 'P10.5': 2, 'P12.96': 2}
+(10, 8, 4) real 15 bad 3 covered by {'P10.1': 1, 'P10.4': 1, 'P8.1': 1}
+(17, 14, 7) real 1651 bad 194 covered by {'P10.1': 147, 'P10.5': 4, 'P9.2': 4, 'P8.1': 39}

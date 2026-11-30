@@ -161,3 +161,9 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   cells, all empty; `explorer/erdos757/cell25/results/verify_i11_n29.log`, `verify_i11_n30.log`). Same engine and
   same D = 3 induction as 757-13. With the (25,23,11) cell (757-12), **Conjecture A (9τ ≤ 3n + m) holds for every
   (4,5)-set with at most 30 points.** Internal audit: pass (PR 835).
+- 2026-11-30: Notes 757-15 (burst seat 3): abstract versus real near-tight structures
+  (`explorer/erdos757/tight/TIGHT.md`). At every A-tight cell of class C with n ≤ 23 ((14,12,6), (21,18,9), (23,21,10)),
+  the realisable classes are exactly the Q8-free ones. Slack-1 cells need 8 minimal forbidden patterns, slack-2 cells 11.
+  A complete census of edge-minimal forbidden patterns in C finds 1, 2, 5, 11, 100 of them on 8, 9, 10, 11, 12 points
+  (all certified), so there is no short universal list. Proposed combinatorial target **A′: 9τ ≤ 3n + m on Q8-free
+  members of C**, which implies rule A and holds for n ≤ 30. Internal audit: pass (PR 1363; census rerun identical for n ≤ 11).

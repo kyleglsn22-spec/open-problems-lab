@@ -1030,6 +1030,14 @@ Words we use:
   we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/CheegerNG/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/cheeger-nordhaus-gaddum.md).
+- **2026-11-30, about 12:10 AM ET. Erdős #757, notes 757-15: one forbidden pattern seems to be all rule A needs.** We
+  compared every abstract "progression pattern" (class C) with the ones real sets can actually have, wherever rule A is
+  tight or nearly so. At every tight case up to 23 points, the real patterns are exactly those that avoid Q8, our
+  8-point forbidden pattern. This gives a clean, purely combinatorial target that would prove rule A (and so 5/9):
+  "A′: rule A holds for every Q8-free pattern in C". It is true up to 30 points. We also listed every minimal
+  forbidden pattern up to 12 points (1, 2, 5, 11, 100 of them, all with exact certificates), so in general there are
+  many, but for rule A only Q8 has mattered so far. Internal audit: pass. Proof/notes: PR #1363,
+  [TIGHT.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/tight/TIGHT.md).
 
 - **G256-1: Graffiti.pc Conjecture 256, open since 2007, is false, checked in Lean** (2026-11-29, about
   10:25 PM ET). Graffiti.pc is a computer program that guesses graph-theory inequalities; Conjecture 256 bounds
