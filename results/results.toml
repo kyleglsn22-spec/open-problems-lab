@@ -1062,5 +1062,5 @@ line = "False: the complete graph K₅ has Cheeger constant 3/4, above the conje
 status = ["Lean-checked"]
 novelty = "first-formal"
 note = "Counterexample: Özdemir, zenodo 10.5281/zenodo.23685915 (AI-assisted, unrefereed); conjecture: Kempton, Zaitzeff, Muthuprakash, arXiv:2606.12751v1, Conjecture 1."
-prs = [0]
+prs = [1350]
 links = [["Main.lean", "Lab/CheegerNG/Main.lean"], ["ledger", "ledger/cheeger-nordhaus-gaddum.md"]]
