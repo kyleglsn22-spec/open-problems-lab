@@ -160,4 +160,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
 - 2026-11-29: Claim 757-14 (burst seat 3): I11 holds on class C for n = 29 and n = 30 as well (8 + 7 negative-slack
   cells, all empty; `explorer/erdos757/cell25/results/verify_i11_n29.log`, `verify_i11_n30.log`). Same engine and
   same D = 3 induction as 757-13. With the (25,23,11) cell (757-12), **Conjecture A (9τ ≤ 3n + m) holds for every
-  (4,5)-set with at most 30 points.** Internal audit pending.
+  (4,5)-set with at most 30 points.** Internal audit: pass (PR 835).
