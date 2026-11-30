@@ -1,0 +1,15 @@
+== blocks (slack 0, Q8-free, leafless): 9 classes, 9 with a shared-shape (triangle) move
+  Q1 shared, H' in Q: (b ~ c in H, d_H'(b) + d_H'(c)) -> [((True, 3), 2), ((True, 4), 14)]
+  Q2 disjoint, H' in Q: achievable constraint combinations -> [((('B', 'CD'), ('B', 'XY'), ('CD', 'XY')), 31)]
+  Q3 no unblocked move: (14, ((0, 2, 7), (0, 4, 8), (1, 3, 6), (1, 5, 9), (2, 8, 12), (3, 9, 13), (4, 10, 12), (5, 11, 13), (6, 9, 10), (6, 11, 12), (7, 8, 11), (7, 10, 13)), Counter({'linearity': 10}))
+  Q3 no unblocked move: (14, ((0, 2, 10), (0, 4, 7), (1, 3, 9), (1, 5, 8), (2, 11, 13), (3, 12, 13), (4, 10, 11), (5, 9, 12), (6, 7, 10), (6, 8, 9), (6, 11, 12), (7, 8, 13)), Counter({'linearity': 10}))
+== leafless slack-1 Q8-free: 1000 classes, 967 with a shared-shape (triangle) move
+  Q1 shared, H' in Q: (b ~ c in H, d_H'(b) + d_H'(c)) -> [((False, 2), 9), ((False, 3), 80), ((True, 3), 237), ((True, 4), 1126)]
+  Q2 disjoint, H' in Q: achievable constraint combinations -> [((('B', 'CD'), ('B', 'XY'), ('CD', 'XY')), 7995), ((('B', 'XY'), ('CD', 'XY')), 16)]
+  Q3 no unblocked move: (12, ((0, 1, 2), (0, 6, 7), (1, 8, 10), (2, 9, 11), (3, 8, 9), (3, 10, 11), (4, 6, 10), (4, 7, 8), (5, 6, 11), (5, 7, 9)), Counter({'linearity': 12}))
+  Q3 no unblocked move: (12, ((0, 1, 9), (0, 3, 6), (1, 8, 11), (2, 4, 7), (2, 10, 11), (3, 9, 11), (4, 8, 10), (5, 6, 9), (5, 7, 10), (6, 7, 8)), Counter({'linearity': 6}))
+  Q3 no unblocked move: (12, ((0, 3, 8), (0, 4, 6), (1, 2, 9), (1, 5, 7), (2, 7, 10), (3, 9, 11), (4, 8, 11), (5, 10, 11), (6, 7, 9), (6, 8, 10)), Counter({'linearity': 10}))
+
+real	0m53.786s
+user	1m2.318s
+sys	0m3.672s
