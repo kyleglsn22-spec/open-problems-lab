@@ -1,5 +1,8 @@
 # k=9 with constraints forced by the counting argument (equality case):
 # in every slice (any axis), any two rows differ in 4 or 5 places (and any two columns).
+# --exact: every rectangle has exactly one layer in each even class (also implied by equality).
+# norm: f = 0 on the three axis lines (adding a(x)+b(y)+c(z) keeps affine-box-freeness, so this is WLOG).
+# Superseded: counting.md proves k = 9 impossible by hand. Usage: python3 tight9b.py norm cadical195 [--exact]
 import itertools, time, sys
 from pysat.solvers import Solver
 from pysat.card import CardEnc, EncType
@@ -44,7 +47,6 @@ if exact:
           for cl,(u,v) in enumerate([(0,0),(0,1),(1,0),(1,1)]):
             w=u^v; ind=new()
             lits=[(e1 if u else -e1),(e2 if v else -e2),(e3 if w else -e3)]
-            cls.append([-ind]+[]) if False else None
             for l in lits: cls.append([-ind,l])
             cls.append([ind]+[-l for l in lits])
             E[cl].append(ind)
