@@ -28,10 +28,11 @@ same per-capita rate when rare.
    a shared prey that feeds every consumer equally, or a competitor that is equally strong against everyone. Then the
    web has **no limit cycle at all, of any size**. Any oscillation it has comes in a continuous family of neutral
    cycles, like the classic predator–prey rings, so none is isolated and none attracts. Every Hopf point is a centre.
-3. **Symmetric rings have at most one small cycle (LV4-C2, exact).** Four species in a ring where every species
-   plays the same role, with any mix of competition, predation or mutualism: every Hopf point is a weak focus of
-   order exactly 1. So at most one small cycle appears, and it is stable whenever the equilibrium loses stability by
-   oscillation. (In 3-species rings these points are neutral centres instead.)
+3. **Symmetric rings have at most one small cycle (LV4-C2), for any number of species.** Take species in a ring where
+   every species plays the same role, with any mix of competition, predation or mutualism. Every Hopf point is
+   either a weak focus of order exactly 1 or a neutral centre. So at most one small cycle appears, and it is stable
+   whenever the equilibrium loses stability by oscillation with everything else stable. A closed formula gives the
+   sign. In 3-species rings these points are always centres; from 4 species on they produce a real stable cycle.
 
 **What this says about the records.** The certified 4-species points with 10 to 13 cycles all have unequal growth
 rates, and they have to. If every 3-species web had at most 8 small cycles (we know of none with more), then
@@ -162,48 +163,82 @@ the absence of limit cycles in planar Lotka–Volterra systems (Hofbauer–Sigmu
 consequences for our catalogue and have not searched for this exact statement in the literature. **Novelty is not
 claimed.**
 
-## Theorem LV4-C2: symmetric rings have at most one small cycle
+## Theorem LV4-C2: symmetric rings have at most one small cycle (any number of species)
 
-**In plain terms.** Put four species in a ring where every species sits in the same position: each one treats its
-clockwise neighbour, its anticlockwise neighbour and the species opposite it in the same way. Examples are
-four-way intransitive competition (rock–paper–scissors–lizard), a ring of predators each eating the next, or
-any mix. Whatever the signs and strengths, **when the coexistence point loses stability by oscillation, it produces
-exactly one small cycle, and that cycle is stable.** There is never a hidden unstable cycle and never a sudden jump.
-The 3-species ring behaves differently. In May–Leonard-type 3-species rings every Hopf point is a *centre* (centre
-mechanism (a) in `ledger/lv3-tri15-ceiling.md`, since equal growth rates hold there). So a fourth species is what turns
-the neutral rings into a genuine stable oscillation. The records with 10 to 13 cycles need the symmetry broken.
+**In plain terms.** Put n species in a ring where every species sits in the same position: each one treats the
+species one step clockwise, two steps clockwise, and so on, exactly as every other species does. Examples are
+four-way intransitive competition (rock–paper–scissors–lizard), a ring of predators each eating the next, or any mix.
+Whatever the signs and strengths, **when the coexistence point starts to oscillate, exactly one small cycle appears**,
+or else a neutral family of cycles. Multiple coexisting small cycles are impossible. If every other mode is still
+stable at that moment, the cycle is stable, so there is no hidden unstable cycle and no sudden jump. In 3-species
+rings (May–Leonard type) every Hopf point is a *neutral centre*. From 4 species on, a ring gives a genuine stable
+oscillation. The 4-species records with 10 to 13 cycles need the symmetry broken.
 
-**Setting.** Rotation symmetry means that A is circulant. Move the symmetric equilibrium to (1,1,1,1) and rescale time
-so that `A_ii = 1` (self-limitation). Then `A[i][i+1] = a` (effect of the next species), `A[i][i−1] = b` (the
-previous one) and `A[i][i+2] = g` (the opposite one), with indices mod 4 and a, b, g of any sign. The eigenvectors of
-a circulant matrix are the Fourier vectors, so `J = −A` has eigenvalues
+**Setting.** Rotation symmetry means A is circulant: `A[i][j] = c_{(j−i) mod n}` with real `c_0 … c_{n−1}` of any
+signs. The symmetric equilibrium sits at (1,…,1) (lab form `u' = −Au − u∘(Au)`). With `ζ = e^{2πi/n}`, the Fourier
+vectors `f_m = (ζ^{jm})_j` are eigenvectors: `A f_m = λ_m f_m` with `λ_m = Σ_j c_j ζ^{jm}`. Because `c` is real,
+`λ_{−m}` is the complex conjugate of `λ_m`. The Jacobian `J = −A` has eigenvalues `−λ_m`. A **Hopf point in mode k**
+has `Re λ_k = 0`, and we label k so that `λ_k = −iω` with ω > 0. We assume the other modes are hyperbolic:
+`Re λ_m ≠ 0` for `m ≢ ±k`.
 
-    −(1 + a + b + g),   −(1 − a − b + g),   −(1 − g) ∓ i (a − b).
+**Theorem LV4-C2.** At a Hopf point in mode k, Kuznetsov's first Lyapunov coefficient, with `q = f_k`, is
 
-The only possible purely imaginary pair is the third one. **The Hopf points are exactly `g = 1`, `a ≠ b`**, with
-`ω = |a − b|` and other eigenvalues `−(2 + a + b)` and `−(2 − a − b)`. Both are stable exactly when `|a + b| < 2`.
+    L1 = − ω · Re λ_{2k} / |λ_{2k} + 2iω|².
 
-**Theorem LV4-C2.** At every Hopf point of a symmetric 4-species ring with `a + b ≠ ±2` (the other two eigenvalues
-nonzero), the first Lyapunov coefficient satisfies
+1. If `3k ≢ 0 (mod n)`, mode 2k is not the Hopf pair, so `Re λ_{2k} ≠ 0`. Then **L1 ≠ 0, the weak focus has order
+   exactly 1, and at most one small cycle** appears under any small perturbation of the system, symmetric or not.
+   The sign of L1 is the sign of the real part of the Jacobian eigenvalue in mode 2k. In particular, at a
+   transversally stable Hopf point (all other modes stable) **L1 < 0**: the bifurcation is supercritical and the cycle
+   is stable.
+2. If `3k ≡ 0 (mod n)` (for example n = 3, or n = 6 with k = 2), the point is a **centre**, and L1 = 0 as the
+   formula says.
 
-    sign L1 = sign of   (a + b − 2) · ((a−1)² + (b−1)²) · ((a+1)² + (b+1)²) · (a − b)⁴ / ((a + b − 2)² + 4 (a − b)²).
+For n = 4, `λ_1 = (c_0 − c_2) + i(c_1 − c_3)` and `λ_2 = c_0 − c_1 + c_2 − c_3`. Take `c_0 = 1`, `c_1 = a` (next
+species), `c_3 = b` (previous) and `c_2 = g` (opposite). The Hopf points are then `g = 1`, `a ≠ b`, and
+`sign L1 = sign(a + b − 2)`. So L1 < 0 whenever both other eigenvalues `−(2 ± (a + b))` are stable.
 
-Every factor except `a + b − 2` is strictly positive when `a ≠ b`. Hence:
-- `L1 ≠ 0` at every such Hopf point. It is a weak focus of order exactly 1, so **at most 1 small limit cycle**
-  appears under any small perturbation of all 20 parameters, symmetric or not.
-- In the transversally stable case `|a + b| < 2`, `L1 < 0`: the Hopf bifurcation is supercritical and the
-  cycle is stable.
+**Proof of 1.** Use Kuznetsov's formula (Elements of Applied Bifurcation Theory, (3.20); the system is quadratic, so
+the cubic term is absent):
 
-**Proof.** `ring_cap.py` computes Kuznetsov's quantity `Re c` (with `L1 = Re c / (2ω)`) in exact rational arithmetic
-over `Q(a, b)(i)` with `g = 1`, and checks the factorisation above as an identity of polynomials. The eigenvector for
-`i(b − a)` is the Fourier vector `(1, i, −1, −i)` (or its conjugate). Re c does not depend on which of the two
-conjugate eigenvalues is used. The denominator equals `(a + b − 2)² + 4(a − b)² > 0` for `a ≠ b`. As an independent
-check, the sign agrees with the normal-form code `focusn.py`, a different algorithm, at 400 random Hopf points with
-a, b in (−5, 5). ∎
+    L1 = (1/2ω) Re ⟨p, −2 B(q, J^{−1} B(q, q̄)) + B(q̄, (2iω − J)^{−1} B(q, q))⟩,
+    J q = iω q,   Jᵀ p = −iω p,   ⟨p, q⟩ = p̄ᵀ q = 1,   B(u, v) = −(u ∘ Av + v ∘ Au).
 
-*Scope.* This is local: it counts cycles born at the symmetric equilibrium. With `a + b > 2` or `a + b < −2`, a
-second mode is already unstable when the pair crosses. The point is then still an order-1 weak focus, but its cycle is
-not attracting.
+Take `q = f_k`. Then `J q = −λ_k q = iω q`. Since `Aᵀ` is circulant with `Aᵀ f_k = λ_{−k} f_k = iω f_k`, the vector
+`p = f_k / n` satisfies `Jᵀ p = −iω p` and `⟨p, q⟩ = 1`. Fourier vectors multiply pointwise as `f_k ∘ f_l = f_{k+l}`,
+so
+
+    B(f_k, f_l) = −(λ_k + λ_l) f_{k+l}.
+
+- `B(q, q̄) = −(λ_k + λ_{−k}) f_0 = −2 Re λ_k · f_0 = 0`, so the first term vanishes.
+- `B(q, q) = −2λ_k f_{2k}`, and `(2iω − J) f_{2k} = (2iω + λ_{2k}) f_{2k}`. The factor is nonzero because
+  `Re λ_{2k} ≠ 0`. So `(2iω − J)^{−1} B(q, q) = −2λ_k f_{2k} / (2iω + λ_{2k})`.
+- `B(q̄, f_{2k}) = B(f_{−k}, f_{2k}) = −(λ_{−k} + λ_{2k}) f_k`, and `⟨p, f_k⟩ = 1`.
+
+Hence `⟨…⟩ = 2 λ_k (λ_{2k} + λ_{−k}) / (λ_{2k} + 2iω) = −2iω (λ_{2k} + iω) / (λ_{2k} + 2iω)`. Write
+`λ_{2k} = x + iy`. The real part is `−2ω² x / (x² + (y + 2ω)²)`, and dividing by 2ω gives the formula. The
+coefficient L1 changes by a positive factor if q is rescaled, so its sign and the order of the focus do not depend on
+the normalisation. An order-1 weak focus whose other eigenvalues are hyperbolic has cyclicity 1 under perturbation
+by the standard Hopf theorem on the centre manifold. ∎
+
+**Proof of 2.** If `3k ≡ 0` with `k ≢ 0 (mod n)`, then `n/gcd(n,k) = 3`, so `f_k` has period 3. The subspace
+`V = {x : x_i = x_{i+3}}` is invariant, because the circulant structure maps period-3 configurations to period-3
+configurations. On V the system is a 3-species ring, with circulant entries `c'_m = Σ_{j ≡ m (mod 3)} c_j`, and it
+contains the Hopf pair. A 3-species ring has equal growth rates (equal row sums), so its Hopf point is a centre by
+centre mechanism (a) of `ledger/lv3-tri15-ceiling.md` (this is LV4-C1 with n = 3). Its third eigenvalue is
+`−λ_0 ≠ 0`, by hyperbolicity. The centre manifold of the 3-species ring lies in V, is tangent to the n-species
+centre eigenspace, is locally invariant, and is filled with periodic orbits. So the n-species point is a centre. ∎
+
+**Checks** (`ring_cap.py`, about 25 s; they do not replace the proof):
+- n = 4: an independent exact computation over `Q(a, b)(i)` with the general code `exact_l1n.py`, which uses
+  adjugate eigenvectors rather than Fourier vectors, gives
+  `Re c ∝ (a + b − 2)((a−1)² + (b−1)²)((a+1)² + (b+1)²)(a − b)⁴ / ((a + b − 2)² + 4(a − b)²)`. The extra factors are
+  positive and come from that code's eigenvector scaling. The sign agrees with `focusn.py` at 400 random points.
+- n = 5, 6, 7, 8: the sign from `focusn.py` (a different algorithm: normal form on the centre manifold) equals
+  `−sign Re λ_{2k}` at 150 random Hopf points each.
+- n = 6, k = 2 (centre case): L1, L2, L3 are below 1e−87 at 300 bits, for 5 random rings.
+
+*Scope.* This is local: it counts cycles born at the symmetric equilibrium. Cycles far from it, and other equilibria,
+are not covered.
 
 ## Numerical cross-checks (`explorer/lv4-limit-cycles/equal_growth.py`, about 30 s)
 
@@ -225,7 +260,7 @@ These do not replace the proof. They guard against a sign or indexing slip.
 | any growth rates (e.g. `tri02` + top predator) | none | 13 (LV4-12) |
 | equal growth rates | equals the 3-species maximum (unknown) | 8 (lift of `tri02_order8`, by (c)) |
 | equal growth rates + one non-selective species | **0, globally** | 0 |
-| symmetric rings (rotation symmetry, any signs) | **1** (and stable when born from a stable point) | 1 |
+| symmetric rings of any size (rotation symmetry, any signs) | **1** (stable when born from a stable point) | 1 |
 
 ## References
 
