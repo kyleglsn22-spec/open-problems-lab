@@ -706,7 +706,7 @@ Words we use:
   In the 3-species Lotka–Volterra web where two competing predators share one prey, we certify a weak focus of
   order 6, so 6 small limit cycles (up from 5), with all three species able to grow on their own. Found by the
   helper searches (issue #699); certified by the third Auditor and reproduced by the maintainer. Ball-arithmetic
-  certificate, not Lean. Internal audit: see ledger. Proof:
+  certificate, not Lean. Internal audit: pass. Proof:
   [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri06_order6.json),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-28: seven nested cycles in a mild predation-and-competition web** (2026-11-29, about 8:50 PM ET).
