@@ -963,3 +963,11 @@ Words we use:
   enumerator from SP-1. Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Heinig/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/heinig-near-square.md).
+- **ME-1: Melnikov's valency-variety conjecture is false, checked in Lean** (2026-11-29, about 8:20 PM ET).
+  Melnikov conjectured (recorded by Vizing in 1968, listed by Jensen and Toft) that a graph's chromatic number is
+  always more than ⌈⌊w/2⌋/(n − w)⌉, where n is the number of vertices and w the number of distinct degrees. Ferudun
+  (zenodo 10.5281/zenodo.23261539, 2026) found a 37-vertex graph with 30 distinct degrees, so the bound is
+  ⌈15/7⌉ = 3, yet the graph can be coloured with 3 colours. Lean checks the degree count and the colouring.
+  Standard axioms only. First formal check we know of. Internal audit: pending. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Melnikov/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/melnikov-valency-variety.md).

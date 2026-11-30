@@ -998,3 +998,14 @@ novelty = "first-formal"
 note = "Ferudun, zenodo 10.5281/zenodo.23004012 (AI-assisted, unrefereed; all odd n >= 7 on paper, n = 7 in Lean); question: Heinig, Oberwolfach Reports 11 (2014), pp. 81-82."
 prs = [967]
 links = [["Main.lean", "Lab/Heinig/Main.lean"], ["ledger", "ledger/heinig-near-square.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-30"
+title = "Melnikov's valency-variety problem (Vizing 1968; Jensen–Toft)"
+line = "False: a 37-vertex graph with 30 distinct degrees has bound ceil(15/7) = 3 but chromatic number 3, not more."
+status = ["Lean-checked"]
+novelty = "first-formal"
+note = "Ferudun, zenodo 10.5281/zenodo.23261539 (AI-assisted, unrefereed); problem: Melnikov, recorded by Vizing (1968), Jensen-Toft, Graph Coloring Problems."
+prs = [0]
+links = [["Main.lean", "Lab/Melnikov/Main.lean"], ["ledger", "ledger/melnikov-valency-variety.md"]]
