@@ -82,11 +82,11 @@ adds. Tight examples (the ten 14-point blocks) have minimum degree 2 and maximum
 ## 6. Status after day 1 of the burst (2026-11-30)
 
 - **A holds for every (4,5)-set with at most 30 points** (census seat, our own engine plus our Lean
-  Henning–Yeo; PRs 312, 351, 835). `f(25) = 15`.
+  Henning–Yeo; PRs 312 and 351 merged up to 28 points, PR 835 for 29–30 in audit). `f(25) = 15`.
 - **Q8**, an 8-point, 6-edge member of C (edges (0,3,5) (0,4,6) (1,4,5) (1,6,7) (2,3,6) (2,5,7)), is never
   realisable (certificate `../census/Q8.md`). Every abstract violator of A in C up to 30 points contains Q8.
 - At every A-tight cell of C with n ≤ 23, the realisable classes are exactly the Q8-free ones (`../tight/TIGHT.md`,
-  PR 1363). There is no short universal list of forbidden patterns (119 edge-minimal ones on 8–12 points).
+  PR 1363, in review). There is no short universal list of forbidden patterns (119 edge-minimal ones on 8–12 points).
 - **Working target A′:** `9τ ≤ 3n + m` for every Q8-free member of C. It implies A, holds for n ≤ 30, and is
   sharp exactly at the real tight structures up to 23 points. A proof can therefore stay purely combinatorial:
   linear, F₇-free, sparse, Q8-free.
