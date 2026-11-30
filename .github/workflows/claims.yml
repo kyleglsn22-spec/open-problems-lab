@@ -53,5 +53,13 @@ jobs:
               }
             } else {
               stack.pop();
-              if (!stack.length) await label('ready', 'claimed');
+              if (!stack.length) {
+                // A paused task goes back to unclaimed but not to `ready` (see the pinned note in QUEUE.md).
+                const paused = (context.payload.issue.labels || []).some(l => l.name === 'paused');
+                if (paused) {
+                  try { await github.rest.issues.removeLabel({ ...context.repo, issue_number, name: 'claimed' }); } catch (e) {}
+                } else {
+                  await label('ready', 'claimed');
+                }
+              }
             }
