@@ -976,3 +976,14 @@ novelty = "unknown"
 note = "Ball-arithmetic Krawczyk certificate (cert4.py), L10 = -2.11177 at rad 45 / prec 1100 and rad 60 / prec 1500; the Auditor's independent return-map simulation gives drift exponent about 21 = 2*10+1. Both other eigenvalues stable. A lower bound only."
 prs = [962]
 links = [["certificate", "explorer/lv4-limit-cycles/certs/tri10_top1_order10.json"], ["ledger", "ledger/lv4-limit-cycles.md"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "Prime oscillating food webs at 4 and 5 species (LV4-P1, LV4-P3)"
+line = "Webs that can start oscillating (Hopf point with the other eigenvalues stable) although no smaller sub-web or one-link-fewer web can: exactly 3 at 4 species (square loops with negative feedback; the 3 positive-feedback squares, including the diamond, provably never have a Hopf point) and exactly 20 at 5 species (8 pentagons, 12 calm squares with one extra species)."
+status = ["certified numerics", "computer proof", "audited"]
+novelty = "unknown"
+note = "Exhaustive enumeration of sign patterns; ball-arithmetic Krawczyk certificates (cert4.py, cert5.py); exact AM-GM certificate that the Hurwitz quantity stays positive for the 3 Hopf-free squares. Local result (small cycles near the coexistence point). Attracting cycles certified for the 3 four-species primes and 14 of the 20 five-species primes."
+prs = [980]
+links = [["4-species script", "explorer/lv4-limit-cycles/primes4.py"], ["5-species script", "explorer/lv4-limit-cycles/primes5.py"], ["ledger", "ledger/lv4-limit-cycles.md"]]

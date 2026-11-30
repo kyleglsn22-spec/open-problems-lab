@@ -62,7 +62,7 @@ def certify(cand, prec=300, rad=30):
            'other_eigs_off_axis': nz(q0) and nz(hq), 'L1_nonzero': nz(L1), 'L1': L1.str(10),
            'omega2': s.str(10), 'other_three_stable': hurwitz, 'unknown': list(unk),
            'entry': X[0].str(30), 'prec_bits': prec, 'box_radius': f'1e-{rad}'}
-    out['certified'] = all(out[k] for k in ('krawczyk_inside', 'signs_ok', 'omega2_positive', 'other_eigs_off_axis', 'L1_nonzero'))
+    out['certified'] = all(out[k] for k in ('krawczyk_inside', 'signs_ok', 'omega2_positive', 'other_eigs_off_axis', 'L1_nonzero', 'other_three_stable'))
     return out
 
 

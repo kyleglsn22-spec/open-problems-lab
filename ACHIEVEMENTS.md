@@ -932,3 +932,11 @@ Words we use:
   module (species 1 helps and is helped by 2 and 3; 2 eats 3) plus a **specialist predator that eats only species 1**
   carries **10 small boom-bust cycles** around one coexistence point. Found by a helper search seat. Rigorous ball-arithmetic certificate, internally audited with an independent
   simulation check: PR #962, [ledger](ledger/lv4-limit-cycles.md) (LV4-4).
+- **2026-11-29, about 8:45 PM ET. "Prime" oscillating food webs at 4 and 5 species.** Kyle asked where the next
+  smallest "islands of oscillation" are after 3 species. Answer, for small cycles born at the coexistence point: at 4
+  species the only webs that can start cycling while no 3-species piece can are three square loops with negative
+  feedback round the loop (certified); the three positive-feedback squares, including the classic diamond food web,
+  provably never start oscillating for any interaction strengths. At 5 species there are exactly 20 such primes
+  (certified): 8 five-species loops and 12 "calm square plus one species" webs, where hanging one extra predator, prey
+  or competing consumer on a provably steady square lets it oscillate. Internal audit: pass (independent enumeration,
+  independent simulation checks). Proof: PR #980, [ledger](ledger/lv4-limit-cycles.md) (LV4-P1, LV4-P3).
