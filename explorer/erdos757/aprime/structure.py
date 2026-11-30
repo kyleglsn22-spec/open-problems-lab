@@ -11,7 +11,7 @@ usage: python3 structure.py
 import collections, gzip, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from aprime_core import H, has_q8, alpha
+from aprime_core import H, has_q8, has_f7, alpha
 
 Q8 = [(0, 3, 5), (0, 4, 6), (1, 4, 5), (1, 6, 7), (2, 3, 6), (2, 5, 7)]
 
@@ -83,13 +83,14 @@ def part1():
     for (n, m, t, E), verdict in classes.items():
         q = has_q8(build(n, E))
         if q != contains(Q8, list(E)): mism += 1
+        if has_f7(build(n, E)): mism += 1  # the engine already excludes F7; recheck
         deg = collections.Counter(v for e in E for v in e)
         leaf = any(deg[v] == 1 for v in range(n))
         cut = bool(cut_vertices(n, list(E)))
         stats[(3 * n + m - 9 * t, (n, m, t), "Q8" if q else "Q8-free", verdict,
                "has leaf" if leaf else "min degree 2", "cut vertex" if cut else "no cut vertex")] += 1
         leafstats[(3 * n + m - 9 * t, "Q8" if q else "Q8-free", sum(1 for v in range(n) if deg[v] == 1))] += 1
-    print("PART 1: %d distinct classes; Q8 test mismatches against backtracking: %d" % (len(classes), mism))
+    print("PART 1: %d distinct classes; Q8 test mismatches against backtracking, plus classes with F7: %d" % (len(classes), mism))
     for k, v in sorted(stats.items()): print("  slack %d %s %s %s %s %s: %d" % (k + (v,)))
     print("PART 1b: number of leaves (degree-1 vertices) by slack")
     for k, v in sorted(leafstats.items()): print("  slack %d %s, %d leaves: %d classes" % (k + (v,)))

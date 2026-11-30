@@ -12,7 +12,9 @@ abstract violator of A that we know is such a structure plus one more edge.
 Notation. `H` is a 3-uniform hypergraph with `n` vertices and `m` edges, `τ` its transversal number,
 `W(H) = 3n + m`, and the **slack** is `s(H) = W(H) − 9τ(H)`. τ and W add up over components, so slack does too.
 A **leaf** is a vertex of degree 1. `H − Y` is the induced hypergraph on `V ∖ Y`. Class **C** = linear, `e[S] ≤ |S| − 2`
-for every `S` with `|S| ≥ 2` (this already rules out F₇, which has 7 edges on 7 points). **Q** = Q8-free members of C.
+for every `S` with `|S| ≥ 2`, and F₇-free in the sense of `Lab/HenningYeo/Basic.lean`: no copy of the 5-edge
+configuration {012, 034, 056, 135, 246}. Sparsity does not rule that one out (5 edges on 7 points), and it has
+τ = 3, so it violates A by itself. **Q** = Q8-free members of C.
 Q is closed under deleting vertices, which is all the induction below uses.
 
 ## Lemma 1. Q8 is a pair of "twin" points
@@ -106,6 +108,31 @@ So T reduces to two jobs. **Job (a):** leafless, cut-vertex-free hypergraphs, wh
 rule out tight structures with a leaf, peeling down to slack-1 structures (b1) or leafless tight ones (b2). Q8 has to
 be used in job (b). In class C, tight structures with leaves exist, and all of them contain Q8 (data below).
 
+## Lemma 5. A leaf can often be removed by adding one edge (new)
+
+**Statement.** Let `H ∈ Q`, and suppose T holds for every member of Q with fewer vertices. Let `u` be a leaf with
+edge `uab`, `d(a) = d(b) = 2`, other edges `acd` and `bef`, and `H'' = H − {u, a, b}`.
+- (i) If `{c,d}` and `{e,f}` are disjoint and `H'' + g ∈ Q` for some `g ∈ {cde, cdf, cef, def}`, then `9τ(H) ≤ W(H) − 2`.
+- (ii) If they share one point, say `e = c`, and `H'' + cdf ∈ Q`, then `9τ(H) ≤ W(H) − 2`.
+
+*Proof.* Let `T''` be a minimum transversal of `H'' + g`. It meets `g`.
+- (i) If `T''` meets `{c,d}`, then `T'' ∪ {b}` covers `acd`, `uab` and `bef`. Otherwise it meets `{e,f}`, and
+  `T'' ∪ {a}` covers all three.
+- (ii) If `c ∈ T''`, add `u`. If `d ∈ T''`, add `b`. If `f ∈ T''`, add `a`.
+
+Either way `τ(H) ≤ τ(H'' + g) + 1`. Since `W(H'' + g) = W(H) − 12 + 1` and T holds for the smaller `H'' + g`, we get
+`9τ(H) ≤ W(H) − 11 + 9`. ∎
+
+So in a smallest counterexample to T, every leaf whose neighbours have degree 2 is **blocked**: each candidate edge
+breaks linearity, sparsity, F₇-freeness or Q8-freeness. This is a local, checkable condition. It is also the first
+place where adding an edge, and so Q8-freeness of the result, enters. `leaf_reduction.py` (log
+`results/leaf_reduction.log`) runs it on all near-tight classes:
+- In the 713 tight Q8 classes of C, every leaf either has the shared shape with the candidate blocked by
+  **sparsity** (775 leaves), or has `d(a) = d(b) = 3` (9 leaves, case (b2)).
+- Every leaf of a slack-1 Q8-free class is blocked. That is consistent: Lemma 5 would give slack ≥ 2.
+- Whenever a candidate is not blocked, the reduced hypergraph has slack exactly 0 and the class has slack exactly 2.
+  So Lemma 5 is sharp.
+
 ## Data (`structure.py`, log `results/structure.log`)
 
 Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connected members of C; from
@@ -135,7 +162,8 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
   Their proof shows a stronger linear inequality in `n` and `m`, with correction terms for exceptional pieces, by
   a long smallest-counterexample case analysis. T is our version of "add a correction term so the induction closes".
   Expect a proof of A′ to be of that size, not a one-page argument.
-- **Job (b)** is the natural next step, and the one where Q8 must be used. In (b1), `H − {u,a}` is a slack-1
+- **Job (b)** is the natural next step, and the one where Q8 must be used. Lemma 5 already forces every (b1) leaf
+  to be blocked. In (b1), `H − {u,a}` is a slack-1
   structure with a leaf. In the data, every such Q8-free structure has exactly one leaf, which suggests the next
   correction term (two leaves ⇒ slack ≥ 2). That strengthening has its own new base case, slack 1 with two leaves.
 - **Job (a)** cannot be done by deletion alone (2-regular parts are never reducible, `../proof/README.md` §3). It
@@ -147,10 +175,12 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
 ## Files
 
 - `aprime_core.py`: hypergraph with incremental class tests (linear, sparse by a Hall test, Q8 through Lemma 1), the
-  Q8 test, and the independence number by SAT.
+  Q8 and F₇ tests, and the independence number by SAT.
 - `selftest.py` (`results/selftest.log`): the ten 14-point blocks are Q8-free members of C with slack 0. Building Q8 in
-  20 random edge orders is refused at the last edge. The incremental sparsity test agrees with brute force on 300
+  20 random edge orders is refused at the last edge. The F₇ test finds the 5-edge configuration in 20 relabelled
+  copies, which pass the sparsity test. The incremental sparsity test agrees with brute force on 300
   random 8-vertex cases.
 - `structure.py` (`results/structure.log`, about 3 minutes): the data section above.
+- `leaf_reduction.py` (`results/leaf_reduction.log`, about 1 minute): Lemma 5 on data.
 
 Python dependency: `python-sat`.

@@ -1,8 +1,9 @@
 """Shared helpers for the A' notes (Erdős #757): hypergraph with class tests, Q8 test, independence number.
 
-Class C = linear 3-graphs with e[S] <= |S| - 2 for every vertex set S with |S| >= 2 (F7-free is implied:
-F7 has 7 edges on 7 points). Q8 test: two vertices x, y whose links contain perfect matchings of the same
-6-vertex set (that is exactly a copy of Q8, see README.md).
+Class C = linear 3-graphs with e[S] <= |S| - 2 for every vertex set S with |S| >= 2, and "F7-free" in the sense of
+Lab/HenningYeo/Basic.lean: no copy of the 5-edge configuration {012, 034, 056, 135, 246} (Fano plane minus two
+lines). Sparsity does NOT imply this (5 edges on 7 points). Q8 test: two vertices x, y whose links contain
+perfect matchings of the same 6-vertex set (that is exactly a copy of Q8, see README.md).
 """
 from itertools import combinations
 from pysat.solvers import Minisat22
@@ -68,6 +69,24 @@ class H:
                         if set(s) <= W: cov |= set(s)
                     if cov == W: return False
         return True
+
+
+def has_f7(h):
+    """Copy of {012, 034, 056, 135, 246}: a centre x with three link pairs partitioning a 6-set W, and an edge e1
+    inside W with one point from each pair whose complement W - e1 is also an edge."""
+    E = set(h.edges)
+    for x in range(h.n):
+        L = h.link(x)
+        for p, q, r in combinations(L, 3):
+            W = set(p) | set(q) | set(r)
+            if len(W) != 6: continue
+            for i in p:
+                for j in q:
+                    for k in r:
+                        e1 = tuple(sorted((i, j, k)))
+                        e2 = tuple(sorted(W - set(e1)))
+                        if e1 in E and e2 in E: return True
+    return False
 
 
 def has_q8(h):

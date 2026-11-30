@@ -4,7 +4,7 @@ import sys, os, random
 from itertools import combinations
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "slack"))
-from aprime_core import H, has_q8, alpha, slack
+from aprime_core import H, has_q8, has_f7, alpha, slack
 import blocks
 
 def build(n, edges):
@@ -20,13 +20,20 @@ for name, A in blocks.BLOCKS.items():
     A = sorted(A); idx = {x: i for i, x in enumerate(A)}
     E = [tuple(sorted((idx[a], idx[b], idx[c]))) for (a, b, c) in blocks.aps(A)]
     h, ok = build(len(A), E)
-    assert ok and not has_q8(h)
+    assert ok and not has_q8(h) and not has_f7(h)
     s = slack(h, alpha(h.n, h.edges)); print(name, "n", h.n, "m", len(E), "slack", s)
 Q8 = [(0,3,5),(0,4,6),(1,4,5),(1,6,7),(2,3,6),(2,5,7)]
 for perm in range(20):
     E = Q8[:]; random.Random(perm).shuffle(E)
     h, ok = build(8, E); assert not ok
 print("Q8 refused at last edge in 20 orders")
+F5 = [(0,1,2),(0,3,4),(0,5,6),(1,3,5),(2,4,6)]
+for perm in range(20):
+    rng = random.Random(100 + perm); lab = list(range(9)); rng.shuffle(lab)
+    E = [tuple(sorted(lab[v] for v in e)) for e in F5] + [tuple(sorted((lab[7], lab[8], lab[1])))]
+    rng.shuffle(E)
+    h, ok = build(9, E); assert ok and has_f7(h)
+print("F7 configuration (5 edges) found in 20 relabelled copies; sparsity alone allows it")
 def sparse_brute(n, E):
     for k in range(2, n + 1):
         for S in combinations(range(n), k):

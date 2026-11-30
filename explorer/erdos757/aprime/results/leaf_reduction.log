@@ -1,0 +1,36 @@
+slack 0 Q8, leaf deg(a),deg(b) = 3,3: 9
+slack 0 Q8, leaf shared sparse: 775
+slack 1 Q8, leaf deg(a),deg(b) = 2,3: 5
+slack 1 Q8, leaf deg(a),deg(b) = 3,3: 14
+slack 1 Q8, leaf disjoint lin,lin,lin,lin: 2
+slack 1 Q8, leaf shared lin: 8
+slack 1 Q8, leaf shared sparse: 44
+slack 1 Q8-free, leaf deg(a),deg(b) = 2,3: 15
+slack 1 Q8-free, leaf deg(a),deg(b) = 3,3: 19
+slack 1 Q8-free, leaf disjoint lin,lin,lin,lin: 3
+slack 1 Q8-free, leaf disjoint lin,lin,lin,sparse: 1
+slack 1 Q8-free, leaf disjoint lin,lin,sparse,sparse: 2
+slack 1 Q8-free, leaf shared F7: 3
+slack 1 Q8-free, leaf shared lin: 6
+slack 1 Q8-free, leaf shared sparse: 87
+slack 2 Q8, leaf deg(a),deg(b) = 1,2: 98
+slack 2 Q8, leaf deg(a),deg(b) = 2,3: 49
+slack 2 Q8, leaf deg(a),deg(b) = 3,3: 46
+slack 2 Q8, leaf disjoint OK(s=0),OK(s=0),lin,lin: 6
+slack 2 Q8, leaf disjoint lin,lin,lin,lin: 4
+slack 2 Q8, leaf shared OK(s=0): 15
+slack 2 Q8, leaf shared lin: 22
+slack 2 Q8, leaf shared sparse: 92
+slack 2 Q8-free, leaf deg(a),deg(b) = 1,2: 656
+slack 2 Q8-free, leaf deg(a),deg(b) = 2,3: 675
+slack 2 Q8-free, leaf deg(a),deg(b) = 3,3: 202
+slack 2 Q8-free, leaf disjoint F7,OK(s=0),OK(s=0),OK(s=0): 1
+slack 2 Q8-free, leaf disjoint OK(s=0),OK(s=0),lin,lin: 16
+slack 2 Q8-free, leaf disjoint lin,lin,lin,lin: 89
+slack 2 Q8-free, leaf disjoint lin,lin,lin,sparse: 1
+slack 2 Q8-free, leaf shared F7: 706
+slack 2 Q8-free, leaf shared OK(s=0): 215
+slack 2 Q8-free, leaf shared Q8: 15
+slack 2 Q8-free, leaf shared lin: 636
+slack 2 Q8-free, leaf shared sparse: 62
+ALL CHECKS OK

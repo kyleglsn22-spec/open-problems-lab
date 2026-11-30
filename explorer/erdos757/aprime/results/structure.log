@@ -1,4 +1,4 @@
-PART 1: 9401 distinct classes; Q8 test mismatches against backtracking: 0
+PART 1: 9401 distinct classes; Q8 test mismatches against backtracking, plus classes with F7: 0
   slack 0 (14, 12, 6) Q8 MONO-BAD has leaf no cut vertex: 2
   slack 0 (14, 12, 6) Q8-free REAL min degree 2 no cut vertex: 9
   slack 0 (21, 18, 9) Q8 MONO-BAD has leaf no cut vertex: 12
