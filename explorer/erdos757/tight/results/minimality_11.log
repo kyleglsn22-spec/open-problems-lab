@@ -1,0 +1,11 @@
+P8.1 n 8 m 6 deg [3, 3, 2, 2, 2, 2, 2, 2] certificate True {'same_middle': 634, 'sum': 60, 'collision': 35} edge-deletions {'real': 6}
+P9.1 n 9 m 6 deg [2, 2, 2, 2, 2, 2, 2, 2, 2] certificate True {'same_middle': 573, 'sum': 144, 'collision': 12} edge-deletions {'real': 6}
+P9.2 n 9 m 7 deg [3, 3, 3, 3, 3, 3, 1, 1, 1] certificate True {'same_middle': 2073, 'collision': 18, 'sum': 96} edge-deletions {'real': 7}
+P10.1 n 10 m 7 deg [3, 2, 2, 2, 2, 2, 2, 2, 2, 2] certificate True {'same_middle': 1905, 'sum': 252, 'collision': 30} edge-deletions {'real': 7}
+P10.4 n 10 m 8 deg [3, 3, 3, 3, 2, 2, 2, 2, 2, 2] certificate True {'same_middle': 6297, 'collision': 84, 'sum': 180} edge-deletions {'real': 8}
+P10.5 n 10 m 8 deg [3, 3, 3, 3, 2, 2, 2, 2, 2, 2] certificate True {'same_middle': 6291, 'collision': 132, 'sum': 138} edge-deletions {'real': 8}
+P12.96 n 12 m 10 deg [3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2] certificate True {'same_middle': 58378, 'collision': 165, 'sum': 506} edge-deletions {'real': 10}
+P12.97 n 12 m 10 deg [3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2] certificate True {'same_middle': 58417, 'sum': 438, 'collision': 194} edge-deletions {'real': 10}
+P12.98 n 12 m 10 deg [3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2] certificate True {'same_middle': 58409, 'sum': 433, 'collision': 207} edge-deletions {'real': 10}
+P12.99 n 12 m 10 deg [3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2] certificate True {'same_middle': 58414, 'sum': 402, 'collision': 233} edge-deletions {'real': 10}
+P12.100 n 12 m 10 deg [3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2] certificate True {'same_middle': 58386, 'sum': 495, 'collision': 168} edge-deletions {'real': 10}

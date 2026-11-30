@@ -1,0 +1,1 @@
+{"spec": "n=17,q=17,shift=1,tflip=0,H=16,rot=0,neg=none", "result": "TIMEOUT", "secs": 4500.1, "version": "box-free/ansatz.py v2"}

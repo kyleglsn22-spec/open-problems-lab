@@ -78,3 +78,17 @@ single edge. Open: which hereditary version of linear / `F₇`-free / sparse sur
 If `m = n − 2` then `H − Y` is again saturated-or-less, and adding any edge to `H − Y` breaks sparsity when
 `H − Y` is still saturated. So in the saturated case every reduction must delete at least as much weight as it
 adds. Tight examples (the ten 14-point blocks) have minimum degree 2 and maximum degree ≤ 4.
+
+## 6. Status after day 1 of the burst (2026-11-30)
+
+- **A holds for every (4,5)-set with at most 30 points** (census seat, our own engine plus our Lean
+  Henning–Yeo; PRs 312 and 351 merged up to 28 points, PR 835 merged for 29–30). `f(25) = 15`.
+- **Q8**, an 8-point, 6-edge member of C (edges (0,3,5) (0,4,6) (1,4,5) (1,6,7) (2,3,6) (2,5,7)), is never
+  realisable (certificate `../census/Q8.md`). Every abstract violator of A in C up to 30 points contains Q8.
+- At every A-tight cell of C with n ≤ 23, the realisable classes are exactly the Q8-free ones (`../tight/TIGHT.md`,
+  PR 1363, in review). There is no short universal list of forbidden patterns (119 edge-minimal ones on 8–12 points).
+- **Working target A′:** `9τ ≤ 3n + m` for every Q8-free member of C. It implies A, holds for n ≤ 30, and is
+  sharp exactly at the real tight structures up to 23 points. A proof can therefore stay purely combinatorial:
+  linear, F₇-free, sparse, Q8-free.
+- Separate record: `c ≥ 9001/17000` (reweighted Henning–Yeo on linear, F₇-free hypergraphs with no 3-regular
+  sub-hypergraph; seat 2 notes in `seat2-perturbed-hy.md`; Lean-checked, `nine001_le_sSup` in `Lab/Erdos757/LowerBoundK.lean`, PR 300).
