@@ -86,7 +86,7 @@ def build_graph(degseq, ks, ns, e):
             for _ in range(need):
                 v = verts[i][t % ns[i]]; dd[v] = dd.get(v, 0) + 1; t += 1
             blockdeg[(i, j)] = dd
-        assert t == ks[i] * ns[i]
+        if t != ks[i] * ns[i]: raise ValueError("stub count mismatch")
     edges = []
     for i in range(K):
         for j in range(i, K):
@@ -113,10 +113,12 @@ def build_graph(degseq, ks, ns, e):
     got = {}
     es = set()
     for u, v in edges:
-        assert u != v
-        key = (min(u, v), max(u, v)); assert key not in es; es.add(key)
+        if u == v: raise ValueError("loop in rebuilt graph")
+        key = (min(u, v), max(u, v))
+        if key in es: raise ValueError("repeated edge in rebuilt graph")
+        es.add(key)
         got[u] = got.get(u, 0) + 1; got[v] = got.get(v, 0) + 1
-    assert all(got.get(v, 0) == deg[v] for v in deg), "degree mismatch"
+    if any(got.get(v, 0) != deg[v] for v in deg): raise ValueError("degree mismatch in rebuilt graph")
     return deg, edges
 
 def max_assortativity(degseq, time_limit=600):

@@ -76,7 +76,7 @@ All numbers are reproducible from the commands in the log names.
    within 0.003 to 0.008 of the exact maximum (for example seed 0: greedy 0.2855, exact max 0.2899; seed 8:
    0.2362 vs 0.2401). Log: `logs/ba1000-m3-seeds0-9-greedy-vs-exact.jsonl` (`python3 alm_setup.py 1000 3 0 10`).
 3. **The rank bound is almost exact for heavy-tailed sequences.** BA(1000, 3), 200 seeds: bound minus exact
-   maximum is between 1e-5 and 3.1e-4 (`logs/ba1000-m3-seeds0-199-rank-bound.jsonl`). Power-law sequences with
+   maximum is between 9.5e-6 and 3.1e-4 (`logs/ba1000-m3-seeds0-199-rank-bound.jsonl`). Power-law sequences with
    exponent 2.2, 2.5, 3.0, 3.5 and n = 1000, 10000 (32 sequences): gap at most 5.4e-4
    (`logs/plaw-pilot-rank-bound-gap.txt`). It is **not** tight for dense, non-heavy-tailed graphs (dense
    Erdős–Rényi: gaps up to 0.19), see `logs/gaptest-seed2-150.txt`.
@@ -84,8 +84,10 @@ All numbers are reproducible from the commands in the log names.
    (n = 1000 and 10000) has r_max between -0.36 and -0.12: no wiring at all makes them assortative. This matches the
    2026 theorem of Kaufmann, Schaller, Bläsius and Lengler (negative r for every graph when the exponent is below 7/3).
    Exponent 2.5 already gives negative maxima in 6 of 8 samples.
-5. **BA ceilings keep falling with size.** Rank bound (tight, by 3) for BA(n, 3), 20 seeds per n: median 0.37
-   (n = 1000), 0.33 (10^4), 0.27 (10^5); the share of sequences that cannot reach 0.3 grows from 30% to 70%.
+5. **BA ceilings keep falling with size.** Rank bound for BA(n, 3), 20 seeds per n: median 0.37 (n = 1000), 0.33
+   (10^4), 0.27 (10^5); the share of sequences whose bound is below 0.3 grows from 30% to 70%. The bound is an upper
+   limit; it was compared with the exact maximum only up to n = 3·10^4 (2 seeds per n), so at n = 10^5 these are
+   ceilings, not exact values. (30% at n = 1000 here versus 20% in item 1 is sample size: 20 seeds versus 200.)
    Log: `logs/ba-scaling-n1e3-1e5.jsonl` (`python3 ba_scaling.py 20`).
 
 ## Open questions (good next steps)
