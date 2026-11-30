@@ -1,0 +1,13 @@
+{'circuits': 62, 'formula == direct': 62, 'sigma 6': 1, 'sigma 1': 1, 'sigma 5': 5, 'sigma 9': 54, 'sigma 0': 1}
+n, a0, a_i, a_ij, a_123, sigma, direct: (9, -1, [-1, -1, -1], [-1, -1, -1], -10, 6, 6)
+n, a0, a_i, a_ij, a_123, sigma, direct: (10, 3, [3, 3, 3], [-6, -6, -6], -6, 1, 1)
+n, a0, a_i, a_ij, a_123, sigma, direct: (11, 7, [7, 7, 7], [-2, -2, -2], -11, 5, 5)
+n, a0, a_i, a_ij, a_123, sigma, direct: (11, 7, [7, 7, 7], [-2, -2, -2], -11, 5, 5)
+n, a0, a_i, a_ij, a_123, sigma, direct: (11, 7, [7, -2, 7], [-2, -2, -2], -11, 5, 5)
+n, a0, a_i, a_ij, a_123, sigma, direct: (11, 7, [7, 7, 7], [-2, -2, -2], -11, 5, 5)
+n, a0, a_i, a_ij, a_123, sigma, direct: (11, 7, [7, 7, 7], [-2, -2, -2], -11, 5, 5)
+n, a0, a_i, a_ij, a_123, sigma, direct: (12, 2, [2, 2, 2], [2, 2, 2], -7, 9, 9)
+n, a0, a_i, a_ij, a_123, sigma, direct: (12, 11, [2, 2, 11], [2, 2, 2], -7, 9, 9)
+n, a0, a_i, a_ij, a_123, sigma, direct: (12, 11, [2, 11, 2], [2, 2, 2], -7, 9, 9)
+n, a0, a_i, a_ij, a_123, sigma, direct: (12, 2, [2, 2, 2], [2, 2, -7], -7, 9, 9)
+n, a0, a_i, a_ij, a_123, sigma, direct: (12, 2, [2, 2, 2], [2, 2, -7], -7, 9, 9)
