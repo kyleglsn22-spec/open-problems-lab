@@ -702,6 +702,13 @@ Words we use:
   (tri11, reached by continuing from the order-6 point). Ball-arithmetic certificates, not Lean. Internal audit: see
   ledger. Proof: [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-28: seven nested cycles in a mild predation-and-competition web** (2026-11-29, about 8:50 PM ET).
+  In the 3-species Lotka–Volterra web where 1 eats 2, 2 eats 3, and 1 and 3 compete, we certify a weak focus of order 7,
+  so 7 small limit cycles (up from 6), with every species able to grow on its own and every interaction strength
+  between 0.18 and 1.76. Found by the helper searches (issue #696); reproduced and re-certified by the maintainer.
+  Ball-arithmetic certificate, not Lean. Internal audit: pass. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri07_order7.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-27: eight nested cycles when one predator eats two mutualists** (2026-11-29, about 8:20 PM ET).
   In the 3-species Lotka–Volterra web where species 1 eats both 2 and 3, and 2 and 3 help each other, we certify a
   weak focus of order 8, so 8 small limit cycles (up from 7). Six of the 16 three-species webs now reach 8.
@@ -954,3 +961,12 @@ Words we use:
   (certified): 8 five-species loops and 12 "calm square plus one species" webs, where hanging one extra predator, prey
   or competing consumer on a provably steady square lets it oscillate. Internal audit: pass (independent enumeration,
   independent simulation checks). Proof: PR #980, [ledger](ledger/lv4-limit-cycles.md) (LV4-P1, LV4-P3).
+- **HE-1: Heinig's near-square question (Oberwolfach 2014) has a negative answer, checked in Lean** (2026-11-29,
+  about 8 PM ET). Heinig asked whether every graph on an odd number n ≥ 7 of vertices, with every vertex joined to
+  at least half the others, contains a spanning "near-square" of the n-cycle: the square of the cycle with every other
+  edge of the periphery removed until three consecutive vertices of degree 4 remain. Ferudun (zenodo
+  10.5281/zenodo.23004012, Sept 2026) showed the answer is no. Lean checks his n = 7 example, K₄,₃ plus two edges
+  inside the larger side, under both readings of "periphery". It searches all 5040 relabellings with the pruned
+  enumerator from SP-1. Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Heinig/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/heinig-near-square.md).
