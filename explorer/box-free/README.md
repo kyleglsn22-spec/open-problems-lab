@@ -34,6 +34,13 @@ The colouring was found by SAT (CaDiCaL, about 35 s). The search assumes the col
 With these symmetries there are only 100 unknown bits (spec `n=12,q=12,shift=2,tflip=0,H=1,rot=1,neg=none` in
 `ansatz.py`). Lean proof: `Lab/BoxFree/Cube12.lean` (`cube12_boxFree`; the kernel evaluates a bitmask checker over all 66 × 66 plane/line pairs, ~5 s). `verify12.py` also checks that the Lean `rows` table is the same colouring. In-house audit: pass (2026-11-29).
 
+## Open helper searches (an 18-cube)
+
+- Doubling route, k = 9: `doubling/affcc2.py`, 83 chunks of 2 cubes (`doubling/README.md`).
+- Direct symmetric ansatz, n = 17, 18: `ansatz.py chunk --id 15 ... 39` (146 specs that survived a 20 s pre-sweep,
+  `logs/presweep-17-18.jsonl`; 6 specs per chunk, 75 min). A 17-cube alone would already be new.
+- The 13-cube chunks 0 to 14 are superseded by the 16-cube.
+
 ## Also found
 **BF-1: a box-free 11-cube described by 9 bits.** It is invariant under `x → x+1` and `x → u·x` with `u` a
 quadratic residue mod 11, acting on all three coordinates at once, and under the rotation `(x, y, z) → (y, z, x)`.
