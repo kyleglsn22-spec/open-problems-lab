@@ -206,3 +206,8 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   - the F₇ and Q8 blockers need at least 4 and 5 one-door links.
 
   Case (A) is empty at 20 points (one-point extension of the (19,16,8) cell). Hand proofs. Internal audit: pass (PR 3801; Lemmas VX and ID not audited).
+- 2026-11-30: Notes 757-21 (`aprime/README.md`, Lemma 14, edge drop). Two forced points on a common edge give slack
+  ≥ 7: deleting that edge keeps τ, keeps both points forced, lowers slack by 1, and Lemma 9 applies. So in an F3
+  counterexample the forced points are pairwise non-adjacent, and **the adjacent sub-case of Conjecture B is closed**.
+  What is left of job (b) is Conjecture B proper. Checked on every co-edged forced pair in the connected classes up to
+  12 points (175,399 pairs, `edge_drop.py`); the bound 7 is sharp. Internal audit: pending.

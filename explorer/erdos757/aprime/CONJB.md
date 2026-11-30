@@ -8,7 +8,8 @@ the earlier on-call drafts wherever they differ.
 
 **Context.** In `README.md`, job (b) and the leaf case of PAIR-E reduce to Conjecture B and an adjacent sub-case.
 Here we work with the equivalent target **F3**: a connected slack-6 member of Q has at most two forced points,
-adjacency allowed. That form absorbs the adjacent sub-case. On data, F3 holds up to 12 points
+adjacency allowed. That form absorbs the adjacent sub-case. (Update, 757-21: README Lemma 14 shows two forced points on a common edge
+give slack ≥ 7, so in an F3 counterexample all forced points are pairwise non-adjacent and (S4) is automatic.) On data, F3 holds up to 12 points
 (`results/forced_vertices_12.log`).
 
 ## Standing assumptions
@@ -153,7 +154,7 @@ single outside piece.
 
 (B) three doors; (A) at 29 points and beyond; F7 with t ≥ 4 or two-door links;
 Q8 with t ≥ 5 or two-door links; mixed obstructions (failure of (K1)); c = 14;
-the adjacent sub-case (no pairwise non-adjacent forced triple); job (a).
+job (a). (The adjacent sub-case is closed by README Lemma 14, 757-21.)
 
 ## Also for the record
 
