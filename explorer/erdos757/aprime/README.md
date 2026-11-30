@@ -232,12 +232,13 @@ filter reproduces the census counts 9, 12, 70, 517, 6,516 for C. Results:
 - F holds for all of them, and **sharply**. The least slack of an `L` with an attachable all-forced gadget is exactly 7,
   at 7 points (edges 012, 034, 145, 356, forced 2, 4, 6).
 - The stronger per-component form **F+: `s(M) ≥ 1 + min(2k, 6)` for connected `M` with `k ≥ 1` forced vertices** also
-  holds, with equality at `k = 3, 4`. An isolated vertex (k = 1, s = 3) and a 14-point block with one pendant edge
-  (k = 1, s = 4) also satisfy it. F+ on each component gives F for disconnected `L`: three forced vertices spread over
+  holds, with equality at `k = 3, 4`. An isolated vertex (k = 1, s = 3) and a 14-point block with one pendant edge that
+  adds one new point (n = 15, k = 1, s = 4; a pendant edge with two new points gives s = 7) also satisfy it. F+ on each component gives F for disconnected `L`: three forced vertices spread over
   several components cost at least 3 + 5 or 3 + 3 + 3.
 - In class C, F fails, and the reason is Q8. Q8 has τ = 2 with the unique minimum transversal {its two twins}, so its
-  other six points are all forced, at slack 12 for 8 points. In all 775 tight Q8 leaves of the data section, `L` is
-  connected, contains Q8, and the gadget's points are forced in `L`.
+  other six points are all forced, at slack 12 for 8 points. In all 775 tight Q8 leaves of the data section (with
+  `d(a) = d(b) = 2`), `L` is connected, has slack 6, contains Q8, and all of the gadget's points are forced in `L`
+  (`leaf_L_check.py`, `results/leaf_L_check.log`).
 
 **Lemma 8 (F+ for one or two forced vertices, and the split cases of F).** Assume T\* holds for everything smaller
 than a connected `M ∈ Q`.
@@ -314,6 +315,7 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
 - `structure.py` (`results/structure.log`, about 3 minutes): the data section above.
 - `leaf_reduction.py` (`results/leaf_reduction.log`, about 1 minute): Lemma 5 on data.
 - `block_pairs.py` (`results/block_pairs.log`, seconds): Fact P for the ten 14-point sets.
+- `leaf_L_check.py` (`results/leaf_L_check.log`, about 10 minutes): the structure of `L` at the tight Q8 leaves.
 - `forced_vertices.py` (`results/forced_vertices_11.log`, `results/forced_c_counts_11.log`, a few minutes each):
   enumeration of connected Q8-free members of C up to 11 points, and Conjectures F and F+ on them. Needs `networkx`.
 
