@@ -1,0 +1,252 @@
+# Erdős #757: towards A′ ("Q8-free means 9τ ≤ 3n + m")
+
+Thread "Prove Q8-free sets are achievable" (2026-11-30). Internal audit: pass (review on PR 3115;
+four non-blocking notes applied). Target from `../tight/TIGHT.md`:
+
+> **A′.** Every Q8-free member of class C satisfies `9τ ≤ 3n + m`.
+
+A′ implies Conjecture A for (4,5)-sets, hence `c = 5/9` exactly. **This note does not prove A′.** It proves four
+lemmas (paper proofs, for the Auditor) that pin down what a smallest counterexample can look like. It also explains
+where Q8 enters: **Q8 is exactly what allows an exactly tight structure with a dangling edge**, and every
+abstract violator of A that we know is such a structure plus one more edge.
+
+Notation. `H` is a 3-uniform hypergraph with `n` vertices and `m` edges, `τ` its transversal number,
+`W(H) = 3n + m`, and the **slack** is `s(H) = W(H) − 9τ(H)`. τ and W add up over components, so slack does too.
+A **leaf** is a vertex of degree 1. `H − Y` is the induced hypergraph on `V ∖ Y`. Class **C** = linear, `e[S] ≤ |S| − 2`
+for every `S` with `|S| ≥ 2`, and F₇-free in the sense of `Lab/HenningYeo/Basic.lean`: no copy of the 5-edge
+configuration {012, 034, 056, 135, 246}. Sparsity does not rule that one out (5 edges on 7 points), and it has
+τ = 3, so it violates A by itself. **Q** = Q8-free members of C.
+Q is closed under deleting vertices, which is all the induction below uses.
+
+## Lemma 1. Q8 is a pair of "twin" points
+
+**Statement.** A linear 3-graph contains Q8 if and only if it has two vertices `x ≠ y` and a 6-set `W` (not
+containing `x` or `y`) such that `x` has three edges whose other two points partition `W`, and so does `y`.
+
+*Proof.* In Q8 = (0,3,5) (0,4,6) (1,4,5) (1,6,7) (2,3,6) (2,5,7), every edge contains exactly one of 5 and 6. The
+pairs at 5 are 03, 14, 27, and the pairs at 6 are 04, 17, 23. Both are partitions of W = {0,1,2,3,4,7}. Conversely,
+the two perfect matchings `M_x`, `M_y` of `W` share no pair: a shared pair `pq` would sit in the two edges `xpq` and
+`ypq`, which breaks linearity. Two disjoint perfect matchings on 6 points form even cycles of length at least 4, so
+they form one 6-cycle `w0 … w5` with `M_x = {w0w1, w2w3, w4w5}` and `M_y = {w1w2, w3w4, w5w0}`. That is Q8 (cycle
+0-3-2-7-1-4). ∎
+
+In a (4,5)-set this says: no two points can each be the "anchor" of three progressions on the same six other
+points. The test in `aprime_core.py` uses this form. `structure.py` cross-checks it against a plain sub-hypergraph
+search on all 9,401 near-tight classes and finds 0 mismatches.
+
+## Lemma 0 (recalled). Deletion
+
+Let `H` be a counterexample to A′ in Q with `n` as small as possible. So `9τ(H) ≥ W(H) + 1`, and A′ holds for every
+`H − Y` with `Y ≠ ∅`. If `S ⊆ Y` and `S` meets every edge that meets `Y`, then `τ(H) ≤ |S| + τ(H − Y)`, so
+`9|S| ≥ 3|Y| + e(Y) + 1`. Here `e(Y)` counts the edges that meet `Y`. This is `../proof/README.md` §2, with the same
+proof, since Q is closed under deleting vertices. Consequences used below: `H` is connected, and has no isolated vertex.
+
+## Lemma 2. No cut vertex (new)
+
+**Statement.** A smallest counterexample `H` to A′ has no cut vertex. That is, there is no vertex `v` and split
+`E = E₁ ⊔ E₂` of the edges, both nonempty, whose vertex sets `V₁, V₂` meet only in `v`.
+
+*Proof.* `V = V₁ ∪ V₂` (no isolated vertices). `H[V₁]` has edge set exactly `E₁`, because an edge of `E₂` inside `V₁`
+would lie in `V₁ ∩ V₂ = {v}`. The same holds for `H[V₂]`. Write `H_i = H[V_i]`, `n_i = |V_i|`, `m_i = |E_i|`. Then
+`n = n₁ + n₂ − 1` and `m = m₁ + m₂`, so `W(H₁) + W(H₂) = W(H) + 3`. Both `H_i` are proper, so `9τ(H_i) ≤ W(H_i)`.
+- If `v` lies in a minimum transversal of `H₁` and in one of `H₂`, their union is a transversal of size
+  `τ(H₁) + τ(H₂) − 1`. Then `9τ(H) ≤ W(H) + 3 − 9 < W(H)`.
+- Otherwise, say `v` is in no minimum transversal of `H₂`. Then `τ(H₂ − v) = τ(H₂)`: a transversal of `H₂ − v` plus
+  `v` is a transversal of `H₂`, so if `τ(H₂ − v) = τ(H₂) − 1` there would be a minimum transversal containing `v`.
+  A′ for the smaller `H₂ − v` gives `9τ(H₂) ≤ 3(n₂ − 1) + m₂ − d₂(v)`, where `d₂(v) ≥ 1` is the degree of `v` in `H₂`.
+  The union of minimum transversals of `H₁` and `H₂` covers `H`, so `9τ(H) ≤ W(H₁) + W(H₂) − 3 − d₂(v) < W(H)`.
+
+Both cases contradict `9τ(H) ≥ W(H) + 1`. ∎
+
+## Lemma 3. A leaf forces an exactly tight structure with a leaf (new)
+
+**Statement.** Let `u` be a leaf of a smallest counterexample `H` to A′, with edge `uab`. Then `d(a) = d(b) = 2`,
+`9τ(H) = W(H) + 1` exactly, and `H − {u, a}` has slack exactly 0 and has `b` as a leaf. The same holds with `a` and `b`
+swapped.
+
+*Proof.* Lemma 0 with `Y = {u, a}`, `S = {a}` gives `9 ≥ 6 + d(a) + 1`, so `d(a) ≤ 2`. If `d(a) = 1`, take
+`Y = {u, a, b}` and `S = {b}`: `9 ≥ 9 + d(b) + 1`, which is impossible. So `d(a) = 2`, and likewise `d(b) = 2`. Let `acd` be the
+other edge at `a`. Deleting `u, a` removes exactly the edges `uab` and `acd`, so
+`9τ(H − {u,a}) = W(H) − 8 − s'`, with `s'` the slack of `H − {u,a}`. Then `τ(H) ≤ τ(H − {u,a}) + 1` (add `a`), which gives
+`W(H) + 1 ≤ 9τ(H) ≤ W(H) + 1 − s'`. So `s' = 0` and `9τ(H) = W(H) + 1`. By linearity `b ∉ acd`, so `b` has degree 1 in
+`H − {u,a}`. ∎
+
+So **if no Q8-free tight structure has a leaf, then a smallest counterexample to A′ has minimum degree ≥ 2.** This is
+exactly where class C goes wrong (data in the next section).
+
+## Theorem 4. A stronger target that closes the leaf case by itself
+
+> **T.** Every `H ∈ Q` satisfies `9τ ≤ 3n + m − λ(H)`, where `λ(H) = 1` if `H` has a leaf and 0 otherwise.
+
+T implies A′. It is the induction hypothesis that makes Lemma 3 bite.
+
+**Statement.** A smallest counterexample `H` to T is connected and is one of these:
+- **(a)** `9τ(H) ≥ W(H) + 1`, with **no leaf** and **no cut vertex**, plus everything in `../proof/README.md` §2
+  (every vertex in a minimum transversal, `d ≤ 5`, …); or
+- **(b)** exactly tight (`9τ = W`) with a leaf `u` in edge `uab`, and either
+  - **(b1)** `d(a) = d(b) = 2`, and `H − {u,a}` and `H − {u,b}` both have slack **exactly 1**; or
+  - **(b2)** `d(a) = d(b) = 3`, and `H − {u,a}` and `H − {u,b}` are both exactly tight with **no leaf**.
+
+*Proof.* Components of `H` satisfy T, and slack and λ behave well over components, so `H` is connected. (In case (b),
+the component with the leaf already has slack ≥ 1.)
+
+(a) If `9τ ≥ W + 1`, then `H` is a smallest counterexample to A′ as well, since T for smaller hypergraphs implies A′
+for them. So Lemma 2 applies, and so does Lemma 3. In Lemma 3, `H − {u,a}` has the leaf `b`, so T gives it slack ≥ 1,
+not 0. So `H` has no leaf.
+
+(b) Now `9τ(H) = W(H)` and `H` has a leaf `u` in `uab`. Tightness together with T for `H − Y` gives the analogue of
+Lemma 0: `9|S| ≥ 3|Y| + e(Y) + λ(H − Y)`.
+- `d(a) ≥ 2`: if `d(a) = 1`, then `Y = {u,a,b}`, `S = {b}` gives `9 ≥ 9 + d(b)`, which is impossible. The same holds for `b`.
+- `Y = {u,a}`, `S = {a}` gives `9 ≥ 6 + d(a) + λ(H − {u,a})`. So `d(a) ≤ 3`, and `d(a) = 3` forces `H − {u,a}` to
+  have no leaf.
+- If `d(a) = 2` but `d(b) = 3`, the previous line with `a, b` swapped says `H − {u,b}` has no leaf. But `a` has
+  degree 1 there, a contradiction. So `d(a) = d(b)`.
+- Slack `s'` of `H − {u,a}`: `W(H) = 9τ(H) ≤ 9 + 9τ(H − {u,a}) = W(H) + 3 − d(a) − s'`, so `s' ≤ 3 − d(a)`.
+  That is `s' ≤ 1` when `d(a) = 2` and `s' = 0` when `d(a) = 3`. When `d(a) = 2`, `b` is a leaf of `H − {u,a}`,
+  so T gives `s' ≥ 1`. ∎
+
+So T reduces to two jobs. **Job (a):** leafless, cut-vertex-free hypergraphs, which is the heart of A′. **Job (b):**
+rule out tight structures with a leaf, peeling down to slack-1 structures (b1) or leafless tight ones (b2). Q8 has to
+be used in job (b). In class C, tight structures with leaves exist, and all of them contain Q8 (data below).
+
+## Lemma 5. A leaf can often be removed by adding one edge (new)
+
+**Statement.** Let `H ∈ Q`, and suppose T holds for every member of Q with fewer vertices. Let `u` be a leaf with
+edge `uab`, `d(a) = d(b) = 2`, other edges `acd` and `bef`, and `H'' = H − {u, a, b}`.
+- (i) If `{c,d}` and `{e,f}` are disjoint and `H'' + g ∈ Q` for some `g ∈ {cde, cdf, cef, def}`, then `9τ(H) ≤ W(H) − 2`.
+- (ii) If they share one point, say `e = c`, and `H'' + cdf ∈ Q`, then `9τ(H) ≤ W(H) − 2`.
+
+*Proof.* Let `T''` be a minimum transversal of `H'' + g`. It meets `g`.
+- (i) If `T''` meets `{c,d}`, then `T'' ∪ {b}` covers `acd`, `uab` and `bef`. Otherwise it meets `{e,f}`, and
+  `T'' ∪ {a}` covers all three.
+- (ii) If `c ∈ T''`, add `u`. If `d ∈ T''`, add `b`. If `f ∈ T''`, add `a`.
+
+Either way `τ(H) ≤ τ(H'' + g) + 1`. Since `W(H'' + g) = W(H) − 12 + 1` and T holds for the smaller `H'' + g`, we get
+`9τ(H) ≤ W(H) − 11 + 9`. ∎
+
+So in a smallest counterexample to T, every leaf whose neighbours have degree 2 is **blocked**: each candidate edge
+breaks linearity, sparsity, F₇-freeness or Q8-freeness. This is a local, checkable condition. It is also the first
+place where adding an edge, and so Q8-freeness of the result, enters. `leaf_reduction.py` (log
+`results/leaf_reduction.log`) runs it on all near-tight classes:
+- In the 713 tight Q8 classes of C, every leaf either has the shared shape with the candidate blocked by
+  **sparsity** (775 leaves), or has `d(a) = d(b) = 3` (9 leaves, case (b2)).
+- Every leaf of a slack-1 Q8-free class is blocked. That is consistent: Lemma 5 would give slack ≥ 2.
+- Whenever a candidate is not blocked, the reduced hypergraph has slack exactly 0 and the class has slack exactly 2.
+  So Lemma 5 is sharp.
+
+## Theorem 6. Sharper target T*: only the 14-point blocks are exactly tight (new)
+
+Let 𝔅 be the nine isomorphism classes of the ten known 14-point record sets (`../slack/blocks.py`). Each has
+n = 14, m = 12, τ = 6, so slack 0, and minimum degree 2. For `H ∈ Q`, let `nb(H)` count the components of `H` (an
+isolated vertex counts as a component) that are **not** in 𝔅.
+
+> **T\*.** Every `H ∈ Q` has slack `s(H) ≥ nb(H)`. Equivalently: every connected member of Q has slack ≥ 1,
+> except the nine 14-point blocks, which have slack 0.
+
+T\* implies T, because a component with a leaf is not a block, and T implies A′. T\* holds for all of Q up to 28
+points, conditional on PR 2592 (TIGHT.md and PR 2592: the only connected Q8-free tight classes are the nine
+blocks; an independent rerun of PR 2592 is in progress). It is the analogue of
+the Heckman–Thomas correction term. Extra components that are not blocks give extra slack, and that makes the
+case analysis much tighter.
+
+**Fact P (pair property, `block_pairs.py`).** In each of the ten 14-point sets, any two points lie together in some
+minimum transversal (size 6). Triples do not: about 35 triples per block are in none.
+
+**Statement.** Let `H` be a smallest counterexample to T\*. Then `H` is connected, is not a block, has `s(H) ≤ 0`
+and has no cut vertex. If `H` has a leaf `u` (edge `uab`), then all of the following hold:
+1. `s(H) = 0`, `d(a) = d(b) = 2`, and the other edges `acd` at `a` and `bef` at `b` exist.
+2. `K = H − {u, a}` is **connected**, has slack exactly 1, and contains `c` and `d` (it has leaf `b`).
+3. `b` lies in some minimum transversal of `K`, but **no minimum transversal of `K` contains `b` and meets `{c, d}`**.
+4. If `c ∉ bef`, then `d_K(c) ≤ 3`. The same holds for `d`.
+5. The same statements hold with `a` and `b` swapped, and the leaf is blocked in the sense of Lemma 5.
+
+In particular **case (b2) of Theorem 4 (`d(a) = d(b) = 3`) cannot occur**.
+
+*Proof.* Components satisfy T\*, and slack and `nb` add up, so `H` is connected and not a block.
+Deletion now reads: if `S ⊆ Y ≠ ∅` and `S` meets every edge meeting `Y`, then
+`3|Y| + e(Y) + nb(H − Y) ≤ 9|S| + s(H) ≤ 9|S|` (from `W − s(H) = 9τ(H) ≤ 9|S| + 9τ(H − Y)` and T\* for `H − Y`).
+
+*A vertex outside every minimum transversal costs slack.* If T\* holds below `K` and `v` lies in no minimum
+transversal of `K`, then `τ(K − v) = τ(K)` and `s(K) ≥ 3 + d_K(v) + nb(K − v)`, which is ≥ 4 when `d_K(v) ≥ 1`
+(true wherever it is used below).
+
+*No cut vertex.* Run the proof of Lemma 2 with slacks. If `v` lies in a minimum transversal of both sides, then
+`s(H) ≥ 6`. Otherwise `s(H) ≥ s(H₁) + d₂(v) + nb(H₂ − v) ≥ 1`.
+
+*Leaf.* `d(a) = 1` is impossible (`Y = {u,a,b}`, `S = {b}`). With `Y = {u,a}`, `S = {a}`:
+`d(a) + nb(H − {u,a}) ≤ 3`.
+- **`d(a) = 3`.** Then `nb(H − {u,a}) = 0`, so `H − {u,a}` is a disjoint union of `k` blocks. Let `acd`, `ac'd'` be the
+  other edges at `a`. Every block contains one of `b, c, d, c', d'`, because `H` is connected. If all five lie in one
+  block, then `k = 1`, `n = 16` and `m = 15 > n − 2`, so `H` is not sparse. Otherwise some point of `{c,d,c',d'}`, say
+  in the pair `P₁`, lies in a block other than `b`'s block. Make that block responsible for `P₁`, make `b`'s
+  block responsible for `b`, and make any block meeting `P₂` responsible for `P₂`. Each block is then responsible
+  for at most two points, and by Fact P it has a minimum transversal containing them. So `τ(H) ≤ 6k`, and
+  `s(H) ≥ 3(14k + 2) + 12k + 3 − 54k = 9`. Contradiction.
+- **`d(a) = 2`.** By the same argument for `b`, `d(b) ≠ 3`, so `d(b) = 2`. Then `b` is a leaf of `H − {u,a}`, so its
+  component `K` is not a block, `nb(H − {u,a}) = 1`, `s(H) = 0`, and every other component is a block. From
+  `9τ(H) ≤ 9 + 9τ(H − {u,a})` we get `s(K) ≤ 1`, so `s(K) = 1`. By the cost of missing every minimum transversal,
+  `b` lies in a minimum transversal of `K`. If `c` (or `d`) lies in a block, then a minimum transversal of `K`
+  through `b` plus one of that block through `c` plus any for the other blocks gives `s(H) ≥ 9`. So `c, d ∈ K`,
+  and by connectivity `H − {u,a} = K`. Tightness means `τ(H) = τ(K) + 1`, which gives item 3. For item 4: a minimum
+  transversal of `K − {b,c}` plus `{b, c}` would contradict item 3 if it were smaller than `τ(K) − 1`, so
+  `9τ(K) − 9 ≤ W(K) − 6 − e_K({b,c})`. With `9τ(K) = W(K) − 1` this gives `e_K({b,c}) = 1 + d_K(c) ≤ 4`. ∎
+
+So **all of job (b) is now one narrow situation.** A slack-1 structure `K` has a leaf `b` and two points `c`, `d`
+(degree ≤ 3) such that `b` is in some optimal cover, but never together with `c` or `d`. Then `H` is `K` plus two
+points `a`, `u` and edges `acd`, `uab`. In class C, where T\* fails, 775 of the 784 leaves of tight Q8 classes
+have this outer shape: `d(a) = d(b) = 2`, `acd` and `bef` sharing a point, and the Lemma 5 edge blocked by
+sparsity. So this is exactly the place where Q8-freeness has to be used.
+
+## Data (`structure.py`, log `results/structure.log`)
+
+Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connected members of C; from
+`../tight/results/near_tight_classes.log.gz`):
+
+| Slack | Q8-free classes | … with a leaf | Q8 classes | … with a leaf |
+|---|---|---|---|---|
+| 0 | 9 (the 14-point record blocks) | **0** | 713 | **713** |
+| 1 | 1,136 | 136, each with exactly 1 leaf | 56 | 56 |
+| 2 | 7,347 | 2,756 (1 to 3 leaves) | 140 | 140 |
+
+- **Every tight class with a leaf contains Q8, and every Q8 tight class has a leaf.** Up to the scanned sizes, "tight
+  with a dangling edge" and "contains Q8" pick out the same tight classes. T holds on every scanned Q8-free class.
+- **No class with slack 0 or 1 has a cut vertex** (Q8 or not). Cut vertices first appear at slack 2 ((17,14,7)).
+  This is consistent with Lemma 2 and suggests a sharper "cut vertex costs ≥ 2" lemma.
+- **All six A-violators of C at (25, 23, 11)** (`../cell25/`) have exactly two leaves. For each leaf `u` and each
+  neighbour `a`, we have `d(a) = 2`, and `H − {u, a}` is an exactly tight (23,21,10) structure containing Q8, as
+  Lemma 3 predicts. So every abstract violator of A up to 30 points is "tight-with-a-leaf (needs Q8) plus one edge
+  pair".
+- With TIGHT.md and PR 2592 (the only connected Q8-free tight classes up to 28 points are the nine 14-point blocks,
+  which have minimum degree 2), **T holds for every member of Q with at most 28 points**, given A′ up to 30
+  (conditional on PR 2592, whose independent rerun is in progress).
+
+## Where this leaves a full proof (honest assessment)
+
+- The shape of what is left is very close to **Heckman–Thomas's proof that triangle-free subcubic graphs have
+  independence ratio ≥ 5/14**. That bound is also tight on a 14-vertex graph (the generalised Petersen graph P(7,2)).
+  Their proof shows a stronger linear inequality in `n` and `m`, with correction terms for exceptional pieces, by
+  a long smallest-counterexample case analysis. T is our version of "add a correction term so the induction closes".
+  Expect a proof of A′ to be of that size, not a one-page argument.
+- **Job (b)** is the natural next step, and the one where Q8 must be used. Under T\* it is reduced to the single
+  situation at the end of Theorem 6, and Lemma 5 forces that leaf to be blocked. In (b1), `H − {u,a}` is a slack-1
+  structure with a leaf. In the data, every such Q8-free structure has exactly one leaf, which suggests the next
+  correction term (two leaves ⇒ slack ≥ 2). That strengthening has its own new base case, slack 1 with two leaves.
+- **Job (a)** cannot be done by deletion alone (2-regular parts are never reducible, `../proof/README.md` §3). It
+  needs reductions that add edges back, and adding an edge can create Q8. That is the second place Q8 enters.
+- Not done here: the (30,27,13) cell (needs about 32 GB, see TIGHT.md). An abstract annealing falsifier for A′ was
+  tried and dropped. Random moves are far too weak in this class: with Q8 allowed it did not even reach the known
+  slack −1 violators at 25 points (best slack 7), so it was not committed.
+
+## Files
+
+- `aprime_core.py`: hypergraph with incremental class tests (linear, sparse by a Hall test, Q8 through Lemma 1), the
+  Q8 and F₇ tests, and the independence number by SAT.
+- `selftest.py` (`results/selftest.log`): the ten 14-point blocks are Q8-free members of C with slack 0. Building Q8 in
+  20 random edge orders is refused at the last edge. The F₇ test finds the 5-edge configuration in 20 relabelled
+  copies, which pass the sparsity test. The incremental sparsity test agrees with brute force on 300
+  random 8-vertex cases.
+- `structure.py` (`results/structure.log`, about 3 minutes): the data section above.
+- `leaf_reduction.py` (`results/leaf_reduction.log`, about 1 minute): Lemma 5 on data.
+- `block_pairs.py` (`results/block_pairs.log`, seconds): Fact P for the ten 14-point sets.
+
+Python dependency: `python-sat`.

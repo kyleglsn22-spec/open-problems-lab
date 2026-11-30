@@ -1,0 +1,58 @@
+PART 1: 9401 distinct classes; Q8 test mismatches against backtracking, plus classes with F7: 0
+  slack 0 (14, 12, 6) Q8 MONO-BAD has leaf no cut vertex: 2
+  slack 0 (14, 12, 6) Q8-free REAL min degree 2 no cut vertex: 9
+  slack 0 (21, 18, 9) Q8 MONO-BAD has leaf no cut vertex: 12
+  slack 0 (23, 21, 10) Q8 MONO-BAD has leaf no cut vertex: 699
+  slack 1 (10, 7, 4) Q8-free MONO-BAD min degree 2 no cut vertex: 1
+  slack 1 (10, 7, 4) Q8-free REAL has leaf no cut vertex: 3
+  slack 1 (10, 7, 4) Q8-free REAL min degree 2 no cut vertex: 1
+  slack 1 (12, 10, 5) Q8 MONO-BAD has leaf no cut vertex: 2
+  slack 1 (12, 10, 5) Q8-free MONO-BAD has leaf no cut vertex: 10
+  slack 1 (12, 10, 5) Q8-free MONO-BAD min degree 2 no cut vertex: 14
+  slack 1 (12, 10, 5) Q8-free REAL has leaf no cut vertex: 63
+  slack 1 (12, 10, 5) Q8-free REAL min degree 2 no cut vertex: 132
+  slack 1 (17, 13, 7) Q8-free REAL min degree 2 no cut vertex: 10
+  slack 1 (19, 16, 8) Q8 MONO-BAD has leaf no cut vertex: 54
+  slack 1 (19, 16, 8) Q8-free MONO-BAD min degree 2 no cut vertex: 124
+  slack 1 (19, 16, 8) Q8-free REAL has leaf no cut vertex: 60
+  slack 1 (19, 16, 8) Q8-free REAL min degree 2 no cut vertex: 718
+  slack 2 (8, 5, 3) Q8-free REAL has leaf no cut vertex: 2
+  slack 2 (10, 8, 4) Q8 MONO-BAD has leaf no cut vertex: 2
+  slack 2 (10, 8, 4) Q8-free MONO-BAD has leaf no cut vertex: 1
+  slack 2 (10, 8, 4) Q8-free MONO-BAD min degree 2 no cut vertex: 6
+  slack 2 (10, 8, 4) Q8-free REAL has leaf no cut vertex: 37
+  slack 2 (10, 8, 4) Q8-free REAL min degree 2 no cut vertex: 27
+  slack 2 (15, 11, 6) Q8-free REAL has leaf no cut vertex: 18
+  slack 2 (15, 11, 6) Q8-free REAL min degree 2 no cut vertex: 12
+  slack 2 (17, 14, 7) Q8 MONO-BAD has leaf cut vertex: 49
+  slack 2 (17, 14, 7) Q8 MONO-BAD has leaf no cut vertex: 89
+  slack 2 (17, 14, 7) Q8-free MONO-BAD has leaf no cut vertex: 125
+  slack 2 (17, 14, 7) Q8-free MONO-BAD min degree 2 no cut vertex: 480
+  slack 2 (17, 14, 7) Q8-free REAL has leaf cut vertex: 328
+  slack 2 (17, 14, 7) Q8-free REAL has leaf no cut vertex: 2245
+  slack 2 (17, 14, 7) Q8-free REAL min degree 2 no cut vertex: 4066
+PART 1b: number of leaves (degree-1 vertices) by slack
+  slack 0 Q8, 1 leaves: 642 classes
+  slack 0 Q8, 2 leaves: 71 classes
+  slack 0 Q8-free, 0 leaves: 9 classes
+  slack 1 Q8, 1 leaves: 41 classes
+  slack 1 Q8, 2 leaves: 13 classes
+  slack 1 Q8, 3 leaves: 2 classes
+  slack 1 Q8-free, 0 leaves: 1000 classes
+  slack 1 Q8-free, 1 leaves: 136 classes
+  slack 2 Q8, 1 leaves: 41 classes
+  slack 2 Q8, 2 leaves: 37 classes
+  slack 2 Q8, 3 leaves: 31 classes
+  slack 2 Q8, 4 leaves: 31 classes
+  slack 2 Q8-free, 0 leaves: 4591 classes
+  slack 2 Q8-free, 1 leaves: 2268 classes
+  slack 2 Q8-free, 2 leaves: 458 classes
+  slack 2 Q8-free, 3 leaves: 30 classes
+PART 2: (25,23,11) violators of A in C
+  leaves [0, 1]; (leaf u, neighbour a, deg a, slack of H-{u,a}, H-{u,a} has Q8): [(0, 4, 2, 0, True), (0, 6, 2, 0, True), (1, 5, 2, 0, True), (1, 7, 2, 0, True)]
+  leaves [0, 1]; (leaf u, neighbour a, deg a, slack of H-{u,a}, H-{u,a} has Q8): [(0, 4, 2, 0, True), (0, 6, 2, 0, True), (1, 5, 2, 0, True), (1, 7, 2, 0, True)]
+  leaves [0, 1]; (leaf u, neighbour a, deg a, slack of H-{u,a}, H-{u,a} has Q8): [(0, 4, 2, 0, True), (0, 6, 2, 0, True), (1, 5, 2, 0, True), (1, 7, 2, 0, True)]
+  leaves [0, 1]; (leaf u, neighbour a, deg a, slack of H-{u,a}, H-{u,a} has Q8): [(0, 5, 2, 0, True), (0, 6, 2, 0, True), (1, 4, 2, 0, True), (1, 7, 2, 0, True)]
+  leaves [0, 1]; (leaf u, neighbour a, deg a, slack of H-{u,a}, H-{u,a} has Q8): [(0, 6, 2, 0, True), (0, 7, 2, 0, True), (1, 4, 2, 0, True), (1, 5, 2, 0, True)]
+  leaves [0, 1]; (leaf u, neighbour a, deg a, slack of H-{u,a}, H-{u,a} has Q8): [(0, 6, 2, 0, True), (0, 7, 2, 0, True), (1, 4, 2, 0, True), (1, 5, 2, 0, True)]
+ALL CHECKS OK
