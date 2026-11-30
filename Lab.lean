@@ -5,6 +5,10 @@ import Lab.Erdos757.FourSevenths
 import Lab.Erdos757.LowerBound
 import Lab.Erdos757.FiveNinths
 import Lab.Erdos757.Unconditional
+import Lab.Erdos757.EightN
+import Lab.Erdos757.ExactValues
+import Lab.Erdos757.ConjectureA
+import Lab.Erdos757.MinCounterexample
 import Lab.HenningYeo.Basic
 import Lab.HenningYeo.Theorem7
 import Lab.HenningYeo.Framework
@@ -99,7 +103,35 @@ import Lab.KochNarayan.Main
 import Lab.Solubilizer.Main
 import Lab.AlonCoupon.Main
 import Lab.Hessian.Main
+import Lab.CliquePartition.Main
+import Lab.LovaszRyser.Main
 import Lab.NCI.PG.Lattice
 import Lab.PathPartition.FourColour
+import Lab.PathPartition.Bipartite
+import Lab.BoxFree.Cube12
+import Lab.BoxFree.Cube16
+import Lab.FasiHigham.Main
+import Lab.CalvertVamanamurthy.Main
+import Lab.Volcic.Main
+import Lab.Mouchet.Main
+import Lab.BerndtStraub.Main
+import Lab.Becker.Main
+import Lab.LinWimmer.Main
+import Lab.Deaconescu.Main
+import Lab.FreeGroupCH.Main
+import Lab.RonjomSandrib.Main
+import Lab.Hayashi.Main
+import Lab.HenningYeoK.Theorem6
+import Lab.Erdos757.LowerBoundK
+import Lab.Farber.Main
+import Lab.BoxFree.Cube14
+import Lab.OkTutte.Main
+import Lab.Sportiello.Main
+import Lab.Heinig.Main
+import Lab.Melnikov.Main
+import Lab.Santos.Main
+import Lab.Burckel.Main
+import Lab.Ingram.Main
+import Lab.CheegerNG.Main
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/

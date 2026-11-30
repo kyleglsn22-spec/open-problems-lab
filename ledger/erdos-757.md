@@ -34,6 +34,8 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
 | 757-2 | `sSup {c | IsAdmissible c} ≤ 4/7` (best known upper bound) follows from Ma–Tang's 14-element (4,5)-set with largest Sidon subset 8 | Claude (Opus 5.5), from Ma–Tang arXiv:2602.23282 §5.1 | **checked** (internal audit 2026-11-25, pass; outside review welcome) | `Lab/Erdos757/FourSevenths.lean`: witness {0, 136, 200, 243, 246, 249, 272, 286, 298, 323, 400, 528, 596, 1056}, same method as 757-1 (Sidon bound via the 12 three-term progressions), finite checks split into pieces so the kernel re-check stays at ~8.2 GB like 757-1. Axioms only propext/Classical.choice/Quot.sound. Also `explorer/erdos757/check_n14.py` |
 | 757-3 | `HenningYeoBound → 9/17 ≤ sSup {c | IsAdmissible c}` (hence the upstream `1/2 < sSup`): Ma–Tang's lower bound, with the Henning–Yeo transversal theorem (Graphs Combin. 37 (2021), Thm. 7) as the only assumption | Claude (Opus 5.5), from Ma–Tang arXiv:2602.23282 §5.2 | **checked, conditional on Henning–Yeo** (internal audit 2026-11-25, pass with notes; outside review welcome) | `Lab/Erdos757/LowerBound.lean`: proves unconditionally that every (4,5)-set is weak Sidon, Sidon = 3-AP-free inside it, its 3-AP hypergraph has ≤ n edges, is linear, and has no copy of F7 (Gyárfás–Lehel Prop. 2.6, re-proved here by a 243-case check). Henning–Yeo enters as the hypothesis `HenningYeoBound`. Axioms only propext/Classical.choice/Quot.sound; leanchecker 7.0 GB |
 | 757-4 | `9/17 ≤ sSup {c | IsAdmissible c}` and the upstream `1/2 < sSup`, **with no hypothesis**: the Henning–Yeo Theorem 6 bound (first half: `17τ ≤ 4n + 4m + h` for linear 3-uniform F7-free hypergraphs) proved in Lean; the strict part only in a corrected, weaker form used by the induction, hence their Theorem 7 and `HenningYeoBound` | Claude (Opus 5.5), from Henning–Yeo, Graphs Combin. 37 (2021) 867–890 | **checked** (internal audit 2026-11-26, pass with notes; outside review welcome) | `Lab/HenningYeo/` (Claims 1–15, `Theorem6.lean`: `theorem6`), `Lab/Erdos757/Unconditional.lean`: `henningYeoBound`, `nine_seventeenths_le_sSup_unconditional`, `erdos_757_lowerBound` (exact upstream type). Two issues in the paper are handled (see `ledger/henning-yeo-plan.md`). Axioms only propext/Classical.choice/Quot.sound; template checks split so each kernel re-check stays under ~7.4 GB |
+| 757-5 | `17τ ≤ 8n − 8` for every (4,5)-set with `n ≥ 4` points (from Henning–Yeo Theorem 6 used directly), hence `f(20) = 12` and `f(22) = 13`, where `f(n)` is the least largest-Sidon-subset size over `n`-point (4,5)-sets of reals. These two values are **not new**: they were found earlier outside (hturcotte1/Erdos-757 certificates L010–L011, 2026-10-17; Salavatov, Zenodo 10.5281/zenodo.23494596). Ours is a different, short proof and the first Lean proof we know of | Claude (Opus 5.5), from the idea-seat argument in `explorer/erdos757/IDEAS.md` (item 1) | **Lean-checked** (standard axioms); internal audit pass | `Lab/Erdos757/EightN.lean`: `exists_transversal_eightN`, `exists_sidon_eightN` (a nonempty family of progressions has `m ≤ n − 2` via middles; isolated progressions split off; `theorem6` on the rest). `Lab/Erdos757/ExactValues.lean`: `IsF n k` (`f(n) = k`), `f_twenty`, `f_twentytwo`; upper bounds from separated unions (`union45`, via Cauchy–Davenport; `sidonLe_union`) of `UpperBound.A₀` (12 points, Sidon 7), its 10-point subset `D₀` = {0, 92, 95, 107, 119, 184, 190, 238, 261, 384} (Sidon 6) and `D₁ = 3000 + 6·D₀`. Witnesses: `U ∪ D₁` (22 points), `D₀ ∪ D₁` (20 points). Axioms only propext/Classical.choice/Quot.sound; leanchecker 7.0 GB and 7.5 GB |
+| 757-6 | `9001/17000 ≤ sSup {c | IsAdmissible c}` (≈ 0.52947, above `9/17` ≈ 0.52941) and the upstream `1/2 < sSup`, with no hypothesis. Route: the Henning–Yeo Theorem 6 argument redone with weights `17000 τ ≤ 4009 n + 3990 m + 983 h` (strict slack 1021) for linear 3-uniform F7-free hypergraphs with no nonempty 3-regular sub-hypergraph (class K), plus sparsity of progression hypergraphs (every `S`, `|S| ≥ 2`, spans at most `|S| − 2` progressions), which gives class K and `3990 m + 983 h ≤ 3990 n`. New cases versus Henning–Yeo: pendant `H₁₀` gadgets (P0–P2) and the Claim 4.6 sub-case, closed by computer-checked local deletions | Claude (Opus 5.5), burst seats: reweighting and P0/P1 on paper (`explorer/erdos757/proof/perturbed-hy/`), P2 local check and Lean (seat 6) | **Lean-checked** (standard axioms); internal audit pending; novelty: no lower bound above 9/17 found in a 2026-11-29 search (Ma–Tang arXiv:2602.23282 is the latest), not called new until the Auditor's novelty check | `Lab/HenningYeoK/` (namespace `HYK`; reuses every weight-independent definition and all gadget `decide` files of `Lab/HenningYeo/`): `Theorem6.lean`: `theorem6K`. Local deletion checks as Nat bitmasks (`BitCheck.lean`: `checkB_sound`; `HrBit.lean`: `checkA_sound`), witness tables `P2D*.lean`, `HrB3/4.lean` (generators in `explorer/erdos757/proof/perturbed-hy/lean-seat/p2-gen/`, `hr-bit/`). `Lab/Erdos757/LowerBoundK.lean`: `apEdges_no3reg`, `isAdmissible_9001`, `nine001_le_sSup`, `erdos_757_lowerBound` (exact upstream type) |
 
 ## Log
 - 2026-11-25: Picked for the first round. DeepMind's AlphaProof Nexus did not attempt it. Both
@@ -118,4 +120,44 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
     (15,840 gluings); gluing a 14-point and a 12-point block never gives `τ = 10` (39,758 hash classes, a partial sample).
   - New search class: chains alternating two different gadgets (`gadgets/ord_pair.py`), not covered by the
     single-gadget results. Pilot only so far.
+- 2026-11-29: Claim 757-5 (burst seat 6, Lean): `17τ ≤ 8n − 8` and `f(20) = 12`, `f(22) = 13` in Lean
+  (`Lab/Erdos757/EightN.lean`, `Lab/Erdos757/ExactValues.lean`). Both values were already known outside
+  (hturcotte1/Erdos-757, Salavatov); the Lean proof is new. Internal audit pass (PR #276).
+- 2026-11-29: Conjecture A scaffolding in Lean (`Lab/Erdos757/ConjectureA.lean`): class `C`; Conjecture A as
+  `Prop`s in Card 1's set form (`ConjectureASet`) and in the strictly stronger hypergraph form over all of `C`
+  (`ConjectureA`, which implies the set form via `apEdges_inC`; both open); the progression hypergraph of every
+  (4,5)-set lies in `C`; and the set form already gives `sSup = 5/9` (`sSup_eq_five_ninths_of_conjectureASet`). Smallest-counterexample reductions from the
+  proof notes (`explorer/erdos757/proof/README.md` §2) in `Lab/Erdos757/MinCounterexample.lean`: deletion
+  (Lemma 0), removal (Lemma 0'), every vertex in a minimum transversal, degree ≤ 5, consequence 4, leaves.
+  These are reductions, not progress on A itself. Internal audit pass (PR #281 v2).
+- 2026-11-29: Literature pass (`explorer/erdos757/LITERATURE.md`). No new bound on `c`.
+  - Conjecture B is the outside conjecture I11 (`hturcotte1/Erdos-757`, 2026-10-17), proved there for `n ≤ 27` on
+    the abstract class. `f(20) = 12` and `f(22) = 13` were already obtained there and by Salavatov, so they are
+    not new values; `f(23) = 14`, `f(27) = 16` (same repo) and `f(30) = 17` (Gill, Zenodo 10.5281/zenodo.24521013)
+    are also known. None of this is audited by this lab.
+  - Conjecture A was not found stated or refuted anywhere. Given the outside results it holds for `n ≤ 27` except
+    possibly at `(n, m, τ) = (25, 23, 11)`, the new first open cell (`(18, 16, 8)` is closed). A holds for
+    maximum degree 2 by Henning–Yeo (Electron. J. Combin. 2017), and follows from B whenever `7m ≤ 6n`.
+- 2026-11-29: Claim 757-12 (burst seat 3): **f(25) = 15**. The cell `(n, m, τ) = (25, 23, 11)` is empty for real
+  (4,5)-sets: our own window-cell engine finds exactly 6 abstract classes in class C (connected, max degree ≤ 4),
+  and none is realisable (exact middle-point backtracking). Hence Conjecture A holds for all (4,5)-sets with at
+  most 27 points. **Depends on** inequality B = I11 on class C for ≤ 24 vertices (≤ 27 for the A statement), an
+  outside computer proof (hturcotte1/Erdos-757) not audited by us; Henning–Yeo is our Lean. Engine validated by
+  reproducing all 144 published outside cell lists exactly. Details: `explorer/erdos757/cell25/README.md`.
+  Internal audit pending.
 
+- 2026-11-29: Claim 757-6 (burst seat 6, Lean): `9001/17000 ≤ sSup`, unconditional, via a reweighted Henning–Yeo
+  Theorem 6 for class K (`Lab/HenningYeoK/`, `Lab/Erdos757/LowerBoundK.lean`). Small (+1/17000) but above 9/17; audit and
+  novelty check pending.
+- 2026-11-29: Claim 757-13 (burst seat 3): inequality B = I11 (`11τ ≤ 3n + 2m`) holds on the abstract class C for all
+  `n ≤ 28`, by our own engine (`explorer/erdos757/cell25/verify_i11.py`, 59 negative-slack cells, all empty;
+  every A-violating cell with n ≤ 30 other than (25,23,11) violates B, so A now holds for n ≤ 28). So
+  claim 757-12 (f(25) = 15) and "Conjecture A for every (4,5)-set with at most 27 points" no longer depend on the
+  outside computation; they rest on our code and our Lean Henning–Yeo. (I11 for n ≤ 27 was already claimed outside,
+  hturcotte1/Erdos-757; this is an independent re-verification.) New forbidden configuration **Q8** (8 points, 6
+  edges, in class C, not realisable in any order, with an exact 729-case certificate): every abstract class the
+  f(25) computation rejected contains it (`explorer/erdos757/census/Q8.md`). Internal audit: pass (PR 351, merged).
+- 2026-11-29: Claim 757-14 (burst seat 3): I11 holds on class C for n = 29 and n = 30 as well (8 + 7 negative-slack
+  cells, all empty; `explorer/erdos757/cell25/results/verify_i11_n29.log`, `verify_i11_n30.log`). Same engine and
+  same D = 3 induction as 757-13. With the (25,23,11) cell (757-12), **Conjecture A (9τ ≤ 3n + m) holds for every
+  (4,5)-set with at most 30 points.** Internal audit: pass (PR 835).

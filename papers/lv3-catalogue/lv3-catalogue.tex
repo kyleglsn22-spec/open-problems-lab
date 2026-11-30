@@ -1,0 +1,635 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\repo}{\url{https://github.com/kyleglsn22-spec/open-problems-lab}}
+\newcommand{\Lk}{L_k}
+\newcommand{\R}{\mathbb{R}}
+
+\title{Small limit cycles in three-species Lotka--Volterra community modules:\\
+a computer-certified catalogue}
+\author{Christopher Gilson\thanks{Independent researcher. See the acknowledgements and Section~\ref{sec:ai} for how
+this work was produced.}}
+\date{Draft, 29 November 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{\small\textbf{Status of this draft.} The mathematics and code behind this paper were
+produced by AI tools working under the author's direction (Section~\ref{sec:ai}). The results have been checked by
+independent automated audits and by rigorous interval arithmetic, but \emph{no human expert has reviewed them yet}.
+All cycle counts are best known \emph{lower} bounds. Comments are very welcome.}}
+\end{center}
+
+\begin{abstract}
+Small community modules, such as omnivory, apparent competition, a predator with two prey, or a plant with two
+mutualist partners, are the building blocks from which ecologists assemble and interpret large food webs. A basic
+question about any module is how many distinct self-sustained oscillations (limit cycles) it can support. For
+three-species Lotka--Volterra (LV) dynamics this is a Hilbert-16th-type problem. It has been studied almost only for
+three competitors, where the best known count rose from 2 (Hofbauer and So, 1994) through 4 to a recent preprint
+reporting 8 (Wang, Shao and Dai, 2026). We treat every interaction pattern separately. There are 30 self-limited
+three-species patterns up to relabelling, including 16 ``triangles'' in which every pair interacts. For each of the
+14 triangles that can oscillate we give a computer-certified weak focus of high order, hence a lower bound on the number of small limit
+cycles around one coexistence equilibrium: 8 in six patterns (five of them outside pure
+competition), 7 in three, 6 in one, 5 in three (including omnivory, where 2 was the best published count we found),
+and 3 in the rock--paper--scissors predation loop. The two balanced (mutualist-type) triangles admit no periodic
+orbit at all. We also show which of the 30 patterns can oscillate at all (18 can, 12 cannot), and give certified
+counts of 4 to 6 cycles in each of the four simplest oscillating webs, which have only two links. Adding a top
+predator to one of the 8-cycle modules gives a four-species web with 9 certified small cycles. Each count rests on a
+ball-arithmetic Krawczyk certificate. All code, certificates and audit logs are public. We also state a conjecture,
+supported by numerics and by two proved centre mechanisms, that 3 is the maximum for the predation loop.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{Modules as building blocks}
+Real food webs contain hundreds of species, but much of community ecology proceeds by studying small
+\emph{community modules}: subsystems of two to four species with a fixed pattern of interactions, which recur
+throughout larger webs \cite{Holt1997,HoltPolis1997,BascompteMelian2005,Stouffer2007}. Omnivory (intraguild
+predation), apparent competition (two prey sharing a predator), exploitative competition (two consumers sharing a
+resource), and mutualist partners that compete with each other are classic examples. Network studies count how
+often each three-node motif occurs in empirical webs \cite{Milo2002,Stouffer2007}, and theory asks how the dynamics
+of a module depend on its interaction pattern, for example whether weak links stabilise it \cite{McCann1998}.
+
+One of the most basic dynamical properties of a module is whether it can oscillate on its own, and if so in how many
+distinct ways. Several coexisting limit cycles around the same equilibrium mean that a community with fixed
+parameters can settle into different boom--bust regimes depending on its history. Small perturbations can then move
+it between regimes. This paper asks the question for the simplest standard model, Lotka--Volterra dynamics, and for
+every three-species interaction pattern.
+
+\subsection{The mathematical question}
+Three species obey
+\begin{equation}\label{eq:lv}
+  \dot x_i = x_i\Bigl(r_i - \sum_{j=1}^3 A_{ij} x_j\Bigr), \qquad i=1,2,3,
+\end{equation}
+on the open positive orthant. Here $r_i$ is the intrinsic growth rate of species $i$, and $A_{ij}$ is the per-capita
+effect of species $j$ on the growth of species $i$, with $A_{ij}>0$ meaning harm. We assume throughout that every
+species is self-limited, $A_{ii}>0$. Planar LV systems never have limit cycles \cite{HofbauerSigmund1998}, so three
+species is the first interesting case. Bounding the number of limit cycles of \eqref{eq:lv} is a natural
+Hilbert-16th-type problem \cite{Zeeman1993,HofbauerSo1994}. No finite upper bound is known for any pattern that can
+oscillate.
+
+For three competitors ($A_{ij}>0$ for all $i,j$), Zeeman \cite{Zeeman1993} classified the dynamics on the carrying
+simplex into 33 classes and showed that only classes 26--31 can have limit cycles. Hofbauer and So
+\cite{HofbauerSo1994} found two limit cycles and conjectured that two is the maximum. Three were then found
+\cite{LuLuo2003,GYW2006a}. Four limit cycles are now established in classes 27 \cite{GyllenbergYan2009}, 29
+\cite{WangHuangWu2011}, 26 and 27 \cite{YuHanXiao2016}, and 28 \cite{HuLuLuo2026}. An earlier preprint by the last
+group also claims four in classes 30 and 31 \cite{HuLuLuo2023}, but their 2026 paper treats those two classes as
+open. See also \cite{LiJiang2024}. Most recently, Wang, Shao and Dai \cite{WSD2026} reported eight; they note that this
+settles a conjecture of Gyllenberg and Yan that at least five are possible. Their eight cycles come from weak foci of orders 5 to
+8, certified with ball arithmetic. Outside pure competition we found far less. Li and Romanovski show that an LV
+food web with an omnivore can have two small limit cycles \cite{LiRomanovski2019}. For two predators that share a prey without interfering with each other, the LV model has
+no isolated small cycles \cite{LlibreXiao2014}. For competitor--competitor--mutualist systems there is work on both
+the existence and absence of cycles \cite{GYW2006}.
+
+\subsection{What this paper does}
+We fix the \emph{sign pattern} of the off-diagonal entries, which is the ecology of the module, and ask how many small
+limit cycles can surround one coexistence equilibrium. Our contributions are as follows. We mark clearly which
+results are ours, and which rely on computer certification.
+\begin{enumerate}
+\item \textbf{A catalogue of all 16 triangle modules} (Table~\ref{tab:main}). For each of the 14 patterns that can
+oscillate we give a certified weak focus of order $k$, which yields $k$ small limit cycles. The counts are 8, 8, 8, 8, 8, 8,
+7, 7, 7, 6, 5, 5, 5, 3. The pure-competition entry is the 8 of \cite{WSD2026}, which we independently
+re-certified. The other 13 counts are new as far as we know (ours, computer-certified).
+\item \textbf{Which webs can oscillate at all} (Theorem~\ref{thm:classify}). Of the 30 self-limited three-species
+patterns, 12 never have a periodic orbit of any size, for any parameters, and 18 have a limit cycle for some
+parameters (ours; the ``never'' side is proved by hand, the ``can'' side by certificates).
+\item \textbf{Mutualist triangles never cycle} (Theorem~\ref{thm:balanced}). This is a short proof of a statement
+that may well be folklore. We found no source stating it for all growth rates without a dissipativity assumption.
+\item \textbf{The simplest oscillating webs}, with only two links, carry 6, 5, 5 and 4 small limit cycles
+(Table~\ref{tab:paths}; ours, computer-certified).
+\item \textbf{A ceiling conjecture} for the predation loop (Conjecture~\ref{conj:loop}), with two proved centre
+mechanisms that explain the numerics.
+\item \textbf{Beyond three species}: a four-species web, made by adding a top predator to an 8-cycle module, with
+9 small limit cycles (Section~\ref{sec:four}; ours, computer-certified).
+\end{enumerate}
+Every count in this paper is a \emph{lower bound} on the maximum for its pattern. In particular we do not claim that
+8 is a ceiling for any three-species pattern. Our method cannot exceed 8 there (Remark~\ref{rem:eight}), but other
+mechanisms might.
+
+\section{Setting and method}\label{sec:method}
+
+\subsection{Normalisation}
+Let $p$ be an interior equilibrium, so $Ap=r$. Rescaling $x_i\mapsto x_i/p_i$ moves it to $(1,1,1)$, and
+\eqref{eq:lv} becomes
+\begin{equation}\label{eq:norm}
+  \dot x_i = -x_i\sum_j A_{ij}(x_j-1),
+\end{equation}
+with growth rates given by the row sums of $A$. Rescaling time lets us fix $A_{11}=1$. The signs of all entries are
+unchanged. So a pattern with all nine entries nonzero has 8 free parameters, and a two-link pattern has 6.
+
+\subsection{Interaction patterns}
+Each pair $\{i,j\}$ is linked by one of: no interaction ($A_{ij}=A_{ji}=0$); competition ($A_{ij},A_{ji}>0$);
+mutualism ($A_{ij},A_{ji}<0$); or predation, $i$ eats $j$ ($A_{ij}<0<A_{ji}$). With $5$ choices on each of three
+pairs there are 125 labelled patterns. Up to relabelling of species there are 30, of which 16 are triangles (all
+three pairs interact). We use the names \texttt{tri00}--\texttt{tri15} from the code (\texttt{patterns.py}) and
+describe each one in words. Pure competition is \texttt{tri00}, omnivory is \texttt{tri14}, and the intransitive
+predation loop is \texttt{tri15}.
+
+\subsection{Hopf points and focus quantities}
+Write $T$, $S$ and $D$ for the trace, the sum of the principal $2\times 2$ minors, and the determinant of $A$. The
+Jacobian of \eqref{eq:norm} at $(1,1,1)$ is $-A$. It has a pair of purely imaginary eigenvalues $\pm i\omega$ and a
+third eigenvalue $-T\ne 0$ exactly when
+\[
+  D = S\,T, \qquad S>0 .
+\]
+We use $D-ST$ as the unfolding parameter. If $A$ has eigenvalues $a\pm i\omega$ and $T'$, then
+$D-ST = -2a\bigl((T'+a)^2+\omega^2\bigr)$, so $D-ST$ has the sign of $-a$ near the Hopf surface.
+
+At a Hopf point we restrict to a centre manifold and compute the Poincar\'e--Dulac normal form
+\[
+  \dot\rho = L_1\rho^3 + L_2\rho^5 + L_3\rho^7+\cdots
+\]
+in polar coordinates, with time scaled so that $\omega=1$. The coefficients $L_j$ are the \emph{focus quantities}
+(Lyapunov constants). The equilibrium is a \emph{weak focus of order $k$} if $L_1=\cdots=L_{k-1}=0\ne L_k$.
+
+\begin{proposition}[Bautin-type unfolding]\label{prop:bautin}
+Suppose that at a parameter value $A^*$ of a fixed sign pattern, the equilibrium $(1,1,1)$ is a weak focus of order
+$k$, and that the map from the parameters to $(D-ST,\,L_1,\dots,L_{k-1})$ has a Jacobian of rank $k$ at $A^*$. Then
+arbitrarily close to $A^*$ there are parameters, with the same sign pattern, for which $k$ limit cycles bifurcate
+from $(1,1,1)$.
+\end{proposition}
+This is the standard argument \cite{Bautin1952,Roussarie1998,HanYu2012,Kuznetsov2004}. The rank condition lets us
+choose $L_1,\dots,L_{k-1}$ and $D-ST$ freely and small. Choosing them with alternating signs and decreasing sizes
+produces $k$ sign changes in the displacement map, hence $k$ small cycles on the centre manifold. Sign conditions
+are open, so the nearby parameters keep the pattern. This is the same principle used in \cite{WSD2026}.
+
+\begin{remark}[Why 8 is the limit of this method]\label{rem:eight}
+For a triangle there are 8 free parameters. The Hopf condition leaves 7, so the rank condition can hold only if
+$k-1\le 7$, that is $k\le 8$. For a two-link web the same count gives $k\le 6$. These are limits of the method
+(transversal weak foci), not ceilings on the number of cycles: non-transversal foci, cycles away from the
+equilibrium, and heteroclinic cycles can all add more.
+\end{remark}
+
+\subsection{Rigorous certificates}\label{sec:cert}
+A certificate is a matrix $A^*$ given by exact decimals, an order $k$, and a choice of $k$ entries of $A$ treated as
+unknowns, with the other entries frozen. Using ball arithmetic (Arb \cite{Arb} via python-flint) we
+\begin{enumerate}
+\item compute $D-ST$ and $L_1,\dots,L_k$ by a centre-manifold normal-form recursion carried out over balls;
+\item carry forward-mode derivatives (dual numbers whose components are balls), so that we obtain a rigorous
+enclosure of the Jacobian of $(D-ST,L_1,\dots,L_{k-1})$ with respect to the $k$ unknowns over a whole box;
+\item apply the Krawczyk test \cite{Krawczyk1969,Moore1977} on a small box around the unknowns, which proves that the
+box contains exactly one zero of $(D-ST,L_1,\dots,L_{k-1})$ and that the Jacobian is invertible there;
+\item check over the whole box that $S>0$, $T\ne 0$, every entry has the sign required by the pattern (zero entries
+stay exactly zero), and $L_k\ne 0$.
+\end{enumerate}
+A successful run proves the hypotheses of Proposition~\ref{prop:bautin} at the zero inside the box, and so proves
+$k$ small limit cycles for nearby parameters of that pattern. Box radii are $10^{-25}$ to $10^{-60}$, at 400 to 1100
+bits of precision. Each certificate runs in seconds on a laptop.
+
+\subsection{How the points were found}
+Certificates are only as good as the candidates fed to them. Candidates came from a continuation search
+(\texttt{search.py}): stage $k$ drives $L_{k-1}$ to zero while keeping $D-ST=L_1=\cdots=L_{k-2}=0$. This is done in
+double precision up to about order 4, then in multiprecision (mpmath). A pitfall worth recording: unconstrained
+Newton iterations slide onto \emph{centre} families, where every focus quantity vanishes and there are no isolated
+cycles. Pinning the next quantity $L_k$ away from zero while driving $L_{k-1}$ to zero avoids this. The search ran
+in about 100 independent chunks (one pattern and one random seed each), many of them by helper sessions.
+
+\subsection{Audits}
+Each claimed count was re-checked by a separate audit session that had not produced it. The checks were: re-running
+the certificate at other radii and precisions, sometimes with different choices of unknown entries; where applicable, an
+independent computation of $L_1$ by the Kuznetsov formula \cite{Kuznetsov2004} (used for the order-1 witnesses and
+as a spot check); and, for the claims audited in-house (not the re-certified points of \cite{WSD2026}), a
+Taylor-integration check that the
+per-turn drift of a trajectory near the certified point scales like $\rho^{2k+1}$, as an order-$k$ focus predicts
+(``drift exponent'' $2k+1$, for example 17 for order 8). For the omnivory point of order 3, a direct simulation of an
+unfolded system finds the three cycles (attracting, repelling, attracting) at the expected amplitudes. These audits
+are automated and were run by AI sessions. They are not a substitute for expert review.
+
+\section{The catalogue of triangle modules}\label{sec:catalogue}
+
+Table~\ref{tab:main} lists the best certified order for each of the 16 triangle patterns. We name species by their
+index in the certificate files. ``Obligate'' means a negative intrinsic growth rate $r_i$, so that the species
+cannot persist alone. The growth rates and entry ranges describe the certified point itself. The cycles occur at
+nearby parameters with the same signs.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l X c l@{}}
+\toprule
+Pattern & Ecology (who does what) & Cycles & Source / status \\
+\midrule
+\texttt{tri00} & three competitors & 8 & \cite{WSD2026}; re-certified here \\
+\texttt{tri10} & 1 is a mutualist of 2 and of 3; 2 eats 3 & \textbf{8} & ours, certified \\
+\texttt{tri02} & 1 eats 2; both compete with 3 & \textbf{8} & ours, certified \\
+\texttt{tri04} & 1, 2 mutualists; 3 eats 1; 2 and 3 compete & \textbf{8} & ours, certified \\
+\texttt{tri03} & plant 1 with two competing mutualist partners 2, 3 & \textbf{8} & ours, certified \\
+\texttt{tri13} & predator 1 eats two mutualists 2, 3 & \textbf{8} & ours, certified \\
+\texttt{tri11} & two mutualists 1, 2 that both eat 3 & \textbf{7} & ours, certified \\
+\texttt{tri12} & 1, 2 mutualists; 1 eats 3; 3 eats 2 & \textbf{7} & ours, certified \\
+\texttt{tri07} & chain 1 eats 2 eats 3, with 1 and 3 competing & \textbf{7} & ours, certified \\
+\texttt{tri05} & 1, 2 mutualists; 1 eats 3; 2 and 3 compete & \textbf{6} & ours, certified \\
+\texttt{tri06} & two predators 1, 3 share prey 2 and compete (exploitative + interference) & \textbf{5} & ours, certified \\
+\texttt{tri14} & omnivory: 1 eats 2 and 3; 2 eats 3 & \textbf{5} & ours, certified (2 published \cite{LiRomanovski2019}) \\
+\texttt{tri08} & one predator 1 on two competing prey 2, 3 & \textbf{5} & ours, certified \\
+\texttt{tri15} & predation loop: 1 eats 2, 2 eats 3, 3 eats 1 & \textbf{3} & ours, certified; ceiling conjectured \\
+\texttt{tri01} & 1, 2 mutualists, both compete with 3 & 0 (exact) & Theorem~\ref{thm:balanced} \\
+\texttt{tri09} & three mutualists & 0 (exact) & Theorem~\ref{thm:balanced} \\
+\bottomrule
+\end{tabularx}
+\caption{Best certified number of small limit cycles around one coexistence equilibrium, for each of the 16
+three-species triangle modules (all species self-limited). Every positive entry is a lower bound on the maximum for
+that pattern. The two zeros are exact and cover cycles of any size.}
+\label{tab:main}
+\end{table}
+
+\subsection{The certified points}
+Table~\ref{tab:certs} gives, for each positive entry of Table~\ref{tab:main}, the certificate file, the certified value
+of $L_k$, the growth rates at the point, and the range of the absolute values of the nonzero entries of $A$. Some
+points are ecologically mild (all entries within a factor of about 10 of each other), and some are extreme. We flag
+the extreme ones, because ecologists will rightly ask how special these parameter values are.
+
+\begin{table}[ht]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}l c l r l l@{}}
+\toprule
+Pattern & $k$ & Certificate (\texttt{certs/}) & $L_k$ (certified) & growth rates $r$ & $|A_{ij}|$ range \\
+\midrule
+\texttt{tri00} & 8 & \texttt{wsd2611\_order8} & $-4014$ & $+3.39,+2.34,+4.75$ & 0.40--1.9 \\
+\texttt{tri10} & 8 & \texttt{tri10\_order8} & $-0.1575$ & $-0.05,-0.93,+0.51$ & 0.10--1.0 \\
+\texttt{tri02} & 8 & \texttt{tri02\_order8} & $+0.3918$ & $+2.42,+5.00,+4.51$ & 0.31--4.0 \\
+\texttt{tri04} & 8 & \texttt{tri04\_order8} & $-42.82$ & $+0.39,+1.11,+0.33$ & 0.27--2.0 \\
+\texttt{tri03} & 8 & \texttt{tri03\_order8} & $+1.17\times10^{4}$ & $-3.19,+1.15,+8.17$ & 0.003--7.0 \\
+\texttt{tri13} & 8 & \texttt{tri13\_order8} & $+312.6$ & $-3.27,-3.60,+3.87$ & 0.038--4.4 \\
+\texttt{tri11} & 7 & \texttt{tri11\_order7} & $-7.87\times10^{-10}$ & $-2.56,-12.4,+12.5$ & 0.030--11.8 \\
+\texttt{tri12} & 7 & \texttt{tri12\_order7} & $-1.15\times10^{12}$ & $-8.92,+4.63,-0.30$ & 0.22--7.8 \\
+\texttt{tri07} & 7 & \texttt{tri07\_order7} & $-1.199\times10^{-5}$ & $+1.43,+1.25,+1.36$ & 0.18--1.8 \\
+\texttt{tri05} & 6 & \texttt{tri05\_order6} & $+872.2$ & $-0.32,-0.32,+4.97$ & 0.002--4.6 \\
+\texttt{tri06} & 5 & \texttt{tri06\_order5} & $-2.35\times10^{4}$ & $+1.92,+4.60,+3.43$ & 0.085--4.5 \\
+\texttt{tri14} & 5 & \texttt{tri14\_order5} & $-0.6951$ & $-0.86,-0.53,+3079$ & 0.030--1853 (extreme) \\
+\texttt{tri08} & 5 & \texttt{tri08\_order5} & $-0.2247$ & $-121.9,+39.2,+23.0$ & 0.006--118 (extreme) \\
+\texttt{tri15} & 3 & \texttt{tri15\_order3} & $+0.005791$ & $+9.17,+0.92,+10.2$ & 0.077--8.5 \\
+\bottomrule
+\end{tabular}
+\caption{The certificates behind Table~\ref{tab:main}. Values are rounded; the files hold the exact decimals. The size
+of $L_k$ depends on the time scaling and is not meaningful by itself; only its certified sign and nonvanishing
+matter. Species are numbered as in the certificate files.}
+\label{tab:certs}
+\end{table}
+
+\subsection{Ecological reading of the records}
+A few features stand out.
+
+\emph{Eight cycles without pure competition.} Five patterns reach the method's limit of 8 outside pure
+competition: \texttt{tri10}, where species 1 is a mutualist of both 2 and 3 while 2 eats 3; \texttt{tri02}, where
+a predator and its prey both compete with a third species; \texttt{tri04}, where a predator eats one of
+two mutualists and competes with the other; \texttt{tri13}, where a predator eats both of two mutualists; and \texttt{tri03}, where a plant that cannot grow on its own
+depends on two mutualist partners that compete with each other (no predation at all). The \texttt{tri04} point is the mildest of our
+own order-8 points: all entries lie between 0.27 and 1.97, and all three species grow on their own. (The
+re-certified competitive point of \cite{WSD2026}, with entries between 0.40 and 1.92, is milder still.) The
+\texttt{tri02} point is also moderate, with entries between 0.31 and 4.0. Among the order-7 points, the food chain
+with top--bottom competition (\texttt{tri07}) is the mildest: all three species grow on their own and every
+entry lies between 0.18 and 1.76.
+
+\emph{Omnivory.} An early survey of 61 order-3 points of the omnivory module all had $L_3<0$, which suggested that 3
+might be the maximum there. A wider search found an order-5 point (\texttt{tri14}), so that guess was wrong. The
+order-5 point is extreme: both consumers are obligate, and the basal resource is very productive and heavily
+consumed. We also certified order 3 for the classic omnivory module in which only the resource is self-limited
+(\texttt{omnivory\_noself23\_order3}).
+
+\emph{Mutualism raises the count.} Six of the nine patterns with 7 or 8 cycles contain mutualism. Several record
+points have obligate mutualists (negative growth rates) whose persistence depends on their partner. Mutualism can
+also run away: at the \texttt{tri12} Hopf points the mutualist pair grows without bound from some starting
+states, so for that record we claim small cycles near the equilibrium but no permanence of the community.
+
+\emph{The predation loop is low.} The rock--paper--scissors loop \texttt{tri15} reaches only order 3, and every
+attempt to go further lands on a centre (Section~\ref{sec:ceiling}).
+
+\section{Which three-species webs can oscillate}\label{sec:which}
+
+\begin{theorem}[mutualist triangles never cycle]\label{thm:balanced}
+Let $A_{jj}\ge 0$ for all $j$, and suppose there is a sign vector $s\in\{\pm1\}^3$ with $s_is_jA_{ij}\le 0$ for all
+$i\ne j$ (the pattern is \emph{balanced}), and that for each $i$ some $j\ne i$ has $A_{jj}-s_is_jA_{ij}>0$. Then
+\eqref{eq:lv} has no nonconstant periodic orbit in the open orthant, for any growth rates $r\in\R^3$.
+\end{theorem}
+The hypotheses hold whenever all $A_{jj}>0$ and the pattern is \texttt{tri09} (three mutualists, $s=(1,1,1)$) or
+\texttt{tri01} ($s=(1,1,-1)$). No assumption is made on boundedness, on the growth rates, or on the existence of an
+equilibrium.
+
+\begin{proof}[Sketch of proof]
+In coordinates $w_i=s_i\log x_i$ the system becomes cooperative on $\R^3$. By Kamke's comparison theorem
+\cite{Smith1995} no two points of a periodic orbit $\Gamma$ are ordered, so $\Gamma$ is the graph of a function over
+the plane $e^\perp$, $e=(1,1,1)$, with a ``no-order'' Lipschitz bound. Extending this function by an inf-convolution
+gives a Lipschitz spanning surface whose normal lies in the closed positive cone almost everywhere. The field
+$G=g\times e$ has zero circulation along $\Gamma$. Its curl has components
+$\sum_{j\ne i}x_j(A_{jj}-s_is_jA_{ij})>0$. Stokes' theorem on the surface then gives a contradiction. This is the
+curl method of Busenberg and van den Driessche \cite{BvdD1993}, as used for competitive and
+competitor--competitor--mutualist LV systems \cite{vdDZeeman1998,GYW2006}. Here the spanning surface is built
+directly from the orbit, so no dissipativity is needed. The full proof, including a Stokes lemma for Lipschitz
+graphs, is in the repository (\texttt{ledger/lv3-balanced-no-cycles.md}).
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:balanced} is short, and may be known to experts. Related classifications for three-dimensional
+monotone LV systems exist \cite{LiangJiang2002}. We have not been able to read that paper, and we claim no novelty
+until an expert has checked.
+\end{remark}
+
+\begin{theorem}[which webs can oscillate]\label{thm:classify}
+Among the 30 self-limited three-species LV interaction patterns (up to relabelling), exactly 12 never have a
+nonconstant periodic orbit, for any magnitudes and growth rates:
+\begin{itemize}
+\item the balanced patterns: the empty web, each single link, the two-link paths mutualism--mutualism,
+competition--mutualism and competition--competition, and the triangles \texttt{tri01} and \texttt{tri09};
+\item the predation forests: a food chain, one predator on two prey, and two predators on one prey.
+\end{itemize}
+Each of the other 18 patterns (the 14 non-balanced triangles and the four two-link webs that mix predation with
+competition or mutualism) has a limit cycle for some parameters.
+\end{theorem}
+\begin{proof}[Proof outline]
+Balanced patterns are covered by Theorem~\ref{thm:balanced}. For predation forests, a periodic orbit forces an
+interior equilibrium $p$ (by time averaging \cite{HofbauerSigmund1998}). Volterra's function
+$V=\sum_i d_i(x_i-p_i\log x_i)$, with weights $d_i$ chosen along the tree so that $DA$ has an antisymmetric
+off-diagonal part, satisfies $\dot V=-\sum_i d_iA_{ii}(x_i-p_i)^2$, which rules out periodic orbits. For each of the 18
+remaining patterns a certified weak focus of order $k\ge 1$ gives a limit cycle. Completeness of the list is checked
+by a script that enumerates all 125 labelled patterns (\texttt{classify.py}).
+\end{proof}
+
+In ecological words: \emph{a three-species LV web can oscillate exactly when it contains predation and is not a pure
+predation chain or tree, or it has no predation and an odd number of competitive links in a closed triangle.} We found
+no paper that states this dichotomy, but it is assembled from classical ingredients and may be known.
+
+\subsection{The simplest oscillating webs}
+The four two-link webs that can oscillate are the smallest LV communities with limit cycles. Table~\ref{tab:paths}
+gives our best certified counts. Remark~\ref{rem:eight} shows that our method cannot certify more than 6 for these
+webs, and \texttt{path\_M\_eaten} reaches that limit.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l X c l l@{}}
+\toprule
+Web & Ecology & Cycles & growth rates $r$ & $|A_{ij}|$ range \\
+\midrule
+\texttt{path\_M\_eaten} & two mutualists 1, 2; 3 eats 2 & \textbf{6} & $-1.56,-9.74,-8.75$ & 0.38--18.4 \\
+\texttt{path\_C\_eats} & 1, 2 compete; 2 eats 3 & \textbf{5} & $+1.15,+20.2,+0.85$ & 0.15--20.6 \\
+\texttt{path\_M\_eats} & two mutualists 1, 2; 2 eats 3 & \textbf{5} & $-4.03,-15.4,+30.8$ & 0.094--31 \\
+\texttt{path\_C\_eaten} & 1, 2 compete; 3 eats 2 & \textbf{4} & $+3.27,+48.8,-32.2$ & 0.075--40.9 \\
+\bottomrule
+\end{tabularx}
+\caption{Two-link webs that can oscillate (all species self-limited). Counts are certified lower bounds. For
+\texttt{path\_C\_eats} the milder of two certified points is shown. For \texttt{path\_C\_eaten} (certificate \texttt{path\_C\_eaten\_order4}, $L_4=-117.1$) the
+predator is obligate; 400 search starts reached order 4 at best.}
+\label{tab:paths}
+\end{table}
+
+\section{A ceiling conjecture for the predation loop}\label{sec:ceiling}
+In the loop \texttt{tri15} (1 eats 2, 2 eats 3, 3 eats 1), every search that drove $L_3$ to zero while holding
+$L_1=L_2=0$ found $L_4$, $L_5$ and $L_6$ vanishing as well, to 40--60 digits: these were centres. We identified two
+mechanisms and proved that each gives a centre.
+
+\begin{proposition}[two centre mechanisms]\label{prop:centres}
+Let $p$ be an interior equilibrium of \eqref{eq:lv} at which the Jacobian has eigenvalues $\pm i\omega$ and
+$-\tau$, with $\omega>0$ and $\tau\ne 0$. Then $p$ is a centre (all focus quantities vanish) in either of the cases
+\begin{enumerate}
+\item[(a)] equal growth rates, $r_1=r_2=r_3\ne 0$;
+\item[(b)] with $K_i=r_i/A_{ii}\ne0$, the plane $\{\sum_i x_i/K_i=1\}$ through the three single-species carrying
+capacities is invariant and contains $p$.
+\end{enumerate}
+\end{proposition}
+In case (a), projecting to the simplex gives a time-rescaled replicator equation, which is equivalent to a planar LV
+system \cite{HofbauerSigmund1998}. A planar LV system with a purely imaginary pair at its interior equilibrium is a
+centre, and the total population then has one periodic solution over each projected orbit. In case (b) the
+invariant plane is the centre eigenspace, and the flow on it is planar LV. Both are classical in spirit. Of six
+high-precision degenerate points, four fit (b) and two fit (a) to within $10^{-33}$ or better.
+
+\begin{conjecture}\label{conj:loop}
+In the predation loop \texttt{tri15} with self-limitation, at a Hopf point with the pattern's signs,
+$L_1=L_2=L_3=0$ implies case (a) or case (b). In particular there is no weak focus of order 4 or more, and at most 3
+small limit cycles bifurcate from a weak focus.
+\end{conjecture}
+If true, this would be the first ceiling for a three-species LV pattern that can oscillate. A proof is a
+centre--focus problem in 7 parameters. A direct elimination looks out of reach, since $L_1$ alone has a numerator of
+about 35{,}000 terms. A parametrisation adapted to (a) and (b), or certified numerical algebraic geometry, look more
+promising.
+
+\section{Beyond three species: nine cycles with a top predator}\label{sec:four}
+With three species, the transversal method of Section~\ref{sec:method} cannot certify more than 8 small cycles
+(Remark~\ref{rem:eight}). A fourth species adds parameters: a fully linked four-species web has 16 entries, or 15
+after time scaling. So the parameter count no longer caps the order at 8. We tested whether adding a species to one of
+our richest modules raises the count.
+
+\emph{Setting.} The model is \eqref{eq:norm} with four species. Let $c_k$ be the sum of the $k\times k$ principal
+minors of $A$. The Jacobian $-A$ has a pair $\pm i\omega$ exactly when
+\[
+  H := c_1c_2c_3 - c_3^2 - c_1^2c_4 = 0, \qquad \omega^2 = c_3/c_1 > 0 .
+\]
+($H$ is the Hurwitz determinant; by Orlando's formula it is the product of the pairwise sums of the eigenvalues of
+$-A$.) If $c_1\ne0$ and $c_4\ne0$, the other two eigenvalues stay off the imaginary axis, and $H$ plays the role that
+$D-ST$ plays for three species in Proposition~\ref{prop:bautin}. The focus quantities are computed on the
+two-dimensional centre manifold, and the certificate is the same Krawczyk test, now on $(H,L_1,\dots,L_{k-1})$.
+
+\emph{Result (ours, computer-certified).} Take the \texttt{tri02} module (1 eats 2; 1 and 3 compete; 2 and 3
+compete) and add a top predator, species 4, that eats all three, with every species self-limited. This web has a weak
+focus of \textbf{order 9}, so \textbf{9 small limit cycles} surround one coexistence point. That is one more than the
+best count we know for any three-species web. At the certified point all four growth rates are positive
+($+2.56,+6.64,+5.73,+2.31$; the top predator has other food), and the entries lie between 0.066 and 5.83. The predator
+gets most of its benefit from species 1 and harms all three prey only lightly. The other two eigenvalues are stable
+($c_1\approx10.31>0$, $c_4\approx214.6>0$), so the small cycles lie on an attracting surface in the full
+four-species system. The certificate (\texttt{explorer/lv4-limit-cycles/certs/tri02\_top\_order9.json}) gives
+$L_9\approx 1.463\times10^{5}$ and runs in about 20 seconds. An internal audit passed. It included an independent
+Poincar\'e-map simulation in which the per-turn drift scales with exponent close to $19=2\cdot9+1$, as an order-9
+focus predicts. As a baseline, a fourth species that only eats species 1 of the same module gives a certified order
+8 (\texttt{tri02\_top1\_order8.json}).
+
+\emph{Context.} For four competitors, Li and Wu \cite{LiWu2026} prove that at least five limit cycles can coexist,
+combining interior cycles with cycles on the boundary of the carrying simplex. We found no published count of more
+than a few small cycles around a single interior point of a four-species LV system. Four-species LV systems can also
+be chaotic, so we make no claim beyond small cycles near one equilibrium. As with all counts here, 9 is a lower bound.
+Searches that attach a fourth species with other ecological roles are ongoing.
+
+\section{What the results do and do not say for ecology}\label{sec:eco}
+\emph{What they say.} The interaction pattern alone does not cap the oscillatory repertoire of a three-species
+module at a small number. Patterns that mix mutualism or competition with predation can support as many nested
+cycles as the most complex competitive systems known. In a nested family of small cycles, attracting and repelling
+cycles alternate. So for fixed parameters a module can have several distinct stable oscillations, and which one it
+follows depends on its history. Conversely, all-mutualist triangles and predation chains and trees can never
+oscillate, whatever the strengths and growth rates.
+
+\emph{What they do not say.} The cycles here are \emph{small}: they bifurcate from a weak focus, and they exist only
+in a narrow window of parameter space near the certified point. Near such a point the drift between neighbouring
+cycles is extremely slow. In one simulation the drift rate was about $10^{-10}$ per unit time, and a perturbed
+trajectory had not settled after 400 time units. Such structures would be hard to observe in noisy data. Whether
+comparable numbers of \emph{large}, robust cycles exist is an open question. LV dynamics also leave out functional
+responses, stage structure, and environmental change. We view the catalogue as a map of what the simplest model
+allows, not as a prediction for any real community.
+
+\section{Reproducibility}\label{sec:repro}
+Everything is in the public repository \repo{}:
+\begin{itemize}
+\item \texttt{explorer/lv3-limit-cycles/}: the normal-form code (\texttt{focus.py}), the certifier
+(\texttt{cert.py}), the searches (\texttt{search.py}, \texttt{fast.py}), the pattern list (\texttt{patterns.py}),
+the classification script (\texttt{classify.py}), the balanced-web checks (\texttt{balanced\_check.py}), the centre
+checks for the predation loop (\texttt{tri15\_centres.py}), all certificate inputs (\texttt{certs/}), and all search
+logs (\texttt{logs/}).
+\item \texttt{ledger/lv3-limit-cycles.md} and the linked notes: claim history, full proofs of
+Theorems~\ref{thm:balanced} and~\ref{thm:classify} and Proposition~\ref{prop:centres}, and audit verdicts
+(\texttt{ledger/audits.md}).
+\item \texttt{papers/lv3-catalogue/reproduce.sh}: re-runs every certificate cited in Tables~\ref{tab:certs}
+and~\ref{tab:paths}. It needs only \texttt{pip install python-flint mpmath}. Each certificate prints
+\texttt{"certified": true}. The script also re-runs the four-species certificate of Section~\ref{sec:four} (this needs \texttt{numpy} and \texttt{scipy} too). On 30 November 2026 all 26 three-species certificates (the 14 in Table~\ref{tab:certs}, the other three of \cite{WSD2026}, the two order-3 omnivory points, a second \texttt{tri07} point, and six two-link certificates) certified, in about a minute in total on one core.
+\end{itemize}
+A typical command is \texttt{python3 cert.py certs/tri02\_order8.json --rad 50 --prec 1100}. The certificate files
+are plain JSON: the sign pattern, the matrix as decimal strings, the order, and the list of unknown entries.
+
+\section{How this work was done}\label{sec:ai}
+The author directed this project, chose the questions and the ecological framing, and checked the write-up for
+clarity. The mathematics, code, searches, certificates and audits were produced by AI tools (Anthropic's Claude
+models). Separate AI sessions ran searches in parallel, and a separate AI session audited each claim before it was
+recorded. The contributor Ben Bailey (GitHub: RocketSloth) ran a number of the search chunks on their own computer, also with AI assistance. The certificates are rigorous given the correctness of the
+certifier code and of the interval library. Theorems~\ref{thm:balanced} and~\ref{thm:classify} and
+Proposition~\ref{prop:centres} are proved by hand, but these proofs have so far been checked only by AI auditors.
+\textbf{No human expert has yet reviewed any of this work.} We would be grateful for corrections.
+
+\section*{Acknowledgements}
+We thank the authors of \cite{WSD2026} for publishing their certificates, which let us test our certifier against an
+independent implementation. We thank Ben Bailey (RocketSloth) for running search chunks for this project on their own
+hardware, including searches of the two-link webs.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{Arb} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE
+Trans. Comput.} 66(8) (2017) 1281--1292. doi:10.1109/TC.2017.2690633.
+
+\bibitem{BascompteMelian2005} J.~Bascompte, C.~J.~Meli\'an, Simple trophic modules for complex food webs,
+\emph{Ecology} 86(11) (2005) 2868--2873. doi:10.1890/05-0101.
+
+\bibitem{Bautin1952} N.~N.~Bautin, On the number of limit cycles which appear with the variation of coefficients
+from an equilibrium position of focus or center type, \emph{Mat. Sb. (N.S.)} 30(72) (1952) 181--196 (in Russian);
+English translation: \emph{Amer. Math. Soc. Translation} no.~100 (1954).
+
+\bibitem{BvdD1993} S.~Busenberg, P.~van den Driessche, A method for proving the non-existence of limit cycles,
+\emph{J. Math. Anal. Appl.} 172(2) (1993) 463--479. doi:10.1006/jmaa.1993.1037.
+
+\bibitem{GyllenbergYan2009} M.~Gyllenberg, P.~Yan, Four limit cycles for a three-dimensional competitive
+Lotka--Volterra system with a heteroclinic cycle, \emph{Comput. Math. Appl.} 58(4) (2009) 649--669.
+doi:10.1016/j.camwa.2009.03.111.
+
+\bibitem{GYW2006a} M.~Gyllenberg, P.~Yan, Y.~Wang, A 3D competitive Lotka--Volterra system with three limit cycles:
+a falsification of a conjecture by Hofbauer and So, \emph{Appl. Math. Lett.} 19(1) (2006) 1--7.
+doi:10.1016/j.aml.2005.01.002.
+
+\bibitem{GYW2006} M.~Gyllenberg, P.~Yan, Y.~Wang, Limit cycles for competitor--competitor--mutualist
+Lotka--Volterra systems, \emph{Physica D} 221(2) (2006) 135--145. doi:10.1016/j.physd.2006.07.016.
+
+\bibitem{HanYu2012} M.~Han, P.~Yu, \emph{Normal Forms, Melnikov Functions and Bifurcations of Limit Cycles},
+Applied Mathematical Sciences 181, Springer (2012).
+
+\bibitem{HofbauerSigmund1998} J.~Hofbauer, K.~Sigmund, \emph{Evolutionary Games and Population Dynamics},
+Cambridge University Press (1998).
+
+\bibitem{HofbauerSo1994} J.~Hofbauer, J.~W.-H.~So, Multiple limit cycles for three dimensional Lotka--Volterra
+equations, \emph{Appl. Math. Lett.} 7(6) (1994) 65--70. doi:10.1016/0893-9659(94)90095-7.
+
+\bibitem{Holt1997} R.~D.~Holt, Community modules, in A.~C.~Gange, V.~K.~Brown (eds.), \emph{Multitrophic
+Interactions in Terrestrial Ecosystems} (36th Symposium of the British Ecological Society), Blackwell Science,
+Oxford (1997) 333--349.
+
+\bibitem{HoltPolis1997} R.~D.~Holt, G.~A.~Polis, A theoretical framework for intraguild predation, \emph{Amer.
+Nat.} 149(4) (1997) 745--764. doi:10.1086/286018.
+
+\bibitem{HuLuLuo2023} M.~Hu, Z.~Lu, Y.~Luo, Four limit cycles in three-dimensional Lotka--Volterra competitive
+systems with classes 28, 30 and 31 in Zeeman's classification via automatic search, preprint arXiv:2301.06809
+(2023).
+
+\bibitem{HuLuLuo2026} M.~Hu, Z.~Lu, Y.~Luo, Four limit cycles in three-dimensional competitive Lotka--Volterra
+systems of class 28 in Zeeman's classification, preprint arXiv:2603.24612 (2026).
+
+\bibitem{Krawczyk1969} R.~Krawczyk, Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken,
+\emph{Computing} 4(3) (1969) 187--201. doi:10.1007/BF02234767.
+
+\bibitem{Kuznetsov2004} Yu.~A.~Kuznetsov, \emph{Elements of Applied Bifurcation Theory}, 3rd ed., Applied
+Mathematical Sciences 112, Springer (2004).
+
+\bibitem{LiJiang2024} Y.~Li, J.~Jiang, Multiplicity on limit cycles of 3D Lotka--Volterra competitive systems,
+\emph{J. Dynam. Differential Equations} 36(3) (2024) 2007--2039. doi:10.1007/s10884-022-10233-3.
+
+\bibitem{LiRomanovski2019} Y.~Li, V.~G.~Romanovski, Hopf bifurcations in a predator--prey model with an omnivore,
+\emph{Qual. Theory Dyn. Syst.} 18(3) (2019) 1201--1224. doi:10.1007/s12346-019-00333-9.
+
+\bibitem{LiWu2026} Y.~Li, W.~Wu, Coexistence of boundary limit cycles and interior limit cycles in the 4D
+Lotka--Volterra competitive system, \emph{Internat. J. Bifur. Chaos} 36(10) (2026) 2650137.
+doi:10.1142/S0218127426501373.
+
+\bibitem{LiangJiang2002} X.~Liang, J.~Jiang, The classification of the dynamical behavior of 3-dimensional type K
+monotone Lotka--Volterra systems, \emph{Nonlinear Anal.} 51(5) (2002) 749--763.
+doi:10.1016/S0362-546X(01)00860-4.
+
+\bibitem{LlibreXiao2014} J.~Llibre, D.~Xiao, Global dynamics of a Lotka--Volterra model with two predators competing
+for one prey, \emph{SIAM J. Appl. Math.} 74(2) (2014) 434--453. doi:10.1137/130923907.
+
+\bibitem{LuLuo2003} Z.~Lu, Y.~Luo, Three limit cycles for a three-dimensional Lotka--Volterra competitive system
+with a heteroclinic cycle, \emph{Comput. Math. Appl.} 46(2--3) (2003) 231--238.
+doi:10.1016/S0898-1221(03)90027-7.
+
+\bibitem{McCann1998} K.~McCann, A.~Hastings, G.~R.~Huxel, Weak trophic interactions and the balance of nature,
+\emph{Nature} 395(6704) (1998) 794--798. doi:10.1038/27427.
+
+\bibitem{Milo2002} R.~Milo, S.~Shen-Orr, S.~Itzkovitz, N.~Kashtan, D.~Chklovskii, U.~Alon, Network motifs: simple
+building blocks of complex networks, \emph{Science} 298(5594) (2002) 824--827. doi:10.1126/science.298.5594.824.
+
+\bibitem{Moore1977} R.~E.~Moore, A test for existence of solutions to nonlinear systems, \emph{SIAM J. Numer. Anal.}
+14(4) (1977) 611--615. doi:10.1137/0714040.
+
+\bibitem{Roussarie1998} R.~Roussarie, \emph{Bifurcations of Planar Vector Fields and Hilbert's Sixteenth Problem},
+Progress in Mathematics 164, Birkh\"auser (1998).
+
+\bibitem{Smith1995} H.~L.~Smith, \emph{Monotone Dynamical Systems: An Introduction to the Theory of Competitive and
+Cooperative Systems}, Mathematical Surveys and Monographs 41, Amer. Math. Soc. (1995).
+
+\bibitem{Stouffer2007} D.~B.~Stouffer, J.~Camacho, W.~Jiang, L.~A.~N.~Amaral, Evidence for the existence of a robust
+pattern of prey selection in food webs, \emph{Proc. R. Soc. B} 274(1621) (2007) 1931--1940.
+doi:10.1098/rspb.2007.0571.
+
+\bibitem{vdDZeeman1998} P.~van den Driessche, M.~L.~Zeeman, Three-dimensional competitive Lotka--Volterra systems
+with no periodic orbits, \emph{SIAM J. Appl. Math.} 58(1) (1998) 227--234. doi:10.1137/S0036139995294767.
+
+\bibitem{WangHuangWu2011} Q.~Wang, W.~Huang, H.~Wu, Bifurcation of limit cycles for 3D Lotka--Volterra competitive
+systems, \emph{Acta Appl. Math.} 114(3) (2011) 207--218. doi:10.1007/s10440-011-9609-7.
+
+\bibitem{WSD2026} H.~A.~Wang, Y.~Shao, W.~P.~Dai, Eight limit cycles in a three-dimensional competitive
+Lotka--Volterra system, preprint arXiv:2611.29524 (2026).
+
+\bibitem{YuHanXiao2016} P.~Yu, M.~Han, D.~Xiao, Four small limit cycles around a Hopf singular point in 3-dimensional
+competitive Lotka--Volterra systems, \emph{J. Math. Anal. Appl.} 436(1) (2016) 521--555.
+doi:10.1016/j.jmaa.2015.12.002.
+
+\bibitem{Zeeman1993} M.~L.~Zeeman, Hopf bifurcations in competitive three-dimensional Lotka--Volterra systems,
+\emph{Dynam. Stability Systems} 8(3) (1993) 189--216. doi:10.1080/02681119308806158.
+
+\end{thebibliography}
+
+\appendix
+\section{Items to check before submission}
+\begin{itemize}
+\item The bibliographic data of every reference were checked on 29 November 2026 against publisher metadata
+(Crossref), the arXiv pages, or the author's own publication list. For most papers only the abstract was read.
+\item Read \cite{LiRomanovski2019}, \cite{GYW2006}, \cite{LiangJiang2002} and \cite{LiWu2026} in full, and
+state precisely how their sign patterns and results relate to ours.
+\item Expert check of Theorem~\ref{thm:balanced} (in particular the Lipschitz Stokes lemma) and of the novelty of
+Theorems~\ref{thm:balanced} and~\ref{thm:classify}.
+\item Update the counts from the repository ledger immediately before submission; searches are ongoing.
+\end{itemize}
+
+\end{document}

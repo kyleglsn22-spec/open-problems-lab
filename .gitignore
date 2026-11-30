@@ -5,3 +5,5 @@ __pycache__/
 
 # large generated data
 explorer/erdos757/slack/blocks12.json
+explorer/erdos64/cubgen
+explorer/erdos757/cell25/ext

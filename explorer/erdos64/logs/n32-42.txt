@@ -1,0 +1,7 @@
+# cubgen n -f 4,8,16 -q (unsharded; every power of 2 <= n checked on accepted graphs). Rerun 2026-11-29 after the audit, 1 core, Linux x86-64
+TOTAL n=32 accepted=0 hits=0 nodes=23172 split_nodes=18
+TOTAL n=34 accepted=0 hits=0 nodes=51814 split_nodes=18
+TOTAL n=36 accepted=0 hits=0 nodes=113320 split_nodes=18
+TOTAL n=38 accepted=0 hits=0 nodes=246198 split_nodes=18
+TOTAL n=40 accepted=0 hits=0 nodes=523438 split_nodes=18
+TOTAL n=42 accepted=0 hits=0 nodes=1086518 split_nodes=18

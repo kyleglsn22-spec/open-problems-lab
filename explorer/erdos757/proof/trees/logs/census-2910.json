@@ -1,0 +1,37 @@
+{
+ "version": "tree_check 1.0",
+ "file": "census_n14_m12_classes.jsonl.gz",
+ "step": 1,
+ "rows": 2910,
+ "rows_bound_exceeds_budget": {
+  "maxdeg": 45,
+  "maxdegR": 50
+ },
+ "gap_bound_minus_tau": {
+  "cut": {
+   "0": 2910
+  },
+  "maxdeg": {
+   "0": 2865,
+   "1": 45
+  },
+  "maxdegR": {
+   "0": 2860,
+   "1": 50
+  },
+  "scanRL": {
+   "0": 2910
+  },
+  "scanLR": {
+   "0": 2910
+  },
+  "tree": {
+   "0": 2910
+  }
+ },
+ "tree_gap_by_slackA": {
+  "0": {
+   "0": 2910
+  }
+ }
+}

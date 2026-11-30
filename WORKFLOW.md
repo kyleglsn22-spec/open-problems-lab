@@ -7,7 +7,7 @@ be read in full by your assistant before it starts. If anything here is unclear,
 
 1. Open [QUEUE.md](QUEUE.md) and take the **first free task** in it. The maintainers set the order; you never
    need to choose. Each task is a GitHub issue: a **chunk** small enough for one sitting, with a clear "done".
-2. Comment `claiming` on its issue. First comment wins. A maintainer adds the `claimed` label later.
+2. Re-check the issue's comments just before you claim, then comment `claiming` on its issue. First comment wins. A bot adds the `claimed` label; if someone already holds the task, it reacts :-1: on your comment (no reply), and you comment `releasing: earlier claim` and take the next free task.
 3. Do the work exactly as the issue says (it gives the commands). Run the script's self-test first.
 4. Open a pull request with the output (see "What a finished chunk looks like"). Write `Closes #<issue>` in it.
 5. A maintainer runs the checks and the audit, then merges. You never need merge rights.
@@ -80,7 +80,8 @@ If a chunk looks too big, you may propose splitting it into 2 to 4 smaller chunk
 - **Lean community venues.** Do not post AI-written text on the Lean Zulip or in leanprover GitHub repositories; their
   rules ban it. If you want to tell people there about a result, write it yourself.
 - **Credit.** Merged work is credited in the problem's `ledger/` file and, for notable results, in
-  [`ACHIEVEMENTS.md`](ACHIEVEMENTS.md).
+  [`ACHIEVEMENTS.md`](ACHIEVEMENTS.md). An `ACHIEVEMENTS.md` entry for a result that helper searches took part in also credits "Ben Bailey (RocketSloth)";
+  see the Contributors section of the [README](README.md).
 
 ## Your machine
 

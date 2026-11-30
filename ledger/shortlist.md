@@ -165,6 +165,8 @@ Fresh disproofs checked against AFTD (kb generated 2026-11-27):
 | 16 | Solubilizer Conjecture A.1 (LLM-mined): if `Sol_G(x) ∩ Sol_G(y)` is non-empty it contains a non-trivial normal subgroup of the non-solvable group `G` (`A₅`, `x` a 5-cycle, `y = x²`) | 2412.16177v1 (NeurIPS 2024 MATH-AI workshop); counterexample by Demonstrandum (artifacts repo, 2026) | No (AFTD: not listed; source has Python checkers only) | **SOL-1:** Lean disproof; see ledger/solubilizer.md |
 | 17 | Alon's graph coupon-collector conjecture: unions of `K_{d+1}` maximize the expected coverage time among `d`-regular graphs (`C₄ ⊔ C₅` beats `3K₃`, 9 vertices) | Deng–Wang 2611.11345v1, eq. (21) | No (AFTD lists only the paper's follow-up open problems OP-1376/1377) | **ALON-1:** Lean disproof; see ledger/alon-coupon-collector.md |
 | 18 | Hessian conjecture HC_5: constant nonzero Hessian determinant ⇒ polynomial gradient inverse (Meng–Yang degree-14 polynomial in 5 variables, `det Hess = 128`, gradient collides at `(±1, ∓3/2, 0, 0, 0)`) | Meng–Yang 2607.22198v2, Thm 6.1 | No (AFTD: not listed; source has Python checks only) | **HC-5:** Lean disproof; see ledger/hessian-conjecture.md |
+| 19 | Gravier–Maffray–Mohar clique-partition conjecture `f(G) = w(G)` (and Wu–Zhang extension): `G₅,₄ = C₅[K₄]`, 20 vertices, `f ≤ C(50,20) < C(20,8)² C(20,4) = w` | 2611.07924v1, Thm 1.3 | No (AFTD cites 2611.07924 only for the definitions and Thm 6.1, stated and unproved; nothing on Thm 1.3 or the conjecture; paper proof is by hand) | **GMM-1:** Lean disproof; see ledger/clique-partition.md |
+| 20 | Lovász 1975: every `r`-partite `r`-uniform hypergraph has `r − 1` vertices whose deletion reduces `ν` (`r = 3`: line hypergraph of `GP(11, 2)`, 33 vertices) | Abiad–Garbe–Povill–Spiegel 2506.21286 (first: Clow–Haxell–Mohar 2505.05339) | No (AFTD: not listed; no Lean found for Lovász's conjecture; openai/math formalizes a separate Ryser counterexample for very large r) | **LOV-1:** Lean disproof; see ledger/lovasz-matching.md |
 
 Also seen (QC-1 scouting): Game of Cycles parity conjecture 2610.15145 (15-vertex spider; game tree too big for
 the kernel), Gamma-Theta eternal domination 2609.11500 (243 vertices, ~2M dominating sets), h-perfect almost-kernel
@@ -174,3 +176,51 @@ Kronecker counterexamples (authors' own Lean), Bapat–Sunder real 2611.23269 (3
 Also seen: Wormald's linear-forest conjecture counterexample 2610.00086 (authors' own Lean proof; skip); Alon–Krivelevich
 choosability 2610.42094 (AFTD has it; skip).
 
+
+## Erdős prize problems, hard list (added 2026-11-29)
+
+Checked against erdosproblems.com pages and forum threads on 2026-11-29. Ranked by likely payoff for us
+(prize × chance we add something new × fit for our tools). None is ready for helper chunks yet: each needs a
+builder seat to write and validate a search first.
+
+| Rank | Problem | Prize | What is already known (prior computations) | What we could do |
+| --- | --- | --- | --- | --- |
+| 1 | #64 Erdős–Gyárfás: does every graph with minimum degree ≥ 3 have a cycle of length 4, 8, 16, …? | $1000 | True for large minimum degree (Liu–Montgomery 2020) and many families. Computer bounds: a cubic counterexample needs ≥ 30 vertices (Markström 2004); bipartite ≥ 32 (Nowbandegani–Esfandiari 2011); cubic bipartite ≥ 60 (Tranquilli, arXiv 2608.02675) and ≥ 64 by an unrefereed forum search (sallerk, github sallerk/erdos-notes p64, Aug 2026). That forum search reached only n ≤ 34 for general cubic graphs. A minimal counterexample has > 2/3 of its vertices of degree 3 (forum, Carr + follow-up) | Exhaustive search of general cubic graphs beyond n = 34 with C4/C8/C16 pruning (orderly generation, validated against nauty counts), then split by n and first-branch into helper chunks. A counterexample is very unlikely; a new published-style lower bound for the cubic case is realistic |
+| — | #634: which n allow a triangle to be cut into n congruent triangles? (19 was the smallest open case) | $25 | **19 already settled by others**: Beeson and Roşu, arXiv 2607.23453 (v4, 2026-11-10), prove that no triangle can be cut into N congruent triangles for any prime N > 3 with N ≡ 3 mod 4 (so 19 is impossible), with a Lean formalization. Their Laczkovich library is not yet independently audited, and v1–v3 had retracted proofs for two tile shapes. Composite n are still open in general | Dropped from the hard list: the smallest open case is gone. Possible later work: an independent audit of their Laczkovich library, or the smallest open composite n |
+| 2 | #128 Erdős–Rousseau: triangle-free graph where every set of ≥ ⌊n/2⌋ vertices spans > n²/50 edges? | $250 | Known with 1/16 (EFRS 1994), 27/1024 (Razborov 2022), and for very sparse or dense graphs (Keevash–Sudakov, Norin–Yepremyan). Forum search (Cormundus, github cormundus/erdos-128-census, Jul 2026): all strongly regular triangle-free graphs, weighted blow-ups of all triangle-free graphs on ≤ 7 vertices, and annealing up to n = 26 found nothing above 1/50 | Little room for a computer search to add value; a counterexample is believed not to exist and the flag-algebra side is the realistic route. Parked |
+| — | #97: convex polygon where every vertex has 4 equidistant others | $100 | **Already solved** (disproved, with a formal proof; page updated 16 Oct 2026). Dropped | Nothing to do |
+
+## Ecology hard list (added 2026-11-29)
+
+Raised by Kyle: real reintroductions (for example, grey wolves gone for about 70 years) depend on whether the
+species' niche still exists when it returns, and that depends on how long it was gone. Pure population models leave
+that out.
+
+| Rank | Problem | What is known / where we start | What we could do |
+| --- | --- | --- | --- |
+| 1 | **Reintroduction window**: how long can a species be absent before reintroduction fails? | Our LV3 work (PR 334, under audit) gives a 3-species omnivory Lotka–Volterra web with a certified order-3 weak focus (so 3 small limit cycles for nearby parameters); simulation (not rigorous) shows coexisting attracting cycles. The classical models have no memory of how long a species was gone. Rate-induced and delayed tipping (Ashwin, Wieczorek, Vitolo, Cox, Phil. Trans. R. Soc. A 2012; Ritchie, Alkhayuon, Cox, Wieczorek, "Rate-induced tipping in natural and human systems", Earth Syst. Dynam. 2023) give tools for fast–slow systems | Add one slow habitat or niche variable that decays while the species is absent and recovers when it is present (a fast–slow system). Compute, for each starting state, the critical absence time T* after which reintroduction lands in the collapse basin. Then look for a clean statement (a formula or bounds for T* in terms of the slow rate, or a proof that T* is finite or infinite) and certify examples. **Starts after LV3 settles** |
+| later | Permanence for 4 or more species | Hofbauer–Sigmund criteria exist; certified examples are sparse | Search plus certificates, like LV3 |
+| later | May stability–complexity: which interaction structures beat May's bound | Allesina–Tang 2012 for random structures | Exact or structured cases |
+| later | Invasion speed: when is the spreading speed linearly determined? | Known for cooperative systems (Weinberger–Lewis–Li 2002; Lewis–Li–Weinberger 2002); open for many competitive and predator–prey systems | Numerical counterexample search, then proofs |
+
+## Round 9 scouting (2026-11-29, evening): neglected problems with a search edge
+
+Sources swept: erdosproblems.com (every problem the site marks *falsifiable*, *decidable* or *verifiable*, read
+against its forum thread), Tao's optimizationproblems table, arXiv math.CO listings for October–November 2026, and
+the Epoch FrontierMath open-problem list. Each survivor had a 2026-activity check (arXiv latest versions, GitHub,
+forum, AFTD). Ranked by payoff × chance × fit for cheap parallel search plus exact certificates.
+
+| Rank | Problem | Open since / gap | 2026 activity | Why it fits us | First concrete step |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Integer Radon number of Z³**: is there an 11-point set of integer points in 3D with no integral Radon partition (no split into two parts whose convex hulls share an integer point)? Same question for 21 points in Z⁴. | Onn 1991; best bounds 11 ≤ r(Z³) ≤ 17 (Bezdek–Blokhuis 2003), only r(Z²) = 6 is known | One paper: RadonBench (arXiv 2610.33259, Nov 2026) ran PatternBoost, AlphaZero, AlphaEvolve and local search; best 11-point attempts have exactly **one** bad lattice point, none reached zero | A find is a single checkable certificate and moves a 35-year-old bound (r(Z³) ≥ 12). Our checker is exact integer arithmetic (Carathéodory: a lattice point is bad iff two disjoint ≤4-point subsets both contain it) | Done here: checker written; plain annealing rediscovers a 10-point Radon-free set in a minute. It lies in **two adjacent lattice planes**, which suggests layered ansätze (2–3 planes, planar Radon-free pieces) as the search space. Next: 11-point layered and free-box annealing chunks for helpers |
+| 2 | **Erdős #149, Δ = 4 case** (Erdős–Nešetřil): does every graph of maximum degree 4 have strong chromatic index ≤ 20? | Best proved bound 21 (Huang–Santana–Yu 2018); the 2-blow-up of C₅ attains 20 | No 2026 computer search found; Bi–Bradshaw–Dhawan–Xu (arXiv 2603.15207) prove the conjecture only for K_{t,t}-free graphs | A graph with Δ = 4 and strong chromatic index 21 disproves a famous Erdős case; checking a candidate is one SAT call | Write `sq(G)` as SAT on the square of the line graph; annealing over Δ ≤ 4 graphs on 11–30 vertices seeded from C₅[2] and its neighbours; exhaustive pass over all 4-regular graphs up to ~16 vertices |
+| 3 | **Cubic Kolmogorov (predator–prey-type) systems: most small limit cycles around a coexistence point**, MK(3) ≥ 7? | Record MK(3) ≥ 6 (Carvalho–Giné–Gouveia preprint, 2023); quartic ≥ 13, quintic ≥ 22 | Nothing newer found | Same weak-focus certification machinery as LV3 (ball arithmetic); an ecology-flavoured record | Offer to the food-web threads: port the LV3 focus-quantity pipeline to planar cubic Kolmogorov systems and hunt order-7 weak foci |
+| 4 | **Erdős #151** (Erdős–Gallai): is τ(G) ≤ n − H(n), where τ is the clique transversal number and H(n) the guaranteed independent set in triangle-free graphs? Erdős called it "perhaps completely wrongheaded". | Open since 1988; only τ ≤ n − √(2n) + O(1) | No computer search reported (forum quiet) | A small counterexample would be a headline; cheap to test (max cliques + CP-SAT hitting set) | Naive edge-flip annealing here only reaches equality at n = 6, 7, 9, 10 and falls short at 11–18. Next: search from Ramsey(3,k) graphs (which attain equality) by adding edges; exhaustive check n ≤ 10 needs a graph generator (nauty build not allowed here) |
+| 5 | **Holling–Tanner predator–prey model: a weak focus of order 3** (three small limit cycles)? | Gasull–Kooij–Torregrosa 1997 found 2 limit cycles via focus quantities; numerical reports of more, no certificate | Nothing newer found | Classical 2-species ecology model; planar focus quantities are exact and cheap | Compute the first 3–4 focus quantities symbolically; check whether the Hopf surface leaves enough freedom for order 3 |
+
+**Checked and dropped (done or crowded):**
+- Erdős #617 (Erdős–Gyárfás balanced colourings, r = 5): **settled** by Xia–Szeider, arXiv 2610.24484 (17 Oct 2026, partly Lean-checked). No balanced 5-colouring of K₂₆.
+- Chvátal's conjecture for 8-element ground sets: Pulaj's group pushed past n = 7 (arXiv 2608.06432, Aug 2026). Crowded.
+- Earth–Moon problem (Tao C27b, 9 to 12): now an Epoch FrontierMath open problem with several 2026 AI repos on it.
+- Tao C89c (Ramsey multiplicity of K₆): four AI-assisted groups improved it in November 2026 alone.
+- Tao C90 (covering systems, minimum modulus 44, Lean 2026), Conway's 99-graph (arXiv 2611 update): crowded.
