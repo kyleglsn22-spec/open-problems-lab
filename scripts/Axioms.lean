@@ -190,3 +190,7 @@ Add a `#print axioms` line for every theorem the ledger marks as checked.
 #print axioms OpenProblemsLab.BoxFree.cube14_boxFree
 #print axioms OpenProblemsLab.OkTutte.not_conjecture721
 #print axioms OpenProblemsLab.Sportiello.not_sportielloConjecture
+#print axioms OpenProblemsLab.Heinig.not_heinigQuestion_R1
+#print axioms OpenProblemsLab.Heinig.not_heinigQuestion_R2
+#print axioms OpenProblemsLab.Melnikov.not_melnikovConjecture
+#print axioms OpenProblemsLab.Santos.not_santosQuestion
