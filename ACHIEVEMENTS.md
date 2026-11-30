@@ -702,6 +702,14 @@ Words we use:
   (tri11, reached by continuing from the order-6 point). Ball-arithmetic certificates, not Lean. Internal audit: see
   ledger. Proof: [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-25: eight nested cycles around a species that depends on two competing partners** (2026-11-29, about 7:45 PM ET).
+  In the 3-species Lotka–Volterra web where species 1 is a mutualist of both 2 and 3 and those two compete (for example
+  a plant that needs two rival pollinators), we certify a weak focus of order 8, so 8 small limit cycles (up from 7).
+  Here species 1 cannot grow on its own, so it is an obligate mutualist. Five of the 16 three-species webs now reach 8.
+  Found by the helper searches (issue #686); reproduced and re-certified by the maintainer. Ball-arithmetic
+  certificate, not Lean. Internal audit: pass. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri03_order8.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-V1 to V3: which food webs can cycle forever with every species persisting** (2026-11-29, about 6:10 PM ET).
   Of the 18 kinds of 3-species web that can oscillate, 15 can have a stable cycle that the community returns to after
   a disturbance, with no species going extinct or exploding (permanence). This includes the two smallest possible
@@ -911,3 +919,16 @@ Words we use:
   answer to Erdős #757) holds for every qualifying set of at most 30 numbers. Internal audit: pass (13 of the 15 cases
   rerun independently). Proof: PR #835,
   [cell25/README.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/cell25/README.md).
+- **SP-1: Sportiello's conjecture on coloured permutations in convex shapes is false, checked in Lean**
+  (2026-11-29, about 7:30 PM ET). At Oberwolfach in 2018, Sportiello conjectured that for every convex shape λ, the
+  red/blue-coloured permutations avoiding two coloured 12-patterns (B_λ) are at least as many as the permutations
+  avoiding a 123-pattern (A_λ). Patterns only count when their corner "crosses" land inside λ. Ferudun (zenodo
+  10.5281/zenodo.23006715, Sept 2026) found the band −3 ≤ y − x ≤ 4 in a 7 × 7 grid, with A = 536 > 515 = B. Lean
+  now checks that the band is digitally convex and counts both numbers from the definitions, using a pruned
+  enumerator proved correct in Lean. Standard axioms only. First formal check we know of. Internal audit: pass.
+  Proof: [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Sportiello/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/sportiello-coloured-permutations.md).
+- **2026-11-29, about 8:15 PM ET.** A second 4-species web gets past the 3-species best: a plant-pollinator style
+  module (species 1 helps and is helped by 2 and 3; 2 eats 3) plus a **specialist predator that eats only species 1**
+  carries **10 small boom-bust cycles** around one coexistence point. Found by a helper search seat. Rigorous ball-arithmetic certificate, internally audited with an independent
+  simulation check: PR #962, [ledger](ledger/lv4-limit-cycles.md) (LV4-4).
