@@ -10,12 +10,18 @@ Comment: "Conjecture: a(n) is not a perfect square except for n = 1, 6 and 96."
 
 ## Disproof (not ours)
 
-S. Spezia, *Disproof of the Conjecture on Perfect Square Values of A320043*, notes attached to
-the OEIS entry (19 and 28 Nov 2026; the note carries a generative-AI disclosure). When
-`p = n + 1` is prime every gcd is 1 and `a(p − 1) = p²(p² − 1)/12`, which is a square exactly
-when `p² − 12m² = 1`. The Pell solutions with `p` prime start `7, 97, 708158977`
-(the note cites Zhu 2011 and Zhang–Ma 2026 for the last; cf. OEIS A277434). With
-`p = 708158977`, `m = 204427888`, `a(708158976) = (p·m)² = 144767444036350576²`.
+* **Wenlin Zhang and Haobo Ma** (NUS) supplied the counterexample to Spezia (personal
+  communication, 9 Nov 2026) together with a Lean formalization, linked from the OEIS entry:
+  `SpeziaA320043SquareValuesRefutation.lean` in github.com/the-omega-institute/trureturing
+  (commit 73ec20a). It proves the same refutation (verbatim `a`, `n ≥ 1`, the prime-row identity
+  `12·a(p−1) = p²(p²−1)`, a Lucas primality proof of `708158977`).
+* S. Spezia, *Disproof of the Conjecture on Perfect Square Values of A320043*, notes attached to
+  the OEIS entry (19 and 28 Nov 2026; with a generative-AI disclosure), writes up the proof: when
+  `p = n + 1` is prime every gcd is 1 and `a(p − 1) = p²(p² − 1)/12`, a square exactly when
+  `p² − 12m² = 1`. The Pell solutions with `p` prime start `7, 97, 708158977` (H. L. Zhu,
+  Acta Arith. 146.2 (2011), §4 p. 200; cf. OEIS A277434).
+
+With `p = 708158977`, `m = 204427888`: `a(708158976) = (p·m)² = 144767444036350576²`.
 
 ## What Lean checks
 
@@ -32,4 +38,4 @@ can give squares. `explorer/a320043/check.py` recomputes `a(n)` for `n ≤ 1500`
 
 ## Novelty
 
-First formal check we know of. The disproof is Spezia's own (the conjecture's author).
+Not first: this is an independent re-formalization. Zhang–Ma's Lean file (above) came first.

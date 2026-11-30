@@ -14,9 +14,11 @@ import Mathlib.Tactic.Linarith
 OEIS A320043 (S. Spezia, 16 Dec 2018): `a(n) = ∑_{k=1}^{n} (n+1−k)²·k / gcd(n+1−k, k)³`.
 Comment: "Conjecture: a(n) is not a perfect square except for n = 1, 6 and 96."
 
-Disproof (S. Spezia, note attached to the OEIS entry, Nov 2026): when `p = n + 1` is prime every
-gcd is 1, and `a(p−1) = p²(p²−1)/12`; this is a square when `p² − 12 m² = 1`. The Pell solution
-`p = 708158977`, `m = 204427888` has `p` prime, so `a(708158976) = (p·m)²`.
+Disproof (W. Zhang and H. Ma, Nov 2026, who also gave the first Lean proof, linked from the OEIS
+entry; write-up in S. Spezia's note on the entry): when `p = n + 1` is prime every gcd is 1, and
+`a(p−1) = p²(p²−1)/12`; this is a square when `p² − 12 m² = 1`. The Pell solution
+`p = 708158977`, `m = 204427888` has `p` prime, so `a(708158976) = (p·m)²`. This file is an
+independent re-formalization.
 -/
 
 set_option maxRecDepth 1000000
