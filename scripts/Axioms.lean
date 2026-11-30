@@ -202,3 +202,5 @@ Add a `#print axioms` line for every theorem the ledger marks as checked.
 #print axioms OpenProblemsLab.CheegerNG.not_KZMConjecture
 #print axioms OpenProblemsLab.CheegerNG.not_KZMConjecture_7
 #print axioms OpenProblemsLab.CheegerNG.not_KZMConjecture_9
+#print axioms OpenProblemsLab.Graffiti256.not_graffiti256
+#print axioms OpenProblemsLab.Graffiti256.not_graffiti256_noEndpoints
