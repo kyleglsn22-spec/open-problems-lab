@@ -210,4 +210,12 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   ≥ 7: deleting that edge keeps τ, keeps both points forced, lowers slack by 1, and Lemma 9 applies. So in an F3
   counterexample the forced points are pairwise non-adjacent, and **the adjacent sub-case of Conjecture B is closed**.
   What is left of job (b) is Conjecture B proper. Checked on every co-edged forced pair in the connected classes up to
-  12 points (175,399 pairs, `edge_drop.py`); the bound 7 is sharp. Internal audit: pending.
+  12 points (175,399 pairs, `edge_drop.py`); the bound 7 is sharp. Internal audit: pass (PR 3829).
+- 2026-11-30: Notes 757-22 (`aprime/CASEB.md`, with the internal idea seat). Case (B) of Theorem I:
+  - (B2) is dead and (B3) reduces to a tight family (B3′);
+  - in (B1), Pasch dies by sparsity across the hull (Lemma SP), and the star dies by replacement (REPLACE), except
+    for a tight family (S-a) and stars with collinear doors (S-b).
+  - Data up to 12 points: (B1) regimes II–IV are empty; regime (I) is stars only; (S-b) has no instance.
+  - Data at 20 points: no F3 counterexample with a degree-3 point v such that H+ − v is in Q.
+
+  Left: the tight families at 9k + 2 ≥ 29 points, plus (B1) and (S-b) beyond 12 points. Internal audit: pass (PR 3833; the six-point count is heuristic only).

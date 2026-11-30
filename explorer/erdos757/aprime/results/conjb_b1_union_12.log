@@ -1,0 +1,20 @@
+{'unions III': 520, 'unions IV': 497, 'unions II': 74, 'unions I': 92}
+regime I: 4 survivors
+   (s, N, E) counts: [((4, 4, 1), 1), ((5, 4, 4), 3)]
+   single-pair k patterns: [((0, 0, 0), 4)]
+   example (4, 4, 1, (0, 1, 0, 1, 0, 1), (0, 0, 0), 4, ((1, 2, 3),), ((0, 1), (0, 2), (0, 3)))
+   example (5, 4, 4, (0, 2, 0, 2, 0, 2), (0, 0, 0), 11, ((1, 2, 3), (1, 4, 5), (1, 6, 8), (2, 5, 9), (3, 5, 10), (4, 6, 7), (5, 7, 8), (8, 9, 10)), ((0, 4), (0, 6), (0, 7)))
+   example (5, 4, 4, (0, 2, 0, 2, 0, 2), (0, 0, 0), 11, ((1, 2, 3), (1, 4, 5), (1, 6, 8), (2, 5, 9), (2, 8, 10), (3, 9, 10), (4, 6, 7), (5, 7, 8)), ((0, 4), (0, 6), (0, 7)))
+regime II: 0 survivors
+   (s, N, E) counts: []
+   single-pair k patterns: []
+regime III: 0 survivors
+   (s, N, E) counts: []
+   single-pair k patterns: []
+regime IV: 0 survivors
+   (s, N, E) counts: []
+   single-pair k patterns: []
+
+real	0m7.270s
+user	0m7.160s
+sys	0m0.104s
