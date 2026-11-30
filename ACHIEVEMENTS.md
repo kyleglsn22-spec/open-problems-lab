@@ -985,3 +985,30 @@ Words we use:
   species plus a top predator: 10), found by helper search seats. Rigorous ball-arithmetic certificates, internally
   audited with independent simulation checks (drift exponent 25 = 2·12 + 1 for the record): PR #1025,
   [ledger](ledger/lv4-limit-cycles.md) (LV4-6 to LV4-9).
+- **SA-1: Santos's dual-diameter question (Oberwolfach 2012) has a negative answer, checked in Lean** (2026-11-29,
+  about 9 PM ET). Santos asked whether every triangulated surface with boundary on n vertices has "dual diameter"
+  at most n − 3: you can walk between any two triangles, crossing shared edges, in at most n − 3 steps. Ferudun
+  (zenodo 10.5281/zenodo.23072344, Oct 2026) points out a 7-vertex surface, the projective plane minus two discs
+  with 10 triangles, where two triangles are 5 steps apart, beating the bound 4. The same complex already appears in
+  Holmes (2018), so his results implicitly answered the question; Ferudun was the first to notice it is a surface. Lean checks that it is a surface with boundary and that the
+  distance is exactly 5. Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Santos/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/santos-dual-diameter.md).
+- **BU-1: Burckel's higher-neighbourhood conjecture is false, checked in Lean** (2026-11-29, about 9:45 PM ET). A
+  conjecture in Sullivan's 2006 survey on the Caccetta–Häggkvist problem says: if a network of one-way links has no
+  loop of length k or less, some node has at least as many nodes exactly k steps away as k − 1 steps away. (For
+  k = 2 this is Seymour's famous second-neighbourhood conjecture, which stays open.) Ferudun (zenodo
+  10.5281/zenodo.23445795, Oct 2026) found that the 13-node network where each node x links to x + 1, x + 3 and
+  x + 4 (mod 13) breaks it for k = 3: every node has 5 nodes at distance 2 but only 4 at distance 3. Lean checks
+  this and the k = 4 case (21 nodes). Standard axioms only. First formal check we know of. Internal audit: pass.
+  Proof: [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Burckel/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/burckel-higher-neighbourhood.md).
+- **IN-1: Ingram's Conjecture 4 on Hénon maps is false as printed, checked in Lean** (2026-11-29, about 10:15 PM
+  ET). A 2024 problem list on Hénon maps (a classic simple model of chaotic dynamics in the plane) conjectured
+  that, apart from finitely many values of the "squash factor" δ, rational starting points can only repeat with
+  period 1 or 2. Ferudun (zenodo 10.5281/zenodo.23445974, Oct 2026) wrote down a period-3 rational orbit for
+  every δ. Lean checks this, refuting the literal statement, the "finitely many exceptional pairs" reading, and the "for every δ, finitely many exceptional c" reading (at δ = 1); the weaker "for all but finitely many δ" form of that last reading is only refuted on paper. Ferudun notes that the
+  printed version probably isn't what was intended, so this is a modest result. Standard axioms only. First formal
+  check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Ingram/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ingram-henon-periods.md).
