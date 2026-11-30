@@ -37,6 +37,18 @@ links = [["LowerBoundK.lean", "Lab/Erdos757/LowerBoundK.lean"], ["Lab/HenningYeo
 
 [[result]]
 kind = "ours"
+date = "2026-11-29"
+title = "Erdős #757: f(25) = 15, and the 5/9 rule holds up to 30 points"
+line = "No (4,5)-set of 25 numbers has largest Sidon subset 14, so f(25) = 15 (listed as open); and the inequality 9τ ≤ 3n + m, which would make 5/9 the exact answer, holds for every (4,5)-set of at most 30 points."
+status = ["computer proof", "audited"]
+novelty = "new"
+note = "Exact enumeration of abstract progression structures with our own engine, plus exact realisability tests; uses our Lean Henning–Yeo bound. The inequality I11 (11τ ≤ 3n + 2m) was first checked for n ≤ 27 by hturcotte1/Erdos-757; we re-verified it independently and extended it to n ≤ 30. Audited: f(25) (PR 312), n ≤ 28 (PR 351), n = 29, 30 (PR 835). Also found Q8, an 8-point progression pattern no (4,5)-set contains."
+prs = [312, 351, 835]
+links = [["cell25/README.md", "explorer/erdos757/cell25/README.md"], ["Q8.md", "explorer/erdos757/census/Q8.md"], ["ledger", "ledger/erdos-757.md"]]
+
+
+[[result]]
+kind = "ours"
 date = "2026-11-28"
 title = "Non-Cancelling Intersections conjecture"
 line = "An explicit counterexample with 238,331 elements; the published refutation (Wilhelm, 2026) only shows one exists with about 10^15 elements."
@@ -142,7 +154,7 @@ line = "Two-colourings of 0..p−1 with share 479/4356 ≈ 0.10996 of one-colour
 status = ["computer proof", "audited"]
 novelty = "others-first"
 note = "Not a record: an unrefereed online project (Marquardt, Nov 2026) already reached ≈ 0.10964, and our colourings turned out to be a special case of his."
-prs = []
+prs = [818]
 links = [["explorer/erdos1186", "explorer/erdos1186/"], ["ledger", "ledger/erdos-1186.md"]]
 
 # ---------------------------------------------------------------- first formal proofs of others' work
@@ -155,7 +167,7 @@ line = "The answer to Erdős #757 is at most 5/9, proved in Lean for every size 
 status = ["Lean-checked", "audited"]
 novelty = "first-formal"
 note = "The construction is a reader's post online (Oct 2026). Before our check the all-sizes claim rested on AI referees only. Earlier the same day we also Lean-proved 7/12 (Gyárfás–Lehel) and 4/7 (Ma–Tang)."
-prs = []
+prs = [818]
 links = [["FiveNinths.lean", "Lab/Erdos757/FiveNinths.lean"], ["FourSevenths.lean", "Lab/Erdos757/FourSevenths.lean"], ["UpperBound.lean", "Lab/Erdos757/UpperBound.lean"], ["ledger", "ledger/erdos-757.md"]]
 
 [[result]]
@@ -166,7 +178,7 @@ line = "The lower bound 9/17 for Erdős #757 is Lean-checked with no assumptions
 status = ["Lean-checked", "audited with notes"]
 novelty = "first-formal"
 note = "Lower bound due to Ma–Tang. About 7,700 lines of Lean; we found and fixed two small issues in the published Henning–Yeo proof."
-prs = []
+prs = [818]
 links = [["Unconditional.lean", "Lab/Erdos757/Unconditional.lean"], ["Lab/HenningYeo", "Lab/HenningYeo/"], ["ledger", "ledger/erdos-757.md"]]
 
 [[result]]
@@ -188,7 +200,7 @@ line = "No Boolean function of degree at most 4 has sensitivity 10, via a short 
 status = ["Lean-checked", "audited"]
 novelty = "others-first"
 note = "Result due to Koshta (2026); Pinho published a short proof before ours. We have not seen an earlier Lean proof."
-prs = []
+prs = [818]
 links = [["Degree4.lean", "Lab/C37/Degree4.lean"], ["ledger", "ledger/c37-degree-sensitivity.md"]]
 
 [[result]]
@@ -199,7 +211,7 @@ line = "C44 ≥ 3/2, by checking the Chiarelli–Hatami–Saks construction for 
 status = ["Lean-checked", "audited"]
 novelty = "first-formal"
 note = "Chiarelli–Hatami–Saks, arXiv:1801.08564."
-prs = []
+prs = [818]
 links = [["LowerBound.lean", "Lab/C44/LowerBound.lean"], ["ledger", "ledger/c44-relevant-variables.md"]]
 
 [[result]]
@@ -210,7 +222,7 @@ line = "The conjecture D(C_n^r) = r(n−1)+1 is false: Gao–Geroldinger–Wang�
 status = ["Lean-checked", "audited"]
 novelty = "first-formal"
 note = "Gao–Geroldinger–Wang–Zeng, arXiv:2611.24775 (preprint, not yet refereed). Also the single case C_6^15 and the r ≥ 5n/2 family."
-prs = []
+prs = [818]
 links = [["FloorTerm.lean", "Lab/Davenport/FloorTerm.lean"], ["GeneralFamily.lean", "Lab/Davenport/GeneralFamily.lean"], ["VanEmdeBoasKruyswijk.lean", "Lab/Davenport/VanEmdeBoasKruyswijk.lean"], ["ledger", "ledger/davenport-vebk.md"]]
 
 [[result]]
@@ -718,7 +730,7 @@ line = "No block composition of known extremal pieces with up to 9 blocks (488 s
 status = ["computer search", "audited"]
 novelty = "negative"
 note = "Solver verdicts, not proofs. Beating the record needs a genuinely new building block."
-prs = []
+prs = [818]
 links = [["explorer/c44", "explorer/c44/"], ["ledger", "ledger/c44-relevant-variables.md"]]
 
 [[result]]
@@ -788,6 +800,17 @@ novelty = "unknown"
 note = "Short Stokes/curl argument in log coordinates (method of Busenberg–van den Driessche 1993), with the spanning surface built from the periodic orbit, so no boundedness assumption is needed. May be folklore; not Lean-checked."
 prs = [429]
 links = [["proof", "ledger/lv3-balanced-no-cycles.md"], ["numerics", "explorer/lv3-limit-cycles/balanced_check.py"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "At most 1 small cycle in balanced predation loops (LV3-C2)"
+line = "Proved that in the rock-paper-scissors food web (1 eats 2, 2 eats 3, 3 eats 1) with equal self-limitation and either equal conversion efficiency or equal predation pressure, every Hopf bifurcation is supercritical except at the perfectly symmetric web: at most one small limit cycle is born, and it is stable. The first proved cycle cap for a web family that can oscillate."
+status = ["computer proof", "audited with notes"]
+novelty = "unknown"
+note = "Local result (small cycles at the equilibrium); two 3-parameter families inside tri15. Exact L1 (degree 11), sign via a 2-level cylindrical decomposition with certified root isolation, zeros via resultants; the last location check uses 200-digit numerics. The full tri15 cap of 3 (LV3-C1) remains a conjecture. Internal audit passed for both families (keeping the 200-digit qualifier)."
+prs = [818]
+links = [["proof", "ledger/lv3-tri15-slice-cap.md"], ["code", "explorer/lv3-limit-cycles/sliceE_cad.py"]]
 
 [[result]]
 kind = "ecology"
@@ -869,6 +892,17 @@ links = [["explorer/reintroduction", "explorer/reintroduction/"], ["ledger", "le
 [[result]]
 kind = "ours"
 date = "2026-11-29"
+title = "Box-free 16 × 16 × 16 grid (Alm–Miller)"
+line = "A 2-colouring of the 16 × 16 × 16 grid (and so of the 15 × 15 × 15 grid) with no monochromatic 2 × 2 × 2 box, so the largest box-free cube has side between 16 and 20; Lean-checked."
+status = ["Lean-checked", "audited"]
+novelty = "new"
+note = "Doubling construction: the 14-cube turned out to be a doubled 7-cube; doubling an 8 × 8 × 8 array with no affine box gives 16. No source claims 13 or more besides this lab (Alm–Miller v1: 10..20; Jac0xb: 11)."
+prs = [799]
+links = [["Cube16.lean", "Lab/BoxFree/Cube16.lean"], ["doubling", "explorer/box-free/doubling/README.md"], ["ledger", "ledger/box-free-cubes.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-11-29"
 title = "Box-free 14 × 14 × 14 grid (Alm–Miller)"
 line = "A 2-colouring of the 14 × 14 × 14 grid with no monochromatic 2 × 2 × 2 box, so the largest box-free cube has side between 14 and 20; Lean-checked."
 status = ["Lean-checked", "audited"]
@@ -876,6 +910,17 @@ novelty = "new"
 note = "Found by a symmetric-ansatz SAT helper search (#574). Previously known: 11 (Jac0xb, Nov 28), 12 (ours, BF-3)."
 prs = [794]
 links = [["Cube14.lean", "Lab/BoxFree/Cube14.lean"], ["ledger", "ledger/box-free-cubes.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-29"
+title = "Ok's deletion-ratio conjecture (acyclic orientations vs spanning trees)"
+line = "False: deleting the edge uv from a 3-vertex multigraph lowers a/τ from 6/29 to 4/20."
+status = ["Lean-checked"]
+novelty = "first-formal"
+note = "Chen, hexagonmath 2610.00431 (AI-assisted, unrefereed); conjecture: Ok's PhD thesis, Conjecture 7.2.1."
+prs = [814]
+links = [["Main.lean", "Lab/OkTutte/Main.lean"], ["ledger", "ledger/ok-tutte-deletion.md"]]
 
 [[result]]
 kind = "ecology"
@@ -887,3 +932,25 @@ novelty = "unknown"
 note = "Ball-arithmetic Krawczyk certificate (cert4.py), L9 = 146281.6 at rad 40 / prec 1000 and rad 60 / prec 1400; the Auditor's independent Poincare-map simulation gives drift exponent tending to 19 = 2*9+1. Both other eigenvalues stable. A lower bound only."
 prs = [729]
 links = [["certificate", "explorer/lv4-limit-cycles/certs/tri02_top_order9.json"], ["ledger", "ledger/lv4-limit-cycles.md"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "Which 3-species food webs can cycle forever with every species persisting (LV3-V1 to V3)"
+line = "15 of the 18 kinds of 3-species web that can oscillate can have a stable cycle with no species going extinct or exploding (permanence), including the two smallest possible webs; the other 3, where two mutualists meet a third species only through predation, can only oscillate when the mutualism runs away (for tri12, proved for cycles born at a Hopf point)."
+status = ["written proof", "certified numerics", "audited"]
+novelty = "unknown"
+note = "Permanence via Hofbauer/Jansen average-Lyapunov criterion, dissipativity via exact copositivity, Hopf points certified with cert.py. Includes a role table for restoration."
+prs = [801]
+links = [["proof", "ledger/lv3-cycle-forever.md"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "11 limit cycles in a 4-species food web (LV4-3)"
+line = "The same 4-species web as LV4-2 (two competing prey, a consumer of one, a top predator eating all three; all self-limited and able to grow on their own) can have 11 small limit cycles around one coexistence point."
+status = ["certified numerics", "audited"]
+novelty = "unknown"
+note = "Ball-arithmetic Krawczyk certificate (cert4.py), L11 = 2.8585e9 at rad 50 / prec 1300 and rad 70 / prec 1800; the Auditor's independent return-map simulation gives drift exponent 23 = 2*11+1. Both other eigenvalues stable. A lower bound only."
+prs = [829]
+links = [["certificate", "explorer/lv4-limit-cycles/certs/tri02_top_order11.json"], ["ledger", "ledger/lv4-limit-cycles.md"]]

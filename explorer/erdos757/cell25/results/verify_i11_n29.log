@@ -1,0 +1,9 @@
+CHECK (29, 14, 11, 3) slack -6 classes 0
+CHECK (29, 15, 11, 3) slack -4 classes 0
+CHECK (29, 16, 11, 3) slack -2 classes 0
+CHECK (29, 20, 12, 3) slack -5 classes 0
+CHECK (29, 21, 12, 3) slack -3 classes 0
+CHECK (29, 22, 12, 3) slack -1 classes 0
+CHECK (29, 26, 13, 3) slack -4 classes 0
+CHECK (29, 27, 13, 3) slack -2 classes 0
+I11 VERIFIED n=29 (8 negative cells, all empty)
