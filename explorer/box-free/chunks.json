@@ -1,6 +1,6 @@
 {
  "version": "box-free/ansatz.py v2",
- "note": "Chunks 0-2: n=13 specs that hit the 300 s cap in logs/ss.jsonl (now ~37 min each). Chunks 3+: shift-subgroup sweep specs for n=13,14 not yet run (~6 min each). Chunks 15-39: n=17,18 specs (q=n, n-1, n-2, n-3; shifts, tflip, H, rot) that did not finish UNSAT within 20 s in logs/presweep-17-18.jsonl (~12.5 min per spec).",
+ "note": "Chunks 0-2: n=13 specs that hit the 300 s cap in logs/ss.jsonl (now ~37 min each). Chunks 3+: shift-subgroup sweep specs for n=13,14 not yet run (~6 min each). Chunks 15-39: n=17,18 specs (q=n, n-1, n-2, n-3; shifts, tflip, H, rot) not ruled out by the 20 s pre-sweep in logs/presweep-17-18.jsonl (it covers 79 of 199 specs; the rest were not pre-swept) (~12.5 min per spec).",
  "chunks": [
   [
    "n=13,q=13,shift=1,tflip=0,H=1,rot=0,neg=none",

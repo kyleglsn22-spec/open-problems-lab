@@ -37,8 +37,9 @@ With these symmetries there are only 100 unknown bits (spec `n=12,q=12,shift=2,t
 ## Open helper searches (an 18-cube)
 
 - Doubling route, k = 9: `doubling/affcc2.py`, 83 chunks of 2 cubes (`doubling/README.md`).
-- Direct symmetric ansatz, n = 17, 18: `ansatz.py chunk --id 15 ... 39` (146 specs that survived a 20 s pre-sweep,
-  `logs/presweep-17-18.jsonl`; 6 specs per chunk, 75 min). A 17-cube alone would already be new.
+- Direct symmetric ansatz, n = 17, 18: `ansatz.py chunk --id 15 ... 39` (145 specs not ruled out by a 20 s pre-sweep: `logs/presweep-17-18.jsonl`
+  covers the first 79 of 199 candidate specs, 54 UNSAT and dropped, 25 TIMEOUT and kept; the other 120 were not
+  pre-swept and are all kept; 6 specs per chunk, 75 min). A 17-cube alone would already be new.
 - The 13-cube chunks 0 to 14 are superseded by the 16-cube.
 
 ## Also found
