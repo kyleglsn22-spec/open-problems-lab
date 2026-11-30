@@ -62,8 +62,9 @@ is the parity contradiction). The three colour-1 slots `E_ij = A_i∘A_j` are ex
 pairwise intersect exactly in `T = A_i∘A_j∘A_l` (`|T| = N₁`), the colour-0 slots likewise in `T'` (`|T'| = N₀`),
 `N₀ + N₁ = 88`, and the two unions (sizes `288 − 2N₁` and `288 − 2N₀`) partition the grid.
 
-So the `S₃(20) ≤ 568` target asks: can six extremal or near-extremal (total deficit ≤ 6) C4-free 20 × 20
-configurations be arranged like this? Local search (`sa3.c`, simulated annealing on 20 × 20 × 3 box-free arrays)
+So the `S₃(20) ≤ 568` target asks: can six extremal or near-extremal C4-free 20 × 20 configurations be arranged
+like this? (Since `S₃ = 400 + 2N` is even, `S₃ ≥ 569` means `S₃ ≥ 570`, i.e. a total deficit of at most 6 below
+`6·96`.) Local search (`sa3.c`, simulated annealing on 20 × 20 × 3 box-free arrays)
 only reaches `N ≈ 48`, far below 85, but it also never gets near the Zarankiewicz number, so this is no evidence.
 Row-sum (Cauchy–Schwarz) relaxations give `N ≤ 91`, weaker than the 88 from `z(20) = 96`, so any proof has to use
 the global structure of near-extremal configurations.
