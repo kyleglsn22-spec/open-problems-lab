@@ -205,4 +205,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   - the sparsity blocker leaves only (A) a saturated 9k + 2 point shape or (B) three used doors;
   - the F₇ and Q8 blockers need at least 4 and 5 one-door links.
 
-  Case (A) is empty at 20 points (one-point extension of the (19,16,8) cell). Hand proofs. Internal audit: pending.
+  Case (A) is empty at 20 points (one-point extension of the (19,16,8) cell). Hand proofs. Internal audit: pass (PR 3801; Lemmas VX and ID not audited).

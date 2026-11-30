@@ -108,7 +108,11 @@ Proof. If L ≠ Y, a0 ≥ −1 and a_d ≥ −3.
    (NEW: if R is a block this needs s ≥ 4 > 3, still fine), no minimum transversal
    of R meets P_j: both points of P1 and of P2 are forced in R, s(R) ≥ 6.
    D'' = ∅: a0 + s(P+) − 6 ≤ −2, so s(P+) ≤ 5. s(P+) = s(R) + 8 − 9k with k = 1 or 2;
-   k = 2 gives s(P+) = s(R) − 10 ≤ −2 (as s(R) ≤ 8), impossible; so s(R) = 6.
+   k = 2 gives s(P+) = s(R) − 10 ≤ −2 (as s(R) ≤ 8, from s(P+ − d1) = s(R) − 5 ≤ 3),
+   impossible; so s(R) = 6. (Audit note: β(∅) = s(P+) − 6 needs
+   τ(P+) = τ_R(P1, P2 both met). This holds for k = 1: τ(P+) = τ(R) + 1, and since
+   every minimum transversal of R misses P1 and P2, reaching τ(R) + 1 means a
+   transversal of R meeting both pairs.)
    R is connected, slack 6, ≥ 3 forced points, smaller than L. Contradiction.
  These are all configurations with at most two used doors, and all with three used
  doors and only trivial pieces.
@@ -126,7 +130,9 @@ Assume H+ contains a copy F of F7 on a 7-set P, with (K1), (K2) on P.
 - a(D'') = 26 − 9τ_F(D'') equals −1 for ∅, each door, each pair of doors, and the 6
   mixed triples; −10 for the other 14 triples (script-checked).
 - For a piece all of whose links are covered, β ≥ k. With q ≥ 1 uncovered ONE-DOOR
-  links, β ≥ 1 + k − 4q (S1).
+  links, β ≥ 1 + k − 4q (S1). Proof: R' = R plus a leaf edge on each uncovered
+  pair is in Q, has a leaf, and τ(R') = τ_R(meeting those pairs) (swap each leaf for
+  a pair point); so β = s(R') + k − 4q ≥ 1 + k − 4q.
 Theorem II. NEW (restriction): assume every link edge has exactly one point in P.
 Then a counterexample has t ≥ 4 links, and if t = 4 the used doors are two full
 pencil pairs. (t ≤ 2: cover all. t = 3: cover two, 3 + 1 ≥ 4. t = 4 with a mixed
