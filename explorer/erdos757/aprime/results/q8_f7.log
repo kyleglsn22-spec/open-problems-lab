@@ -1,0 +1,14 @@
+Q8 detected: True
+X (0, 1, 2) remove (0, 3, 5) F7: True
+X (0, 1, 2) remove (0, 4, 6) F7: True
+X (0, 1, 2) remove (1, 4, 5) F7: True
+X (0, 1, 2) remove (1, 6, 7) F7: True
+X (0, 1, 2) remove (2, 3, 6) F7: True
+X (0, 1, 2) remove (2, 5, 7) F7: True
+X (3, 4, 7) remove (0, 3, 5) F7: True
+X (3, 4, 7) remove (0, 4, 6) F7: True
+X (3, 4, 7) remove (1, 4, 5) F7: True
+X (3, 4, 7) remove (1, 6, 7) F7: True
+X (3, 4, 7) remove (2, 3, 6) F7: True
+X (3, 4, 7) remove (2, 5, 7) F7: True
+ALL CHECKS OK
