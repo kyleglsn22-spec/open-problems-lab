@@ -170,3 +170,25 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
 - 2026-11-30: Notes 757-15 addendum (burst seat 3): the tight cell (28,24,12) has 56 classes in C, all containing Q8,
   so "realisable = Q8-free" holds at every A-tight cell up to 28 points (`explorer/erdos757/tight/results/tight_28_24_12.log`).
   (30,27,13) not finished (sub-cells of several million classes exceed this machine's memory). Internal audit: pass (PR 2592; the 56 classes checked independently, completeness rests on the audited engine).
+- 2026-11-30: Notes 757-16 (thread "Prove Q8-free sets are achievable"): structure of a smallest counterexample to A′
+  (`explorer/erdos757/aprime/README.md`). Paper lemmas: Q8 is exactly a pair of "twin" points (two points whose three
+  progressions each use the same six other points); a smallest counterexample to A′ has **no cut vertex**; a leaf in it
+  forces an **exactly tight structure with a leaf** two points smaller. Stronger target **T: 9τ ≤ 3n + m − [H has a
+  leaf]** on Q8-free members of C reduces to (a) leafless, cut-vertex-free hypergraphs and (b) tight structures with a
+  leaf. Data: over 9,401 near-tight classes, a tight class has a leaf exactly when it contains Q8; all six (25,23,11)
+  violators are a tight (23,21,10) Q8 structure plus a leaf edge. Lemma 5: a leaf is removed by deleting 3 points and
+  adding one edge unless every candidate edge is blocked. Theorem 6: sharper target **T\*: every connected Q8-free member
+  of C other than the nine 14-point blocks has slack ≥ 1**. In a smallest counterexample to T\*, the leaf case shrinks to
+  one narrow situation (slack-1 K plus a two-edge gadget); the d(a) = 3 case is impossible (pair property of the blocks).
+  Lemmas toward A′, not a proof of A′. Internal audit: pass (PR 3115).
+- 2026-11-30: Notes 757-17 (same thread): Theorem 7. In the leaf case of a smallest counterexample to T\*, `L = H − {u,a,b}`
+  has slack exactly 6 and all 3–4 gadget points are **forced** (in no minimum transversal). So job (b) reduces to
+  **Conjecture F: three attachable forced points cost slack ≥ 7**. F and the stronger F+ (`s ≥ 1 + min(2k, 6)` per
+  component with `k` forced points) hold on all 6,946 connected Q8-free members of C up to 11 points, sharply. In C they
+  fail because Q8's six non-twin points are all forced. Internal audit: pass (PR 3139).
+- 2026-11-30: Notes 757-18 (same thread): Lemma 9 (a pendant edge `cdz` on two forced points that share no edge stays in
+  Q and costs exactly 5, so `s ≥ 6`), plus reductions R1–R5 from an internal review note. Theorem 10: a connected
+  counterexample to the `k ≥ 3` case of F+ has slack exactly 6. Job (b) now reduces to **Conjecture LP (leaf pair
+  property)**: in a connected slack-1 member of Q with a leaf `b` in edge `bef`, every point outside `bef` shares a minimum
+  transversal with `b`. LP holds on all 136 slack-1 Q8-free leaf classes in the near-tight log and on everything up to 12 points.
+  Internal audit: pending.
