@@ -987,3 +987,14 @@ novelty = "unknown"
 note = "Exhaustive enumeration of sign patterns; ball-arithmetic Krawczyk certificates (cert4.py, cert5.py); exact AM-GM certificate that the Hurwitz quantity stays positive for the 3 Hopf-free squares. Local result (small cycles near the coexistence point). Attracting cycles certified for the 3 four-species primes and 14 of the 20 five-species primes."
 prs = [980]
 links = [["4-species script", "explorer/lv4-limit-cycles/primes4.py"], ["5-species script", "explorer/lv4-limit-cycles/primes5.py"], ["ledger", "ledger/lv4-limit-cycles.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-29"
+title = "Heinig's near-square question (Oberwolfach 2014)"
+line = "Negative: K_{4,3} plus a matching in the larger side has minimum degree 4 but no spanning near-square of C_7 (both readings)."
+status = ["Lean-checked"]
+novelty = "first-formal"
+note = "Ferudun, zenodo 10.5281/zenodo.23004012 (AI-assisted, unrefereed; all odd n >= 7 on paper, n = 7 in Lean); question: Heinig, Oberwolfach Reports 11 (2014), pp. 81-82."
+prs = [967]
+links = [["Main.lean", "Lab/Heinig/Main.lean"], ["ledger", "ledger/heinig-near-square.md"]]
