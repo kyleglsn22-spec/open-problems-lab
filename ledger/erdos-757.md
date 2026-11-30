@@ -169,4 +169,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   members of C**, which implies rule A and holds for n ≤ 30. Internal audit: pass (PR 1363; census rerun identical for n ≤ 11).
 - 2026-11-30: Notes 757-15 addendum (burst seat 3): the tight cell (28,24,12) has 56 classes in C, all containing Q8,
   so "realisable = Q8-free" holds at every A-tight cell up to 28 points (`explorer/erdos757/tight/results/tight_28_24_12.log`).
-  (30,27,13) not finished (sub-cells of several million classes exceed this machine's memory). Internal audit pending.
+  (30,27,13) not finished (sub-cells of several million classes exceed this machine's memory). Internal audit: pass (PR 2592; the 56 classes checked independently, completeness rests on the audited engine).
