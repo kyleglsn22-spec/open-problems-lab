@@ -2498,3 +2498,19 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 | 2026-11-30 | QUEUE two-lane rule (long: seats 14/15/23/25/27) | PR 3835 | PASS | consistent with 3834 free list; optional wording on c146 2-part vs long |
 | 2026-11-30 | Erdős #757 757-22: CASEB (B2 dead, B3->B3', SP, Pasch, star/REPLACE, PD_s, regimes, sigma) | PR 3833 | PASS (one step relabel) | six-point count/triple version unproved (unused); own sigma brute force + own F7/Q8 on 1804x19 Z-g at 20 pts; ext20 rerun without pair pruning identical |
 | 2026-11-30 | QUEUE: c148 #1568 to long lane | PR 3836 | PASS | no c148 log on main (text says resumable); add c148 to short-lane ban; suggest --sub2 re-cut |
+| 2026-11-30 | QUEUE: #3542/#3544 heavy-unit bundles to long lane | PR 3841 | PASS | heavy units inside c1037/c1044 per plan.py; both issues still labelled claimed |
+| 2026-11-30 | QUEUE: c146 timing fix, piece 1 to short lane | PR 3845 | FAIL then PASS at 5a0a866 (piece 1 kept long) | piece-dependent: piece 0 ~1.5 h/unit, pieces 3-5 1-3 min; piece-1 unit >10 min (own timing), no piece-1 log; keep piece 1 long |
+| 2026-11-30 | Erdős #757 757-23: JOBA (EC, D2, D2-T, CUT2, Theorem CUT) | PR 3848 | PASS | all hand proofs checked, case split complete; 3 scripts rerun identical; own CUT2 tally to 11 pts agrees; wording: define e(U), label chain remark |
+| 2026-11-30 | #64 logs: 1 issue logs + c1011,c1031,c1014,c990,c984,c976,c1005,c985,c1001,c1008,c1012,c978,c1026,c1010,c986,c996,c1020,c1029,c999,c981,c1022,c1016,c980,c979,c1021,c1030,c1004,c1017,c983,c1018,c988,c977,c1027,c1025,c1009,c1024,c993,c1007,c1028,c1013,c982,c1023,c992,c1003,c1002,c998,c994,c991,c1015,c1019,c1000,c1032,c987,c989,c997,c995,c1006 | PR 3849 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 230 --sub 22:32:17:18 = 226952 identical |
+| 2026-11-30 | #64 logs: 2 issue logs | PR 3846 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:225:226 = 23040 identical |
+| 2026-11-30 | #64 n=64 bundles #3542-#3545 (c1037/c1044 partial) | PR 3847 | PASS | c1043 unit rerun 50517 match; partials honest; only #3543 closed |
+| 2026-11-30 | #64 n=62 c146 r2p06-r3p02, n=64 c1060-c1065, c859 | PR 3844 | PASS | per-issue checks; unit rerun match; #3483 open |
+| 2026-11-30 | Box-free: more growth experiments (notes) | PR 3838 | PASS | own encoder: nondoubled16 one-axis only; ext_12 4-4-4 box-free non-doubled; joint2 d<=4 SAT; shrink reproduces 5 layers |
+| 2026-11-30 | #64 logs: 6 issue logs | PR 3843 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 226 --sub 22:1024:2:3 --sub2 30:64:18:19 = 123919 identical |
+| 2026-11-30 | #64 logs: 7 issue logs | PR 3842 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 229 --sub 22:1024:624:625 = 113837 identical |
+| 2026-11-30 | #64 logs: 16 issue logs | PR 3840 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 221 --sub 22:64:1:2 --sub2 30:64:2:3 = 21308 identical |
+| 2026-11-30 | #64 logs: 1 issue logs | PR 3839 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 227 --sub 22:128:13:14 = 313844 identical |
+| 2026-11-30 | Erdős #757 757-24: Lemma EDGE3 (corollary conditional on GAD) | PR 3851 | PASS | (1)-(3) checked; GAD label accurate; 3 scripts rerun identical; own formula (1) check on 1984 edges to 11 pts |
+| 2026-11-30 | #64 logs: 11 issue logs | PR 3858 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 232 --sub 22:1024:385:386 = 232806 identical |
+| 2026-11-30 | #64 logs: 1 issue logs + c1066,c1071,c892,c893,c890,c1068,c894,c891,c1070,c1067,c1069,c889 | PR 3832 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 229 --sub 22:1024:211:212 = 95897 identical |
+| 2026-11-30 | #64 logs: 3 issue logs | PR 3831 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:201:202 = 24581 identical |
