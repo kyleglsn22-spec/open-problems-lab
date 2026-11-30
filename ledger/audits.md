@@ -2395,3 +2395,34 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 | 2026-11-30 | 22 #64 n62 logs (#1690-#1699,#1784-#1790,#1836,#1839-#1842) | PR 1970 | PASS (2nd Auditor, batch 44) | merged 9f601b8; no hits; reruns identical |
 | 2026-11-30 | #64 n60 c26,c34,c35,c40,c42 + LV4 tri06 prey s1 (#1319) | PR 1969 | PASS (2nd Auditor, batch 44) | merged 126809c; no hits; best LV4 order 8; only #1319 auto-closed |
 | 2026-11-30 | #64 n62 c130-c133 (#1550-#1553) | PR 1971 | PASS (2nd Auditor, batch 44) | merged a1ee7e5; no hits; reruns identical |
+| 2026-11-30 | SQ-1 | PR 1992 | PASS (after credit fix) | OEIS A320043 square conjecture refuted at n=708158976 (Lean, std axioms, kernel re-check); prior Lean proof by Zhang–Ma (trureturing@73ec20a) now credited, novelty others-first |
+| 2026-11-30 | QUEUE g30/g31 gadget re-split (#1978-#2077) | PR 2042 | PASS | 92 chunks (≤20 bases) tile 23300-25099 exactly = old #879/#880 ranges; commands/logs consistent |
+| 2026-11-30 | HT-1 | PR 2080 | PASS | Palacios path-maximality conjecture for hitting time index refuted by L(6,4): 224 > 223 (Lean, std axioms, kernel re-check; uniqueness of first-step solutions proved); tables recomputed; nit: cite Caleshu/math-conjectures Python reproduction |
+| 2026-11-30 | QUEUE re-cuts #2088/#2107 + seat 12 LV4 tri07 s1 (#1323-#1325) + #64 n60 c140-c143,c166,c167 | PR 2142 | PASS | all 9 logs present, params match; reruns c140 s88 309,579, c166 s11 113,736 identical; re-cuts tile #614/#1173 exactly; tri07 comp/mut order-10 points uncertified |
+| 2026-11-30 | #64 n60 c73, c74 (#1189,#1190) | PR 2144 | PASS | params match; no hits; reruns s132 76,513 and s139 200,581 identical |
+| 2026-11-30 | #64 logs n60 c05, n62 c09 | PR 1975 | PASS (2nd Auditor, batch 45) | merged; no hits; reruns identical |
+| 2026-11-30 | #64 n62 c134, c136, c137 | PR 1973 | PASS (2nd Auditor, batch 45) | merged; no hits; reruns identical |
+| 2026-11-30 | #64 n62 c135, c138, c139 | PR 2006 | PASS (2nd Auditor, batch 45) | merged; no hits; reruns identical |
+| 2026-11-30 | #64 n62 c02-c05, c409-c412 | PR 1863 | PASS (2nd Auditor, batch 45) | merged; no hits; reruns identical |
+| 2026-11-30 | #64 n60 c123,c124,c157-c159,c165; n62 c06,c08 | PR 1405 | PASS (2nd Auditor, batch 45) | merged; no hits; reruns identical |
+| 2026-11-30 | 11 #64 n62 logs | PR 2083 | PASS (2nd Auditor, batch 45) | merged; no hits; full c247 rerun matched |
+| 2026-11-30 | 20 #64 n62 logs | PR 2143 | PASS (2nd Auditor, batch 45) | merged; no hits; full c206 rerun matched |
+| 2026-11-30 | 15 #64 logs n58/n60/n62 | PR 1409 | PASS (2nd Auditor, batch 45) | merged; no hits; reruns identical |
+| 2026-11-30 | #64 n62 c140-c143 | PR 2106 | FAIL at ad29c64, PASS at da21102 (2nd Auditor, batch 45) | bad merge would have reverted 55 main files; rebuilt with 4 files, merged d685f48 |
+| 2026-11-30 | max assortativity plaw + allseq n=13; reintroduction tri11/tri12 weak s101 | PR 1924 | PASS (2nd Auditor, batch 45) | merged 0dfa4e3; full reruns identical (614,192 / 72,046); 54 reintroduction hits reproduce |
+| 2026-11-30 | LV4-20 (tri07+comp o10), LV4-21 (tri07+mut o10) | PR 2145 | PASS (2nd Auditor, batch 45) | re-certified rad60/prec1500; drift exponents 21.45 (+), 20.55 (-, 900 turns) toward 21 |
+| 2026-11-30 | #64 n60 c71, c72 (#1187,#1188) | PR 2153 | PASS | params match; no hits; reruns s112 3,698 and s124 212,558 identical |
+| 2026-11-30 | #64 n62 c488-c490 | PR 2148 | PASS | params match; no hits; rerun 251/9 344,284 identical |
+| 2026-11-30 | #64 n62 c120-c122, c125, c126 | PR 2151 | PASS | params match; no hits; rerun 224/18 22,008 identical |
+| 2026-11-30 | #64 n62 c24, c40, c52, c76, c119 | PR 2161 | PASS | params match; no hits; rerun 201/93 72,505 identical |
+| 2026-11-30 | #64 n62 c278-c316, c318 (40 chunks) | PR 2049 | PASS | params match; no hits; rerun 227/14 266,756 identical |
+| 2026-11-30 | #64 n60 c114, c115, c117 | PR 2085 | PASS | params match; no hits; rerun 226/487 5,728 identical |
+| 2026-11-30 | #64 n62 c420-c428, c430-c435 (Ben Bailey (RocketSloth)) | PR 2078 | PASS | params match; no hits; rerun 232/214 3,352 identical; c429 released too slow |
+| 2026-11-30 | gadgets g30e-00..04, g31-20..22 | PR 2160 | PASS | ranges tile; no hits; full reruns of g30e-00, g30e-04, g31-22 identical |
+| 2026-11-30 | gadgets g31-10..13 | PR 2155 | PASS | ranges tile; no hits; full g31-10 rerun 420,892,983 identical |
+| 2026-11-30 | QUEUE no-private-names rule | PR 2168 | PASS | 2-line rule; nit: drop model name from attribution line |
+| 2026-11-30 | max-assortativity run_chunk.py -I import fix (repurposed) | PR 2168 | PASS | one-line sys.path fix; selftest passes under python3 -I on 3.13 |
+| 2026-11-30 | LV3 paper update LV3-29 (tri06 order 6) | PR 2202 | PASS | Table 2 row matches cert; tallies 8x6,7x3,6x2,5x2,3x1; reproduce.sh 27/27 certified |
+| 2026-11-30 | #64 n60 c57 h01-h04 (#2109-#2112) + QUEUE LV4 seed-3/4 (#2190-#2201) | PR 2181 | PASS | params match; no hits; rerun sub2 5 248,683 identical; LV4 commands start cleanly on main |
+| 2026-11-30 | BE-1 Begin–End conjecture 8-vertex counterexample (Lean) | PR 2438 | PASS | defs match Freitas–Lee arXiv:2111.12168 Conj. 4; own brute force: D8 no induced blocking odd cycle, {0,1,2} has no S-BE partition, D8 minimal; n≤5 exhaustive; n=6,7 SAT only (labelled); standard axioms, kernel re-check passed |
+| 2026-11-30 | #64 n58 c24 h13-h15 + n60 c57 h08 (#2102-#2104, #2116) + QUEUE n=64 row 7a3 (#2238-#2588), c26 split (#2265-#2297), c59 re-cut (#2204-#2236) | PR 2465 | PASS | logs complete, no hits; n58 h15 sub2=31 rerun 189,638 identical; 299 n=64 issues = plan.py 64 c00-c299 (c26 excepted); c26 and c59 children tile exactly |

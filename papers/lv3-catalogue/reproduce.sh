@@ -28,7 +28,7 @@ tri05_order6 30 600
 tri07_order7 40 900
 tri07_order6_mild 35 700
 tri12_order7 45 1000
-tri06_order5 30 600
+tri06_order6 45 1000
 tri14_order5 30 600
 tri08_order5 30 600
 tri15_order3 25 400
