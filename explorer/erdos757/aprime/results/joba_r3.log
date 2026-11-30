@@ -1,0 +1,16 @@
+== n=14 slack 0: moves with gain >= 0 and H'' in Q, by (|U|, degrees, e(U), k, gain):
+    none
+== n=14 slack 0: moves with gain >= 0 and H'' in Q, by (|U|, degrees, e(U), k, gain):
+    none
+== n=12 slack 1: moves with gain >= 0 and H'' in Q, by (|U|, degrees, e(U), k, gain):
+    (2, (3, 3), 5, 2, 0) 24 e.g. U, new edges (relabelled): ((6, 10), ((0, 3, 9), (1, 5, 9)))
+== n=12 slack 1: moves with gain >= 0 and H'' in Q, by (|U|, degrees, e(U), k, gain):
+    (2, (2, 3), 4, 1, 0) 22 e.g. U, new edges (relabelled): ((1, 8), ((0, 3, 7),))
+    (2, (3, 3), 5, 2, 0) 70 e.g. U, new edges (relabelled): ((6, 7), ((0, 3, 5), (2, 5, 7)))
+== n=12 slack 1: moves with gain >= 0 and H'' in Q, by (|U|, degrees, e(U), k, gain):
+    (2, (2, 3), 4, 1, 0) 26 e.g. U, new edges (relabelled): ((0, 8), ((2, 3, 5),))
+    (2, (3, 3), 5, 2, 0) 82 e.g. U, new edges (relabelled): ((6, 7), ((1, 4, 5), (2, 4, 8)))
+
+real	0m13.215s
+user	0m13.292s
+sys	0m0.394s

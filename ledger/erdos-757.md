@@ -219,3 +219,13 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   - Data at 20 points: no F3 counterexample with a degree-3 point v such that H+ − v is in Q.
 
   Left: the tight families at 9k + 2 ≥ 29 points, plus (B1) and (S-b) beyond 12 points. Internal audit: pass (PR 3833; the six-point count is heuristic only).
+- 2026-11-30: Notes 757-23 (`aprime/JOBA.md`, with the internal idea seat). Job (a), the leafless case:
+  - Lemma EC: every edge of a smallest counterexample is critical.
+  - Lemma D2 (a degree-2 move) and D2-T (its triangle shape). On data a D2 move raises slack by exactly 1, and
+    leafless D2 expansions of slack-1 parents raise τ only when they produce a block (269,216 expansions up to 12
+    points; none from 17 points).
+  - Theorem CUT: with F3 below, a smallest T* counterexample has no ≤ 2-edge cut. So job (a) reduces to atoms; the
+    slack ≤ 1 atoms in the near-tight log stop at 14 points.
+  - Negative: small local replacements never gain structurally.
+
+  Internal audit: pass (PR 3848, at 984960036).
