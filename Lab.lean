@@ -139,5 +139,6 @@ import Lab.Ordowski.Main
 import Lab.Dujella.Main
 import Lab.EsserTotaro.Main
 import Lab.A320043.Main
+import Lab.HittingTime.Main
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/
