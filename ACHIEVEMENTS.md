@@ -702,6 +702,13 @@ Words we use:
   (tri11, reached by continuing from the order-6 point). Ball-arithmetic certificates, not Lean. Internal audit: see
   ledger. Proof: [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-28: seven nested cycles in a mild predation-and-competition web** (2026-11-29, about 8:50 PM ET).
+  In the 3-species Lotka–Volterra web where 1 eats 2, 2 eats 3, and 1 and 3 compete, we certify a weak focus of order 7,
+  so 7 small limit cycles (up from 6), with every species able to grow on its own and every interaction strength
+  between 0.18 and 1.76. Found by the helper searches (issue #696); reproduced and re-certified by the maintainer.
+  Ball-arithmetic certificate, not Lean. Internal audit: pass. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri07_order7.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-27: eight nested cycles when one predator eats two mutualists** (2026-11-29, about 8:20 PM ET).
   In the 3-species Lotka–Volterra web where species 1 eats both 2 and 3, and 2 and 3 help each other, we certify a
   weak focus of order 8, so 8 small limit cycles (up from 7). Six of the 16 three-species webs now reach 8.
@@ -954,3 +961,54 @@ Words we use:
   (certified): 8 five-species loops and 12 "calm square plus one species" webs, where hanging one extra predator, prey
   or competing consumer on a provably steady square lets it oscillate. Internal audit: pass (independent enumeration,
   independent simulation checks). Proof: PR #980, [ledger](ledger/lv4-limit-cycles.md) (LV4-P1, LV4-P3).
+- **HE-1: Heinig's near-square question (Oberwolfach 2014) has a negative answer, checked in Lean** (2026-11-29,
+  about 8 PM ET). Heinig asked whether every graph on an odd number n ≥ 7 of vertices, with every vertex joined to
+  at least half the others, contains a spanning "near-square" of the n-cycle: the square of the cycle with every other
+  edge of the periphery removed until three consecutive vertices of degree 4 remain. Ferudun (zenodo
+  10.5281/zenodo.23004012, Sept 2026) showed the answer is no. Lean checks his n = 7 example, K₄,₃ plus two edges
+  inside the larger side, under both readings of "periphery". It searches all 5040 relabellings with the pruned
+  enumerator from SP-1. Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Heinig/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/heinig-near-square.md).
+- **ME-1: Melnikov's valency-variety conjecture is false, checked in Lean** (2026-11-29, about 8:20 PM ET).
+  Melnikov conjectured (recorded by Vizing in 1968, listed by Jensen and Toft) that a graph's chromatic number is
+  always more than ⌈⌊w/2⌋/(n − w)⌉, where n is the number of vertices and w the number of distinct degrees. Ferudun
+  (zenodo 10.5281/zenodo.23261539, 2026) found a 37-vertex graph with 30 distinct degrees, so the bound is
+  ⌈15/7⌉ = 3, yet the graph can be coloured with 3 colours. Lean checks the degree count and the colouring.
+  Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Melnikov/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/melnikov-valency-variety.md).
+- **2026-11-29, about 9:15 PM ET. 12 small boom-bust cycles in one 4-species food web (LV4-6), up from 11.** The
+  `tri02` module (a consumer eating one species while competing with a third) plus a top predator eating all three
+  carries 12 small limit cycles around one coexistence point; the 3-species best is 8. Three more webs reach 10 or 11
+  (three competitors plus a shared prey: 11; three competitors plus a mutualist: 10; two competing mutualists of one
+  species plus a top predator: 10), found by helper search seats. Rigorous ball-arithmetic certificates, internally
+  audited with independent simulation checks (drift exponent 25 = 2·12 + 1 for the record): PR #1025,
+  [ledger](ledger/lv4-limit-cycles.md) (LV4-6 to LV4-9).
+- **SA-1: Santos's dual-diameter question (Oberwolfach 2012) has a negative answer, checked in Lean** (2026-11-29,
+  about 9 PM ET). Santos asked whether every triangulated surface with boundary on n vertices has "dual diameter"
+  at most n − 3: you can walk between any two triangles, crossing shared edges, in at most n − 3 steps. Ferudun
+  (zenodo 10.5281/zenodo.23072344, Oct 2026) points out a 7-vertex surface, the projective plane minus two discs
+  with 10 triangles, where two triangles are 5 steps apart, beating the bound 4. The same complex already appears in
+  Holmes (2018), so his results implicitly answered the question; Ferudun was the first to notice it is a surface. Lean checks that it is a surface with boundary and that the
+  distance is exactly 5. Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Santos/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/santos-dual-diameter.md).
+- **BU-1: Burckel's higher-neighbourhood conjecture is false, checked in Lean** (2026-11-29, about 9:45 PM ET). A
+  conjecture in Sullivan's 2006 survey on the Caccetta–Häggkvist problem says: if a network of one-way links has no
+  loop of length k or less, some node has at least as many nodes exactly k steps away as k − 1 steps away. (For
+  k = 2 this is Seymour's famous second-neighbourhood conjecture, which stays open.) Ferudun (zenodo
+  10.5281/zenodo.23445795, Oct 2026) found that the 13-node network where each node x links to x + 1, x + 3 and
+  x + 4 (mod 13) breaks it for k = 3: every node has 5 nodes at distance 2 but only 4 at distance 3. Lean checks
+  this and the k = 4 case (21 nodes). Standard axioms only. First formal check we know of. Internal audit: pass.
+  Proof: [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Burckel/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/burckel-higher-neighbourhood.md).
+- **IN-1: Ingram's Conjecture 4 on Hénon maps is false as printed, checked in Lean** (2026-11-29, about 10:15 PM
+  ET). A 2024 problem list on Hénon maps (a classic simple model of chaotic dynamics in the plane) conjectured
+  that, apart from finitely many values of the "squash factor" δ, rational starting points can only repeat with
+  period 1 or 2. Ferudun (zenodo 10.5281/zenodo.23445974, Oct 2026) wrote down a period-3 rational orbit for
+  every δ. Lean checks this, refuting the literal statement, the "finitely many exceptional pairs" reading, and the "for every δ, finitely many exceptional c" reading (at δ = 1); the weaker "for all but finitely many δ" form of that last reading is only refuted on paper. Ferudun notes that the
+  printed version probably isn't what was intended, so this is a modest result. Standard axioms only. First formal
+  check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Ingram/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ingram-henon-periods.md).
