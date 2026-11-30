@@ -1,0 +1,2 @@
+{"k": 9, "cube": 102, "pab": [5, 1, 3], "result": "TIMEOUT", "secs": 2400.1, "version": "box-free/doubling/affcc2.py v1"}
+{"k": 9, "cube": 103, "pab": [5, 2, 0], "result": "TIMEOUT", "secs": 2400.1, "version": "box-free/doubling/affcc2.py v1"}
