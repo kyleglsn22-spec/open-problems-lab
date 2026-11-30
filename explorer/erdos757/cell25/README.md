@@ -65,6 +65,13 @@ cells for n ≤ 27 are empty**, so I11 holds on C for n ≤ 27 by our own comput
 "Conjecture A for n ≤ 27" depend only on our code and our Lean Henning–Yeo. Run time: under a minute for n ≤ 25 once
 the (25,23,11) cells exist, about 1 h for n = 26, 27 together. n = 28 is also verified (5 cells,
 `results/verify_i11_n28.log`); since every Conjecture A cell at n = 28 violates B, A holds up to 28 points.
+n = 29 and n = 30 are verified too (claim 757-14; 8 and 7 cells, `results/verify_i11_n29.log`,
+`results/verify_i11_n30.log`, per-cell timings in `results/verify_i11_n29_30_trace.log`). Every A-violating cell with
+n ≤ 30 other than (25,23,11) violates B, so **Conjecture A holds for every (4,5)-set with at most 30 points.** The
+cost sits in the τ-unchanged D = 3 chain below the top cell: (26,18,10,3) 29,056 classes (45 min), (27,21,11,3)
+4,553, (28,20,11,3) 4,498 (2.9 h), (29,23,12,3) 45 (3.3 h, mostly the extension step), and the top cells
+(29,27,13,3) and (30,26,13,3) are then empty in seconds. Command: `CELLS=<dir> NPROC=4 python3 verify_i11.py 29 30`
+(about 9 h on 4 cores, peak about 5 GB, reusing the n ≤ 28 cells).
 
 **Notes from the audit.** `results/cells_index.txt` also lists 27 cells that `(25,23,11,4)` does not use (left over
 from the cross-check run in the same directory, e.g. `(23,21,10,4)`); the SHA prefixes hash whole files including the

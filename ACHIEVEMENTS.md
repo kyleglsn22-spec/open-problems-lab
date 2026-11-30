@@ -905,3 +905,9 @@ Words we use:
   limit cycle**. Local result (cycles born at the equilibrium). Exact computer algebra with certified root isolation;
   one final location check uses 200-digit numerics. Internal audit: pass (with that qualifier). Proof: PR #818,
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-tri15-slice-cap.md).
+- **2026-11-29, about 7:40 PM ET. Erdős #757, claim 757-14: rule A holds for every set of up to 30 points.** We
+  extended our own check of the inequality I11 to 29 and 30 points (15 more cases where it could fail, all empty;
+  about 9 hours of computing). Together with f(25) = 15, this means rule A (9τ ≤ 3n + m, which would make 5/9 the exact
+  answer to Erdős #757) holds for every qualifying set of at most 30 numbers. Internal audit: pass (13 of the 15 cases
+  rerun independently). Proof: PR #835,
+  [cell25/README.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/cell25/README.md).
