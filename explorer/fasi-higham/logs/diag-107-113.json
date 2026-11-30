@@ -1,0 +1,5 @@
+{"version": "fasi-higham-scan 1.1", "mode": "diag", "mmin": 107, "mmax": 113, "kmax": 200, "nfactor": 60}
+{"mode": "diag", "m": 107, "k": 107, "N": 6620, "status": "positive", "index": 6620, "seconds": 2151.33}
+{"mode": "diag", "m": 109, "k": 109, "N": 6740, "status": "positive", "index": 6740, "seconds": 2251.76}
+{"mode": "diag", "m": 111, "k": 111, "N": 6860, "status": "positive", "index": 6860, "seconds": 2382.33}
+{"mode": "diag", "m": 113, "k": 113, "N": 6980, "status": "positive", "index": 6980, "seconds": 2453.47}

@@ -18,16 +18,20 @@ for which some colouring has no monochromatic box?
 | Box-free colourings exist for `n ≤ 10`; local search found 11-cube colourings with 8 boxes; conjectured `m(11) = 8` | Alm–Miller 2611.19635 | No |
 | Every colouring of `[21]^3` has a monochromatic box (counting) | Alm–Miller 2611.19635, Cor. 7.5 | No |
 | A box-free 11-cube exists (121-bit diagonally circulant colouring `M[(x−z) mod 11, (y−z) mod 11]`), Lean-checked | Jac0xb, github Jac0xb/alm-miller-box-free-colorings-lean (28 Nov 2026) | Re-derived independently (BF-1 below) |
-| So the answer was between 11 and 20 (now 12 to 20 with BF-3) | | |
+| So the answer was between 11 and 20 (now 12 to 20 with BF-3, 14 to 20 with BF-4) | | |
 
 ## Claims
 | ID | Claim | Author (person + AI/model) | Status | Evidence |
 | --- | --- | --- | --- | --- |
 | BF-1 | A box-free 11-cube that is invariant under `Z_11 ⋊ QR(11)` acting diagonally and under rotating the three coordinates; it is described by 9 bits | Kyle + Claude (Opus 5.5), 2026-11-29 | draft (computer check only) | `explorer/box-free/ansatz.py selftest`; colouring in `explorer/box-free/README.md` |
 | BF-3 | **A box-free 12-cube exists** (`explorer/box-free/cube12.txt`), invariant under the diagonal shift by 2 mod 12 and the coordinate rotation | Kyle + Claude (Opus 5.5), 2026-11-29 | Lean-proved (`Lab/BoxFree/Cube12.lean`, kernel `decide`, axioms propext + Quot.sound); internal audit PASS (2026-11-29) | `Lab/BoxFree/Cube12.lean`, `explorer/box-free/verify12.py` |
+| BF-4 | **A box-free 14-cube exists** (`explorer/box-free/certs/cube14_chunk8.json`, ansatz spec `n=14,q=14,shift=1,tflip=1,H=9,rot=0,neg=none`, found by helper seat 25 on issue #574). Restricting it gives box-free 13-cubes too | Kyle + Claude (Opus 5.5 Lean; Sonnet helper search), 2026-11-29 | Lean-proved (`Lab/BoxFree/Cube14.lean`, kernel `decide`, axioms propext + Quot.sound); internal audit PASS (2026-11-29, PR 794 review) | `Lab/BoxFree/Cube14.lean`, `explorer/box-free/verify14.py` |
+| BF-5 | **A box-free 16-cube exists** (`explorer/box-free/cube16.txt`), hence also a 15-cube; it is the doubling `f(x mod 8, y mod 8, z mod 8) + [x≥8] + [y≥8] + [z≥8]` of an affine-box-free 8-cube | Kyle + Claude (Opus 5.5), 2026-11-29 | Lean-proved (`Lab/BoxFree/Cube16.lean`, kernel `decide`, axioms propext + Quot.sound); awaiting internal audit | `Lab/BoxFree/Cube16.lean`, `explorer/box-free/verify16.py`, `explorer/box-free/doubling/` |
 | BF-2 | No box-free 12-cube or 13-cube is invariant under any of the symmetry groups listed in `explorer/box-free/README.md` (about 90 groups) | Kyle + Claude (Opus 5.5), 2026-11-29 | draft (SAT verdicts, no proof certificates) | `explorer/box-free/logs/` |
 
 ## Log
+- 2026-11-29 ~23:00 UTC: BF-5, a box-free 16-cube (doubling of an affine-box-free 8-cube, found after the 14-cube of chunk 8 / PR #785 turned out to be a doubled 7-cube). Answer now between 16 and 20.
+- 2026-11-29 ~23:00 UTC: BF-4, a box-free 14-cube (helper SAT chunk 8 of the 13-cube sweep, #574), Lean-checked. Answer now between 14 and 20.
 - 2026-11-29 15:42 UTC: BF-3, a box-free 12-cube (SAT, `Z_6` shift + rotation ansatz, 100 variables). Answer now between 12 and 20.
 - 2026-11-29: picked as a hard-slot problem. Symmetric SAT finds 11-cubes in under a second; every strongly symmetric
   12- and 13-ansatz is UNSAT; the less symmetric ansätze are cut into helper chunks (`ansatz.py chunk`).
