@@ -1009,3 +1009,14 @@ novelty = "first-formal"
 note = "Ferudun, zenodo 10.5281/zenodo.23261539 (AI-assisted, unrefereed); problem: Melnikov, recorded by Vizing (1968), Jensen-Toft, Graph Coloring Problems."
 prs = [1010]
 links = [["Main.lean", "Lab/Melnikov/Main.lean"], ["ledger", "ledger/melnikov-valency-variety.md"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "12 limit cycles in a 4-species food web (LV4-6)"
+line = "A 3-species module (one species eats a second and competes with a third, which also competes with the second) plus a top predator eating all three, all self-limited, can have 12 small limit cycles around one coexistence point."
+status = ["certified numerics", "audited"]
+novelty = "unknown"
+note = "Ball-arithmetic Krawczyk certificate (cert4.py), L12 = 3.1318e9 at rad 55 / prec 1500 and rad 70 / prec 2000; the Auditor's independent return-map simulation gives drift exponent 25 = 2*12+1. Both other eigenvalues stable. A lower bound only. Same PR: orders 11, 10, 10 in three other webs (LV4-7 to LV4-9)."
+prs = [1025]
+links = [["certificate", "explorer/lv4-limit-cycles/certs/tri02_top_order12.json"], ["ledger", "ledger/lv4-limit-cycles.md"]]
