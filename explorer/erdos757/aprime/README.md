@@ -445,6 +445,18 @@ and stars whose doors form an edge (S-b). On data up to 12 points, (B1) regimes 
 stars only, and (S-b) has no instance. At 20 points no F3 counterexample has a degree-3 point v with H+ − v in Q.
 These are hand proofs (pending audit) plus data, with each part labelled in the file.
 
+**Job (a) structure (757-23).** `JOBA.md` collects on-call answers 26–30 of the idea seat. Lemma EC: in a smallest
+counterexample every edge is critical. Lemma D2: two adjacent degree-2 points can be traded for one edge, and on all
+data this raises the slack by exactly 1. Theorem CUT: with F3 below, a smallest T\* counterexample has no partition
+with an edge on each side and ≤ 2 crossing edges. So job (a) reduces to "atoms". Hand proofs (pending audit) plus
+data; a negative result too: small local replacements never gain structurally. Audit: pass (PR 3848).
+
+**Lemma EDGE3 and atom data (757-24).** `EDGE3.md`: in a smallest counterexample, an edge whose three points all
+have degree 2 either costs one extra transversal point, in which case the rest of H is exactly a regime-(I) piece of
+CASEB §8.3, or costs two, in which case the rest has slack between 11 and 14. Conditional on GAD, the first case is the
+transversal of a T7 star. Plus 3-edge-cut data for atoms. This links GAD to job (a) but closes no case. The open core
+of job (a) is now "an atom above 14 points has slack ≥ 1".
+
 **12-point data.** `forced_vertices.py 12` (log `results/forced_vertices_12.log`, 55 minutes) confirms F and F+ on
 all 118,969 connected Q8-free classes up to 12 points. Both are still sharp: the least slack with an attachable
 all-forced gadget is 7.
@@ -509,6 +521,8 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
 - `CONJB.md` with `conjb_circuit775.py`, `conjb_doors.py`, `conjb_caseA.py`: the Conjecture B reductions (757-20).
 - `pendant_leafpair.py` (`results/pendant_leafpair_11.log`, about 2.5 minutes; `results/pendant_leafpair_12.log`, about an hour): Lemma 9 identity and Conjecture LP.
 - `CASEB.md` and its scripts (`conjb_ext20.py`, `conjb_b1_search.py`, `conjb_b1_union.py`, `conjb_gadgets.py`, `conjb_dooredge.py`, `conjb_sb.py`, `pair_e_slack.py`, `make_classes_pkl.py`): notes 757-22, see the data section of `CASEB.md`.
+- `JOBA.md` and its scripts (`joba_d2.py`, `joba_d2_shapes.py`, `joba_r3.py`, `joba_r3s.py`, `joba_q56.py`, `joba_expand.py`, `joba_nest.py`, `joba_cuts.py`, `joba_cuts2.py`, `joba_mixed.py`): notes 757-23, see the data section of `JOBA.md`.
+- `EDGE3.md` and its scripts (`joba_edge3.py`, `joba_f123.py`, `joba_cuts3.py`, `joba_cuts3b.py`): notes 757-24, see the data section of `EDGE3.md`.
 - `edge_drop.py` (`results/edge_drop_11.log`, about 1.5 minutes; `results/edge_drop_12.log`, about 3 minutes from a cached class list): Lemma 14.
 
 Python dependencies: `python-sat`, `networkx`.

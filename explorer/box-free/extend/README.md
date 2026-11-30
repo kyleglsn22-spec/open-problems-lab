@@ -31,8 +31,20 @@ on 12 cells) and asks CaDiCaL whether the doubled cube extends by `(a,b,c)`; eac
 | doubled 14 | (2,2,2) | SAT (2 samples, 5 s) | **a 16-cube that is not a doubled cube** (`cube16_nondoubled.txt`: brute-force box-free; 0 complementary slice pairs on two axes, 7 on the third) |
 | doubled 14 | (3,2,2), (4,2,2) | SAT (3 + 2 samples) | 17×16×16, 18×16×16 |
 | doubled 14 | (3,3,0), (3,3,2), (3,3,3) | **UNSAT every time** (3 samples each, 40–150 s) | |
+| non-doubled 16 (`cube16_nondoubled.txt`) | (1,0,0) | SAT on one axis, UNSAT on the other two | |
+| non-doubled 16 | (1,1,0), (1,1,1) | UNSAT (all axis choices) | |
+| doubled 12 (k = 6) | (4,4,4) | SAT (1 sample, 73 s) | another 16-cube |
+| doubled 12 | (5,5,5) | UNSAT (1 sample, 1,401 s); a second sample did not finish in 28 min | |
+| doubled 10 (k = 5) | (6,6,6) | UNSAT (1 sample, 60 s) | |
 
 `joint.py 8 1,1,0` (all 8-blocks at once, `f` free) did not finish in 25 minutes.
+
+**Where the (1,1,0) obstruction lives.** `shrink.py cube16.txt 1` greedily drops slices while the extension stays
+UNSAT: for `cube16.txt` it stays UNSAT using only 5 of the 16 z-layers (all 16 x and y values kept), with 5 distinct
+z-residues. Adding a function of z keeps a block affine-box-free, so the general question reduces to: for every
+affine-box-free `g` on `[8]×[8]×[d]`, can `g(x mod 8, y mod 8, z) + [x≥8] + [y≥8]` on `16×16×d` gain a new x and a new
+y value? `joint2.py d` asks this for all `g` at once: SAT (some `g` extends) for `d = 2, 3, 4` in seconds; `d = 5, 6`
+did not finish in 28 minutes. So a proof of rigidity for all 8-blocks would need `d ≥ 5` and a smarter search.
 
 ## Reading
 

@@ -1,0 +1,11 @@
+(leafy?, n, has induced block, has induced slack-1 10/12-pt core) -> classes:
+    ('leafless', 17, False, True) 10
+    ('leafless', 19, False, True) 842
+    ('leafy', 19, False, True) 60
+cores by (type, #edges meeting core and rest, #core points they use): [(('slack1-10', 2, 2), 304), (('slack1-10', 3, 2), 120), (('slack1-10', 3, 3), 112), (('slack1-10', 3, 4), 74), (('slack1-10', 3, 5), 484), (('slack1-10', 4, 2), 140), (('slack1-10', 4, 3), 226), (('slack1-10', 4, 5), 200), (('slack1-10', 5, 3), 20), (('slack1-10', 5, 6), 43), (('slack1-10', 5, 7), 222), (('slack1-12', 2, 2), 902)]
+per class, the core with fewest crossing edges: (n, (#crossing edges, #core points used, type)) -> [((17, (2, 2, 'slack1-10')), 10), ((19, (2, 2, 'slack1-10')), 284), ((19, (2, 2, 'slack1-12')), 618)]
+neither: 0
+
+real	0m4.636s
+user	0m4.921s
+sys	0m0.060s

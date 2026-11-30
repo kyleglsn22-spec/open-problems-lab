@@ -1,0 +1,5 @@
+{'parents': 225, 'expansions (linear, leafless)': 269216, 'no rise': 269188, 'no rise, witness through b meeting both pairs': 268682, 'tau rises': 28, 'tau rises, in Q': 28, 'tau rises, in Q, is a 14-point block': 28}
+
+real	2m1.246s
+user	2m0.034s
+sys	0m1.127s
