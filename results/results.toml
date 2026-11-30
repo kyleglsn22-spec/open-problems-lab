@@ -1119,3 +1119,14 @@ novelty = "first-formal"
 note = "Counterexample: Tucker–Zhu, arXiv:2610.28688v1, Theorem 1.2; conjecture: Jones–Levy, Int. J. Number Theory 13 (2017), arXiv:1603.00673v2, Conjecture 1.2(1). Lean states the special case K = Q, polynomial phi, finite alpha."
 prs = [1395]
 links = [["Main.lean", "Lab/EventualStability/Main.lean"], ["ledger", "ledger/jones-levy-eventual-stability.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-30"
+title = "Ordowski's conjecture on OEIS A371303 (k ± 2^(2^m) all prime)"
+line = "False: k = 275105655 has k ± 2, k ± 4, k ± 16, k ± 256, k ± 65536 all prime, so it is a fourth member besides 9, 15, 195."
+status = ["Lean-checked"]
+novelty = "first-formal"
+note = "Counterexample first recorded in OEIS A371303 by Sai Kambampati (Sep 2026); classification below 2^36: T. Newton, zenodo 10.5281/zenodo.24380486 (Nov 2026, unrefereed). Conjecture: T. Ordowski, OEIS A371303 (2024)."
+prs = [0]
+links = [["Main.lean", "Lab/Ordowski/Main.lean"], ["ledger", "ledger/ordowski-a371303.md"]]

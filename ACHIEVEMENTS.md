@@ -1076,3 +1076,11 @@ Words we use:
   cyclotomic polynomials. Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/EventualStability/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/jones-levy-eventual-stability.md).
+
+- **OR-1: Ordowski's prime-pattern conjecture (OEIS A371303, 2024) is false, checked in Lean** (2026-11-29, about
+  11:30 PM ET). Ordowski guessed that 9, 15 and 195 are the only numbers k where k ± 2, k ± 4, k ± 16, k ± 256, …
+  (adding and subtracting 2^(2^m) while that is below k) are all prime. Sai Kambampati (OEIS, Sep 2026) and Newton
+  (zenodo 10.5281/zenodo.24380486, Nov 2026) found 275105655: all ten of its numbers are prime. Lean checks the ten
+  primality proofs. A small result; standard axioms only. First formal check we know of. Internal audit: pending.
+  Proof: [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Ordowski/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ordowski-a371303.md).
