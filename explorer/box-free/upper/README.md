@@ -68,3 +68,29 @@ like this? (Since `S₃ = 400 + 2N` is even, `S₃ ≥ 569` means `S₃ ≥ 570`
 only reaches `N ≈ 48`, far below 85, but it also never gets near the Zarankiewicz number, so this is no evidence.
 Row-sum (Cauchy–Schwarz) relaxations give `N ≤ 91`, weaker than the 88 from `z(20) = 96`, so any proof has to use
 the global structure of near-extremal configurations.
+
+## Update: the extremal pieces are unique; small analogues; solver limits
+
+**The perfect 20 × 20 piece is unique.** Damásdi, Héger and Szőnyi ("The Zarankiewicz problem, cages, and
+geometries", Cor. 3.19 (3.3) with `n = 4`, `c = 4`) show `Z₂,₂(20, 20) ≤ 96` and that every configuration reaching
+96 embeds in a projective plane of order 4. Since `PG(2,4)` is the only plane of order 4, every extremal slot is
+`PG(2,4)` minus a point and a line through it (an incident point-line pair, a "flag"), up to permuting rows and
+columns. The same holds at `q²+q` for `q = 2, 3` (sizes 6 and 12). Two such copies *can* be disjoint on the same
+20 × 20 grid (found by hill-climbing), so the pair level alone gives nothing.
+
+**Small analogue, `q = 2` (k = 6).** The six slots of three slices can hold at most 92 ones, 4 short of the
+trivial `6·16 = 96`: `trilex.py 6 28` is SAT, `trilex.py 6 29` and `6 30` are UNSAT (seconds, with double-lex
+symmetry breaking). Maximal triples come with several slot-size profiles, e.g. (16,16,16,15,15,14) and
+(16,16,16,16,16,12). So at `q = 2`, three slices can't all be perfect.
+
+**Solver limits.** `tri_pg.py T` fixes one slot to the unique extremal piece (valid whenever some slot is extremal,
+e.g. for `N ≥ 86` at k = 20) and, with `--strong`, adds the implied plane structure (exact slot sizes, row and
+column degrees `q, q+1`, two non-deficient lines share exactly one mark). Runs at k = 20 (`T = 80, 86, 88`, CaDiCaL,
+MapleChrono, Glucose, Lingeling, up to 2 h each) and at k = 12 (`Q=3 tri_pg.py 63 --strong`, and plain
+`trilex.py 12 61/63`, 2 h each) did not finish. Simulated annealing with one slot fixed reaches only `N ≈ 54` at
+k = 20 (need 85 to matter).
+
+**What this means.** Even ruling out three perfect slices at k = 20 would give only `S₃(20) ≤ 574`; a cap of 19 via
+triples needs `≤ 568`, i.e. every triple at least 8 short. That needs the structure of 20 × 20 C4-free
+configurations with 90–95 ones, which are not covered by the embedding theorem above. Off-the-shelf SAT does not
+reach this; a custom search built on `PG(2,4)` or a new counting idea would be needed.
