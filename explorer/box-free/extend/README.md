@@ -1,0 +1,45 @@
+# Can a doubled cube grow? (notes, computer experiments only)
+
+Status: experiments, **no claim**. Every "fails" below is a SAT verdict for the sampled colourings only, not a proof
+about all of them.
+
+**Question.** Our 14- and 16-cubes are *doubled* cubes (`../doubling/`): `c(x,y,z) = f(x mod k, y mod k, z mod k) +
+[x≥k] + [y≥k] + [z≥k]` for an affine-box-free `f` on `[k]^3`, `k = 7, 8`. BF-6 says doubling alone stops at 16. Can a
+doubled cube be the *core* of something bigger, by adding new values on some axes (new cells free, old cells kept)?
+An `(a,b,c)` extension gives a box-free `(2k+a) × (2k+b) × (2k+c)` colouring.
+
+## Balance of the 16-cube (`balance.py`)
+
+Every line of `../cube16.txt` has exactly 8 ones, so the slot-matrix total is the smallest possible (14,336); the
+largest slot matrix has 64 ones against the Zarankiewicz limit `z(16) = 67`, and the average slot uses 89% of
+`z(16)`. The counting bound (`../upper/README.md`) needs an average of 98.7% at 20, 97.2% at 19, 94.1% at 18 and
+91.9% at 17.
+
+## Extensions (`ext.py`, `cube_ext.py`, `grow7.py`)
+
+`grow7.py SEED a,b,c N` draws `N` affine-box-free `k`-blocks (`K=7` or `K=8` in the environment; random assumptions
+on 12 cells) and asks CaDiCaL whether the doubled cube extends by `(a,b,c)`.
+
+| core | extension | result (samples) | gives |
+| --- | --- | --- | --- |
+| doubled 16 (`cube16.txt`) | (1,0,0), (2,0,0) | SAT | 16×16×18 |
+| doubled 16 (`cube16.txt`) | (3,0,0) | UNSAT (1.5 s) | |
+| doubled 16 (`cube16.txt` + 30 random 8-blocks) | (1,1,0) | **UNSAT every time** (< 1 s each) | |
+| doubled 16 (`cube16.txt`) | (1,1,1) | UNSAT | |
+| doubled 10, 12 (k = 5, 6) | (1,1,0), (2,0,0) | SAT (6 samples each) | |
+| doubled 14 (k = 7) | (1,1,1), (2,1,0), (3,0,0) | SAT (5 samples) | 15-cube etc. |
+| doubled 14 | (2,2,2) | SAT (2 samples, 5 s) | **a 16-cube that is not a doubled cube** |
+| doubled 14 | (3,2,2), (4,2,2) | SAT (3 + 2 samples) | 17×16×16, 18×16×16 |
+| doubled 14 | (3,3,0), (3,3,2), (3,3,3) | **UNSAT every time** (3 samples each, 40–150 s) | |
+
+`joint.py 8 1,1,0` (all 8-blocks at once, `f` free) did not finish in 25 minutes.
+
+## Reading
+
+- The doubled 16-cube is **rigid**: it cannot gain a new value on two axes at once, so no 17-cube contains it.
+- The doubled 14-cube is flexible up to `+2` on every axis (another route to 16), and even `+4` on one axis, but in the
+  samples never `+3` on two axes. So "start from a doubled cube and grow" also seems to stop at 16, a second
+  independent sign for the working conjecture that 16 (maybe 17) is the truth. A 17-cube, if it exists, has no
+  doubled 14- or 16-cube inside it (sampled evidence only).
+- Open: a proof of the `(1,1,0)` rigidity for all 8-blocks (the `joint.py` instance), and why two axes at `+3` fail
+  for 7-blocks.
