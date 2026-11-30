@@ -1128,5 +1128,5 @@ line = "False: k = 275105655 has k ± 2, k ± 4, k ± 16, k ± 256, k ± 65536 a
 status = ["Lean-checked"]
 novelty = "first-formal"
 note = "Counterexample first recorded in OEIS A371303 by Sai Kambampati (Sep 2026); classification below 2^36: T. Newton, zenodo 10.5281/zenodo.24380486 (Nov 2026, unrefereed). Conjecture: T. Ordowski, OEIS A371303 (2024)."
-prs = [0]
+prs = [1403]
 links = [["Main.lean", "Lab/Ordowski/Main.lean"], ["ledger", "ledger/ordowski-a371303.md"]]
