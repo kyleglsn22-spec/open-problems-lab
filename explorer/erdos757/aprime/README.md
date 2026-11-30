@@ -381,7 +381,7 @@ with edge `pab`, and `q` has degree `d ∈ {1, 2}` and no common minimum transve
 edge `abq` to `L` would give slack `6 + 1 − 9 = −2`. So **`L + abq` is not in Q**.
 
 This is Theorem 10's open case again, now seen from the leaf. (The idea seat first phrased it as merging `p` and `q`
-into one point; that is the same structure.) What is left of job (b) is therefore Conjecture B **plus the adjacent sub-case below (open)**:
+into one point; that is the same structure.) What is left of job (b) is therefore Conjecture B (the adjacent sub-case below is closed by Lemma 14):
 
 > **Conjecture B (blocked triples).** If `L ∈ Q` has a forced, pairwise non-adjacent triple `X` and `L + X ∉ Q`, then
 > `s(L) ≥ 7`. Equality holds, for example, for F₇ minus a line, i.e. the 7-point trees 012, 034, 145, 356 and 012,
@@ -395,9 +395,8 @@ The blockers are:
 In class C, where LP fails, the blocker is **sparsity in all 775 tight Q8 leaf cases** (`leaf_merge.py`, log
 `results/leaf_merge.log`).
 
-The adjacent sub-case (`d = 2`, with an edge `qac`) is separate. There `c` lies in every minimum transversal of `L`,
-and `L − c` has `a`, `b`, `q` forced and pairwise non-adjacent, at slack `12 − d(c)`. Handling it needs F+ at slack
-7 to 11, not just 6. It is still open.
+The adjacent sub-case (`d = 2`, with an edge `qac`) was listed as open here in 757-19. **It is closed by Lemma 14
+below (757-21):** `q` and `a` are forced in `L` and share the edge `qac`, so `s(L) ≥ 7`, against `s(L) = 6`.
 
 **Lemma 13 (Q8 minus an edge, plus an alternate triple, contains F₇).** The six non-twin points of Q8 form a 6-cycle
 under "share an edge", and its two independent triples are `X = {0,1,2}` and `X' = {3,4,7}` (labels as above). For
@@ -407,12 +406,44 @@ minus a point, and F₇ is AG(2,3) minus two points. In the tight Q8 leaf cases 
 forced triple always produces F₇. So in C, Q8 and F₇ trade places, and Q8-freeness must be used together with
 F₇-freeness.
 
+**Lemma 14 (edge drop: two forced points on one edge cost 7) (new, 757-21).** Let `M ∈ Q` (not necessarily
+connected), with T\* holding for every member of Q with at most `n(M) + 1` points. If `c ≠ d` are forced in `M` and
+lie in a common edge `g`, then `s(M) ≥ 7`.
+
+*Proof.* Put `M⁻ = M − g`. It is in Q, since every condition defining Q survives deleting an edge.
+- `τ(M⁻) = τ(M)`. Otherwise a minimum transversal `T` of `M⁻` has `τ(M) − 1` points. It cannot meet `g`, or it
+  would cover `M`. Then `T + c` is a minimum transversal of `M` through `c`, against forcedness.
+- `c` and `d` are forced in `M⁻`. A minimum transversal of `M⁻` through `c` meets `g`, so it covers `M` with `τ(M)`
+  points, against forcedness. The same holds for `d`.
+- `c` and `d` share no edge of `M⁻`, because `g` was their only common edge (linearity).
+
+So Lemma 9 applies to `M⁻` (same point count, so the same T\* hypothesis): `6 ≤ s(M⁻) = s(M) − 1`. ∎
+
+**Consequences.**
+- Together with Lemma 9: any two forced points give slack ≥ 6, and slack exactly 6 needs them to share no edge.
+- In a connected slack-6 member of Q with at least three forced points, the forced points are pairwise
+  non-adjacent. So **F3 is equivalent to Conjecture B's setting (S4) with no adjacent case left over**, and the
+  adjacent sub-case of Lemma 12 is closed. R5's "two forced vertices in a common edge both have degree 2" is now
+  only relevant at slack ≥ 7.
+
+Check: `edge_drop.py` (logs `results/edge_drop_11.log` and `results/edge_drop_12.log`) verifies, for every co-edged forced pair
+in the connected Q8-free classes up to 12 points, that `M − g ∈ Q`, `τ` is unchanged, both points stay forced, and the
+slack drops by exactly 1. The least `s(M)` is exactly 7, so Lemma 14 is sharp; the same least value holds
+over members with three or more forced points, some two co-edged.
+
 **Conjecture B reductions (757-20).** `CONJB.md` collects the next layer, from the on-call exchange with the idea
 seat. It works with F3 (a connected slack-6 member of Q has at most two forced points, adjacency allowed). It
 contains a bridge lemma, the circuit lemma for the sparsity blocker with bounds C0 and C1, the exact slack formula,
 and Theorems I to III. In a smallest F3 counterexample, these cut the sparsity blocker down to (A) a saturated 9k + 2
 point shape or (B) three used doors. They also cut the F₇ and Q8 blockers down to at least 4 and 5 one-door links.
 Case (A) is empty at 11 and 20 points (data). These are hand proofs, pending audit.
+
+**Case (B) and the star pieces (757-22).** `CASEB.md` collects the next layer, from on-call answers 19–24 of the
+idea seat. In it, (B2) dies and (B3) reduces to a tight family (B3′). In (B1) the Pasch piece dies by a sparsity
+lemma SP across the hull, and the star piece by replacement with a 4-point gadget, except for the tight family (S-a)
+and stars whose doors form an edge (S-b). On data up to 12 points, (B1) regimes II–IV are empty, regime (I) is
+stars only, and (S-b) has no instance. At 20 points no F3 counterexample has a degree-3 point v with H+ − v in Q.
+These are hand proofs (pending audit) plus data, with each part labelled in the file.
 
 **12-point data.** `forced_vertices.py 12` (log `results/forced_vertices_12.log`, 55 minutes) confirms F and F+ on
 all 118,969 connected Q8-free classes up to 12 points. Both are still sharp: the least slack with an attachable
@@ -477,5 +508,7 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
 - `q8_f7.py` (`results/q8_f7.log`, seconds): Lemma 13.
 - `CONJB.md` with `conjb_circuit775.py`, `conjb_doors.py`, `conjb_caseA.py`: the Conjecture B reductions (757-20).
 - `pendant_leafpair.py` (`results/pendant_leafpair_11.log`, about 2.5 minutes; `results/pendant_leafpair_12.log`, about an hour): Lemma 9 identity and Conjecture LP.
+- `CASEB.md` and its scripts (`conjb_ext20.py`, `conjb_b1_search.py`, `conjb_b1_union.py`, `conjb_gadgets.py`, `conjb_dooredge.py`, `conjb_sb.py`, `pair_e_slack.py`, `make_classes_pkl.py`): notes 757-22, see the data section of `CASEB.md`.
+- `edge_drop.py` (`results/edge_drop_11.log`, about 1.5 minutes; `results/edge_drop_12.log`, about 3 minutes from a cached class list): Lemma 14.
 
 Python dependencies: `python-sat`, `networkx`.
