@@ -1,0 +1,5 @@
+cell (28, 24, 12, 4) 56 classes; 56 contain Q8; 0 Q8-free; 0 realisable
+CELL (25, 12, 9, 4) classes 0 secs 9.9 [d=2 tp=8 S=4 decs=11 in=11 hits=0 nodes=20183] [d=3 tp=8 S=2 decs=2 in=2 hits=0 nodes=464490] [d=4 tp=8 S=0 decs=1 in=1 hits=0 nodes=6237953]
+CELL (26, 16, 10, 4) classes 0 secs 49.9 [d=2 tp=9 S=4 decs=49 in=8 hits=0 nodes=123] [d=3 tp=9 S=2 decs=19 in=174 hits=0 nodes=13463438] [d=4 tp=9 S=0 decs=6 in=5 hits=0 nodes=28556049]
+CELL (27, 20, 11, 4) classes 0 secs 251.9 [d=3 tp=10 S=2 decs=23 in=3865 hits=0 nodes=85571071] [d=4 tp=10 S=0 decs=9 in=36 hits=0 nodes=175179334]
+CELL (28, 24, 12, 4) classes 56 secs 472.5 [d=3 tp=11 S=2 decs=11 in=30645 hits=0 nodes=99488314] [d=4 tp=11 S=0 decs=6 in=117 hits=1224 nodes=468322584]

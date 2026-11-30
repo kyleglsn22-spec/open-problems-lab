@@ -31,17 +31,21 @@ tight or nearly tight. Those rules are what a proof of A by forbidden configurat
 
 ## Results
 
-**1. Exactly tight structures need only Q8.** The cells with A-slack 0 and n ≤ 23 that are non-empty in C are
-(14,12,6), (21,18,9) and (23,21,10). In all three, the realisable classes are exactly the Q8-free ones:
+**1. Exactly tight structures need only Q8.** The cells with A-slack 0 and n ≤ 28 that are non-empty in C are
+(14,12,6), (21,18,9), (23,21,10) and (28,24,12). In all four, the realisable classes are exactly the Q8-free ones:
 
 | Cell | Classes in C | Realisable | Not realisable | All bad ones contain |
 |---|---|---|---|---|
 | (14,12,6) | 11 | 9 | 2 | Q8 |
 | (21,18,9) | 12 | 0 | 12 | Q8 |
 | (23,21,10) | 699 | 0 | 699 | Q8 |
+| (28,24,12) | 56 | 0 | 56 | Q8 |
 
-So for every tight structure up to 23 points, "C + no Q8" is the same as "real". The next tight cells are
-(28,24,12) and (30,27,13); they are beyond this scan.
+So for every tight structure up to 28 points, "C + no Q8" is the same as "real". The (28,24,12) row comes from
+`tight_big.py`: D = 4 is complete there, since its I11 slack is 0, and the run took 8 min with the cached sub-cells;
+see `results/tight_28_24_12.log`. The next tight cell, (30,27,13), was not finished. Its D = 3 branch needs sub-cells
+with millions of classes (for example (17,12,6,3) has 3.9 million), and the run passed 10 GB of memory on our
+16 GB machine.
 
 **2. Slack 1 needs eight patterns.** The cells (10,7,4), (12,10,5), (17,13,7) and (19,16,8) hold 1,192 classes. Of
 these, 205 are not realisable, and every one contains one of these 8 patterns:
@@ -84,13 +88,12 @@ The data support A′ strongly:
 
 - **A′ holds for n ≤ 30.** By 757-13 and 757-14, the only A-violating cell of C with n ≤ 30 is (25,23,11). All 6 of
   its classes contain Q8 (`../census/Q8.md`).
-- **A′ is sharp exactly where A is, at least up to 23 points.** At every tight cell, the Q8-free classes are exactly
+- **A′ is sharp exactly where A is, at least up to 28 points.** At every tight cell, the Q8-free classes are exactly
   the realisable ones (result 1).
 
 A forbidden-configuration proof cannot use "all" obstructions, since their number grows fast (result 5). But for A it
 seems to need only one: Q8. Next steps: look for a proof of A′, which is a hypergraph statement with no real numbers
-in it, and test it further. That means the tight cells (28,24,12) and (30,27,13), and Q8-free A-violators beyond 30
-points.
+in it, and test it further. That means the tight cell (30,27,13), on a machine with more memory, and Q8-free A-violators beyond 30 points.
 
 ## Files
 
