@@ -60,3 +60,17 @@ L1..L14 could in principle be imposed (versus 7 for three species). Webs with fe
     python3 selftest4.py              # SELFTEST PASS
     python3 check_l1.py
     python3 cert4.py certs/<file>.json --rad 40 --prec 900
+
+## Prime oscillating webs (`primes4.py`, claim LV4-P1)
+
+A web is *prime* if it can oscillate but no 3-species sub-web and no web with one link fewer can.
+`python3 primes4.py --recert --prove` lists the 6 four-species patterns that are not provably calm while every
+3-species sub-web is (all square loops), re-certifies the order-2 weak foci of the three with a negative loop sign
+product (`certs/primes/`), and gives an exact AM-GM certificate that the Hurwitz quantity H stays positive for the
+three with a positive loop product (no Hopf point for any magnitudes).
+
+## 5-species primes (`primes5.py`, `cert5.py`, claim LV4-P3)
+
+`cert5.py` certifies a Hopf point of a 5-species web: a Krawczyk box for Re p(iw) = Im p(iw)/w = 0 in one entry and
+w^2 (transversal crossing), the other three eigenvalues off the axis (and Hurwitz-stable), and L1 != 0.
+`primes5.py` enumerates the 26 candidate webs, re-certifies `certs/primes5/`, and tests link-minimality (20 primes).
