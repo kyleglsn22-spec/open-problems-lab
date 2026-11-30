@@ -8,6 +8,9 @@ OEIS A371303 (T. Ordowski, 18 March 2024), comment: the numbers `k > 2` such tha
 `k − 2^(2^m)` and `k + 2^(2^m)` are prime for every integer `m ≥ 0` with `2^(2^m) < k` are only
 `9`, `15` and `195` (A. Eldar: no others below `10^8`).
 
+Note: the sequence's own definition (%N) uses `k > 4` and `m > 0`, which gives a different set; under that
+reading `275105655` is simply a term. What is refuted here is the `m ≥ 0` conjecture from the comment.
+
 ## Counterexample (not ours)
 
 * `k = 275105655`, first recorded in OEIS A371303 by **Sai Kambampati** (comment dated
