@@ -1,0 +1,41 @@
+F1 (per edge):
+    ('class', 0, 14, 'star', 'd_H(y0)', 3, 'd_B(y0)', 0, 'y0 forced in B', True, 's(B)', 5, 't', 2) 1
+    ('class', 0, 14, 'star', 'd_H(y0)', 4, 'd_B(y0)', 1, 'y0 forced in B', True, 's(B)', 5, 't', 2) 11
+    ('class', 1, 10, 'NON-star', 's(B)', 15, 't', 3, 'pair overlaps', (0, 0, 0)) 1
+    ('class', 1, 10, 'NON-star', 's(B)', 6, 't', 2, 'pair overlaps', (0, 0, 1)) 6
+    ('class', 1, 10, 'star', 'd_H(y0)', 3, 'd_B(y0)', 0, 'y0 forced in B', True, 's(B)', 6, 't', 2) 1
+    ('class', 1, 12, 'NON-star', 's(B)', 15, 't', 3, 'pair overlaps', (0, 0, 0)) 7
+    ('class', 1, 12, 'NON-star', 's(B)', 6, 't', 2, 'pair overlaps', (0, 0, 0)) 18
+    ('class', 1, 12, 'NON-star', 's(B)', 6, 't', 2, 'pair overlaps', (0, 0, 1)) 68
+    ('class', 1, 12, 'NON-star', 's(B)', 6, 't', 2, 'pair overlaps', (0, 1, 1)) 10
+    ('class', 1, 12, 'star', 'd_H(y0)', 3, 'd_B(y0)', 0, 'y0 forced in B', True, 's(B)', 6, 't', 2) 3
+    ('class', 1, 12, 'star', 'd_H(y0)', 4, 'd_B(y0)', 1, 'y0 forced in B', True, 's(B)', 6, 't', 2) 46
+F2 (per class):
+    (0, 14, 'NO all-deg-2 edge') 2
+    (0, 14, 'has all-deg-2 edge') 7
+    (1, 10, 'has all-deg-2 edge') 2
+    (1, 12, 'NO all-deg-2 edge') 55
+    (1, 12, 'has all-deg-2 edge') 125
+F3 (per star edge):
+    (0, 14, 'outer pairs co-edged', 1, 'outer degrees', (2, 3, 3)) 4
+    (0, 14, 'outer pairs co-edged', 1, 'outer degrees', (3, 3, 3)) 1
+    (0, 14, 'outer pairs co-edged', 2, 'outer degrees', (2, 3, 3)) 6
+    (0, 14, 'outer pairs co-edged', 3, 'outer degrees', (3, 3, 3)) 1
+    (1, 10, 'outer pairs co-edged', 0, 'outer degrees', (2, 2, 2)) 1
+    (1, 12, 'outer pairs co-edged', 0, 'outer degrees', (2, 2, 3)) 3
+    (1, 12, 'outer pairs co-edged', 0, 'outer degrees', (2, 3, 3)) 4
+    (1, 12, 'outer pairs co-edged', 1, 'outer degrees', (2, 2, 3)) 3
+    (1, 12, 'outer pairs co-edged', 1, 'outer degrees', (2, 3, 3)) 19
+    (1, 12, 'outer pairs co-edged', 1, 'outer degrees', (3, 3, 3)) 3
+    (1, 12, 'outer pairs co-edged', 2, 'outer degrees', (2, 3, 3)) 9
+    (1, 12, 'outer pairs co-edged', 2, 'outer degrees', (2, 3, 4)) 1
+    (1, 12, 'outer pairs co-edged', 2, 'outer degrees', (3, 3, 3)) 4
+    (1, 12, 'outer pairs co-edged', 3, 'outer degrees', (3, 3, 3)) 2
+    (1, 12, 'outer pairs co-edged', 3, 'outer degrees', (3, 3, 4)) 1
+non-star examples:
+    ('class', 1, 10, 'NON-star', 's(B)', 15, 't', 3, 'pair overlaps', (0, 0, 0)) (10, ((0, 1, 2), (0, 3, 4), (1, 5, 7), (2, 6, 8), (3, 7, 9), (4, 8, 9), (5, 6, 9)), (0, 1, 2))
+    ('class', 1, 10, 'NON-star', 's(B)', 6, 't', 2, 'pair overlaps', (0, 0, 1)) (10, ((0, 1, 2), (0, 3, 4), (1, 5, 7), (2, 6, 8), (3, 7, 9), (4, 8, 9), (5, 6, 9)), (0, 3, 4))
+    ('class', 1, 12, 'NON-star', 's(B)', 6, 't', 2, 'pair overlaps', (0, 0, 0)) (12, ((0, 1, 2), (0, 3, 6), (1, 4, 7), (2, 5, 8), (3, 10, 11), (4, 9, 10), (5, 9, 11), (6, 7, 10), (6, 8, 11), (7, 8, 9)), (0, 1, 2))
+    ('class', 1, 12, 'NON-star', 's(B)', 6, 't', 2, 'pair overlaps', (0, 0, 1)) (12, ((0, 1, 2), (0, 3, 7), (1, 9, 10), (2, 10, 11), (3, 4, 6), (4, 8, 11), (5, 7, 9), (5, 8, 10), (6, 7, 11), (6, 8, 9)), (0, 1, 2))
+    ('class', 1, 12, 'NON-star', 's(B)', 15, 't', 3, 'pair overlaps', (0, 0, 0)) (12, ((0, 1, 2), (0, 4, 9), (1, 8, 11), (2, 5, 10), (3, 4, 6), (3, 7, 10), (5, 7, 11), (6, 8, 10), (6, 9, 11), (7, 8, 9)), (0, 1, 2))
+    ('class', 1, 12, 'NON-star', 's(B)', 6, 't', 2, 'pair overlaps', (0, 1, 1)) (12, ((0, 1, 2), (0, 7, 8), (1, 6, 7), (2, 6, 9), (3, 5, 10), (3, 8, 9), (4, 5, 11), (4, 8, 10), (6, 10, 11), (7, 9, 11)), (0, 1, 2))

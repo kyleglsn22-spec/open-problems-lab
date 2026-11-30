@@ -32,7 +32,7 @@ def slack(pts, E):
     k, Es, _ = sub(pts, E); return 3 * k + len(Es) - 9 * (k - alpha(k, Es))
 
 
-def bipartitions(n, E, F):
+def bipartitions(n, E, F, ncross=2):
     rest = [e for e in E if e not in F]
     comps = edge_components(n, rest)
     if len(comps) < 2: return
@@ -47,7 +47,7 @@ def bipartitions(n, E, F):
                 if key in seen: continue
                 seen.add(key)
                 cross = [e for e in E if set(e) & A and set(e) - A]
-                if len(cross) == 2: yield A, set(range(n)) - A, cross
+                if len(cross) == ncross: yield A, set(range(n)) - A, cross
 
 
 def main():
