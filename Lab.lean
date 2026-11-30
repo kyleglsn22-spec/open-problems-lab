@@ -127,5 +127,7 @@ import Lab.Farber.Main
 import Lab.BoxFree.Cube14
 import Lab.OkTutte.Main
 import Lab.Sportiello.Main
+import Lab.Heinig.Main
+import Lab.Melnikov.Main
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/
