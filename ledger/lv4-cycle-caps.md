@@ -1,13 +1,13 @@
 ---
 problem: Proved caps on limit cycles for 4-species Lotka–Volterra food webs
 parent: ledger/lv4-limit-cycles.md
-result_id: LV4-C1 (proposed id; the 4-species hunt thread owns LV4 numbering)
+result_id: LV4-C1, LV4-C2 (proposed ids; the 4-species hunt thread owns LV4 numbering)
 lean_statement: none
-status: proved (pencil-and-paper proof from classical facts, with numerical cross-checks); awaiting internal audit
-code: explorer/lv4-limit-cycles/equal_growth.py
+status: LV4-C1 proved on paper (classical ingredients), LV4-C2 exact computer algebra; both with numerical cross-checks; awaiting internal audit
+code: explorer/lv4-limit-cycles/equal_growth.py, ring_cap.py, exact_l1n.py
 ---
 
-# Equal growth rates: a 4-species web is a 3-species web in disguise
+# Proved cycle caps for 4-species webs: equal growth rates and symmetric rings
 
 ## In plain terms
 
@@ -28,6 +28,10 @@ same per-capita rate when rare.
    a shared prey that feeds every consumer equally, or a competitor that is equally strong against everyone. Then the
    web has **no limit cycle at all, of any size**. Any oscillation it has comes in a continuous family of neutral
    cycles, like the classic predator–prey rings, so none is isolated and none attracts. Every Hopf point is a centre.
+3. **Symmetric rings have at most one small cycle (LV4-C2, exact).** Four species in a ring where every species
+   plays the same role, with any mix of competition, predation or mutualism: every Hopf point is a weak focus of
+   order exactly 1. So at most one small cycle appears, and it is stable whenever the equilibrium loses stability by
+   oscillation. (In 3-species rings these points are neutral centres instead.)
 
 **What this says about the records.** The certified 4-species points with 10 to 13 cycles all have unequal growth
 rates, and they have to. If every 3-species web had at most 8 small cycles (we know of none with more), then
@@ -158,6 +162,49 @@ the absence of limit cycles in planar Lotka–Volterra systems (Hofbauer–Sigmu
 consequences for our catalogue and have not searched for this exact statement in the literature. **Novelty is not
 claimed.**
 
+## Theorem LV4-C2: symmetric rings have at most one small cycle
+
+**In plain terms.** Put four species in a ring where every species sits in the same position: each one treats its
+clockwise neighbour, its anticlockwise neighbour and the species opposite it in the same way. Examples are
+four-way intransitive competition (rock–paper–scissors–lizard), a ring of predators each eating the next, or
+any mix. Whatever the signs and strengths, **when the coexistence point loses stability by oscillation, it produces
+exactly one small cycle, and that cycle is stable.** There is never a hidden unstable cycle and never a sudden jump.
+The 3-species ring behaves differently. In May–Leonard-type 3-species rings every Hopf point is a *centre* (centre
+mechanism (a) in `ledger/lv3-tri15-ceiling.md`, since equal growth rates hold there). So a fourth species is what turns
+the neutral rings into a genuine stable oscillation. The records with 10 to 13 cycles need the symmetry broken.
+
+**Setting.** Rotation symmetry means that A is circulant. Move the symmetric equilibrium to (1,1,1,1) and rescale time
+so that `A_ii = 1` (self-limitation). Then `A[i][i+1] = a` (effect of the next species), `A[i][i−1] = b` (the
+previous one) and `A[i][i+2] = g` (the opposite one), with indices mod 4 and a, b, g of any sign. The eigenvectors of
+a circulant matrix are the Fourier vectors, so `J = −A` has eigenvalues
+
+    −(1 + a + b + g),   −(1 − a − b + g),   −(1 − g) ∓ i (a − b).
+
+The only possible purely imaginary pair is the third one. **The Hopf points are exactly `g = 1`, `a ≠ b`**, with
+`ω = |a − b|` and other eigenvalues `−(2 + a + b)` and `−(2 − a − b)`. Both are stable exactly when `|a + b| < 2`.
+
+**Theorem LV4-C2.** At every Hopf point of a symmetric 4-species ring with `a + b ≠ ±2` (the other two eigenvalues
+nonzero), the first Lyapunov coefficient satisfies
+
+    sign L1 = sign of   (a + b − 2) · ((a−1)² + (b−1)²) · ((a+1)² + (b+1)²) · (a − b)⁴ / ((a + b − 2)² + 4 (a − b)²).
+
+Every factor except `a + b − 2` is strictly positive when `a ≠ b`. Hence:
+- `L1 ≠ 0` at every such Hopf point. It is a weak focus of order exactly 1, so **at most 1 small limit cycle**
+  appears under any small perturbation of all 20 parameters, symmetric or not.
+- In the transversally stable case `|a + b| < 2`, `L1 < 0`: the Hopf bifurcation is supercritical and the
+  cycle is stable.
+
+**Proof.** `ring_cap.py` computes Kuznetsov's quantity `Re c` (with `L1 = Re c / (2ω)`) in exact rational arithmetic
+over `Q(a, b)(i)` with `g = 1`, and checks the factorisation above as an identity of polynomials. The eigenvector for
+`i(b − a)` is the Fourier vector `(1, i, −1, −i)` (or its conjugate). Re c does not depend on which of the two
+conjugate eigenvalues is used. The denominator equals `(a + b − 2)² + 4(a − b)² > 0` for `a ≠ b`. As an independent
+check, the sign agrees with the normal-form code `focusn.py`, a different algorithm, at 400 random Hopf points with
+a, b in (−5, 5). ∎
+
+*Scope.* This is local: it counts cycles born at the symmetric equilibrium. With `a + b > 2` or `a + b < −2`, a
+second mode is already unstable when the pair crosses. The point is then still an order-1 weak focus, but its cycle is
+not attracting.
+
 ## Numerical cross-checks (`explorer/lv4-limit-cycles/equal_growth.py`, about 30 s)
 
 These do not replace the proof. They guard against a sign or indexing slip.
@@ -178,6 +225,7 @@ These do not replace the proof. They guard against a sign or indexing slip.
 | any growth rates (e.g. `tri02` + top predator) | none | 13 (LV4-12) |
 | equal growth rates | equals the 3-species maximum (unknown) | 8 (lift of `tri02_order8`, by (c)) |
 | equal growth rates + one non-selective species | **0, globally** | 0 |
+| symmetric rings (rotation symmetry, any signs) | **1** (and stable when born from a stable point) | 1 |
 
 ## References
 

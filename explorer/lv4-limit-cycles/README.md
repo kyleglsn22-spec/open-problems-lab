@@ -82,3 +82,9 @@ projects onto a 3-species web with the same weak-focus order, and with one non-s
 cycles. `python3 equal_growth.py` (about 30 s) checks the projection identity symbolically, lifts certified
 3-species weak foci (orders 3, 7, 8, 8) to four competitors with equal growth rates and recomputes their order at
 1200 bits, and checks that random webs with a non-selective species have L1..L4 = 0 at a Hopf point.
+
+## Symmetric rings (`ring_cap.py`, `exact_l1n.py`, claim LV4-C2)
+
+`exact_l1n.py` computes the first Lyapunov coefficient of an n-species web exactly (Kuznetsov's formula over
+`Q(params)(i ω)`, reusing `exact_focus.Field`). `ring_cap.py` applies it to 4-species rings with rotation symmetry and
+checks the factorised formula for `sign L1`, plus agreement with `focusn.py` at 400 random points (a few seconds).
