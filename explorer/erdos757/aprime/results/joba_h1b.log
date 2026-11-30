@@ -1,0 +1,3 @@
+    ('j', 0, 'N degree-1 points', 1, 'least cut', None) 1
+    ('j', 1, 'N degree-1 points', 0, 'least cut', None) 1
+    ('j', 1, 'N degree-1 points', 1, 'least cut', 2) 10
