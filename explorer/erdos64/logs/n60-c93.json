@@ -1,0 +1,90 @@
+{
+ "script": "hunt64.py",
+ "version": "erdos64-hunt 1.0",
+ "params": {
+  "n": 60,
+  "forbidden": "4,8,16 during generation; every power of 2 up to n checked at the end",
+  "split_level": 14,
+  "split_mod": 256,
+  "res": "226",
+  "sub": {
+   "level": 22,
+   "mod": 512,
+   "res": [
+    288,
+    296
+   ]
+  }
+ },
+ "done": [
+  {
+   "res": 226,
+   "sub": 288,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 2644,
+   "secs": 0.1
+  },
+  {
+   "res": 226,
+   "sub": 289,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 20452,
+   "secs": 3.3
+  },
+  {
+   "res": 226,
+   "sub": 290,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 2426,
+   "secs": 0.1
+  },
+  {
+   "res": 226,
+   "sub": 291,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 2393,
+   "secs": 0.1
+  },
+  {
+   "res": 226,
+   "sub": 292,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 215079,
+   "secs": 38.2
+  },
+  {
+   "res": 226,
+   "sub": 293,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 23048,
+   "secs": 3.4
+  },
+  {
+   "res": 226,
+   "sub": 294,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 986281,
+   "secs": 229.4
+  },
+  {
+   "res": 226,
+   "sub": 295,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 97227,
+   "secs": 15.0
+  }
+ ],
+ "hits": [],
+ "complete": true,
+ "started_utc": "2026-11-30T04:15:12Z",
+ "finished_utc": "2026-11-30T04:20:02Z",
+ "total_nodes": 1349550
+}
