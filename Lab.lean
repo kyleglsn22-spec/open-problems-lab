@@ -136,5 +136,6 @@ import Lab.CheegerNG.Main
 import Lab.Graffiti256.Main
 import Lab.EventualStability.Main
 import Lab.Ordowski.Main
+import Lab.Dujella.Main
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/
