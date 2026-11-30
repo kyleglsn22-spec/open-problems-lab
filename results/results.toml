@@ -1075,3 +1075,14 @@ novelty = "first-formal"
 note = "Counterexample: Özdemir, zenodo 10.5281/zenodo.23685915 (AI-assisted, unrefereed); conjecture: Kempton, Muthuprakash, Zaitzeff, arXiv:2606.12751v1, Conjecture 1. Every known violator has a disconnected complement; the reading requiring G and its complement connected is open."
 prs = [1350]
 links = [["Main.lean", "Lab/CheegerNG/Main.lean"], ["ledger", "ledger/cheeger-nordhaus-gaddum.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-30"
+title = "Graffiti.pc Conjecture 256 (total domination vs edge neighbourhoods)"
+line = "False: Newton's 14-vertex graph has total domination number 3, |N(A)| = 14 and largest edge neighbourhood 9, and 3 < 28/9."
+status = ["Lean-checked"]
+novelty = "first-formal"
+note = "Counterexample: T. Newton, zenodo 10.5281/zenodo.24427698 (Nov 2026, LLM-assisted, unrefereed); conjecture: DeLaViña, Written on the Wall II, Conjecture 256 (2007)."
+prs = [1382]
+links = [["Main.lean", "Lab/Graffiti256/Main.lean"], ["ledger", "ledger/graffiti-pc-256.md"]]
