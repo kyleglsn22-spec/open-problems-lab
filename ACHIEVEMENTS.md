@@ -1030,3 +1030,10 @@ Words we use:
   we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/CheegerNG/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/cheeger-nordhaus-gaddum.md).
+- **2026-11-29, about 11 PM ET. 13 small boom-bust cycles in one 4-species food web (LV4-12), up from 12.** Same
+  web as the 12 (a consumer eating one species while competing with a third, plus a top predator eating all three).
+  Also: **four pure competitors** carry 11 small cycles (LV4-13), so competition alone is enough; the mutualist module
+  plus a top predator carries 11 (LV4-10); and the consumer module plus a fourth competitor carries 10 (LV4-11). Helper
+  search seats found the last three. Rigorous ball-arithmetic certificates, internally audited with an independent
+  simulation check (drift exponent 27 = 2·13 + 1 for the record): PR #1388, [ledger](ledger/lv4-limit-cycles.md)
+  (LV4-10 to LV4-13).

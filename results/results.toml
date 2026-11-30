@@ -1075,3 +1075,14 @@ novelty = "first-formal"
 note = "Counterexample: Özdemir, zenodo 10.5281/zenodo.23685915 (AI-assisted, unrefereed); conjecture: Kempton, Muthuprakash, Zaitzeff, arXiv:2606.12751v1, Conjecture 1. Every known violator has a disconnected complement; the reading requiring G and its complement connected is open."
 prs = [1350]
 links = [["Main.lean", "Lab/CheegerNG/Main.lean"], ["ledger", "ledger/cheeger-nordhaus-gaddum.md"]]
+
+[[result]]
+kind = "ecology"
+date = "2026-11-29"
+title = "13 limit cycles in a 4-species food web (LV4-12)"
+line = "The same 4-species web as LV4-6 (one species eats a second and competes with a third, plus a top predator eating all three; all self-limited) can have 13 small limit cycles around one coexistence point. Four pure competitors can have 11."
+status = ["certified numerics", "audited"]
+novelty = "unknown"
+note = "Ball-arithmetic Krawczyk certificate (cert4.py), L13 = -6.3505e7 at rad 60 / prec 1800 and rad 75 / prec 2400; the Auditor's independent return-map simulation gives drift exponent 27 = 2*13+1. Both other eigenvalues stable. A lower bound only. Same PR: four competitors order 11 (LV4-13), tri10 plus top predator order 11 (LV4-10), tri02 plus competitor order 10 (LV4-11)."
+prs = [1388]
+links = [["certificate", "explorer/lv4-limit-cycles/certs/tri02_top_order13.json"], ["ledger", "ledger/lv4-limit-cycles.md"]]
