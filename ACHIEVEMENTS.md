@@ -702,6 +702,14 @@ Words we use:
   (tri11, reached by continuing from the order-6 point). Ball-arithmetic certificates, not Lean. Internal audit: see
   ledger. Proof: [certificates](https://github.com/kyleglsn22-spec/open-problems-lab/tree/main/explorer/lv3-limit-cycles/certs),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
+- **LV3-25: eight nested cycles around a species that depends on two competing partners** (2026-11-29, about 7:45 PM ET).
+  In the 3-species Lotka–Volterra web where species 1 is a mutualist of both 2 and 3 and those two compete (for example
+  a plant that needs two rival pollinators), we certify a weak focus of order 8, so 8 small limit cycles (up from 7).
+  Here species 1 cannot grow on its own, so it is an obligate mutualist. Five of the 16 three-species webs now reach 8.
+  Found by the helper searches (issue #686); reproduced and re-certified by the maintainer. Ball-arithmetic
+  certificate, not Lean. Internal audit: pass. Proof:
+  [certificate](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/lv3-limit-cycles/certs/tri03_order8.json),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **LV3-V1 to V3: which food webs can cycle forever with every species persisting** (2026-11-29, about 6:10 PM ET).
   Of the 18 kinds of 3-species web that can oscillate, 15 can have a stable cycle that the community returns to after
   a disturbance, with no species going extinct or exploding (permanence). This includes the two smallest possible
