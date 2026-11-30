@@ -1131,6 +1131,6 @@ Words we use:
   is false. Our SAT search finds that no counterexample has 7 or fewer nodes, and gives an explicit 8-node one
   (14 links, 3 of them two-way); without two-way links there is none on 8 nodes. Lean checks the 8-node example
   fully: no induced blocking odd cycle, and the stable set {0, 1, 2} has no valid split into chains. The size
-  bound and minimality are computer search only (not Lean). Standard axioms only. Internal audit: pending. Proof:
+  bound and minimality are computer search only (not Lean). Standard axioms only. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BeginEnd/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/begin-end-conjecture.md).

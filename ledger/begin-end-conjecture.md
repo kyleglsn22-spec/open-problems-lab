@@ -27,7 +27,7 @@ Conjecture: `D` is BE-diperfect iff it has no induced blocking odd cycle.
 ## Claims
 | ID | Claim | Author (person + AI/model) | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| BE-1 | `D8` (8 vertices, 14 arcs, `S = {0,1,2}`) has no induced blocking odd cycle and is not BE-diperfect | Kyle + Claude (Opus 5.5), 2026-11-30 | Lean-checked | `Lab/BeginEnd/Main.lean`, `not_beginEndConjecture` |
+| BE-1 | `D8` (8 vertices, 14 arcs, `S = {0,1,2}`) has no induced blocking odd cycle and is not BE-diperfect | Kyle + Claude (Opus 5.5), 2026-11-30 | Lean-checked; internal audit PASS (2026-11-30, PR 2438) | `Lab/BeginEnd/Main.lean`, `not_beginEndConjecture` |
 | BE-1b | Every digraph on ≤ 7 vertices satisfies the conjecture; on 8 vertices every counterexample has stability number 3 and a digon; `D8` is minimal (all proper induced subdigraphs have the BE-property) | Kyle + Claude (Opus 5.5), 2026-11-30 | computer search (not Lean) | `explorer/begin-end/` |
 
 The first disproof is Cai–Guo–Lei–Yang's. `D8` and the size bound come from our own
