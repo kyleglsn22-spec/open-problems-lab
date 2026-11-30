@@ -1,0 +1,19 @@
+G1 atoms by piece:
+    ('blocks', 14, 'P1') 7
+    ('blocks', 14, 'P3', 'blockers', (('linearity', 10),)) 2
+    ('slack 1', 10, 'P1') 2
+    ('slack 1', 12, 'P1') 110
+    ('slack 1', 12, 'P2') 34
+    ('slack 1', 12, 'P3', 'blockers', (('linearity', 10),)) 1
+    ('slack 1', 12, 'P3', 'blockers', (('linearity', 6),)) 1
+    ('slack 2', 10, 'P1') 22
+    ('slack 2', 10, 'P2') 10
+    ('slack 2', 10, 'P3', 'blockers', (('linearity', 10),)) 1
+    ('slack 2', 17, 'P1') 3154
+    ('slack 2', 17, 'P2') 275
+    ('slack 2', 17, 'P3', 'blockers', (('linearity', 15),)) 2
+    ('slack 2', 17, 'P3', 'blockers', (('linearity', 20),)) 4
+G3 blocks, D2 moves with H' in Q:
+    ("H' is an atom", "s(H')", 1) 15
+    ('parent has a leaf',) 32
+P4 examples:
