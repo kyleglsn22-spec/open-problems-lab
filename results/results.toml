@@ -1083,6 +1083,6 @@ title = "Graffiti.pc Conjecture 256 (total domination vs edge neighbourhoods)"
 line = "False: Newton's 14-vertex graph has total domination number 3, |N(A)| = 14 and largest edge neighbourhood 9, and 3 < 28/9."
 status = ["Lean-checked"]
 novelty = "first-formal"
-note = "Counterexample: T. Newton, zenodo 10.5281/zenodo.24427698 (Nov 2026, unrefereed); conjecture: DeLaViña, Written on the Wall II, Conjecture 256 (2007)."
+note = "Counterexample: T. Newton, zenodo 10.5281/zenodo.24427698 (Nov 2026, LLM-assisted, unrefereed); conjecture: DeLaViña, Written on the Wall II, Conjecture 256 (2007)."
 prs = [1382]
 links = [["Main.lean", "Lab/Graffiti256/Main.lean"], ["ledger", "ledger/graffiti-pc-256.md"]]
