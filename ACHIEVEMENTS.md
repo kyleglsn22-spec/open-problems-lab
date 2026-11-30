@@ -905,3 +905,12 @@ Words we use:
   limit cycle**. Local result (cycles born at the equilibrium). Exact computer algebra with certified root isolation;
   one final location check uses 200-digit numerics. Internal audit: pass (with that qualifier). Proof: PR #818,
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-tri15-slice-cap.md).
+- **SP-1: Sportiello's conjecture on coloured permutations in convex shapes is false, checked in Lean**
+  (2026-11-29, about 7:30 PM ET). At Oberwolfach in 2018, Sportiello conjectured that for every convex shape λ, the
+  red/blue-coloured permutations avoiding two coloured 12-patterns (B_λ) are at least as many as the permutations
+  avoiding a 123-pattern (A_λ). Patterns only count when their corner "crosses" land inside λ. Ferudun (zenodo
+  10.5281/zenodo.23006715, Sept 2026) found the band −3 ≤ y − x ≤ 4 in a 7 × 7 grid, with A = 536 > 515 = B. Lean
+  now checks that the band is digitally convex and counts both numbers from the definitions, using a pruned
+  enumerator proved correct in Lean. Standard axioms only. First formal check we know of. Internal audit: pending.
+  Proof: [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Sportiello/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/sportiello-coloured-permutations.md).

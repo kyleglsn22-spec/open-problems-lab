@@ -942,3 +942,14 @@ novelty = "unknown"
 note = "Ball-arithmetic Krawczyk certificate (cert4.py), L11 = 2.8585e9 at rad 50 / prec 1300 and rad 70 / prec 1800; the Auditor's independent return-map simulation gives drift exponent 23 = 2*11+1. Both other eigenvalues stable. A lower bound only."
 prs = [829]
 links = [["certificate", "explorer/lv4-limit-cycles/certs/tri02_top_order11.json"], ["ledger", "ledger/lv4-limit-cycles.md"]]
+
+[[result]]
+kind = "formal"
+date = "2026-11-29"
+title = "Sportiello's coloured-permutation conjecture (Oberwolfach 2018)"
+line = "False: the band −3 ≤ y − x ≤ 4 in [7]² is digitally convex with A = 536 > 515 = B."
+status = ["Lean-checked"]
+novelty = "first-formal"
+note = "Ferudun, zenodo 10.5281/zenodo.23006715 (AI-assisted, unrefereed); conjecture: Sportiello, Oberwolfach Reports 15 (2018), p. 1456."
+prs = [0]
+links = [["Main.lean", "Lab/Sportiello/Main.lean"], ["ledger", "ledger/sportiello-coloured-permutations.md"]]
