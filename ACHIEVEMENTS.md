@@ -1121,6 +1121,6 @@ Words we use:
   and Petojević (Nov 2026) found that a 4-node cluster with a 2-node tail (the lollipop L(6,4)) scores 224 against
   the path's 223. Lean proves the hitting times are pinned down uniquely by the first-step equations on any
   connected graph, checks both tables and the two totals. A small result; standard axioms only. First formal
-  check we know of. Internal audit: pending. Proof:
+  check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/HittingTime/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/hitting-time-index.md).

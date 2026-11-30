@@ -44,4 +44,6 @@ graphs beating `P_6` have degree sequence `(1,2,3,3,3,4)` and `HT = 224`, i.e. `
 
 First formal check we know of. AFTD (rainwangphy/aftd-platform) has only a tree-distance definition
 `tree_hitting_time_index` citing this paper, with no theorem about `L(6,4)`; s66lem/conjectures
-has a Lean file on hitting times of trees (a different question). Checked 2026-11-30.
+has a Lean file on hitting times of trees (a different question). Related work, not formal:
+Caleshu/math-conjectures (`Conjectures/LollipopGraphsMaximizeHitting`, 27–28 Nov 2026) reproduces the lollipop
+maximizers in Python for `n ≤ 9`. Checked 2026-11-30.
