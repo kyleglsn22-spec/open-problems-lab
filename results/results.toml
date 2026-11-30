@@ -27,6 +27,17 @@
 [[result]]
 kind = "ours"
 date = "2026-11-29"
+title = "Maximum assortativity of power-law degree sequences"
+line = "For 40 of 200 Barabási–Albert(1000, 3) degree sequences no wiring reaches degree correlation 0.3 (exact maxima 0.163 to 0.663), and a proved closed-form rank bound matches the exact maximum within 0.0003 on all 200."
+status = ["computer proof", "audited"]
+novelty = "new"
+note = "Question from J. F. Alm (Alm and Mack, arXiv:1606.08768). Exact maximum via a degree-class integer program, as in Winterbach–Van Mieghem et al. 2012 (b-matching); each optimum is rebuilt as an explicit graph. Asymptotic vanishing of r_max is known (Menche–Valleriani–Lipowsky 2010); the finite-size rank bound was not found stated."
+prs = [1362]
+links = [["README", "explorer/max-assortativity/README.md"], ["ledger", "ledger/max-assortativity.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-11-29"
 title = "Erdős #757: lower bound 9001/17000"
 line = "Every (4,5)-set has a Sidon subset of at least 9001/17000 ≈ 0.52947 of its size, beating the published 9/17 ≈ 0.52941; Lean-checked with no assumptions."
 status = ["Lean-checked", "audited"]
