@@ -264,6 +264,66 @@ T\* plus a credit of 2 per forced vertex, capped at 6 per component. Its smalles
 attacked by deletion. The single-vertex case (`s ≥ 3 + d(v) + nb(M − v)`) is already proved above. The step to two
 and three forced vertices is the new work.
 
+## Lemma 9 and Theorem 10. The open case of F is slack exactly 6 (new, 757-18)
+
+**Lemma 9 (pendant edge on two forced points).** Let `M ∈ Q` be connected, with T\* holding for every member of Q
+with at most `n(M) + 1` points. If `c ≠ d` are forced in `M` and lie in no common edge of `M`, then `s(M) ≥ 6`.
+
+*Proof.* Let `M' = M + cdz` with a new point `z`.
+- `M' ∈ Q`. It is linear because `c, d` share no edge. It is sparse because a set containing `z` gains at most one
+  edge for one point. A copy of Q8 or of the F₇ configuration through `cdz` would give `z` degree at least 2 in the copy,
+  since both configurations have minimum degree 2, but `z` has degree 1.
+- `τ(M') = τ(M) + 1`. A transversal `T'` of `M'` of size `τ(M)` cannot contain `z` (then `T' − z` would cover `M`
+  with `τ(M) − 1` points). So `T'` is a minimum transversal of `M` that meets `{c, d}`, against forcedness.
+- `M'` is connected and not a block, because it has the leaf `z` and blocks have minimum degree 2.
+
+So `1 ≤ s(M') = s(M) + 4 − 9`. ∎
+
+Check: `pendant_leafpair.py` (log `results/pendant_leafpair_11.log`) verifies `M' ∈ Q` and `s(M') = s(M) − 5` for
+all 50,941 non-co-edged forced pairs in the connected classes up to 11 points. The least `s(M)` is exactly 6, so
+Lemma 9 is sharp.
+
+**R1–R5 (from an internal review note, re-derived here).** Let `M ∈ Q` be connected with `k ≥ 3` forced vertices and
+`s(M) ≤ 6`, with T\* holding for every smaller member of Q. By Lemma 8, `s(M) ≥ 5`.
+- **R1.** A smaller `N ∈ Q` with `s(N) ≤ 2` has no forced vertex. A forced vertex of `N` is forced in its component,
+  which then has slack ≥ 3 by Lemma 8, and the other components have slack ≥ 0.
+- **R2.** For forced `v`, `τ(M − v) = τ(M)` and `s(M − v) = s(M) − 3 − d(v) ≤ 2`, so `M − v` has no forced vertex.
+  Hence every other forced `w` lies in a transversal of `M − v` of size `τ(M)`. Every such transversal misses some
+  link pair of `v`, or else it would be a minimum transversal of `M` through `w`. (So the "forced pair loses 2 from
+  α" sub-case in Lemma 8 cannot occur.)
+- **R3.** Every forced vertex has degree 1 or 2. `s(M − v) ≥ 0` gives `d(v) ≤ 3`. If `d(v) = 3`, then `s(M) = 6` and
+  `M − v` is a union of blocks. The routing argument of Theorem 6 (each block is responsible for at most two
+  points, then Fact P) gives a minimum transversal of `M` through another forced `w`.
+- **R4.** If `s(M) = 5`, every forced vertex is a leaf. `d(v) = 2` would make `M − v` a union of blocks. With one
+  block, `M` has 15 points and 14 edges, which breaks sparsity. With two or more, the routing argument applies.
+- **R5.** A forced leaf's edge contains no other forced vertex. If `v` is a forced leaf in edge `vwz` with `w` forced,
+  the transversal of R2 through `w` covers `vwz` and so covers `M`. So two forced vertices in a common edge both have
+  degree 2.
+
+**Theorem 10.** A connected `M ∈ Q` with at least three forced vertices and `s(M) ≤ 6` (with T\* below it, up to
+`n(M) + 1` points) has `s(M) = 6` exactly. In particular, in the leaf case of Theorem 6 the open part of
+Conjecture F is the single value `s(L) = 6`.
+
+*Proof.* Suppose `s(M) = 5`. By R4 every forced vertex is a leaf, and by R5 no two forced vertices share an edge.
+Lemma 9 then gives `s(M) ≥ 6`. ∎
+
+In the leaf case, Lemma 9 even applies directly: `c` and `d` are forced in `L` (Theorem 7), and they share no edge of
+`L` because `acd` is their common edge in `H`. So `s(L) ≥ 6` with no further work, and Theorem 7 gives `s(L) = 6`.
+This is consistent (`s(H) = 0`) and is exactly the case that still has to be ruled out.
+
+> **Conjecture LP (leaf pair property, suggested by the review note).** In a connected slack-1 member of Q with a leaf
+> `b` in edge `bef`, every vertex other than `b, e, f` lies in a minimum transversal together with `b`.
+
+LP rules out item 3 of Theorem 6 directly: in the disjoint shape `c, d ∉ bef`, and in the shared shape `d ∉ bcf`.
+So **LP closes job (b)**. Passing from `K` to `L = K − b` (a minimum transversal of `K` through `b` is `b` plus a
+minimum transversal of `L`), LP says that `L` has no forced vertex outside `{e, f}`. That is the `k ≥ 3`, slack-6 case
+of F+ above in another form.
+
+Evidence (`pendant_leafpair.py`): LP holds for all 6 leaves of slack-1 connected classes up to 11 points, all 79 up
+to 12 points (a container run of the same test on the 12-point enumeration; the 12-point log of `forced_vertices.py` will follow), and all 136 leaves of the slack-1 Q8-free classes in the near-tight log
+(up to 28 points). In the reader's 5/9 family `S_K` (11, 20, 29, 38 points), the review note found slack 6 with exactly two
+forced points, both leaves. So F+ also holds there up to 38 points.
+
 ## Data (`structure.py`, log `results/structure.log`)
 
 Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connected members of C; from
@@ -318,5 +378,6 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
 - `leaf_L_check.py` (`results/leaf_L_check.log`, about 10 minutes): the structure of `L` at the tight Q8 leaves.
 - `forced_vertices.py` (`results/forced_vertices_11.log`, `results/forced_c_counts_11.log`, a few minutes each):
   enumeration of connected Q8-free members of C up to 11 points, and Conjectures F and F+ on them. Needs `networkx`.
+- `pendant_leafpair.py` (`results/pendant_leafpair_11.log`, about 2.5 minutes): Lemma 9 identity and Conjecture LP.
 
 Python dependencies: `python-sat`, `networkx`.
