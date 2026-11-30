@@ -54,11 +54,11 @@ LP and PAIR-E describe (136 known classes, each with one leaf). So job (a) feeds
 back into the slack-1 theory already built for job (b).
 
 General bookkeeping for any reduction "delete U, add k new edges on the neighbours,
-τ(H) ≤ τ(H') + δ": gain = 3|U| + e(U) − k − 9δ, and
+τ(H) ≤ τ(H') + δ": gain = 3|U| + e(U) − k − 9δ, where e(U) is the number of edges meeting U, and
 - gain ≥ 1 and H' in Q: contradiction outright;
 - gain = 0: H' is a union of blocks;
 - gain = −1: H' is blocks plus one slack-1 component (Lemma D2).
-Degree-2 chains alone never reach gain ≥ 1 (a chain of ℓ degree-2 points removes
+*Remark (heuristic, not used later).* Degree-2 chains alone never reach gain ≥ 1 (a chain of ℓ degree-2 points removes
 4ℓ + 1 for about ℓ/2 transversal points). The profitable sets must contain points of
 degree ≥ 3 together with the degree-2 points they strand.
 

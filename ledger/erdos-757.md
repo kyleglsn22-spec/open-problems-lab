@@ -228,4 +228,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
     slack ≤ 1 atoms in the near-tight log stop at 14 points.
   - Negative: small local replacements never gain structurally.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 3848, at 984960036).
