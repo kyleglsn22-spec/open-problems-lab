@@ -1012,3 +1012,67 @@ Words we use:
   check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Ingram/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ingram-henon-periods.md).
+- **BF-6: proof that the doubling trick behind the 16-cube can never go further** (2026-11-29, about 10 PM ET).
+  BF-5 doubled an 8 × 8 × 8 array with no "affine" box. A pencil-and-paper proof shows no such array exists at size 9
+  or more: a counting argument rules out 10 and up, and at 9 the count is exactly tight, which forces a 9 × 9 ±1 matrix
+  whose determinant squared would be 2²⁴·17, not a perfect square. So 16 is the most doubling can give; an answer of 17
+  to 20 would need a different construction. Internal audit: pass. Proof:
+  [counting.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/doubling/counting.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+
+- **CNG-1: A 2026 Nordhaus–Gaddum conjecture for the Cheeger constant is false, checked in Lean** (2026-11-29,
+  about 10:10 PM ET). The Cheeger constant measures how hard it is to cut a network into two well-sized pieces.
+  Kempton, Muthuprakash and Zaitzeff (arXiv:2606.12751, June 2026) conjectured which network, together with its
+  "opposite" network, has the largest possible value. Özdemir (zenodo 10.5281/zenodo.23685915, Oct 2026) noticed
+  that the fully connected network on 5 nodes already beats it: 3/4 against the predicted maximum 5/7. Lean checks
+  this from the definition, and also for 7 and 9 nodes. In every known violator the "opposite" network falls
+  apart, so the version that requires both to be connected is still open. Standard axioms only. First formal check
+  we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/CheegerNG/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/cheeger-nordhaus-gaddum.md).
+- **2026-11-30, about 12:10 AM ET. Erdős #757, notes 757-15: one forbidden pattern seems to be all rule A needs.** We
+  compared every abstract "progression pattern" (class C) with the ones real sets can actually have, wherever rule A is
+  tight or nearly so. At every tight case up to 23 points, the real patterns are exactly those that avoid Q8, our
+  8-point forbidden pattern. This gives a clean, purely combinatorial target that would prove rule A (and so 5/9):
+  "A′: rule A holds for every Q8-free pattern in C". It is true up to 30 points. We also listed every minimal
+  forbidden pattern up to 12 points (1, 2, 5, 11, 100 of them, all with exact certificates), so in general there are
+  many, but for rule A only Q8 has mattered so far. Internal audit: pass. Proof/notes: PR #1363,
+  [TIGHT.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/tight/TIGHT.md).
+
+- **G256-1: Graffiti.pc Conjecture 256, open since 2007, is false, checked in Lean** (2026-11-29, about
+  10:25 PM ET). Graffiti.pc is a computer program that guesses graph-theory inequalities; Conjecture 256 bounds
+  how many "monitor" nodes a network needs so that every node has a monitor next to it. Newton (zenodo
+  10.5281/zenodo.24427698, Nov 2026) found a 14-node network where 3 monitors suffice but the conjecture
+  demands more than 28/9. Lean checks this from the definitions, under all three readings of "edge
+  neighbourhood". Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Graffiti256/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/graffiti-pc-256.md).
+- **2026-11-29, about 11 PM ET. 13 small boom-bust cycles in one 4-species food web (LV4-12), up from 12.** Same
+  web as the 12 (a consumer eating one species while competing with a third, plus a top predator eating all three).
+  Also: **four pure competitors** carry 11 small cycles (LV4-13), so competition alone is enough; the mutualist module
+  plus a top predator carries 11 (LV4-10); and the consumer module plus a fourth competitor carries 10 (LV4-11). Helper
+  search seats found the last three. Rigorous ball-arithmetic certificates, internally audited with an independent
+  simulation check (drift exponent 27 = 2·13 + 1 for the record): PR #1388, [ledger](ledger/lv4-limit-cycles.md)
+  (LV4-10 to LV4-13).
+
+
+
+- **MA-2/MA-3: some power-law networks can never be made strongly assortative, and a simple formula says how
+  far they can go** (2026-11-29, about 11:05 PM ET). Jeremy Alm (from Alm and Mack, arXiv:1606.08768) noticed that
+  greedy rewiring of 1000-node Barabási–Albert networks sometimes stalled below a degree correlation of 0.3. We
+  computed the exact maximum for 200 such networks: for 40 of them (20%), 0.3 is impossible under any wiring, and
+  the worst cannot pass 0.163. The greedy rewiring was ending within 0.008 of the true maximum. A short proof gives a
+  closed-form ceiling: a hub whose degree exceeds its rank cannot find enough partners as big as itself, so its
+  surplus links must go down to small nodes. That ceiling is within 0.0003 of the exact maximum on all 200
+  networks. The exact method is Winterbach–Van Mieghem et al. (2012); we have not found the finite-size ceiling
+  stated in the literature. Question suggested by J. F. Alm. Internal audit: pass. Proof and data:
+  [README](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/max-assortativity/README.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/max-assortativity.md).
+- **ES-1: The Jones–Levy "eventual stability" conjecture (2017) is false, checked in Lean** (2026-11-29, about
+  11:10 PM ET). Jones and Levy conjectured that repeatedly un-doing a polynomial map over a number field can only split
+  a point's preimages into boundedly many irreducible pieces, unless the point is periodic. Tucker and Zhu
+  (arXiv:2610.28688, Oct 2026) noticed that z ↦ z⁶ and the point −1 break this: after n steps the equation
+  z^(6ⁿ) = −1 splits into n + 1 irreducible factors over the rationals. Lean checks this using Mathlib's
+  cyclotomic polynomials. Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/EventualStability/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/jones-levy-eventual-stability.md).
