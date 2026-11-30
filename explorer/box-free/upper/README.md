@@ -49,3 +49,21 @@ all-0 cells (`N₀` of them) and the colour-1 matrices in the all-1 cells, `N₀
 `tri.py k T` asks a SAT solver whether `N ≥ T` is possible; plain CDCL does not finish even for `T = 60` within
 2 minutes, so a proof will need the classification of near-extremal C4-free 20 × 20 matrices (Afzaly–McKay style)
 plus a structured search, or a further counting idea. Open.
+
+## Structure of a near-extremal triple (k = 20)
+
+Write the three slices as 0/1 matrices `A_i, A_j, A_l` on the 20 × 20 grid. The colour-1 slot of `(i,j)` is the
+entrywise product `A_i∘A_j`, the colour-0 slot is `Ā_i∘Ā_j`. Disagreement sets satisfy `D_ij ⊕ D_jl = D_il`, so every
+cell lies in 0 or 2 of them and `N = 400 − (|D_ij| + |D_il| + |D_jl|)/2`.
+
+If all six slots have 96 ones (`N = 88`), then `|A_i ⊕ A_j| = 208` and `|A_i∘A_j| = (w_i + w_j − 208)/2 = 96`, so
+`w_i + w_j = 400` for each pair and every slice has exactly 200 ones (at k = 21 the analogous sums are odd, which
+is the parity contradiction). The three colour-1 slots `E_ij = A_i∘A_j` are extremal C4-free configurations that
+pairwise intersect exactly in `T = A_i∘A_j∘A_l` (`|T| = N₁`), the colour-0 slots likewise in `T'` (`|T'| = N₀`),
+`N₀ + N₁ = 88`, and the two unions (sizes `288 − 2N₁` and `288 − 2N₀`) partition the grid.
+
+So the `S₃(20) ≤ 568` target asks: can six extremal or near-extremal (total deficit ≤ 6) C4-free 20 × 20
+configurations be arranged like this? Local search (`sa3.c`, simulated annealing on 20 × 20 × 3 box-free arrays)
+only reaches `N ≈ 48`, far below 85, but it also never gets near the Zarankiewicz number, so this is no evidence.
+Row-sum (Cauchy–Schwarz) relaxations give `N ≤ 91`, weaker than the 88 from `z(20) = 96`, so any proof has to use
+the global structure of near-extremal configurations.
