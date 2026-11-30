@@ -41,9 +41,10 @@ the six slot matrices of three slices (each C4-free). Then a box-free k-cube nee
 For k = 20 the right side is `63.33·S₃(20)`, so **`S₃(20) ≤ 568` would rule out a box-free 20-cube** (the trivial
 bound is `6·96 = 576`). For three slices, the total equals `400 + 2N` where `N` is the number of cells on which all
 three slices agree, so the target is `N ≤ 84` (trivially `N ≤ 88`). In words: three near-extremal Zarankiewicz
-configurations that share a common core cannot all be near-extremal. Equality in the trivial bound would need the
-three colour-0 slot matrices to be copies of `PG(2,4)` minus a flag (the unique 96-configuration) pairwise meeting
-in the same 44 cells, and the same for colour 1.
+configurations that share a common core cannot all be near-extremal. Equality in the trivial bound would need all six slot
+matrices to have 96 ones (extremal C4-free configurations, e.g. `PG(2,4)` minus an incident point-line pair; we have
+not checked whether that is the only one), with the three colour-0 matrices pairwise meeting exactly in the
+all-0 cells (`N₀` of them) and the colour-1 matrices in the all-1 cells, `N₀ + N₁ = 88`.
 
 `tri.py k T` asks a SAT solver whether `N ≥ T` is possible; plain CDCL does not finish even for `T = 60` within
 2 minutes, so a proof will need the classification of near-extremal C4-free 20 × 20 matrices (Afzaly–McKay style)
