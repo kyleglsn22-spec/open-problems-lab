@@ -172,5 +172,10 @@ the adjacent sub-case (no pairwise non-adjacent forced triple); job (a).
   the near-tight log being complete for that cell (`../tight/TIGHT.md`), and holds modulo "some X point has degree 2
   in L, or (K1) at a degree-3 point".
 
+Why K1 is needed in C1. The test was: circuits up to 12 points, X forced in Z − X plus a pendant edge at the
+used door. There `a_d ≥ −2` everywhere except one 8-point circuit, Z = 012 034 057 245 356 467 137 with X = 012 and
+door 6, where `a_d = −5`. There `Z − 6` = {012, 034, 057, 245, 137} is F₇, so K1 fails at `d` (container run,
+`circuits_b.py`, not committed).
+
 Not used as evidence: a CIRCUIT inequality for every door set. It fails for 2 or 3 doors on small circuits, even
 with X forced. That is why Theorem I only uses `a_d` for one door at a time.
