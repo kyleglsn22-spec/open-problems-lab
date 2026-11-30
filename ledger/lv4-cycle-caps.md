@@ -184,9 +184,32 @@ is (d), which needs one non-selective species. For n = 5 it needs two: one that 
 another that treats the remaining three alike.
 
 **Remarks.** (1) For n = 3, (b) together with Step 1 is centre mechanism (a) of `ledger/lv3-tri15-ceiling.md`.
-(2) The ingredients are classical: the Lotka–Volterra/replicator correspondence and the absence of limit cycles in
-planar Lotka–Volterra systems (Hofbauer–Sigmund 1998, Ch. 5 and 7). We record the food-web consequences for our
-catalogue and have not searched for this exact statement in the literature. **Novelty is not claimed.**
+
+(2) **What is known and what is ours.** Statement (a) is not new. It combines two classical facts:
+- With equal growth rates, the radial projection `x ↦ x/Σx_i` sends the n-species Lotka–Volterra flow onto the
+  replicator equation on the (n−1)-simplex with payoff matrix −A, up to a time change. The growth rate cancels, as in
+  our proof of (a). This step is standard. It is used, for example, in the balance-simplex work of Ching and Baigent
+  on May–Leonard systems, which relies on identical growth rates.
+- Hofbauer's equivalence (J. Hofbauer, *On the occurrence of limit cycles in the Volterra–Lotka equation*, Nonlinear
+  Anal. 5 (1981) 1003–1007; Hofbauer–Sigmund 1998, §7.5): the replicator equation with n strategies is orbitally
+  equivalent to a Lotka–Volterra system with n−1 species, through the same ratio map `y_i = x_i/x_n`. Adding a
+  constant to each column of the payoff matrix does not change the replicator flow, and that freedom is our lift (c).
+Composing the two gives (a), with exactly our formulas `r'_i = a_kk − a_ik` and `a'_ij = a_ij − a_kj`.
+
+Step 1 of (d), that planar Lotka–Volterra systems have no limit cycles, is also classical (Hofbauer–Sigmund 1998,
+§5.2). Hofbauer's 1981 paper uses the same correspondence to move limit-cycle questions between the replicator and
+Lotka–Volterra settings.
+
+What we add is bookkeeping and application, not a new mechanism:
+- the weak-focus order and sign are preserved, via the centre-manifold jet argument in (b);
+- the realisation by a web of competitors in (c);
+- the nested non-selective condition in (d_n);
+- the consequences for our catalogue: the "equal growth rates cost exactly one species" ladder, 8 cycles for four
+  equal-rate competitors, 13 for five, and the lesson that the 9–13 records need unequal rates if 3-species webs top
+  out at 8.
+
+**Novelty is not claimed for (a)–(d).** We have not seen the ladder corollary or (d_n) stated for food webs, but we did
+only a brief search.
 
 ## Theorem LV4-C2: symmetric rings have at most one small cycle (any number of species)
 
