@@ -266,7 +266,7 @@ and three forced vertices is the new work.
 
 ## Lemma 9 and Theorem 10. The open case of F is slack exactly 6 (new, 757-18)
 
-**Lemma 9 (pendant edge on two forced points).** Let `M ∈ Q` be connected, with T\* holding for every member of Q
+**Lemma 9 (pendant edge on two forced points).** Let `M ∈ Q` (not necessarily connected), with T\* holding for every member of Q
 with at most `n(M) + 1` points. If `c ≠ d` are forced in `M` and lie in no common edge of `M`, then `s(M) ≥ 6`.
 
 *Proof.* Let `M' = M + cdz` with a new point `z`.
@@ -275,12 +275,14 @@ with at most `n(M) + 1` points. If `c ≠ d` are forced in `M` and lie in no com
   since both configurations have minimum degree 2, but `z` has degree 1.
 - `τ(M') = τ(M) + 1`. A transversal `T'` of `M'` of size `τ(M)` cannot contain `z` (then `T' − z` would cover `M`
   with `τ(M) − 1` points). So `T'` is a minimum transversal of `M` that meets `{c, d}`, against forcedness.
-- `M'` is connected and not a block, because it has the leaf `z` and blocks have minimum degree 2.
+- The component of `M'` containing `z` is not a block, because `z` is a leaf and blocks have minimum degree 2. So
+  `nb(M') ≥ 1`. Connectivity of `M` is not needed (this matters below, since `L = K − b` can be disconnected).
 
 So `1 ≤ s(M') = s(M) + 4 − 9`. ∎
 
 Check: `pendant_leafpair.py` (log `results/pendant_leafpair_11.log`) verifies `M' ∈ Q` and `s(M') = s(M) − 5` for
-all 50,941 non-co-edged forced pairs in the connected classes up to 11 points. The least `s(M)` is exactly 6, so
+all 50,941 non-co-edged forced pairs in the connected classes up to 11 points (709,817 up to 12 points,
+`results/pendant_leafpair_12.log`). The least `s(M)` is exactly 6, so
 Lemma 9 is sharp.
 
 **R1–R5 (from an internal review note, re-derived here).** Let `M ∈ Q` be connected with `k ≥ 3` forced vertices and
@@ -292,10 +294,22 @@ Lemma 9 is sharp.
   link pair of `v`, or else it would be a minimum transversal of `M` through `w`. (So the "forced pair loses 2 from
   α" sub-case in Lemma 8 cannot occur.)
 - **R3.** Every forced vertex has degree 1 or 2. `s(M − v) ≥ 0` gives `d(v) ≤ 3`. If `d(v) = 3`, then `s(M) = 6` and
-  `M − v` is a union of blocks. The routing argument of Theorem 6 (each block is responsible for at most two
-  points, then Fact P) gives a minimum transversal of `M` through another forced `w`.
+  `M − v` is a union of blocks `B₁, …, B_k`. Let `w` be another forced vertex and `P₁, P₂, P₃` the link pairs of `v`
+  (pairwise disjoint by linearity).
+  *Routing.* We pick one point from each link pair and assign it, together with `w`, to blocks so that each block
+  gets at most two points. Fact P then gives each block a minimum transversal containing its assigned points. The
+  union is a transversal of `M` of size `6k = τ(M − v) = τ(M)`. It covers the edges at `v` and contains `w`, which is
+  a contradiction.
+  - *Sparsity.* No block contains two whole link pairs: `B ∪ {v}` would have 15 points and at least 12 + 2 = 14 edges.
+    In particular `k ≥ 2`, since one block would contain all of them.
+  - *Case 1: some pair lies inside `w`'s block `B_w`.* Assign it to `B_w`, choosing `w` itself if `w` is in that pair.
+    Each other pair has a point outside `B_w`. Assign those points to their blocks: at most two per block.
+  - *Case 2: no pair lies inside `B_w`.* Some pair meets `B_w`, because `M` is connected (take the pair containing
+    `w`, if there is one). Assign its point in `B_w` there (`w` itself if possible), and assign the other pairs, each with a point outside `B_w`, outside it.
+  - In both cases `B_w` gets at most two points, and every other block gets at most two.
 - **R4.** If `s(M) = 5`, every forced vertex is a leaf. `d(v) = 2` would make `M − v` a union of blocks. With one
-  block, `M` has 15 points and 14 edges, which breaks sparsity. With two or more, the routing argument applies.
+  block, `M` has 15 points and 14 edges, which breaks sparsity. With two or more, the routing of R3 (with two link
+  pairs instead of three) gives a minimum transversal of `M` through another forced `w`.
 - **R5.** A forced leaf's edge contains no other forced vertex. If `v` is a forced leaf in edge `vwz` with `w` forced,
   the transversal of R2 through `w` covers `vwz` and so covers `M`. So two forced vertices in a common edge both have
   degree 2.
@@ -316,13 +330,86 @@ This is consistent (`s(H) = 0`) and is exactly the case that still has to be rul
 
 LP rules out item 3 of Theorem 6 directly: in the disjoint shape `c, d ∉ bef`, and in the shared shape `d ∉ bcf`.
 So **LP closes job (b)**. Passing from `K` to `L = K − b` (a minimum transversal of `K` through `b` is `b` plus a
-minimum transversal of `L`), LP says that `L` has no forced vertex outside `{e, f}`. That is the `k ≥ 3`, slack-6 case
-of F+ above in another form.
+minimum transversal of `L`), LP says that `L` has no forced vertex outside `{e, f}`. This is a statement about
+*which* points of the slack-6 structure `L` may be forced. It implies, but is not the same as, the slack-6 case of
+Theorem 10 that arises in job (b).
 
 Evidence (`pendant_leafpair.py`): LP holds for all 6 leaves of slack-1 connected classes up to 11 points, all 79 up
-to 12 points (a container run of the same test on the 12-point enumeration; the 12-point log of `forced_vertices.py` will follow), and all 136 leaves of the slack-1 Q8-free classes in the near-tight log
-(up to 28 points). In the reader's 5/9 family `S_K` (11, 20, 29, 38 points), the review note found slack 6 with exactly two
-forced points, both leaves. So F+ also holds there up to 38 points.
+to 12 points (`results/pendant_leafpair_12.log`), and all 136 leaves of the slack-1 Q8-free classes in the near-tight log
+(up to 28 points). In the reader's 5/9 family `S_K` (11, 20, 29, 38 points), the review note reports slack 6 with exactly two
+forced points, both leaves (CP-SAT, scripts in that note; not rerun here, so not counted as evidence in the ledger).
+
+## Lemmas 11–13. The pair property, the leafless case, and merging (new, 757-19)
+
+These came out of an on-call exchange with the internal idea seat (notes in the project's review folder). The proofs
+below are re-derived here.
+
+> **Conjecture PAIR-E.** In a slack-1 member of Q, two points that share no edge lie together in some minimum
+> transversal.
+
+PAIR-E implies LP, because a leaf `b` shares an edge only with `e` and `f`, so it closes job (b). Evidence
+(`pair_e.py`, log `results/pair_e_11.log`): in all 1,136 slack-1 Q8-free classes of the near-tight log (up to 28
+points), and in all connected slack-1 classes up to 11 points, **every pair of points that never shares a minimum
+transversal lies inside an edge**. There are at most 3 such pairs per class. Classes with a leaf have exactly 2 or 3,
+namely the pairs inside the leaf's edge.
+
+**Lemma 11 (no leaf, no problem).** Let `M ∈ Q` have slack 1, with T\* for every smaller member of Q. If `p, q` share
+no edge and lie in no common minimum transversal, then `d(p) + d(q) ≤ 3`. In particular one of them is a leaf, and
+**PAIR-E holds for every slack-1 member of Q without a leaf**.
+
+*Proof.*
+- `M` has no forced vertex: a forced vertex would give its component slack ≥ 3 (Lemma 8), while the other
+  components have slack ≥ 0.
+- So `p` lies in a minimum transversal `T`, and `T − p` covers `M − p − q`, giving `τ(M − p − q) ≤ τ − 1`. Equality
+  holds, because a transversal of `M − p − q` of size `τ − 2`, plus `p` and `q`, would be a minimum transversal
+  through both points.
+- Since `p` and `q` share no edge, `s(M − p − q) = 1 − 6 − d(p) − d(q) + 9 = 4 − d(p) − d(q)`, and T\* gives
+  `s(M − p − q) ≥ 0`. So `d(p) + d(q) ≤ 4`.
+- Suppose the sum is 4. Then `M − p − q` has slack 0. It is therefore a union of `k` blocks: there are no isolated
+  points, since an isolated point has slack 3. This gives `τ(M) = 6k + 1` and `m(M) = 12k + 4`.
+  - Sparsity of `M` gives `k ≥ 2`.
+  - Sparsity of `B ∪ {p, q}` (16 points, at most 14 edges) shows that each block contains at most two of the four
+    link pairs of `p` and `q`.
+  - Route each link pair to a block it meets, at most two per block. By Hall's condition this fails only if three
+    pairs lie inside one block, which was just ruled out.
+  - By Fact P each block has a minimum transversal through its assigned points. The union covers `M` with `6k`
+    points, which contradicts `τ(M) = 6k + 1`. ∎
+
+**Lemma 12 (merging the leaf: what is really left).** In the remaining case of PAIR-E (and so of LP), `p` is a leaf
+with edge `pab`, and `q` has degree `d ∈ {1, 2}` and no common minimum transversal with `p`. Put `L = M − p`. Then
+`L` has slack 6, and `a`, `b`, `q` are forced in `L`. If `a`, `b`, `q` are pairwise non-adjacent in `L`, adding the
+edge `abq` to `L` would give slack `6 + 1 − 9 = −2`. So **`L + abq` is not in Q**.
+
+This is Theorem 10's open case again, now seen from the leaf. (The idea seat first phrased it as merging `p` and `q`
+into one point; that is the same structure.) What is left of job (b) is therefore Conjecture B **plus the adjacent sub-case below (open)**:
+
+> **Conjecture B (blocked triples).** If `L ∈ Q` has a forced, pairwise non-adjacent triple `X` and `L + X ∉ Q`, then
+> `s(L) ≥ 7`. Equality holds, for example, for F₇ minus a line, i.e. the 7-point trees 012, 034, 145, 356 and 012,
+> 034, 136, 145. On data B follows from F+ at `k ≥ 3`, so it holds up to 12 points.
+
+The blockers are:
+- **Sparsity.** This lifts to `a`, `b`, `q` lying in a common tight set of `L`, which is the hull case.
+- **F₇ through `X`,** in pencil form or transversal form (both occur, about evenly).
+- **Q8.**
+
+In class C, where LP fails, the blocker is **sparsity in all 775 tight Q8 leaf cases** (`leaf_merge.py`, log
+`results/leaf_merge.log`).
+
+The adjacent sub-case (`d = 2`, with an edge `qac`) is separate. There `c` lies in every minimum transversal of `L`,
+and `L − c` has `a`, `b`, `q` forced and pairwise non-adjacent, at slack `12 − d(c)`. Handling it needs F+ at slack
+7 to 11, not just 6. It is still open.
+
+**Lemma 13 (Q8 minus an edge, plus an alternate triple, contains F₇).** The six non-twin points of Q8 form a 6-cycle
+under "share an edge", and its two independent triples are `X = {0,1,2}` and `X' = {3,4,7}` (labels as above). For
+every edge `g` of Q8, `Q8 − g + X` and `Q8 − g + X'` contain the F₇ configuration (`q8_f7.py`, log
+`results/q8_f7.log`). The idea seat's explanation: `Q8 + X + X'` is the Möbius–Kantor configuration, i.e. AG(2,3)
+minus a point, and F₇ is AG(2,3) minus two points. In the tight Q8 leaf cases of C, exchanging a Q8 edge for the
+forced triple always produces F₇. So in C, Q8 and F₇ trade places, and Q8-freeness must be used together with
+F₇-freeness.
+
+**12-point data.** `forced_vertices.py 12` (log `results/forced_vertices_12.log`, 55 minutes) confirms F and F+ on
+all 118,969 connected Q8-free classes up to 12 points. Both are still sharp: the least slack with an attachable
+all-forced gadget is 7.
 
 ## Data (`structure.py`, log `results/structure.log`)
 
@@ -378,6 +465,9 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
 - `leaf_L_check.py` (`results/leaf_L_check.log`, about 10 minutes): the structure of `L` at the tight Q8 leaves.
 - `forced_vertices.py` (`results/forced_vertices_11.log`, `results/forced_c_counts_11.log`, a few minutes each):
   enumeration of connected Q8-free members of C up to 11 points, and Conjectures F and F+ on them. Needs `networkx`.
-- `pendant_leafpair.py` (`results/pendant_leafpair_11.log`, about 2.5 minutes): Lemma 9 identity and Conjecture LP.
+- `pair_e.py` (`results/pair_e_11.log`, about 2 minutes): Conjecture PAIR-E on data.
+- `leaf_merge.py` (`results/leaf_merge.log`, seconds): which class rule blocks `L + abq` in the tight Q8 leaf cases of C.
+- `q8_f7.py` (`results/q8_f7.log`, seconds): Lemma 13.
+- `pendant_leafpair.py` (`results/pendant_leafpair_11.log`, about 2.5 minutes; `results/pendant_leafpair_12.log`, about an hour): Lemma 9 identity and Conjecture LP.
 
 Python dependencies: `python-sat`, `networkx`.
