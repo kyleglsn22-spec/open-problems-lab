@@ -26,8 +26,11 @@ cc -O2 -o mixgen mixgen.c
 
 | Check | Result |
 | --- | --- |
-| All connected graphs with minimum degree ≥ 3 that are not cubic, 5 to 9 vertices (`-f none -X`), against OEIS A007111 minus the cubic ones (A002851) and the disconnected ones | 3, 17, 150, 2,584, VAL9: exact match |
-| Forbidding 3, 5 or {3, 5} (`-X`), against an independent Python filter of the plain output, 7 to 9 vertices | exact match |
-| Structure mode (M1–M5) with and without forbidden cycles, against the same filter extended with M1–M5, 7 to 9 vertices | exact match |
+| All connected graphs with minimum degree ≥ 3 that are not cubic, 5 to 8 vertices (`-f none -X`), against OEIS A007111 minus the cubic ones (A002851) and the one disconnected graph on 8 vertices | 3, 17, 150, 2,584: exact match |
+| Forbidding 3, 5 or {3, 5} (`-X`), against an independent Python filter of the plain output: 7 and 8 vertices (all `D`), 9 vertices (`D` = 4, 5; 11,273 graphs) | exact match (at 9: 22, 13, 11) |
+| Structure mode (M1–M5) with and without forbidden cycles, and with M5 off (`-P`), against the same filter with M1–M4 and M5 | exact match (at 9, `D` = 4, 5: 54 with M5, 58 without; 4, 2, 1 with forbidden 3, 5, {3, 5}) |
+
+The plain run at 9 vertices with all maximum degrees is very slow (the canonicity test tries every order of the
+children of a high-degree vertex), so the 9-vertex rows stop at `D = 5`.
 
 The Python filter (`check_mixgen.py`) parses graph6 itself and shares no code with `mixgen.c`.

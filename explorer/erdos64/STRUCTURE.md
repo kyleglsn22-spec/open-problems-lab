@@ -110,7 +110,7 @@ the 78-vertex record, so this gives nothing at the sizes the search reaches.
 pruning rules (M5 is applied whenever a peeling run from a finished vertex only touches finished vertices). It is
 validated in `mixed/README.md`: with all pruning off it reproduces the counts of all connected graphs of minimum
 degree ≥ 3 on 5 to 8 vertices (OEIS A007111 minus the cubic ones), and each pruning rule removes exactly the graphs
-that an independent Python filter says it should.
+that an independent Python filter says it should (7 to 9 vertices).
 
 Measured on one core (forbidding 4, 8, 16; structure on; no graph found, as expected at these sizes):
 
