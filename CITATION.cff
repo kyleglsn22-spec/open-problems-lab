@@ -3,6 +3,11 @@ message: "If you use these formal proofs, please cite this repository and the or
 title: "Open Problems Lab: machine-checked Lean 4 proofs on Erdős #757, the Davenport constant, and Tao's constants C37 and C44"
 type: software
 authors:
+  - given-names: "Christopher"
+    family-names: "Gilson"
+  - given-names: "Ben"
+    family-names: "Bailey"
+    alias: "RocketSloth"
   - name: "Open Problems Lab"
 repository-code: "https://github.com/kyleglsn22-spec/open-problems-lab"
 license: Apache-2.0

@@ -202,3 +202,25 @@ that out.
 | later | Permanence for 4 or more species | Hofbauer–Sigmund criteria exist; certified examples are sparse | Search plus certificates, like LV3 |
 | later | May stability–complexity: which interaction structures beat May's bound | Allesina–Tang 2012 for random structures | Exact or structured cases |
 | later | Invasion speed: when is the spreading speed linearly determined? | Known for cooperative systems (Weinberger–Lewis–Li 2002; Lewis–Li–Weinberger 2002); open for many competitive and predator–prey systems | Numerical counterexample search, then proofs |
+
+## Round 9 scouting (2026-11-29, evening): neglected problems with a search edge
+
+Sources swept: erdosproblems.com (every problem the site marks *falsifiable*, *decidable* or *verifiable*, read
+against its forum thread), Tao's optimizationproblems table, arXiv math.CO listings for October–November 2026, and
+the Epoch FrontierMath open-problem list. Each survivor had a 2026-activity check (arXiv latest versions, GitHub,
+forum, AFTD). Ranked by payoff × chance × fit for cheap parallel search plus exact certificates.
+
+| Rank | Problem | Open since / gap | 2026 activity | Why it fits us | First concrete step |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Integer Radon number of Z³**: is there an 11-point set of integer points in 3D with no integral Radon partition (no split into two parts whose convex hulls share an integer point)? Same question for 21 points in Z⁴. | Onn 1991; best bounds 11 ≤ r(Z³) ≤ 17 (Bezdek–Blokhuis 2003), only r(Z²) = 6 is known | One paper: RadonBench (arXiv 2610.33259, Nov 2026) ran PatternBoost, AlphaZero, AlphaEvolve and local search; best 11-point attempts have exactly **one** bad lattice point, none reached zero | A find is a single checkable certificate and moves a 35-year-old bound (r(Z³) ≥ 12). Our checker is exact integer arithmetic (Carathéodory: a lattice point is bad iff two disjoint ≤4-point subsets both contain it) | Done here: checker written; plain annealing rediscovers a 10-point Radon-free set in a minute. It lies in **two adjacent lattice planes**, which suggests layered ansätze (2–3 planes, planar Radon-free pieces) as the search space. Next: 11-point layered and free-box annealing chunks for helpers |
+| 2 | **Erdős #149, Δ = 4 case** (Erdős–Nešetřil): does every graph of maximum degree 4 have strong chromatic index ≤ 20? | Best proved bound 21 (Huang–Santana–Yu 2018); the 2-blow-up of C₅ attains 20 | No 2026 computer search found; Bi–Bradshaw–Dhawan–Xu (arXiv 2603.15207) prove the conjecture only for K_{t,t}-free graphs | A graph with Δ = 4 and strong chromatic index 21 disproves a famous Erdős case; checking a candidate is one SAT call | Write `sq(G)` as SAT on the square of the line graph; annealing over Δ ≤ 4 graphs on 11–30 vertices seeded from C₅[2] and its neighbours; exhaustive pass over all 4-regular graphs up to ~16 vertices |
+| 3 | **Cubic Kolmogorov (predator–prey-type) systems: most small limit cycles around a coexistence point**, MK(3) ≥ 7? | Record MK(3) ≥ 6 (Carvalho–Giné–Gouveia preprint, 2023); quartic ≥ 13, quintic ≥ 22 | Nothing newer found | Same weak-focus certification machinery as LV3 (ball arithmetic); an ecology-flavoured record | Offer to the food-web threads: port the LV3 focus-quantity pipeline to planar cubic Kolmogorov systems and hunt order-7 weak foci |
+| 4 | **Erdős #151** (Erdős–Gallai): is τ(G) ≤ n − H(n), where τ is the clique transversal number and H(n) the guaranteed independent set in triangle-free graphs? Erdős called it "perhaps completely wrongheaded". | Open since 1988; only τ ≤ n − √(2n) + O(1) | No computer search reported (forum quiet) | A small counterexample would be a headline; cheap to test (max cliques + CP-SAT hitting set) | Naive edge-flip annealing here only reaches equality at n = 6, 7, 9, 10 and falls short at 11–18. Next: search from Ramsey(3,k) graphs (which attain equality) by adding edges; exhaustive check n ≤ 10 needs a graph generator (nauty build not allowed here) |
+| 5 | **Holling–Tanner predator–prey model: a weak focus of order 3** (three small limit cycles)? | Gasull–Kooij–Torregrosa 1997 found 2 limit cycles via focus quantities; numerical reports of more, no certificate | Nothing newer found | Classical 2-species ecology model; planar focus quantities are exact and cheap | Compute the first 3–4 focus quantities symbolically; check whether the Hopf surface leaves enough freedom for order 3 |
+
+**Checked and dropped (done or crowded):**
+- Erdős #617 (Erdős–Gyárfás balanced colourings, r = 5): **settled** by Xia–Szeider, arXiv 2610.24484 (17 Oct 2026, partly Lean-checked). No balanced 5-colouring of K₂₆.
+- Chvátal's conjecture for 8-element ground sets: Pulaj's group pushed past n = 7 (arXiv 2608.06432, Aug 2026). Crowded.
+- Earth–Moon problem (Tao C27b, 9 to 12): now an Epoch FrontierMath open problem with several 2026 AI repos on it.
+- Tao C89c (Ramsey multiplicity of K₆): four AI-assisted groups improved it in November 2026 alone.
+- Tao C90 (covering systems, minimum modulus 44, Lean 2026), Conway's 99-graph (arXiv 2611 update): crowded.

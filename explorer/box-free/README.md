@@ -8,6 +8,16 @@ number of monochromatic boxes on the 11-cube; they conjectured `m(11) = 8`. The 
 - Alm and Miller found box-free colourings for `n ≤ 10`, and proved that every 21-cube has a monochromatic box.
 - On 28 Nov 2026 a box-free 11-cube was posted with a Lean proof (github `Jac0xb/alm-miller-box-free-colorings-lean`).
 
+## Result: a box-free 16 × 16 × 16 colouring (BF-5, 2026-11-29), so also 15
+**`cube16.txt` is a 2-colouring of `[16]^3` with no monochromatic box** (same format as `cube12.txt`, lines of 256
+characters). Restricting it to `[15]^3` gives a box-free 15-cube. **So the largest box-free cube has side between 16 and 20.**
+- Construction: `doubling/README.md`. The 14-cube from chunk 8 (#574) turned out to be a doubled 7-cube. Doubling an
+  8 × 8 × 8 array with no "affine" 2 × 2 × 2 box (`doubling/f8.json`, SAT in 0.1 s) gives the 16-cube.
+- Checks: `python3 -I verify16.py cube16.txt` (brute force over all 1,728,000 boxes: 0 monochromatic; also the 15-cube;
+  the Lean table equals the file; the file is the doubling of `f8.json`).
+- Lean: `Lab/BoxFree/Cube16.lean`, `cube16_boxFree` and `exists_boxFree_15` (kernel `decide`, core only, axioms
+  propext + Quot.sound, about 25 s).
+
 ## Result: a box-free 12 × 12 × 12 colouring (BF-3, 2026-11-29)
 **`cube12.txt` is a 2-colouring of `[12]^3` with no monochromatic box.**
 - Format: line `x` (0 to 11) has 144 characters, and character `12y + z` is the colour of the point `(x, y, z)`.
@@ -23,6 +33,14 @@ The colouring was found by SAT (CaDiCaL, about 35 s). The search assumes the col
 
 With these symmetries there are only 100 unknown bits (spec `n=12,q=12,shift=2,tflip=0,H=1,rot=1,neg=none` in
 `ansatz.py`). Lean proof: `Lab/BoxFree/Cube12.lean` (`cube12_boxFree`; the kernel evaluates a bitmask checker over all 66 × 66 plane/line pairs, ~5 s). `verify12.py` also checks that the Lean `rows` table is the same colouring. In-house audit: pass (2026-11-29).
+
+## Open helper searches (an 18-cube)
+
+- Doubling route, k = 9: `doubling/affcc2.py`, 83 chunks of 2 cubes (`doubling/README.md`).
+- Direct symmetric ansatz, n = 17, 18: `ansatz.py chunk --id 15 ... 39` (145 specs not ruled out by a 20 s pre-sweep: `logs/presweep-17-18.jsonl`
+  covers the first 79 of 199 candidate specs, 54 UNSAT and dropped, 25 TIMEOUT and kept; the other 120 were not
+  pre-swept and are all kept; 6 specs per chunk, 75 min). A 17-cube alone would already be new.
+- The 13-cube chunks 0 to 14 are superseded by the 16-cube.
 
 ## Also found
 **BF-1: a box-free 11-cube described by 9 bits.** It is invariant under `x → x+1` and `x → u·x` with `u` a

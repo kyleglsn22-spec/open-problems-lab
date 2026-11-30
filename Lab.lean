@@ -109,6 +109,7 @@ import Lab.NCI.PG.Lattice
 import Lab.PathPartition.FourColour
 import Lab.PathPartition.Bipartite
 import Lab.BoxFree.Cube12
+import Lab.BoxFree.Cube16
 import Lab.FasiHigham.Main
 import Lab.CalvertVamanamurthy.Main
 import Lab.Volcic.Main
@@ -122,5 +123,10 @@ import Lab.RonjomSandrib.Main
 import Lab.Hayashi.Main
 import Lab.HenningYeoK.Theorem6
 import Lab.Erdos757.LowerBoundK
+import Lab.Farber.Main
+import Lab.BoxFree.Cube14
+import Lab.OkTutte.Main
+import Lab.Sportiello.Main
+import Lab.Heinig.Main
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/
