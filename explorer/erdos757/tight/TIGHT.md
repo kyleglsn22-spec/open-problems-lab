@@ -50,7 +50,7 @@ these, 205 are not realisable, and every one contains one of these 8 patterns:
 - P10.1 (10 points, 7 edges);
 - P12.96 to P12.100 (12 points, 10 edges each).
 
-P10.1 does most of the work: 125 of the 205. (24,19,10) is empty. (21,19,9), with 34,831 classes, was not scanned: it would take about 12 h at our rate, and it is a slack-1 cell, so it does not bear on A′;
+P10.1 does most of the work: 125 of the 205. (24,19,10) is empty. (21,19,9), with 34,831 classes, was not scanned: it would take about 12 h at our rate, and it is a slack-1 cell, so it does not bear on A′.
 
 
 **3. Slack 2 adds P9.1, P10.4 and P10.5** (cells (8,5,3), (10,8,4), (15,11,6) and (17,14,7): 7,487 classes, 752 bad).
