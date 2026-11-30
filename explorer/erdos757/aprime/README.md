@@ -1,6 +1,7 @@
 # Erdős #757: towards A′ ("Q8-free means 9τ ≤ 3n + m")
 
-Thread "Prove Q8-free sets are achievable" (2026-11-30). Target from `../tight/TIGHT.md`:
+Thread "Prove Q8-free sets are achievable" (2026-11-30). Internal audit: pass (review on PR 3115;
+four non-blocking notes applied). Target from `../tight/TIGHT.md`:
 
 > **A′.** Every Q8-free member of class C satisfies `9τ ≤ 3n + m`.
 
@@ -143,7 +144,8 @@ isolated vertex counts as a component) that are **not** in 𝔅.
 > except the nine 14-point blocks, which have slack 0.
 
 T\* implies T, because a component with a leaf is not a block, and T implies A′. T\* holds for all of Q up to 28
-points (TIGHT.md and PR 2592: the only connected Q8-free tight classes are the nine blocks). It is the analogue of
+points, conditional on PR 2592 (TIGHT.md and PR 2592: the only connected Q8-free tight classes are the nine
+blocks; an independent rerun of PR 2592 is in progress). It is the analogue of
 the Heckman–Thomas correction term. Extra components that are not blocks give extra slack, and that makes the
 case analysis much tighter.
 
@@ -165,7 +167,8 @@ Deletion now reads: if `S ⊆ Y ≠ ∅` and `S` meets every edge meeting `Y`, t
 `3|Y| + e(Y) + nb(H − Y) ≤ 9|S| + s(H) ≤ 9|S|` (from `W − s(H) = 9τ(H) ≤ 9|S| + 9τ(H − Y)` and T\* for `H − Y`).
 
 *A vertex outside every minimum transversal costs slack.* If T\* holds below `K` and `v` lies in no minimum
-transversal of `K`, then `τ(K − v) = τ(K)` and `s(K) ≥ 3 + d_K(v) + nb(K − v) ≥ 4`.
+transversal of `K`, then `τ(K − v) = τ(K)` and `s(K) ≥ 3 + d_K(v) + nb(K − v)`, which is ≥ 4 when `d_K(v) ≥ 1`
+(true wherever it is used below).
 
 *No cut vertex.* Run the proof of Lemma 2 with slacks. If `v` lies in a minimum transversal of both sides, then
 `s(H) ≥ 6`. Otherwise `s(H) ≥ s(H₁) + d₂(v) + nb(H₂ − v) ≥ 1`.
@@ -177,8 +180,8 @@ transversal of `K`, then `τ(K − v) = τ(K)` and `s(K) ≥ 3 + d_K(v) + nb(K �
   block, then `k = 1`, `n = 16` and `m = 15 > n − 2`, so `H` is not sparse. Otherwise some point of `{c,d,c',d'}`, say
   in the pair `P₁`, lies in a block other than `b`'s block. Make that block responsible for `P₁`, make `b`'s
   block responsible for `b`, and make any block meeting `P₂` responsible for `P₂`. Each block is then responsible
-  for at most two points, and by Fact P it has a minimum transversal containing them. So `τ(H) = 6k`, and
-  `s(H) = 3(14k + 2) + 12k + 3 − 54k = 9`. Contradiction.
+  for at most two points, and by Fact P it has a minimum transversal containing them. So `τ(H) ≤ 6k`, and
+  `s(H) ≥ 3(14k + 2) + 12k + 3 − 54k = 9`. Contradiction.
 - **`d(a) = 2`.** By the same argument for `b`, `d(b) ≠ 3`, so `d(b) = 2`. Then `b` is a leaf of `H − {u,a}`, so its
   component `K` is not a block, `nb(H − {u,a}) = 1`, `s(H) = 0`, and every other component is a block. From
   `9τ(H) ≤ 9 + 9τ(H − {u,a})` we get `s(K) ≤ 1`, so `s(K) = 1`. By the cost of missing every minimum transversal,
@@ -214,7 +217,8 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
   Lemma 3 predicts. So every abstract violator of A up to 30 points is "tight-with-a-leaf (needs Q8) plus one edge
   pair".
 - With TIGHT.md and PR 2592 (the only connected Q8-free tight classes up to 28 points are the nine 14-point blocks,
-  which have minimum degree 2), **T holds for every member of Q with at most 28 points**, given A′ up to 30.
+  which have minimum degree 2), **T holds for every member of Q with at most 28 points**, given A′ up to 30
+  (conditional on PR 2592, whose independent rerun is in progress).
 
 ## Where this leaves a full proof (honest assessment)
 

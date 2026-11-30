@@ -177,4 +177,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   adding one edge unless every candidate edge is blocked. Theorem 6: sharper target **T\*: every connected Q8-free member
   of C other than the nine 14-point blocks has slack ≥ 1**. In a smallest counterexample to T\*, the leaf case shrinks to
   one narrow situation (slack-1 K plus a two-edge gadget); the d(a) = 3 case is impossible (pair property of the blocks).
-  Not a proof of A′. Internal audit: pending.
+  Lemmas toward A′, not a proof of A′. Internal audit: pass (PR 3115).
