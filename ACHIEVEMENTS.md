@@ -1012,3 +1012,21 @@ Words we use:
   check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Ingram/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/ingram-henon-periods.md).
+- **BF-6: proof that the doubling trick behind the 16-cube can never go further** (2026-11-29, about 10 PM ET).
+  BF-5 doubled an 8 × 8 × 8 array with no "affine" box. A pencil-and-paper proof shows no such array exists at size 9
+  or more: a counting argument rules out 10 and up, and at 9 the count is exactly tight, which forces a 9 × 9 ±1 matrix
+  whose determinant squared would be 2²⁴·17, not a perfect square. So 16 is the most doubling can give; an answer of 17
+  to 20 would need a different construction. Internal audit: pass. Proof:
+  [counting.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/doubling/counting.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+
+- **CNG-1: A 2026 Nordhaus–Gaddum conjecture for the Cheeger constant is false, checked in Lean** (2026-11-29,
+  about 10:10 PM ET). The Cheeger constant measures how hard it is to cut a network into two well-sized pieces.
+  Kempton, Muthuprakash and Zaitzeff (arXiv:2606.12751, June 2026) conjectured which network, together with its
+  "opposite" network, has the largest possible value. Özdemir (zenodo 10.5281/zenodo.23685915, Oct 2026) noticed
+  that the fully connected network on 5 nodes already beats it: 3/4 against the predicted maximum 5/7. Lean checks
+  this from the definition, and also for 7 and 9 nodes. In every known violator the "opposite" network falls
+  apart, so the version that requires both to be connected is still open. Standard axioms only. First formal check
+  we know of. Internal audit: pass. Proof:
+  [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/CheegerNG/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/cheeger-nordhaus-gaddum.md).
