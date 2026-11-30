@@ -1018,5 +1018,5 @@ line = "Negative: a 7-vertex triangulation of the projective plane minus two dis
 status = ["Lean-checked"]
 novelty = "first-formal"
 note = "Ferudun, zenodo 10.5281/zenodo.23072344 (AI-assisted, unrefereed); the complex also appears in Holmes (2018), not identified as a surface; question: Santos, Oberwolfach Reports 9 (2012), p. 1480."
-prs = [0]
+prs = [1044]
 links = [["Main.lean", "Lab/Santos/Main.lean"], ["ledger", "ledger/santos-dual-diameter.md"]]
