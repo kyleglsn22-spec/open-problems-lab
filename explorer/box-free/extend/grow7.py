@@ -21,5 +21,5 @@ for it in range(int(sys.argv[3])):
     f=[[[int(m[var(x,y,z)-1]>0) for z in range(k)] for y in range(k)] for x in range(k)]
     c=np.array(double(f)); t=time.time()
     r=ext_cube(c,A)
-    if r[0]: np.save(f"hit_{sys.argv[1]}_{it}.npy",c)
+    if r[0]: open(f"ext_{sys.argv[1]}_{it}_{sys.argv[2].replace(',','-')}.txt","w").write("".join(map(str,r[4].flatten())))
     print(it,A,r[:3],f'{time.time()-t:.0f}s',flush=True)

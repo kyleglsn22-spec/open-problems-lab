@@ -27,8 +27,13 @@ def ext_cube(c, A=(1,1,1), timeout=None, solver_conf=None):
                     s=1 if g else -1
                     cls.add(tuple(sorted(-s*v for v in vs)))
     S=Cadical153(bootstrap_with=[list(t) for t in cls])
-    t=time.time(); r=S.solve()
-    return r,len(vid),len(cls),time.time()-t
+    t=time.time(); r=S.solve(); dt=time.time()-t
+    full=None
+    if r:
+        m=set(l for l in S.get_model() if l>0)
+        full=np.zeros(dims,dtype=int); full[:n,:n,:n]=c
+        for (x,y,z),v in vid.items(): full[x,y,z]=int(v in m)
+    return r,len(vid),len(cls),dt,full
 if __name__=='__main__':
     c=load(sys.argv[1],int(sys.argv[2]))
     A=tuple(int(a) for a in sys.argv[3].split(',')) if len(sys.argv)>3 else (1,1,1)
