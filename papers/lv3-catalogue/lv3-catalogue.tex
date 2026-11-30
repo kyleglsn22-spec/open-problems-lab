@@ -49,7 +49,7 @@ reporting 8 (Wang, Shao and Dai, 2026). We treat every interaction pattern separ
 three-species patterns up to relabelling, including 16 ``triangles'' in which every pair interacts. For each of the
 14 triangles that can oscillate we give a computer-certified weak focus of high order, hence a lower bound on the number of small limit
 cycles around one coexistence equilibrium: 8 in six patterns (five of them outside pure
-competition), 7 in two, 6 in two, 5 in three (including omnivory, where 2 was the best published count we found),
+competition), 7 in three, 6 in one, 5 in three (including omnivory, where 2 was the best published count we found),
 and 3 in the rock--paper--scissors predation loop. The two balanced (mutualist-type) triangles admit no periodic
 orbit at all. We also show which of the 30 patterns can oscillate at all (18 can, 12 cannot), and give certified
 counts of 4 to 6 cycles in each of the four simplest oscillating webs, which have only two links. Adding a top
@@ -107,7 +107,7 @@ results are ours, and which rely on computer certification.
 \begin{enumerate}
 \item \textbf{A catalogue of all 16 triangle modules} (Table~\ref{tab:main}). For each of the 14 patterns that can
 oscillate we give a certified weak focus of order $k$, which yields $k$ small limit cycles. The counts are 8, 8, 8, 8, 8, 8,
-7, 7, 6, 6, 5, 5, 5, 3. The pure-competition entry is the 8 of \cite{WSD2026}, which we independently
+7, 7, 7, 6, 5, 5, 5, 3. The pure-competition entry is the 8 of \cite{WSD2026}, which we independently
 re-certified. The other 13 counts are new as far as we know (ours, computer-certified).
 \item \textbf{Which webs can oscillate at all} (Theorem~\ref{thm:classify}). Of the 30 self-limited three-species
 patterns, 12 never have a periodic orbit of any size, for any parameters, and 18 have a limit cycle for some
@@ -236,8 +236,8 @@ Pattern & Ecology (who does what) & Cycles & Source / status \\
 \texttt{tri13} & predator 1 eats two mutualists 2, 3 & \textbf{8} & ours, certified \\
 \texttt{tri11} & two mutualists 1, 2 that both eat 3 & \textbf{7} & ours, certified \\
 \texttt{tri12} & 1, 2 mutualists; 1 eats 3; 3 eats 2 & \textbf{7} & ours, certified \\
+\texttt{tri07} & chain 1 eats 2 eats 3, with 1 and 3 competing & \textbf{7} & ours, certified \\
 \texttt{tri05} & 1, 2 mutualists; 1 eats 3; 2 and 3 compete & \textbf{6} & ours, certified \\
-\texttt{tri07} & chain 1 eats 2 eats 3, with 1 and 3 competing & \textbf{6} & ours, certified \\
 \texttt{tri06} & two predators 1, 3 share prey 2 and compete (exploitative + interference) & \textbf{5} & ours, certified \\
 \texttt{tri14} & omnivory: 1 eats 2 and 3; 2 eats 3 & \textbf{5} & ours, certified (2 published \cite{LiRomanovski2019}) \\
 \texttt{tri08} & one predator 1 on two competing prey 2, 3 & \textbf{5} & ours, certified \\
@@ -273,8 +273,8 @@ Pattern & $k$ & Certificate (\texttt{certs/}) & $L_k$ (certified) & growth rates
 \texttt{tri13} & 8 & \texttt{tri13\_order8} & $+312.6$ & $-3.27,-3.60,+3.87$ & 0.038--4.4 \\
 \texttt{tri11} & 7 & \texttt{tri11\_order7} & $-7.87\times10^{-10}$ & $-2.56,-12.4,+12.5$ & 0.030--11.8 \\
 \texttt{tri12} & 7 & \texttt{tri12\_order7} & $-1.15\times10^{12}$ & $-8.92,+4.63,-0.30$ & 0.22--7.8 \\
+\texttt{tri07} & 7 & \texttt{tri07\_order7} & $-1.199\times10^{-5}$ & $+1.43,+1.25,+1.36$ & 0.18--1.8 \\
 \texttt{tri05} & 6 & \texttt{tri05\_order6} & $+872.2$ & $-0.32,-0.32,+4.97$ & 0.002--4.6 \\
-\texttt{tri07} & 6 & \texttt{tri07\_order6\_mild} & $+0.2884$ & $+4.33,+2.73,+12.9$ & 0.037--5.2 \\
 \texttt{tri06} & 5 & \texttt{tri06\_order5} & $-2.35\times10^{4}$ & $+1.92,+4.60,+3.43$ & 0.085--4.5 \\
 \texttt{tri14} & 5 & \texttt{tri14\_order5} & $-0.6951$ & $-0.86,-0.53,+3079$ & 0.030--1853 (extreme) \\
 \texttt{tri08} & 5 & \texttt{tri08\_order5} & $-0.2247$ & $-121.9,+39.2,+23.0$ & 0.006--118 (extreme) \\
@@ -297,7 +297,9 @@ two mutualists and competes with the other; \texttt{tri13}, where a predator eat
 depends on two mutualist partners that compete with each other (no predation at all). The \texttt{tri04} point is the mildest of our
 own order-8 points: all entries lie between 0.27 and 1.97, and all three species grow on their own. (The
 re-certified competitive point of \cite{WSD2026}, with entries between 0.40 and 1.92, is milder still.) The
-\texttt{tri02} point is also moderate, with entries between 0.31 and 4.0.
+\texttt{tri02} point is also moderate, with entries between 0.31 and 4.0. Among the order-7 points, the food chain
+with top--bottom competition (\texttt{tri07}) is the mildest: all three species grow on their own and every
+entry lies between 0.18 and 1.76.
 
 \emph{Omnivory.} An early survey of 61 order-3 points of the omnivory module all had $L_3<0$, which suggested that 3
 might be the maximum there. A wider search found an order-5 point (\texttt{tri14}), so that guess was wrong. The
@@ -305,7 +307,7 @@ order-5 point is extreme: both consumers are obligate, and the basal resource is
 consumed. We also certified order 3 for the classic omnivory module in which only the resource is self-limited
 (\texttt{omnivory\_noself23\_order3}).
 
-\emph{Mutualism raises the count.} Six of the eight patterns with 7 or 8 cycles contain mutualism. Several record
+\emph{Mutualism raises the count.} Six of the nine patterns with 7 or 8 cycles contain mutualism. Several record
 points have obligate mutualists (negative growth rates) whose persistence depends on their partner. Mutualism can
 also run away: at the \texttt{tri12} Hopf points the mutualist pair grows without bound from some starting
 states, so for that record we claim small cycles near the equilibrium but no permanence of the community.
