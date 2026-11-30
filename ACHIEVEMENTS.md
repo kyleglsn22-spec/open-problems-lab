@@ -994,3 +994,12 @@ Words we use:
   distance is exactly 5. Standard axioms only. First formal check we know of. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Santos/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/santos-dual-diameter.md).
+- **BU-1: Burckel's higher-neighbourhood conjecture is false, checked in Lean** (2026-11-29, about 9:45 PM ET). A
+  conjecture in Sullivan's 2006 survey on the Caccetta–Häggkvist problem says: if a network of one-way links has no
+  loop of length k or less, some node has at least as many nodes exactly k steps away as k − 1 steps away. (For
+  k = 2 this is Seymour's famous second-neighbourhood conjecture, which stays open.) Ferudun (zenodo
+  10.5281/zenodo.23445795, Oct 2026) found that the 13-node network where each node x links to x + 1, x + 3 and
+  x + 4 (mod 13) breaks it for k = 3: every node has 5 nodes at distance 2 but only 4 at distance 3. Lean checks
+  this and the k = 4 case (21 nodes). Standard axioms only. First formal check we know of. Internal audit: pending.
+  Proof: [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Burckel/Main.lean),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/burckel-higher-neighbourhood.md).
