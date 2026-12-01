@@ -1197,3 +1197,13 @@ Words we use:
   two-door links, 757-39) and the atom case remaining. Internal audit: pass. Proof: PRs #3994, #3995, #3996,
   [GAD.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/aprime/GAD.md),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-757.md).
+- **2026-12-01, about 2:40 PM ET. Erdős #757, notes 757-40: case (B1) of the F3 attack is closed for every hull size.**
+  Case (B1) is one outside piece attached to the circuit by three one-door links. All known constraints on the
+  circuit side and on the piece side go into one finite enumeration (plain Python, no solver), and no profile
+  satisfies them all. A new lemma (OUT) on forced points kills the last profile. At hull size 14 one profile is
+  left. A direct check over the 14-point blocks shows that no circuit has the shape it needs. This replaces the
+  earlier 12-point computer data for regimes II–IV. Like the entries above, this is **not progress on 5/9 by itself**:
+  F3 is still open, with the tight family (A), the single-piece F₇/Q8 survivors and the atom case remaining.
+  Internal audit: pass (an independent enumeration matched every count). Proof: PR #3999,
+  [GAD.md §G14](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/aprime/GAD.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-757.md).
