@@ -164,6 +164,18 @@ sparse and of maximum degree ≤ 2. Assume H⁺ is sparse and that no edge of G 
 
 Logs: `results/conjb_doorlp_lg.log` and `results/conjb_doorlp_svals.log` (third block).
 
+**What the survivors use** (`conjb_doorlp_witness.py`, log `results/conjb_doorlp_witness.log`). The log gives one
+full feasible c-profile for every surviving case and slack: c(U) for all U, the pair-forced links, the forced leaves
+of R_V for V = all links, the exempt triples, and the door sets at the bound −2. Rerunning with restrictions:
+- Forbidding exempt triples kills nothing. No survivor needs a collinear star.
+- Forbidding pair-forced links (c({i}) = 0 for all i) kills exactly the upper slack of each list: 12 (F₇, t = 5),
+  19 and 20 (F₇, t = 6), and 16 (Q8). These need every link pair-forced: c({i}) = 1 for all i.
+- With both restrictions, F₇ t = 5 at s = 3, F₇ t = 6 at s ∈ {1, 2, 10, 11}, and Q8 at s = 7 survive. Their profiles
+  have c({i}) = 0 for every i. At s = 1, 2 every pair has c = 0, c reaches 1 on some triples, and c(all) = 2. At
+  s = 3 (t = 5), 10, 11 and 7 (Q8), c(all) = 3 except at s = 3, where c(all) = 2.
+So a sharper lemma for these cases has to use the c-profile itself (how the pairs P_i sit in R), not exemption and
+not pair forcedness.
+
 ## 5. What is left of the F₇/Q8 blockers (one-door links)
 
 - F₇: a single outside piece carrying all t = 5 or 6 links, with slack 3 or 12 (t = 5) or one of

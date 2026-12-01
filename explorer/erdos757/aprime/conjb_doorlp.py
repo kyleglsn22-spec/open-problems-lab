@@ -80,8 +80,9 @@ def leaf_graphs(V):
     return out
 
 
-def feasible(used, parts, a, fix=None, tripod=False, lg=False):
-    m = cp_model.CpModel(); S = {}; C = {}
+def feasible(used, parts, a, fix=None, tripod=False, lg=False, full=False, no_exempt=False, no_pair_forced=False):
+    """full: return every c value and the exempt triples. no_exempt: forbid exempt triples. no_pair_forced: c({i}) = 0."""
+    m = cp_model.CpModel(); S = {}; C = {}; B = {}
     for j, L in enumerate(parts):
         S[j] = m.NewIntVar(0, 200, f"s{j}")
         if fix and j in fix: m.Add(S[j] == fix[j])
@@ -113,6 +114,9 @@ def feasible(used, parts, a, fix=None, tripod=False, lg=False):
             # Two such triples share at most one link: sharing two pairs forces the same centre, and two triples of
             # outer points sharing two points cannot both be edges (linearity).
             b = {T: m.NewBoolVar("") for T in itertools.combinations(L, 3)}
+            B[j] = b
+            if no_exempt:
+                for T in b: m.Add(b[T] == 0)
             for T1, T2 in itertools.combinations(b, 2):
                 if len(set(T1) & set(T2)) >= 2: m.Add(b[T1] + b[T2] <= 1)
             for V in subsets(tuple(L)):
@@ -154,6 +158,8 @@ def feasible(used, parts, a, fix=None, tripod=False, lg=False):
                         opts.append(len(Z) + C[j, rest])
                     m.AddMinEquality(g, opts)
                     m.Add(S[j] + 4 * len(V) + 1 - 9 * g >= (0 if len(V) == 3 else 1)).OnlyEnforceIf(b[tri].Not())
+        if no_pair_forced:
+            for i in L: m.Add(C[j, (i,)] == 0)
         fp = []
         for i in L:
             b = m.NewBoolVar(""); m.Add(C[j, (i,)] >= 1).OnlyEnforceIf(b); m.Add(C[j, (i,)] == 0).OnlyEnforceIf(b.Not()); fp.append(b)
@@ -172,6 +178,10 @@ def feasible(used, parts, a, fix=None, tripod=False, lg=False):
     r = sol.Solve(m)
     if r in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         w = {f"s{j}": sol.Value(S[j]) for j in S}
+        if full:
+            w["c"] = {(j, U): sol.Value(C[j, U]) for (j, U) in C}
+            w["exempt"] = {j: [T for T in B[j] if sol.Value(B[j][T])] for j in B}
+            return w
         w.update({f"c{j}{U}": sol.Value(C[j, U]) for (j, U) in C if len(U) <= 2 and U})
         return w
     if r == cp_model.INFEASIBLE: return None
