@@ -1,0 +1,12 @@
+30 violator classes
+    ('violator class', 'I with <= 0 leaves', 'least MIX-slack (3,6)', 2) 30
+    ('violator class', 'I with <= 1 leaves', 'least MIX-slack (3,6)', 1) 30
+    ('violator class', 'I with <= 2 leaves', 'least MIX-slack (3,6)', 0) 30
+    ('violator class', 'I with <= 3 leaves', 'least MIX-slack (3,6)', -1) 30
+grid of (w2, w1) where MIX holds: small classes only / small + violators
+    w2 = 3 6:Y/n 7:Y/n 8:Y/n 9:Y/n 10:Y/n 12:Y/n
+    w2 = 3.5 6:Y/Y 7:Y/Y 8:Y/Y 9:Y/Y 10:Y/Y 12:Y/Y
+    w2 = 4 6:Y/Y 7:Y/Y 8:Y/Y 9:Y/Y 10:Y/Y 12:Y/Y
+    w2 = 4.5 6:Y/Y 7:Y/Y 8:Y/Y 9:Y/Y 10:Y/Y 12:Y/Y
+    w2 = 5 6:Y/Y 7:Y/Y 8:Y/Y 9:Y/Y 10:Y/Y 12:Y/Y
+    w2 = 6 6:Y/Y 7:Y/Y 8:Y/Y 9:Y/Y 10:Y/Y 12:Y/Y

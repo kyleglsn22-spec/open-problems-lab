@@ -1,0 +1,22 @@
+G2:
+    (17, 'R intact and still a cut side', "M' has a leaf") 230
+    (17, 'R intact and still a cut side', "leafless M'") 110
+    (17, 'R touched', "M' has a leaf") 230
+    (17, 'R touched', "leafless M'") 110
+    (17, 'classes') 10
+    (17, 'cut sides R (s(R))', (6, 6, 7, 7)) 10
+    (19, 'R intact and still a cut side', "M' has a leaf") 152
+    (19, 'R intact and still a cut side', "leafless M'") 124
+    (19, 'R touched', "M' has a leaf") 227
+    (19, 'R touched', "leafless M'") 117
+    (19, 'classes') 31
+    (19, 'cut sides R (s(R))', (6, 6, 7)) 5
+    (19, 'cut sides R (s(R))', (6, 6, 7, 7)) 8
+    (19, 'cut sides R (s(R))', (6, 7)) 6
+    (19, 'cut sides R (s(R))', (7, 7)) 3
+    (19, 'cut sides R (s(R))', (7,)) 9
+G3 leaf detail:
+    ('leaf is b', (1,), 'd_H(b)', 2) 16
+    ('leaves', (1,), 'd_H(b)', 3) 4
+    ('leaves', (1,), 'd_H(b)', 4) 12
+G3 leaf identity (blocks): [(('leaf = b', 1), 16), (('leaf = fourth point', 1), 16)]
