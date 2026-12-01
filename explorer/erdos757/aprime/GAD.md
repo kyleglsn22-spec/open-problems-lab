@@ -225,11 +225,13 @@ tripod edge, so it contains some z_i.
 
 (For N = 4 the F₇ count fails: the star with pairs 02, 04, 06 and tripod edge 135 is F₇ itself.)
 
-**Theorem G8.** In regime (I), N = 5 and N = 6 are impossible. So a regime-(I) piece is a star.
+**Theorem G8.** In the CONJB/CASEB hull setting (Lemma SP, T\* up to |R| + 4 points, s(R) ≤ 5), N = 5 and N = 6
+are impossible in regime (I). So a regime-(I) piece is a star.
 
 *Proof.*
 1. R⁺⁺ has |R| + 3 points and lies in Q (T2), so T\* applies: 0 ≤ nb(R⁺⁺) ≤ s(R⁺⁺) = s(R) − 5 (T1). With
-   s(R) ≤ 5, this gives s(R) = 5 and s(R⁺⁺) = 0. (This also kills slack 4 with no J-Q at all.)
+   s(R) ≤ 5, this gives s(R) = 5 and s(R⁺⁺) = 0. (This also kills slack 4 with no J-Q at all. The bound s ≤ 5 is
+   inherited from CASEB §8.3 and not re-derived here. Without it, G8 still gives s ≥ 5 and "star only at s = 5".)
 2. R⁺⁺ is connected, since R is connected once its pairs count as edges (CASEB §12, C1). With slack 0 and nb = 0 it is
    a 14-point block B. So |R| = 11, and z1z2z3 is an edge of B whose three points have degree 2 in B.
 3. Conversely, R = B − {z1, z2, z3}, with P_i the link pair of z_i, meaning its other edge minus z_i.

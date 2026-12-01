@@ -299,4 +299,5 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   degree-2 points has a star as its link pairs. So **regime (I) is the star only** in the hull setting. This is what
   CASEB §10.4 needed GAD for. It also makes J-Q and the F₇/Q8 blockers of §G7 unnecessary.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 3920; finite check rerun independently, T1/T2 also sanity-checked on all regime-(I)
+  gadgets up to 8 points; the bound s ≤ 5 is inherited from CASEB §8.3; nits applied).
