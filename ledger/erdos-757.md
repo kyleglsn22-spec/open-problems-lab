@@ -285,3 +285,10 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   for triples at slack 1–2 parked.
 
   Internal audit: pass (PR 3895), size-range wording added.
+
+- 2026-12-01: Notes 757-31 (`aprime/GAD.md` §G7). For slack 4 in regime (I): one join in Q already gives a
+  contradiction (G7a, with the existing finite check), and sparsity can block at most one join (G7b, by
+  submodularity and Lemma SP). So J-Q at slack 4 is needed only against F₇ and Q8 copies through the join point.
+  The F₇ blocker shape is recorded.
+
+  Internal audit: pending.
