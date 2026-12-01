@@ -7,7 +7,7 @@ K-degree 2 and no common K-edge. Outside edges meet K in a door (one-door link: 
 (two-door link {a, b, y}; at most one per pair of doors, by linearity).
 Caps (Lemma V2: every obstruction contains a or b for any two doors a, b, so H+ - {a, b} is in Q and
 s(H+ - {a, b}) = -2 - 6 - e({a, b}) + 9j >= 0 with j <= 2): deg(a) + deg(b) <= 10, or 11 if a, b share an edge.
-The whole outside is treated as ONE (possibly disconnected) piece R: (c), (V) with the 3 / 6 / 7 forced-point bounds,
+The whole outside is treated as ONE (possibly disconnected) piece R: (c), (V) with the 3 / 6 / 7 bounds for forced doors,
 (P), (FP) remain valid for a disconnected R. Exact formula: for every door set D, a(D) + s + t - 9 c(U_D) <= -2,
 with a(D) = 4*8 + 3 - 9 tau_K(D), t the number of links, U_D the links meeting no door of D; and some D attains -2.
 usage: python3 conjb_mixed_q8q8.py
@@ -39,11 +39,14 @@ def feasible(links):
         if not V: continue
         sv = s + sum(7 if two[i] else 4 for i in V) - 9 * C[V]
         m.Add(sv >= 1)
+        # forced points of R + V: a door d of V lies in no minimum transversal iff c(V - L_d) = c(V), where L_d is the
+        # set of links of V at d (a cover through d costs tau(R) + 1 + c(V - L_d)). One point per door, however many
+        # links it carries.
         fs = []
-        for i in V:
-            W = tuple(x for x in V if x != i)
+        for d in sorted(set(x for i in V for x in links[i])):
+            W = tuple(i for i in V if d not in links[i])
             b = m.NewBoolVar(""); m.Add(C[W] == C[V]).OnlyEnforceIf(b); m.Add(C[W] != C[V]).OnlyEnforceIf(b.Not())
-            fs.append((2 if two[i] else 1) * b)
+            fs.append(b)
         for thr, low in ((1, 3), (2, 6), (3, 7)):
             g = m.NewBoolVar(""); m.Add(sum(fs) >= thr).OnlyEnforceIf(g); m.Add(sum(fs) < thr).OnlyEnforceIf(g.Not())
             m.Add(sv >= low).OnlyEnforceIf(g)
