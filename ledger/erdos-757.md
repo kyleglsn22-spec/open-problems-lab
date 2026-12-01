@@ -291,4 +291,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   submodularity and Lemma SP). So J-Q at slack 4 is needed only against F₇ and Q8 copies through the join point.
   The F₇ blocker shape is recorded.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 3917; G7a's finite check independently rechecked, 0 hits; two wording nits applied).

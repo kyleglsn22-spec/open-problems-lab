@@ -69,6 +69,9 @@ contradiction.
 
 So s(R) = 4 is impossible. ∎
 
+See G7: J-Q is needed here only against F₇ and Q8 copies through w, because one join in Q already suffices and
+sparsity blocks at most one join.
+
 Log: `results/gad_s4_blocks.log` (9 s).
 
 ## G4. What slack 5 must look like, given J-Q (proved, conditional)
@@ -127,7 +130,7 @@ the T\* counterexample, which is larger than L.
 Consequences.
 - CASEB §8.3 had 3 ≤ s ≤ 5, from a single leaf. Now regime (I) needs s ∈ {4, 5}.
 - The **star part of GAD (s ≥ 4) is proved**. With G1 (N = 3 impossible), GAD is now open only for N = 5 and N = 6.
-- Corollary J (s ≥ 4) no longer needs J-Q. J-Q is still used in G3 to kill s = 4, and in G4.
+- Corollary J (s ≥ 4) no longer needs J-Q. J-Q is still used in G3 to kill s = 4 (reduced by G7 to F₇/Q8 through w), and in G4.
 - The same pendant trick with only two pairs gives R + z1 ∪ P_i + z2 ∪ P_j with τ + 1 and slack s − 1, again in Q
   with no hypothesis. At s ∈ {4, 5} that is slack 3 or 4. By Lemma 8 and Lemmas 9/14, at most one point is forced
   there, even if the graph is disconnected.
@@ -171,9 +174,10 @@ of F₇ or Q8 through w. For N = 6 at least two joins pass sparsity; for N = 5 a
 needed only for F₇ and Q8**, not for sparsity.
 
 **Shape of an F₇ blocker.** In F₇ = {012, 034, 056, 135, 246}, w must be a degree-2 point. Up to symmetry, w = 1,
-and its edges 012 and 135 are w ∪ P_i and w ∪ P_j. So, with P_i = {a, b} and P_j = {c, d}, R contains the three
-edges acx, ady and bxy for some points x, y. One point of P_i lies on an edge with each point of P_j. A Q8 blocker is
-similar but larger (w is one of the six degree-2 points of Q8). Neither is ruled out here.
+and its edges 012 and 135 are w ∪ P_i and w ∪ P_j. Name the pairs so that P_i = {a, b} is the one through the
+degree-3 point 0 of the copy, and P_j = {c, d}. Then R contains the three edges acx, ady and bxy for some points
+x, y. One point of P_i lies on an edge with each point of P_j. A Q8 blocker is similar but larger (w is one of the
+six degree-2 points of Q8). Neither is ruled out here.
 
 ## What is left for GAD
 
