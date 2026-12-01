@@ -307,3 +307,15 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   s(R) = 4 is dead**. At s(R) = 5, L contains a whole block with the door edge as its tripod edge.
 
   Internal audit: pass (PR 3921; the F₇ characterisation was rechecked on all 272 star gadgets up to 8 points; one nit applied).
+- 2026-12-01: Notes 757-34 (`aprime/DOORS.md`, idea credit: the idea seat suggested the tripod here). The door
+  accounting of CONJB Parts II/III (F₇ and Q8 blockers, one-door links) is solved exactly by an integer-feasibility
+  check (`conjb_doorlp.py`) over all door sets and piece splits, using only proved per-piece constraints (leaf
+  gadgets, forced-point bounds, Lemma BR), plus hand proofs of the two headline cases.
+  - **Q8 with t = 5 links is dead**, with no new gadget.
+  - **F₇ with t = 4 links is dead** using the tripod. This needs H⁺ sparse, which is CONJB's convention that F₇ is
+    the only obstruction.
+  - At t = 5 and t = 6 only a single outside piece carrying all links survives. Its slack is 3 or 12 (F₇, t = 5),
+    one of 0–2, 8–11, 17–20 (F₇, t = 6), or 7 or 16 (Q8, t = 6).
+
+  Internal audit: pass (PR 3925; solver re-encoded independently in z3 with matching survivors and slacks; open-list
+  entry "F₇/Q8 copy with a sparsity circuit, P ⊆ S0" added; one wording fix applied).
