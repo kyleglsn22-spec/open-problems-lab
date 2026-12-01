@@ -352,4 +352,6 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   At 9 new points, 31 candidates have the right profile and value; all fail sparsity on a set holding all three
   doors, by one edge. So a local exchange cannot remove (S-b); it needs the rest of L.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 3991; hand cases and necessity of the local conditions checked; both scripts reread and
+  rerun; own brute force for P ≤ 5 agrees; fix applied: all small cases now also run exhaustively, since the (8, 3)
+  CP-SAT run is borderline at its time limit; nits on the edge cap and b = 0 applied).

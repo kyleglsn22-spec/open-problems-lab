@@ -20,7 +20,7 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
 - *Left:*
   - The tight families (A), (B3′) and (S-a) at 9k + 2 ≥ 29 points, and the base cell (28,25,12).
   - (S-b) at piece slack 5. There L contains a whole 14-point block with the door edge as its tripod edge.
-    No replacement gadget with at most 10 new points removes it (`GAD.md` §G10, needs audit).
+    No replacement gadget with at most 10 new points removes it (`GAD.md` §G10).
   - F₇ blocker: a single outside piece carrying all 5 or 6 links, with slack in {3, 12} (t = 5) or
     {1, 2, 10, 11, 19, 20} (t = 6; `DOORS.md` §6). The single-piece restriction holds when H⁺ is sparse and,
     by `DOORS.md` §7, also when its sparsity circuit contains P. Gadgets with up to two extra points whose safety

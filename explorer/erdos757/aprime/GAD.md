@@ -310,7 +310,8 @@ then L′ has the same forced points, s(L′) ≤ s(L) and fewer points, against
   is sparsity of L′ on S. If S misses a door, it follows from sparsity of G itself.
 
 Write G = F (door-free edges) + M_k (pairs that make an edge with door k). The profile reads τ(F) = b,
-τ(F + M_k) = b and τ(F + M_j + M_k) = b + 1, so each M_k is nonempty and e(G) ≥ |F| + 3 ≥ b + 3. A smaller member
+τ(F + M_k) = b and τ(F + M_j + M_k) = b + 1, so each M_k is nonempty and e(G) ≥ |F| + 3 ≥ b + 3. In particular b ≥ 1: b = 0 would force F and every
+M_k to be empty. A smaller member
 of Q satisfies A′ (L is a smallest counterexample), so F does: 9b ≤ 3p_F + e_F ≤ 4P − 2.
 
 **Theorem G10 (finite check).** No gadget with P ≤ 10 satisfies the profile, the value bound and the local
@@ -319,18 +320,22 @@ conditions. So REPLACE with a gadget that keeps the door edge and the exact prof
 *Proof.*
 - b ≥ 5: 45 ≤ 4P − 2 ≤ 38, impossible. b = 4 with P ≤ 9: 36 ≤ 34, impossible.
 - b = 3, P = 10: the value bound gives e ≤ 5, but e ≥ 6.
-- b = 1 forces P ≤ 4, and b = 2 forces P ≤ 7 (value bound with e ≥ b + 3). These, and b = 3 with P ≤ 8, are
-  infeasible by CP-SAT with lazy F₇/Q8 cuts (`conjb_sb_gadget.py`, every new point used, one run per P; 20 runs,
-  all INFEASIBLE, `results/conjb_sb_gadget.log`).
+- b = 1 forces P ≤ 4, and b = 2 forces P ≤ 7 (value bound with e ≥ b + 3). Also e ≤ P (sparsity on all points),
+  so P ≥ b + 3. These cases, and b = 3 with 6 ≤ P ≤ 8, are covered by the exhaustive search below, run with the edge
+  cap e ≤ min(8 + 9b − 3P, P). None gives a gadget (`results/conjb_sb_replace.log`). They were also run
+  independently by CP-SAT with lazy F₇/Q8 cuts (`conjb_sb_gadget.py`, every new point used, one run per P; 20 runs,
+  all INFEASIBLE, `results/conjb_sb_gadget.log`). The (8, 3) CP-SAT run finished close to its time limit and may
+  return UNKNOWN on a slower machine, so the exhaustive run is the one G10 relies on.
 - b = 3, P = 9 (e ≤ 8, so |F| ≤ 5) and b = 4, P = 10 (sparsity on all points gives e ≤ 10, so |F| ≤ 7; A′ on F
   gives p_F = 10 and |F| ≥ 6): exhaustive in `conjb_sb_replace.py`. It lists every F up to isomorphism (12 and 5
   classes), then every triple (M1, M2, M3) of sets of pairwise disjoint pairs. 769,246 and 10,120 triples are tested.
   At P = 9, 31 have the right profile and value, and all 31 fail sparsity on a set containing the three doors, by
   exactly one edge. At P = 10, none has the right profile and value. ∎
 
-Cross-check: on the cases CP-SAT settled ((P, b) = (4, 1), (5, 2), (6, 2), (7, 2), (6, 3), (7, 3), (8, 3)) the
-exhaustive search also finds no gadget. Its only right-profile candidates there are at (4, 1) and (7, 2), and they
-contain F₇, which matches the two runs where CP-SAT needed F₇/Q8 cuts.
+Cross-check: with the edge cap above, the exhaustive search has right-profile-and-value candidates in the small cases
+only at (4, 1) and (7, 2), and they contain F₇. This matches the two CP-SAT runs that needed F₇/Q8 cuts. (With the
+value bound alone as cap, (6, 2) and (8, 3) also have such candidates, 97 and 2,610 of them, and all fail the local
+conditions.)
 
 What G10 does not cover:
 - gadgets that drop the door edge (then an edge may hold two doors, and the transversal with no door needs a cost);

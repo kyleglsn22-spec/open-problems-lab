@@ -1,6 +1,13 @@
+P = 4, b = 1: F classes 1, door-pair triples tested 1, right profile and value 1, gadgets 0
+P = 5, b = 2: F classes 0, door-pair triples tested 0, right profile and value 0, gadgets 0
+P = 6, b = 2: F classes 2, door-pair triples tested 482, right profile and value 0, gadgets 0
+P = 7, b = 2: F classes 1, door-pair triples tested 455, right profile and value 2, gadgets 0
+P = 6, b = 3: F classes 0, door-pair triples tested 0, right profile and value 0, gadgets 0
+P = 7, b = 3: F classes 0, door-pair triples tested 0, right profile and value 0, gadgets 0
+P = 8, b = 3: F classes 2, door-pair triples tested 572, right profile and value 0, gadgets 0
 P = 9, b = 3: F classes 12, door-pair triples tested 769246, right profile and value 31, gadgets 0
 P = 10, b = 4: F classes 5, door-pair triples tested 10120, right profile and value 0, gadgets 0
 
-real	0m8.143s
-user	0m8.044s
-sys	0m0.008s
+real	0m7.447s
+user	0m7.299s
+sys	0m0.056s

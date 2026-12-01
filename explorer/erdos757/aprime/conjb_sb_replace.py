@@ -34,6 +34,7 @@ Case analysis (P = |new points| <= 10; smaller P are covered by sb_gadget runs, 
   with e_F <= p_F - 2) gives 36 <= 3p_F + e_F <= 4p_F - 2, so p_F = 10 and |F| >= 6. Exhaustive below.
 - b >= 5 with P <= 10: A' on F gives 9b <= 3P + e_F <= 4P - 2 <= 38. Impossible.
 - b = 4, P <= 9: A' on F gives 36 <= 4P - 2, so P >= 10. Impossible.
+The main run also repeats every smaller case (the CP-SAT ones) with the same exhaustive method.
 usage: python3 conjb_sb_replace.py
 """
 import itertools, sys, os
@@ -150,7 +151,11 @@ def search(P, b, emax_total):
 
 
 if __name__ == "__main__":
-    for P, b, emax in ((9, 3, 8), (10, 4, 10)):
+    # every case left open by the hand bounds; edge cap e <= min(value bound, P) (sparsity on all points)
+    cases = [(P, b) for b in (1, 2, 3) for P in range(1, 10)] + [(10, 4)]
+    for P, b in cases:
+        emax = min(8 + 9 * b - 3 * P, P)
+        if emax < b + 3: continue  # e >= |F| + 3 >= b + 3
         nF, tested, pok, found = search(P, b, emax)
         print(f"P = {P}, b = {b}: F classes {nF}, door-pair triples tested {tested}, right profile and value {pok}, "
               f"gadgets {len(found)}", flush=True)
