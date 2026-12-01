@@ -2544,3 +2544,24 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 | 2026-12-01 | Erdős #757 757-28: STARS.md (star account identity, two-stage form, Lemma J-count, Conjecture CO-OPT) | PR 3887 | PASS | proofs checked incl own algebra for 2s formula; 3 threshold witnesses rechecked in Q; own CO-OPT test s<=2 up to 11 pts 381 sets 0 failures |
 | 2026-12-01 | Box-free corner-column conjecture C4 (notes, 140 sampled tests) | PR 3888 | PASS | joint3/perf/perf2 reruns identical; own full-grid encoder: 10 more 4-layer instances UNSAT; C4=>rigidity reduction checked; note K=1 by complement |
 | 2026-12-01 | Erdős #757 757-29: Lemma CO-SHARP (STARS.md §6) | PR 3893 | PASS | proof steps 1-6 checked (capacitated Hall from sparsity, Fact P routing); consequences arithmetic checked; data rerun on own cache <=11 pts identical |
+| 2026-12-01 | Erdős #757 757-30: Lemma P3 (GAD §G6, star part of GAD proved), Lemma 2P | PR 3895 | PASS | R+ in Q unconditional; tau+1, z_i forced; Thm 10 at |R|+4 + F3 below; size range holds since |S0|=c+1>=4 (ask to state); 2P checked |
+| 2026-12-01 | #64 n=64 55 logs re-check (Refs) | PR 3854 | PASS | body now Refs; logs unchanged and OK |
+| 2026-12-01 | #64 logs: 15 issue logs | PR 3884 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:414:415 = 32434 identical |
+| 2026-12-01 | #64 logs: 3 issue logs | PR 3877 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:364:365 = 62119 identical |
+| 2026-12-01 | #64 logs: 1 issue logs | PR 3881 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 206 --sub 22:128:6:7 = 135065 identical |
+| 2026-12-01 | #64 logs: 7 issue logs | PR 3882 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 204 --sub 22:512:23:24 = 118327 identical |
+| 2026-12-01 | #64 logs: 17 issue logs | PR 3883 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 204 --sub 22:512:167:168 = 99594 identical |
+| 2026-12-01 | #64 logs: 9 issue logs | PR 3885 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 204 --sub 22:512:353:354 = 246150 identical |
+| 2026-12-01 | #64 logs: 6 issue logs | PR 3890 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 204 --sub 22:512:369:370 = 446230 identical |
+| 2026-12-01 | #64 logs: 7 issue logs | PR 3891 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 204 --sub 22:512:393:394 = 6557 identical |
+| 2026-12-01 | #64 logs: 8 issue logs | PR 3892 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 204 --sub 22:512:435:436 = 1769 identical |
+| 2026-12-01 | #64 logs: 7 issue logs | PR 3896 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 206 --sub 22:128:27:28 = 194517 identical |
+| 2026-12-01 | #64 n=62 c146 r1p04-r1p06 (#3423-#3425) | PR 3878 | PASS | per-issue OK; rerun r1p04 sub2 36 matched 705910 |
+| 2026-12-01 | #64 gadget g13-00..g13-20 (#3074-#3094) | PR 3875 | PASS | 21 logs per-issue OK; full rerun g13-15 matched 2394179316 |
+| 2026-12-01 | #64 n=62 c146 piece 0 q06-q17 (8) + gadget g13-21..24 | PR 3889 | PASS | per-issue OK; full rerun g13-21 matched 2243848770 |
+| 2026-12-01 | #64 logs: 7 issue logs | PR 3897 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 206 --sub 22:128:100:101 = 119460 identical |
+| 2026-12-01 | #64 logs: 12 issue logs | PR 3898 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 204 --sub 22:512:83:84 = 112820 identical |
+| 2026-12-01 | #64 logs: 5 issue logs | PR 3899 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 221 --sub 22:256:106:107 = 157563 identical |
+| 2026-12-01 | #64 n=64 c397-c408 (c397 partial) | PR 3900 | PASS | 7 complete OK; c397 partial 4/9 units OK; rerun c398 matched 200988 |
+| 2026-12-01 | #64 n=62 c146 piece 0 q00-q02 (#3781-#3783) | PR 3901 | PASS | per-issue OK; no unit rerun (1.5 h units) |
+| 2026-12-01 | #64 n=62 c146 piece 0 q03, q05 (#3784, #3786) | PR 3902 | PASS | per-issue OK; no unit rerun (1.5 h units) |
