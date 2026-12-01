@@ -924,6 +924,17 @@ links = [["explorer/reintroduction", "explorer/reintroduction/"], ["ledger", "le
 
 [[result]]
 kind = "ours"
+date = "2026-12-01"
+title = "No doubled box-free 16-cube can grow (Alm–Miller)"
+line = "No doubled box-free 16-cube gains a new value on two axes, so no box-free 17-cube contains a doubled 16-cube; reduction by hand, the remaining case (conjecture C4) by exhaustive split SAT search."
+status = ["exhaustive search", "not audited"]
+novelty = "new"
+note = "Pigeonhole on the corner column reduces to C4 (4 layers, constant corner; reduction audited in PR 3888). C4: all 512 cube-and-conquer pieces UNSAT, about 33 CPU-hours, CaDiCaL via PySAT, no DRAT certificates yet. Not a proof that no 17-cube exists."
+prs = [3972]
+links = [["c4chunk.py", "explorer/box-free/extend/c4chunk.py"], ["notes", "explorer/box-free/extend/README.md"], ["ledger", "ledger/box-free-cubes.md"]]
+
+[[result]]
+kind = "ours"
 date = "2026-11-30"
 title = "Doubling cannot beat 16 for box-free cubes (Alm–Miller)"
 line = "No 9 × 9 × 9 (or larger) F2-array avoids affine 2 × 2 × 2 boxes, so the doubling construction behind the box-free 16-cube cannot give 18 or 20; paper proof."
