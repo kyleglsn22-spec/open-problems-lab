@@ -85,8 +85,50 @@ separately. The test covers every admissible I with |I| = 3 and every maximal ad
   a 1-star use no 3-stars at all. Everything is paired except one edge, whose points have degrees (2,2,2) or (1,2,2)
   at 10 points and (2,2,3) at 17.
 
+## 6. Lemma CO-SHARP: J-count improves by one (proved)
+
+**Lemma CO-SHARP.** Let M ∈ Q, with T\* (in the form s ≥ nb) for every member of Q with fewer points. Let I be a set of
+k ≥ 2 pairwise non-adjacent points that lies in no minimum transversal of M. Then
+
+    Σ_{v∈I} d(v) ≤ 6k + s(M) − 10.
+
+*Proof.*
+1. By J-count, s(M − I) ≤ s + 6k − 9 − Σ d(v). Suppose Σ d(v) ≥ 6k + s − 9. Then s(M − I) ≤ 0.
+2. T\* applies to M − I, which is smaller. So s(M − I) = 0, all inequalities in J-count are equalities, and
+   τ(M − I) = τ − k + 1. Also nb(M − I) = 0, so every component of M − I is a block (an isolated point has slack 3).
+   Write M − I = B_1 ∪ … ∪ B_j, so τ(M − I) = 6j.
+3. Pick two points q, r ∈ I. A *link pair* of q is {x, y} for an edge qxy. Since I is pairwise non-adjacent, x and y
+   lie in M − I. Distinct link pairs of q and r come from distinct edges.
+4. Assign each link pair of q and r to a block that meets it, at most two pairs per block. By Hall's condition this
+   is possible unless some j' blocks are met only by more than 2j' link pairs. Those pairs lie inside the union U of
+   the j' blocks. Then U ∪ {q, r} has 14j' + 2 points and more than 12j' + 2j' edges, against sparsity.
+5. In each block choose one point of each assigned pair, which is at most two points. By Fact P they lie in a common
+   minimum transversal of the block. The union C of these transversals has 6j = τ − k + 1 points and meets every
+   link pair of q and r.
+6. C ∪ (I − {q, r}) covers M: block edges by C, edges at q and r through their link pairs, and edges at the other
+   points of I directly. It has τ − k + 1 + (k − 2) = τ − 1 points, which is a contradiction. ∎
+
+Notes.
+- For k = 2 and s = 1 this is the first bound of Lemma 11 (d(p) + d(q) ≤ 3). The routing step is the one used there.
+- Data check (`co_sharp_check.py`, `results/co_sharp_check.log`): over all connected Q8-free classes up to 12 points,
+  no set I of 2 or 3 pairwise non-adjacent points with Σ d ≥ 6k + s − 10 fails to lie in a minimum transversal. So the
+  sharpened bound is never attained there either.
+
+**Consequences for CO-OPT (|I| = 3, all degrees ≥ 3, so Σ d ≥ 9).**
+- s = 0: CO-OPT holds for triples. Any three pairwise non-adjacent points of degree ≥ 3 in a block lie in a common
+  minimum transversal.
+- s = 1: a failure needs Σ d = 9 (all three of degree 3).
+- s = 2: a failure needs Σ d ∈ {9, 10}.
+- In each remaining case, step 1 gives s(M − I) ≤ s + 9 − Σ d − 9(τ(M − I) − τ + 2). So τ(M − I) = τ − 2, and
+  M − I is blocks plus non-block components of total slack 1 or 2. The routing argument needs Fact P in every
+  component, and slack-1 or slack-2 components do not have it in general (Lemma 11 gives it only for non-co-edged
+  pairs in leafless slack-1 members). That is the open part.
+- For |I| ≥ 4 at s ≤ 2 the bound 6k + s − 10 is at least 3k, so counting alone forces nothing. CO-OPT there rests on
+  the data of §4.
+
 ## Files
 
 - `star_account.py`, `results/star_account.log`, `results/star_account_all.log`
 - `co_opt.py`, `results/co_opt.log`
 - `co_opt_threshold.py`, `results/co_opt_threshold.log`
+- `co_sharp_check.py`, `results/co_sharp_check.log`
