@@ -1,0 +1,108 @@
+# Conjecture GAD: partial results (notes 757-27)
+
+Status: hand arguments, unaudited, plus one finite computation. **This does not prove GAD.** It reduces the
+non-star shapes of GAD to slack exactly 5, under a stated hypothesis (the join graphs below lie in Q).
+
+## Setting (from `CASEB.md` §8.3 and §10.4)
+
+- A (B1) piece is R, with three distinct marked pairs P1, P2, P3. No pair lies inside an edge. R may be disconnected
+  as a hypergraph (CASEB §12, C1), and it is smaller than the F3 counterexample it sits in, so T\* (in the form
+  s ≥ nb) and A′ hold for every member of Q with at most |R| + 1 points.
+- **Regime (I).** Each pair meets some minimum transversal of R. No minimum transversal meets two pairs. Some
+  transversal of size τ(R) + 1 meets all three. Call such a transversal an *A3 transversal*.
+- CASEB §8.3 shows regime (I) needs 3 ≤ s(R) ≤ 5.
+- N is the number of points in P1 ∪ P2 ∪ P3.
+- **GAD** says: N = 3 is impossible; a star (N = 4) needs s ≥ 4; N = 5 needs s ≥ 6; N = 6 needs s ≥ 7. So GAD for
+  N = 5 and N = 6 says those shapes do not occur in regime (I) at all.
+- Data so far: GAD holds for pieces up to 12 points (CASEB §11), and the least-slack gadgets on at most 8 points are
+  7 (N = 6), 6 (N = 5) and 4 (star) (`conjb_gadgets.py`).
+
+## G1. Shapes (proved)
+
+- A point lying in two pairs is forced in R: every minimum transversal through it would meet two pairs.
+- **N = 3 is impossible.** The pairs form a triangle, so every point lies in two pairs and is forced. Then no
+  minimum transversal meets P1.
+- **N = 4 means a star.** Three distinct pairs covering 4 points form a star or a path a–b, b–c, c–d. In the path,
+  b and c are forced, so no minimum transversal meets {b, c}.
+- **N = 5** is always two pairs sharing one point plus a disjoint pair, {a,b}, {b,c}, {d,e}. The shared point b is
+  forced in R, so FD gives s(R) ≥ 3 + d_R(b).
+
+## G2. The two-pair join (proved)
+
+For two disjoint pairs P_i and P_j, let R^{ij} = R + w + {w ∪ P_i, w ∪ P_j}, with w a new point.
+
+**Lemma J.** τ(R^{ij}) = τ(R) + 1, so s(R^{ij}) = s(R) + 3 + 2 − 9 = s(R) − 4.
+
+*Proof.* R^{ij} is linear: the pairs are disjoint and lie inside no edge. A minimum transversal of R plus w covers
+R^{ij}. Suppose T covers R^{ij} with |T| = τ(R). If w ∈ T, then T − w covers R with τ(R) − 1 points, which is
+impossible. If w ∉ T, then T is a minimum transversal of R meeting both P_i and P_j, which regime (I) forbids. ∎
+
+Sanity check: on the three slack-7 N = 6 gadgets of `conjb_gadgets_8.log`, all three joins have slack 3 = 7 − 4.
+
+**Hypothesis (J-Q).** The joins R^{ij} that we use are in Q (linear, sparse, F7-free, Q8-free). They are linear
+automatically. Sparsity fails exactly when R has a tight set S (e[S] = |S| − 2) containing P_i ∪ P_j. F7 or Q8
+could pass through w, which has degree 2. **J-Q is not proved.** It is the main gap in this note.
+
+**Corollary J.** Under J-Q, s(R) ≥ 4 for N ∈ {5, 6}. If s(R) = 4, every component of every join is a block.
+
+*Proof.* R^{ij} has |R| + 1 points, so T\* applies: 0 ≤ nb(R^{ij}) ≤ s(R) − 4. Slack 0 forces nb = 0. ∎
+
+## G3. Slack 4 is impossible, given J-Q (proof plus finite check)
+
+**Proposition S4.** Let N ∈ {5, 6} and s(R) = 4. If the joins on the disjoint couples of pairs are in Q, there is a
+contradiction.
+
+*Proof.*
+1. Fix a disjoint couple, P1 and P2. By Corollary J, R^{12} is a union of blocks. Let B be the block that contains
+   w. Then w has degree 2 in B, and its two edges are w ∪ P1 and w ∪ P2.
+2. Every other component of R^{12} is a component of R, so it is a 14-point block.
+3. Take the other disjoint couple that uses P3. For N = 6 this is P1 with P3. For N = 5, with P2 and P3 sharing a
+   point, it is also P1 with P3. Its join R^{13} is a union of blocks too.
+4. The component of R^{13} that contains w includes w, the component of R holding P1, and every component meeting
+   P3. If P3 met a 14-point block of R, that component would have more than 14 points. So P3 lies in G = B − w.
+5. That component is then w plus some components of G that cover P1 ∪ P3. It is a block, so it has exactly 14
+   points. So it is all of G, and G + w ∪ P1 + w ∪ P3 is a block.
+6. `gad_s4_blocks.py` checks every block B, every degree-2 point w of B, and every admissible P3 in G = B − w
+   (1,282 choices for N = 6, 1,874 for N = 5). In none of them is the second join a block: it never even has slack 0.
+7. As an independent check, the regime-(I) profile also fails on G in every case. Because R is G plus whole blocks,
+   the profile of R equals the profile of G.
+
+So s(R) = 4 is impossible. ∎
+
+Log: `results/gad_s4_blocks.log` (9 s).
+
+## G4. What slack 5 must look like, given J-Q (proved, conditional)
+
+Let N = 6 and s(R) = 5. Assume the three joins, and the graphs R^{ij} + (pendant edge on P_k) used below, are in Q.
+
+1. **No forced points in the joins.** Each R^{ij} has slack 1. A forced point would give its component slack at
+   least 3 (Lemma 8), and blocks have no forced points (Fact P). So every point of R lies in a minimum transversal of
+   R, or in a (τ(R)+1)-transversal of R that meets P_i and P_j.
+2. **Almost every point lies in a minimum transversal.** In R^{ij}, w shares an edge only with the points of
+   P_i ∪ P_j. A minimum transversal of R^{ij} through w is w plus a minimum transversal of R. By Lemma 11 applied
+   to w and x (d(w) = 2), every point x outside P_i ∪ P_j with degree at least 2 in R lies in a minimum transversal
+   of R. Running over the three couples covers every pair point too, so every point of R of degree at least 2 lies
+   in a minimum transversal of R.
+3. **Almost every pair point lies in an A3 transversal.** Add to R^{ij} a pendant edge on P_k with a new point u.
+   Then τ stays τ(R) + 1 (take w plus a minimum transversal of R meeting P_k), so the slack is 1 + 3 + 1 = 5.
+   - A minimum transversal through a point x of P_i ∪ P_j cannot contain w, because the rest would be a minimum
+     transversal of R meeting two pairs.
+   - It cannot contain u either, by the same argument. So it is an A3 transversal.
+   - Hence every point of P_i ∪ P_j that lies in no A3 transversal is forced there.
+   - By Lemmas 9 and 14, slack 5 allows at most one forced point.
+   - Over the three choices of k, at most one of the six pair points lies in no A3 transversal.
+
+None of 1–3 is a contradiction. Slack 5 is the remaining case for N = 6. For N = 5 the analogue of G4 uses the two
+joins on {a,b},{d,e} and {b,c},{d,e}, and also FD at the forced point b (d_R(b) ≤ 2). It is not written out here.
+
+## What is left for GAD
+
+1. Prove J-Q, or route around it. The sparsity blocker is a tight subset of R holding two pairs. In the hull setting,
+   Lemma SP only forbids tightness for sets holding all three pairs. The §8.1 device ("some Z − g is in Q") is the
+   natural tool.
+2. Kill slack 5 for N = 5 and N = 6, starting from G4.
+3. The star case is CASEB's (S-a) and (S-b), unchanged.
+
+## Files
+
+- `gad_s4_blocks.py`, `results/gad_s4_blocks.log`: the finite check in G3.
