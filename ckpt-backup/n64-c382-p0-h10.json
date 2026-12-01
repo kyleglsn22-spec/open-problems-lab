@@ -34,26 +34,29 @@
    "secs": 3107.9,
    "ckpt": "34:16",
    "sub2": 40
+  },
+  {
+   "res": 226,
+   "sub": 0,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 616585,
+   "secs": 3847.8,
+   "ckpt": "34:16",
+   "sub2": 41
   }
  ],
  "hits": [],
  "complete": false,
  "started_utc": "2026-12-01T16:23:02Z",
  "partial": {
-  "226/0/41|34:16": [
+  "226/0/42|34:16": [
    {
     "slice": 0,
     "accepted": 0,
     "hits": [],
-    "nodes": 35524,
-    "secs": 206.4
-   },
-   {
-    "slice": 1,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 38114,
-    "secs": 234.3
+    "nodes": 33831,
+    "secs": 223.6
    }
   ]
  }

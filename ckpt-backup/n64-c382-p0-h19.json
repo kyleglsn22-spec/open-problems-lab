@@ -34,103 +34,74 @@
    "secs": 1561.3,
    "ckpt": "34:16",
    "sub2": 76
+  },
+  {
+   "res": 226,
+   "sub": 0,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 408015,
+   "secs": 2282.7,
+   "ckpt": "34:16",
+   "sub2": 77
+  },
+  {
+   "res": 226,
+   "sub": 0,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 363135,
+   "secs": 1989.2,
+   "ckpt": "34:16",
+   "sub2": 78
   }
  ],
  "hits": [],
  "complete": false,
  "started_utc": "2026-12-01T16:23:02Z",
  "partial": {
-  "226/0/77|34:16": [
+  "226/0/79|34:16": [
    {
     "slice": 0,
     "accepted": 0,
     "hits": [],
-    "nodes": 25294,
-    "secs": 165.0
+    "nodes": 27486,
+    "secs": 162.0
    },
    {
     "slice": 1,
     "accepted": 0,
     "hits": [],
-    "nodes": 47333,
-    "secs": 314.4
+    "nodes": 33167,
+    "secs": 217.4
    },
    {
     "slice": 2,
     "accepted": 0,
     "hits": [],
-    "nodes": 24822,
-    "secs": 124.4
+    "nodes": 44765,
+    "secs": 270.7
    },
    {
     "slice": 3,
     "accepted": 0,
     "hits": [],
-    "nodes": 25093,
-    "secs": 113.7
+    "nodes": 38934,
+    "secs": 237.6
    },
    {
     "slice": 4,
     "accepted": 0,
     "hits": [],
-    "nodes": 20109,
-    "secs": 97.7
+    "nodes": 35683,
+    "secs": 217.8
    },
    {
     "slice": 5,
     "accepted": 0,
     "hits": [],
-    "nodes": 23197,
-    "secs": 139.0
-   },
-   {
-    "slice": 6,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 31261,
-    "secs": 181.7
-   },
-   {
-    "slice": 7,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 19772,
-    "secs": 84.9
-   },
-   {
-    "slice": 8,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 15418,
-    "secs": 62.7
-   },
-   {
-    "slice": 9,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 24512,
-    "secs": 129.7
-   },
-   {
-    "slice": 10,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 28740,
-    "secs": 174.0
-   },
-   {
-    "slice": 11,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 32708,
-    "secs": 207.7
-   },
-   {
-    "slice": 12,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 26321,
-    "secs": 145.0
+    "nodes": 20514,
+    "secs": 103.0
    }
   ]
  }
