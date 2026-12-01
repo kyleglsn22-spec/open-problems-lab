@@ -1026,6 +1026,14 @@ Words we use:
   to 20 would need a different construction. Internal audit: pass. Proof:
   [counting.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/doubling/counting.md),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+- **BF-7: no doubled 16-cube can be grown, so no 17-cube contains one** (2026-12-01, about 9 AM ET). A doubled
+  16-cube cannot gain a new slice on two axes at once. The proof reduces the question to 4 levels on which the new
+  corner cells share a colour (pigeonhole; audited, PR #3888) and checks that case for every possible 8 × 8 × 4
+  building block by computer: all 512 pieces of a split SAT search are impossible (about 33 CPU-hours). The idea of
+  looking at the corner came from our idea seat. Computer-verified (SAT verdicts, no proof certificates yet). Proof:
+  [c4chunk.py](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/extend/c4chunk.py),
+  [notes](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/extend/README.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
 
 - **CNG-1: A 2026 Nordhaus–Gaddum conjecture for the Cheeger constant is false, checked in Lean** (2026-11-29,
   about 10:10 PM ET). The Cheeger constant measures how hard it is to cut a network into two well-sized pieces.
