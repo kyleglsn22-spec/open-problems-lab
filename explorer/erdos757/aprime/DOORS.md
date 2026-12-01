@@ -9,7 +9,7 @@ PR's audit. Idea credit: the idea seat suggested trying the tripod gadget (GAD.m
 - **F₇ blocker, t = 4 links: dead**, using the tripod. Theorem II had left t ≥ 4.
 - **F₇ blocker, t = 5 and t = 6:** every split into two or more outside pieces is dead. Only a single piece carrying
   all links remains. Its slack is 3 or 12 (t = 5), or one of 0–2, 8–11, 17–20 (t = 6).
-- Two-door links, and the mixed obstructions (failure of (K1)), are untouched, as before.
+- Two-door links: §9 (757-39). The mixed obstructions (failure of (K1)) are untouched, as before.
 - **Dependence on H⁺ sparse.** Only the tripod conclusions use it: F₇ with t = 4, and the F₇ split eliminations at
   t = 6. Q8 with t = 5 does not. CONJB's caveat (K1) on P does *not* imply that H⁺ is sparse. An F₇/Q8 copy together
   with the sparsity circuit, with P ⊆ S0, satisfies (K1). **Update (757-34c, §7):** that case gives the same
