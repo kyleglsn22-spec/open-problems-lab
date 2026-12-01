@@ -12,7 +12,8 @@ PR's audit. Idea credit: the idea seat suggested trying the tripod gadget (GAD.m
 - Two-door links, and the mixed obstructions (failure of (K1)), are untouched, as before.
 - **Dependence on H⁺ sparse.** Only the tripod conclusions use it: F₇ with t = 4, and the F₇ split eliminations at
   t = 6. Q8 with t = 5 does not. CONJB's caveat (K1) on P does *not* imply that H⁺ is sparse. An F₇/Q8 copy together
-  with the sparsity circuit, with P ⊆ S0, satisfies (K1). That case is now listed as open (§5 and CONJB).
+  with the sparsity circuit, with P ⊆ S0, satisfies (K1). **Update (757-34c, §7):** that case gives the same
+  survivors and slacks, so the results above no longer depend on H⁺ being sparse.
 
 ## 1. Setting and the accounting
 
@@ -177,11 +178,54 @@ of R_V for V = all links, the exempt triples, and the door sets at the bound −
 So a sharper lemma for these cases has to use the c-profile itself (how the pairs P_i sit in R), not exemption and
 not pair forcedness.
 
+## 7. The mixed case: an F₇/Q8 copy plus the sparsity circuit, P ⊆ S0 (notes 757-34c; idea seat, on-call 43)
+
+Status: two short lemmas (idea credit: the idea seat; the proofs below are re-derived) plus a rerun of the exact
+check. Setting: §1, except that H⁺ need not be sparse. Its edges are L (sparse) plus one edge, so H⁺ has exactly one
+sparsity circuit C₀, with point set S0 ⊇ P, and e[S] ≤ |S| − 1 for every S. Put S1 = S0 − P. A *circuit link* is a
+link whose outside pair lies in S1. Let t_C be the number of circuit links.
+
+**Lemma MX1.** t_C ≥ 3.
+
+*Proof.* Every S has e[S] ≤ |S| − 1, so the edges inside S0 are exactly C₀, with |S0| − 1 edges. They are the
+copy's edges (5 for F₇, 6 for Q8), the circuit links, and the edges inside S1. Links have one point in P, so no
+other edge meets both P and S1. Since |S0| = |P| + |S1|, we get |P| + |S1| − 1 = (|P| − 2) + t_C + e[S1], that is
+t_C = |S1| + 1 − e[S1]. (In F₇ and Q8 the copy has |P| − 2 edges.) Each circuit link has two points in S1, so
+|S1| ≥ 2, and S1 is a proper subset of L, so e[S1] ≤ |S1| − 2. Hence t_C ≥ 3, with equality iff S1 is tight. ∎
+
+**Lemma MX2.** Let V be links of one piece R, and G a linear 3-graph on the leaves of V with e_G[Z′] ≤ |Z′| − 2 for
+|Z′| ≥ 2. Then R_V + E(G) is sparse unless every circuit link is in V and there is a leaf set Z′ that contains the
+leaves of all circuit links and has e_G[Z′] = |Z′| − 2 ≥ 1.
+
+*Proof.* Take S ⊆ V(R) holding k_S link pairs, and leaves Z′ with k′ ≤ k_S of their pendant edges inside S. In H⁺,
+S ∪ P spans e[S] + k_S + (|P| − 2) edges, so e[S] + k_S ≤ |S| + ε, where ε = 1 only if S ∪ P ⊇ S0. That needs
+S ⊇ S1, so every circuit link has its pair in S.
+- If e_G[Z′] = 0, sparsity of R and k′ ≤ |Z′| give the bound, as in §6.
+- Otherwise the count is e[S] + k′ + e_G[Z′] ≤ (|S| + ε − (k_S − k′)) + (|Z′| − 2). This exceeds |S| + |Z′| − 2 only
+  if ε = 1, k′ = k_S and e_G[Z′] = |Z′| − 2. Then every link with pair in S, in particular every circuit link, is in
+  V with its leaf in Z′. ∎
+
+For the tripod (G one edge T), the only leaf set with e_G[Z′] = |Z′| − 2 ≥ 1 is T itself. So the tripod on T is
+sparse unless t_C = 3 and T is exactly the set of circuit links. The proofs that the tripod and the LG graphs are
+F₇-free and Q8-free (T2, T3, §6) never use sparsity of H⁺. Nor do (c), (V), (P) and (BR).
+
+**The rerun** (`conjb_doorlp.py tripod mixed`, `conjb_doorlp.py lg mixed`). The solver gets one more unknown: a set of
+at least 3 used links marked "circuit", allowed to spread over several pieces. A tripod or LG constraint on links V of
+piece j is imposed only when MX2 certifies sparsity: not when all circuit links lie in some leaf set Z′ ⊆ V with
+e_G[Z′] = |Z′| − 2 ≥ 1. The result is the same as in the sparse case:
+- F₇: 740 cases, 7 survivors, all single pieces. t = 4 is dead, and so are all splits at t = 5, 6.
+- Q8: 515 cases, 1 survivor.
+- Piece slacks (`conjb_doorlp_svals.py`, last two blocks): F₇ t = 5 {3, 12}; F₇ t = 6 {0–2, 8–11, 17–20} with the
+  tripod only, and **{1, 2, 10, 11, 19, 20}** with LG; Q8 {7, 16}.
+
+So the mixed case adds nothing new: it has the same survivors and the same slacks as §5 and §6. Logs:
+`results/conjb_doorlp_tripod_mixed.log` and `results/conjb_doorlp_lg_mixed.log`.
+
 ## 5. What is left of the F₇/Q8 blockers (one-door links)
 
 - F₇: a single outside piece carrying all t = 5 or 6 links, with slack 3 or 12 (t = 5) or one of
   1, 2, 10, 11, 19, 20 (t = 6, after LG in §6).
 - Q8: a single piece carrying all six links, with s ∈ {7, 16}.
+- These hold whether or not H⁺ is sparse. The case of an F₇/Q8 copy together with a sparsity circuit, P ⊆ S0, gives
+  the same survivors and slacks (§7).
 - As before: two-door links, mixed obstructions, and (K1)/(K2) failures.
-- New, and explicit: **an F₇/Q8 copy together with a sparsity circuit, P ⊆ S0**. This is allowed by (K1) and is not
-  covered by the tripod steps above.

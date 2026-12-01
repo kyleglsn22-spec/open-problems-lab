@@ -1,0 +1,225 @@
+labelled 224 iso classes 224
+x1: tight proper sets by size {16: 1, 17: 2, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {16: 1, 17: 2, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {16: 1, 17: 2, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {16: 1, 17: 2, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {16: 1, 17: 2, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {16: 1, 17: 2, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {16: 1, 17: 2, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {16: 1, 17: 2, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {16: 1, 17: 2, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {16: 1, 17: 2, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {16: 1, 17: 2, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {16: 1, 17: 2, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {16: 1, 17: 2, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {17: 1, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {17: 1, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {17: 1, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {17: 1, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {17: 1, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {17: 1, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {9: 1, 10: 1, 11: 1, 18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {9: 1, 10: 1, 11: 1, 18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {9: 1, 18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {9: 1, 18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {9: 1, 10: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {16: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {16: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {15: 1, 16: 1, 17: 1, 18: 2, 19: 3}, doors [8, 15, 16] adjacent pairs 2
+x1: tight proper sets by size {15: 1, 16: 1, 17: 1, 18: 2, 19: 3}, doors [8, 15, 16] adjacent pairs 2
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {15: 1, 16: 1, 17: 1, 18: 2, 19: 3}, doors [8, 15, 16] adjacent pairs 2
+x1: tight proper sets by size {17: 1, 18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {15: 1, 16: 1, 17: 1, 18: 2, 19: 3}, doors [8, 15, 16] adjacent pairs 2
+x1: tight proper sets by size {17: 1, 18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {17: 1, 18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {17: 1, 18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {17: 1, 18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {17: 1, 18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {16: 1, 17: 1, 18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {16: 1, 17: 1, 18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {16: 1, 17: 1, 18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {16: 1, 17: 1, 18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {16: 1, 17: 1, 18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {16: 1, 17: 1, 18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {16: 1, 17: 1, 18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [8, 15, 16] adjacent pairs 0
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {18: 1, 19: 3}, doors [8, 15, 16] adjacent pairs 1
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {15: 1, 16: 1, 17: 2, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {16: 1, 17: 2, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {16: 1, 17: 2, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {16: 1, 17: 2, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {17: 1, 18: 3, 19: 3}, doors [14, 17, 19] adjacent pairs 3
+x1: tight proper sets by size {18: 1, 19: 3}, doors [14, 17, 19] adjacent pairs 1
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
+x1: tight proper sets by size {19: 3}, doors [14, 17, 19] adjacent pairs 0
