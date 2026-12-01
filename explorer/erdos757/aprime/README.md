@@ -9,6 +9,27 @@ four non-blocking notes applied). Target from `../tight/TIGHT.md`:
 smallest counterexample, with a table of which lemma and which audited PR each clause rests on. `NEGATIVE.md` lists
 routes that were tried and fail. This README holds the original lemmas and proofs.
 
+**Open items as of 2026-12-01 (all audited unless marked).** A′ is still open. The main route is: smallest
+counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3, attacked in `CONJB.md` and
+`CASEB.md`. What is closed and what is left of the F3 attack:
+- *Closed:*
+  - Regime (I) pieces are stars only (`GAD.md` §G8, the tripod, PR 3920).
+  - Collinear-door stars (S-b) at piece slack 4 (`GAD.md` §G9, PR 3921).
+  - Q8 blocker with 5 one-door links, and F₇ blocker with 4 one-door links (`DOORS.md`, PR 3925). The F₇ part
+    assumes H⁺ is sparse.
+- *Left:*
+  - The tight families (A), (B3′) and (S-a) at 9k + 2 ≥ 29 points, and the base cell (28,25,12).
+  - (S-b) at piece slack 5. There L contains a whole 14-point block with the door edge as its tripod edge.
+  - F₇ blocker: a single outside piece carrying all 5 or 6 links, with slack in {3, 12} (t = 5) or
+    {0–2, 8–11, 17–20} (t = 6). The single-piece restriction at t = 6 also assumes H⁺ is sparse; without that,
+    three 2+4 splits survive.
+  - Q8 blocker: a single piece carrying all 6 links, with slack 7 or 16.
+  - (B1) regimes II–IV beyond 12 points (empty up to 12 points, data only).
+  - Hull size c = 14.
+  - Two-door links, and (K1)/(K2) failures (mixed obstructions), including an F₇/Q8 copy together with a sparsity
+    circuit, P ⊆ S0.
+  - The atom case of `STRUCTURE.md` (29 or more points).
+
 A′ implies Conjecture A for (4,5)-sets, hence `c = 5/9` exactly. **This note does not prove A′.** It proves four
 lemmas (paper proofs, for the Auditor) that pin down what a smallest counterexample can look like. It also explains
 where Q8 enters: **Q8 is exactly what allows an exactly tight structure with a dangling edge**, and every
@@ -531,6 +552,7 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
 - `leaf_merge.py` (`results/leaf_merge.log`, seconds): which class rule blocks `L + abq` in the tight Q8 leaf cases of C.
 - `q8_f7.py` (`results/q8_f7.log`, seconds): Lemma 13.
 - `CONJB.md` with `conjb_circuit775.py`, `conjb_doors.py`, `conjb_caseA.py`: the Conjecture B reductions (757-20).
+- `DOORS.md` (757-34) with `conjb_doorlp.py`, `conjb_doorlp_svals.py` (`results/conjb_doorlp*.log`): the door accounting of CONJB Parts II/III solved exactly for one-door links. Q8 with t = 5 is dead, F₇ with t = 4 is dead (tripod), and only single pieces remain at t = 5, 6.
 - `pendant_leafpair.py` (`results/pendant_leafpair_11.log`, about 2.5 minutes; `results/pendant_leafpair_12.log`, about an hour): Lemma 9 identity and Conjecture LP.
 - `CASEB.md` and its scripts (`conjb_ext20.py`, `conjb_b1_search.py`, `conjb_b1_union.py`, `conjb_gadgets.py`, `conjb_dooredge.py`, `conjb_sb.py`, `pair_e_slack.py`, `make_classes_pkl.py`): notes 757-22, see the data section of `CASEB.md`.
 - `JOBA.md` and its scripts (`joba_d2.py`, `joba_d2_shapes.py`, `joba_r3.py`, `joba_r3s.py`, `joba_q56.py`, `joba_expand.py`, `joba_nest.py`, `joba_cuts.py`, `joba_cuts2.py`, `joba_mixed.py`): notes 757-23, see the data section of `JOBA.md`.
@@ -538,7 +560,7 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
 - `STRUCTURE.md`: notes 757-26, the assembled conditional structure theorem (no new mathematics).
 - `joba_sk.py` (`results/joba_sk.log`): skeleton-lens checks S1–S2 after 757-26, unaudited data.
 - `f3_hunt.py` (`results/f3_hunt_seed11..13.log`; witness rerun `results/f3_hunt_seed13_witness.log`, checked by `f3_witness_check.py`): simulated-annealing hunt for F3 counterexamples among connected members of Q up to 30 points (3 seeds, about 100,000 steps each, about 165,000 webs evaluated in all). No hit. Least slack seen with at least 3 forced points was 7 (at 7, 9 and 27 points), so F+ held on everything visited. Unaudited data, and a local search proves nothing.
-- `GAD.md`: notes 757-27, partial results on Conjecture GAD (shapes, the two-pair join, slack 4 killed under hypothesis J-Q). Internal audit: pass with fixes, PR 3879. Scripts `gad_s4_blocks.py` (`results/gad_s4_blocks.log`) and `gad_relax.py` (`results/gad_relax_8.log`, data for G5).
+- `GAD.md`: notes 757-27, partial results on Conjecture GAD (shapes, the two-pair join, slack 4 killed under hypothesis J-Q). Internal audit: pass with fixes, PR 3879. Scripts `gad_s4_blocks.py` (`results/gad_s4_blocks.log`) and `gad_relax.py` (`results/gad_relax_8.log`, data for G5), `gad_f7_gadgets.py` (`results/gad_f7_gadgets_8.log`, `results/gad_f7_gadgets_9.log`, blocker data for G7), `gad_tripod_blocks.py` (`results/gad_tripod_blocks.log`, G8: the tripod shows regime (I) is the star only, notes 757-32).
 - `saturated_ladder.py`, `ladder/` (`results/saturated_ladder.log`): idea-seat on-call 38 tests of reverse steps on saturated members. Up to 12 points only 42 of 92,258 saturated classes have no reverse step in Q, and the blocks all have one. But no reverse path from S_0, S_1, S_2 reaches the single edge, and the stuck rungs below S_2 sit at 19 to 21 points, with every H2 blocked by linearity. So the seed list grows with n. Unaudited data.
 - `star_account.py` (`results/star_account.log`, `results/star_account_all.log`): idea-seat on-call 39 star-account tests on max-degree-3 classes. The formula s = def + max(3t3 − t2 − 5t1) holds on all 25,346. On near-tight classes (s ≤ 2, 231 classes), every maximal strongly independent I is optimal. Over all slacks, 13 classes (slack ≥ 9) have no optimal maximal I: the best maximal I falls 9 short of the optimum, and the worst maximal I falls up to 18 short. Unaudited data. Coverage gap: S_0–S_2, the 21-point atom and 7 of the 9 blocks have a point of degree 4, so they are not covered.
 - `STARS.md`: notes 757-28 and 757-29 (§6, Lemma CO-SHARP), the star account identity, its two-stage form, Lemmas J-count and CO-SHARP and Conjecture CO-OPT (data to 19 points; threshold over all slacks up to 12 points). Unaudited. Scripts `co_opt.py`, `co_opt_threshold.py` (`results/co_opt.log`, `results/co_opt_threshold.log`).

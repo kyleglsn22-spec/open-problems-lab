@@ -1,0 +1,33 @@
+PROFILE OK: block MT, edge (1, 12, 13), N 4, tau(R) 4, tau(B) 6
+MT: edge (1, 12, 13) N=4 distinct=True pair-in-edge=False each-pair-in-MT=True no-MT-meets-two=True A3=True tau(R)=4 tau(B)=6
+PROFILE OK: block S1, edge (2, 3, 4), N 4, tau(R) 4, tau(B) 6
+S1: edge (2, 3, 4) N=4 distinct=True pair-in-edge=False each-pair-in-MT=True no-MT-meets-two=True A3=True tau(R)=4 tau(B)=6
+PROFILE OK: block S1, edge (7, 8, 12), N 4, tau(R) 4, tau(B) 6
+S1: edge (7, 8, 12) N=4 distinct=True pair-in-edge=False each-pair-in-MT=True no-MT-meets-two=True A3=True tau(R)=4 tau(B)=6
+PROFILE OK: block S2, edge (2, 12, 13), N 4, tau(R) 4, tau(B) 6
+S2: edge (2, 12, 13) N=4 distinct=True pair-in-edge=False each-pair-in-MT=True no-MT-meets-two=True A3=True tau(R)=4 tau(B)=6
+PROFILE OK: block S2, edge (4, 7, 9), N 4, tau(R) 4, tau(B) 6
+S2: edge (4, 7, 9) N=4 distinct=True pair-in-edge=False each-pair-in-MT=True no-MT-meets-two=True A3=True tau(R)=4 tau(B)=6
+PROFILE OK: block S3, edge (2, 3, 4), N 4, tau(R) 4, tau(B) 6
+S3: edge (2, 3, 4) N=4 distinct=True pair-in-edge=False each-pair-in-MT=True no-MT-meets-two=True A3=True tau(R)=4 tau(B)=6
+PROFILE OK: block S3, edge (9, 12, 13), N 4, tau(R) 4, tau(B) 6
+S3: edge (9, 12, 13) N=4 distinct=True pair-in-edge=False each-pair-in-MT=True no-MT-meets-two=True A3=True tau(R)=4 tau(B)=6
+PROFILE OK: block S4, edge (0, 2, 10), N 4, tau(R) 4, tau(B) 6
+S4: edge (0, 2, 10) N=4 distinct=True pair-in-edge=False each-pair-in-MT=True no-MT-meets-two=True A3=True tau(R)=4 tau(B)=6
+PROFILE OK: block S4, edge (3, 11, 13), N 4, tau(R) 4, tau(B) 6
+S4: edge (3, 11, 13) N=4 distinct=True pair-in-edge=False each-pair-in-MT=True no-MT-meets-two=True A3=True tau(R)=4 tau(B)=6
+PROFILE OK: block S5, edge (2, 12, 13), N 4, tau(R) 4, tau(B) 6
+S5: edge (2, 12, 13) N=4 distinct=True pair-in-edge=False each-pair-in-MT=True no-MT-meets-two=True A3=True tau(R)=4 tau(B)=6
+PROFILE OK: block S7, edge (0, 1, 12), N 4, tau(R) 4, tau(B) 6
+S7: edge (0, 1, 12) N=4 distinct=True pair-in-edge=False each-pair-in-MT=True no-MT-meets-two=True A3=True tau(R)=4 tau(B)=6
+PROFILE OK: block S7, edge (4, 7, 10), N 4, tau(R) 4, tau(B) 6
+S7: edge (4, 7, 10) N=4 distinct=True pair-in-edge=False each-pair-in-MT=True no-MT-meets-two=True A3=True tau(R)=4 tau(B)=6
+PROFILE OK: block S8, edge (7, 8, 9), N 4, tau(R) 4, tau(B) 6
+S8: edge (7, 8, 9) N=4 distinct=True pair-in-edge=False each-pair-in-MT=True no-MT-meets-two=True A3=True tau(R)=4 tau(B)=6
+edges with three degree-2 points: 13
+tallies (N, distinct, pair inside edge, each pair in some MT, no MT meets two, A3 exists):
+  (4, True, False, True, True, True): 13
+
+real	0m0.094s
+user	0m0.078s
+sys	0m0.008s
