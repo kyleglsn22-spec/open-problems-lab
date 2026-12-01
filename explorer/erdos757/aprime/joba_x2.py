@@ -2,7 +2,9 @@
 (a) all connected Q8-free classes up to NMAX points and (b) the 30 Q8-free 17-point MIX violators (leafy slack-2
 classes with 3 leaf-edges).  MIX(w2, w1) holds iff A + w2 m2 + w1 m1 >= 0 on every row.
 Reports: least MIX-slack on (b) over I with at most j leaves (j = 0..3) at (3, 6); feasible (w2, w1) region on a grid.
-usage: python3 joba_x2.py CLASSES_PKL NMAX"""
+usage: python3 joba_x2.py CLASSES_PKL NMAX
+CLASSES_PKL is the list written by `python3 make_classes_pkl.py 12 classes_12.pkl` (all connected Q8-free members
+of C up to 12 points, 118,969 classes; not in git, about 55 minutes). The committed log used NMAX = 11."""
 import collections, pickle, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)

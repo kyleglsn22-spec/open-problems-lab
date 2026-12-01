@@ -1,7 +1,9 @@
 """Case P4 census (idea-seat on-call 32/33): over all 118,969 connected Q8-free members of C up to 12 points
 (cached class list, as in edge_drop.py), the leafless ones in which no edge holds two degree-2 points.
 Slack distribution by n, compared with all leafless classes; least-slack examples.
-usage: python3 joba_p4.py CLASSES_PKL"""
+usage: python3 joba_p4.py CLASSES_PKL
+CLASSES_PKL is the list written by `python3 make_classes_pkl.py 12 classes_12.pkl` (all connected Q8-free members
+of C up to 12 points, 118,969 classes; not in git, about 55 minutes). The committed log used the full 12-point list."""
 import collections, pickle, sys, os
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from aprime_core import alpha

@@ -3,7 +3,9 @@ of C up to NMAX points and I independent (all I).  For every (H, I) with MIX-sla
 vertices carrying a 1-edge (with their edges), split into connected components, and keep the components of MIX-slack
 0 (MIX holds on all of them here, and slack adds over components).  Up to isomorphism (incidence graph, VF2):
 counts by (n, m3, m2), and which are PRIME (no cut vertex, and no 2-edge whose removal disconnects).
-usage: python3 joba_t1.py CLASSES_PKL NMAX"""
+usage: python3 joba_t1.py CLASSES_PKL NMAX
+CLASSES_PKL is the list written by `python3 make_classes_pkl.py 12 classes_12.pkl` (all connected Q8-free members
+of C up to 12 points, 118,969 classes; not in git, about 55 minutes). The committed log used NMAX = 11."""
 import collections, itertools, pickle, os, sys
 import networkx as nx
 from networkx.algorithms.isomorphism import GraphMatcher

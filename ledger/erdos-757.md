@@ -240,4 +240,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   11 points but fails on 30 Q8-free 17-point classes with 3 leaf-edges. Positive leftovers as data (CAP rehearsal,
   FLEX checks). No new lemma.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 3867).

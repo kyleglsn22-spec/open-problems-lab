@@ -6,7 +6,9 @@ M1: every connected Q8-free member of C up to NMAX points (cached list), EVERY i
 M3: the near-tight classes of slack <= 2 (blocks included), every independent I with |I| <= 2 (SAT).
 M4: least s(H) + 2 d(v) over vertices v lying in every minimum transversal (I = {v} case), on both sets.
 For violators we also record (|I|, m3, m2, m1) so the LP for (w2, w1) can be set up (M2).
-usage: python3 joba_mix.py CLASSES_PKL NMAX"""
+usage: python3 joba_mix.py CLASSES_PKL NMAX
+CLASSES_PKL is the list written by `python3 make_classes_pkl.py 12 classes_12.pkl` (all connected Q8-free members
+of C up to 12 points, 118,969 classes; not in git, about 55 minutes). The committed log used NMAX = 11."""
 import collections, itertools, pickle, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)

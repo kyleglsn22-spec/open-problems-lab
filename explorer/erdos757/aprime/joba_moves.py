@@ -6,7 +6,9 @@ The final state and so the weight drop W(M) - W(R) do not depend on the order of
 The move is VALID if W(M) - W(R) >= 9|D|; then MIX for R implies MIX for M.  depth(M) = least |D| + |S| of a valid
 move (searched up to LMAX).  V1: histogram of depth.  V2: list of classes with no valid move up to LMAX.
 V3: control on non-members (F7 configuration, Q8-containing near-tight classes of negative slack).
-usage: python3 joba_moves.py CLASSES_PKL NMAX LMAX"""
+usage: python3 joba_moves.py CLASSES_PKL NMAX LMAX
+CLASSES_PKL is the list written by `python3 make_classes_pkl.py 12 classes_12.pkl` (all connected Q8-free members
+of C up to 12 points, 118,969 classes; not in git, about 55 minutes). The committed log used NMAX = 11, LMAX = 6."""
 import collections, itertools, pickle, random, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from aprime_core import alpha

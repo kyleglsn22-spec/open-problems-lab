@@ -82,7 +82,7 @@ Data:
 
 Side results:
 - The closed form for the best move with a given delete set D, e(D) + 3f0 + f1, is correct arithmetic
-  (`joba_t4.py`: 31,114 cases, 0 mismatches).
+  (`joba_t4.py`: 31,114 cases up to 10 points, 0 mismatches; the auditor's rerun up to 11 points covered 450,808 cases).
 - The census of 11 MIX-tight mixed graphs up to 11 points (`joba_t1.py`) is a small-size artefact.
 - The move-depth census is in `joba_moves.py`. Every class up to 11 points has a valid move; one slack-6 11-point
   class needs length 7.
@@ -97,9 +97,15 @@ Side results:
     failures.
   - In the blocks, N = H − {x,y,z,y0} has 10 points and slack 1. In 10 of the 11 cases with d(y0) = 4, N has a leaf
     and a 2-edge cut (`joba_h1b.py`).
-- **Lemma FLEX** (proved by the idea seat; checked in `joba_h123.py`).
-  - Statement: if a pair P of R is forced, s(R) ≤ 7, and some (τ(R)+1)-transversal meets P, then every point lies in
-    a (τ(R)+1)-transversal meeting P.
+- **Lemma FLEX** (hand proof by the idea seat, given below; the proof is NOT audited here, only the check in
+  `joba_h123.py` is).
+  - Statement: let R in Q be smaller than a smallest T* counterexample, with a non-adjacent pair P that no minimum
+    transversal meets, s(R) ≤ 7, and some (τ(R)+1)-transversal meeting P. Then every point lies in a
+    (τ(R)+1)-transversal meeting P.
+  - Proof sketch. Let R_P be R plus a pendant edge on P (one new point). Then τ(R_P) = τ(R) + 1 and
+    s(R_P) = s(R) − 5 ≤ 2. Suppose u lies in no (τ(R)+1)-transversal meeting P and in no minimum transversal of R.
+    Then u is forced in R_P, so s(R_P) ≥ 3 by FD. That is a contradiction. If u lies in a minimum transversal T,
+    then T plus a point of P works.
   - Checks: it held on all 1,642 (R, P) cases from the larger sides of 2-edge cuts of slack-1 classes (815 distinct R).
   - Pairs u, w in no common such transversal are always adjacent with degree sum ≤ 5 in R + pendant edge on P.
 - **EDGE3 stars in blocks** (EDGE3.md, `joba_f123.py`): all 12 all-degree-2 edges of the blocks are T7 stars with

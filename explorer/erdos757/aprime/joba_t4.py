@@ -2,7 +2,9 @@
 Claim: max over S of [W(M) - W(R)] - 3|D| = e(D) + 3 f0 + f1, where e(D) = edges meeting D, f0 = points outside D
 all of whose edges meet D, f1 = edges missing D that contain a point all of whose OTHER edges meet D.
 Checked exhaustively over all S, for every D with |D| <= 2, on all connected Q8-free classes up to 10 points.
-usage: python3 joba_t4.py CLASSES_PKL NMAX"""
+usage: python3 joba_t4.py CLASSES_PKL NMAX
+CLASSES_PKL is the list written by `python3 make_classes_pkl.py 12 classes_12.pkl` (all connected Q8-free members
+of C up to 12 points, 118,969 classes; not in git, about 55 minutes). The committed log used NMAX = 10."""
 import collections, itertools, pickle, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 WT = {3: 1, 2: 3, 1: 6}

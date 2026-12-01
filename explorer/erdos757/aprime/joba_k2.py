@@ -8,7 +8,9 @@ by 1 over tau(L) + tau(R) exactly when no minimum transversal of L meets all k p
 s(L) + s(R) + k - 9. We keep glued graphs that are linear, in Q (sparse, F7-free, Q8-free), leafless and have no
 <= 2-edge cut (atoms), and report the least slack reached for each n. Per (L, R, size pattern) at most CAP
 L-tuples are tried (sampled), so this is a search, not an exhaustive census.
-usage: python3 joba_k2.py CLASSES_PKL [k] [CAP]"""
+usage: python3 joba_k2.py CLASSES_PKL [k] [CAP]
+CLASSES_PKL is the list written by `python3 make_classes_pkl.py 12 classes_12.pkl` (all connected Q8-free members
+of C up to 12 points, 118,969 classes; not in git, about 55 minutes). The committed log used k = 3, CAP = 5."""
 import collections, itertools, pickle, random, sys, os, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from aprime_core import H as HG, has_q8, has_f7, alpha
