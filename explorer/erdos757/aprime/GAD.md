@@ -101,13 +101,49 @@ below the smallest T\* counterexample, and that is not checked here.
 None of 1–3 is a contradiction. Slack 5 is the remaining case for N = 6. For N = 5 the analogue of G4 uses the two
 joins on {a,b},{d,e} and {b,c},{d,e}, and also FD at the forced point b (d_R(b) ≤ 2). It is not written out here.
 
+## G6. Three pendant edges: s ≥ 4 for every regime-(I) shape, without J-Q (proved)
+
+**Lemma P3.** In regime (I), whatever the shape (N = 4, 5 or 6), s(R) ≥ 4. This uses F3 for members of Q with at most
+|R| + 3 points, and T\* up to |R| + 4 points. Both hold in the CONJB/CASEB setting. There L = H⁺ − efx, the piece R
+lies outside the hull S0, and |S0| = c + 1 ≥ 4, so |L| ≥ |R| + 4. F3 holds below the smallest F3 counterexample, whose
+L-part has at least |R| + 4 points. T\* up to |R| + 4 ≤ |L| comes from the ambient hypothesis that T\* holds below
+the T\* counterexample, which is larger than L.
+
+*Proof.*
+1. Let R⁺ = R + z1 ∪ P1 + z2 ∪ P2 + z3 ∪ P3, with z1, z2, z3 new points.
+2. R⁺ is in Q, with no hypothesis:
+   - It is linear: each pair lies in no edge of R, and two pendant edges share at most the common point of their pairs.
+   - It is sparse: each new point brings exactly one edge.
+   - It has no F₇ or Q8: every point of F₇ and of Q8 has degree at least 2, and the z_i are leaves.
+3. R⁺ is connected, because a piece is connected once its pairs are counted as edges (CASEB §12, C1).
+4. τ(R⁺) = τ(R) + 1. An A3 transversal covers R⁺. A cover of size τ(R) that avoids the z_i would be a minimum
+   transversal of R meeting all three pairs. One that uses some z_i would leave fewer than τ(R) points to cover R.
+5. So s(R⁺) = s(R) + 3·4 − 9 = s(R) + 3.
+6. Each z_i is forced in R⁺. A (τ(R)+1)-cover through z_i must cover R and meet the other two pairs with τ(R) points,
+   so it would be a minimum transversal of R meeting two pairs.
+7. So R⁺ is connected, has at least three forced points, and has fewer points than the F3 counterexample.
+   Theorem 10 and F3 below then give s(R⁺) ≥ 7, so s(R) ≥ 4. ∎
+
+Consequences.
+- CASEB §8.3 had 3 ≤ s ≤ 5, from a single leaf. Now regime (I) needs s ∈ {4, 5}.
+- The **star part of GAD (s ≥ 4) is proved**. With G1 (N = 3 impossible), GAD is now open only for N = 5 and N = 6.
+- Corollary J (s ≥ 4) no longer needs J-Q. J-Q is still used in G3 to kill s = 4, and in G4.
+- The same pendant trick with only two pairs gives R + z1 ∪ P_i + z2 ∪ P_j with τ + 1 and slack s − 1, again in Q
+  with no hypothesis. At s ∈ {4, 5} that is slack 3 or 4. By Lemma 8 and Lemmas 9/14, at most one point is forced
+  there, even if the graph is disconnected.
+  - As in G4.3, a point of P_k is forced there exactly when it lies in no A3 transversal. A cover through it either
+    avoids z_i and z_j, and is then an A3 transversal, or contains one of them, which would leave a minimum
+    transversal of R meeting two pairs.
+  - So, unconditionally, at most one point of each pair misses every A3 transversal.
+
 ## What is left for GAD
 
 1. Prove J-Q, or route around it. The sparsity blocker is a tight subset of R holding two pairs. In the hull setting,
    Lemma SP only forbids tightness for sets holding all three pairs. The §8.1 device ("some Z − g is in Q") is the
    natural tool.
-2. Kill slack 5 for N = 5 and N = 6, starting from G4.
-3. The star case is CASEB's (S-a) and (S-b), unchanged.
+2. Kill slack 5 for N = 5 and N = 6, starting from G4 and G6.
+3. The star case of GAD is proved (G6). The star pieces in the sparsity blocker are still CASEB's (S-a) and (S-b);
+   G6 does not touch them.
 
 ## Files
 
