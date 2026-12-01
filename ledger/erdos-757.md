@@ -420,6 +420,7 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   with block minimum transversals, so τ(H⁺) = 6b and s(H⁺) > 0. Hence (Lemma XD) points of X have degree ≤ 3 in H⁺.
   Mixed F₇/Q8 obstructions: of the 35 shapes of two copies through efx (`conjb_mixed_cores.py`), 31 put degree ≥ 4 on
   an efx point and die by XD; of the four left, the two 10-point cores die by Lemma V at a degree-4 point lying in
-  every obstruction (no third copy fits, `conjb_mixed_four.py`). Left: Q8+Q8 on 9 points, F₇+F₇ on 11 points.
+  every obstruction (no third copy fits, `conjb_mixed_four.py`); the 9-point Q8+Q8 core dies by door accounting with
+  the pair caps of Lemma V2 (`conjb_mixed_q8q8.py`). Left: the F₇+F₇ core on 11 points.
 
   Internal audit: pending.

@@ -445,11 +445,22 @@ efx with its other points old or new:
   then the unique circuit of H⁺. Every obstruction of H⁺ (each copy in K, and the circuit, since every sparsity
   violation contains the circuit) contains a point v of K-degree 4. Then H⁺ − v is in Q, and Lemma V with Lemma K2
   gives deg(v) ≤ 3, a contradiction. All 96 labelled 10-point unions have such a point.
-- **Two cores are left:**
-  - Q8+Q8 on 9 points, with three copies and the circuit equal to all of K. Its six points in every obstruction have
-    K-degree 3 and so carry no outside edge. The other three, 2, 4 and 8, have K-degree 2. It is a 9-point circuit
-    with three degree-2 doors, but (K1) fails at those doors.
-  - F₇+F₇ on 11 points, with no sparsity violation inside K. Only the efx points lie in both copies.
+- **The 9-point Q8+Q8 core dies** (`conjb_mixed_q8q8.py`, `results/conjb_mixed_q8q8.log`, 4 s). K has 8 edges on 9
+  points, so it is the circuit of H⁺, and H⁺[V(K)] = K. Its three copies miss the doors 4, 8 and 2 respectively.
+  - The other six points lie in every obstruction, so Lemma V with K2 gives them degree ≤ 3. That equals their
+    K-degree, so they carry no outside edge.
+  - For two doors a, b, every obstruction contains a or b. So H⁺ − {a, b} is in Q.
+  - **Lemma V2** (the idea seat's form of Lemma V): s(H⁺ − U) = −2 − 3|U| − e(U) + 9j with j = τ(H⁺) − τ(H⁺ − U)
+    ≤ |U|. Applied to U = {a, b}, it gives deg a + deg b ≤ 10, or 11 if a and b share an edge.
+  - The outside is then one-door links at the doors (any number) and two-door links on the door pairs (at most one
+    each), within those caps: 461 configurations.
+  - The outside is treated as one possibly disconnected piece, with (c), (V) and its forced-point bounds, (P) and
+    (FP), and the exact formula with a(D) = 35 − 9τ_K(D) (8, 8, −1, −10 for 0, 1, 2, 3 doors).
+  - **No configuration survives**, even without the equality of Lemma CG. Relaxing the bound −2 to +6 lets 224
+    survive, so the test is not vacuous.
+- **One core is left:** F₇+F₇ on 11 points, with no sparsity violation inside K. Only the efx points lie in both
+  copies, so the four private points of each copy may carry links. These are coupled only by the pair caps of
+  Lemma V2 (when H⁺ is sparse), or by a three-point form when H⁺ also has a circuit.
 
-So the mixed F₇/Q8 case is down to these two cores, plus a single copy together with the circuit when P ⊄ S0. None
-of these is done here.
+So the mixed F₇/Q8 case is down to this one core, plus a single copy together with the circuit when P ⊄ S0. Neither
+is done here.
