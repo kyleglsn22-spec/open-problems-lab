@@ -319,3 +319,9 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
 
   Internal audit: pass (PR 3925; solver re-encoded independently in z3 with matching survivors and slacks; open-list
   entry "F₇/Q8 copy with a sparsity circuit, P ⊆ S0" added; one wording fix applied).
+- 2026-12-01: Notes 757-34b (`aprime/DOORS.md` §6, idea credit: the idea seat, Lemma LG). The leaf-graph gadget
+  generalises the leaves and the tripod: any linear, sparse, maximum-degree-2 3-graph G on the leaves. It is added to
+  the exact check (`conjb_doorlp.py lg`). No further case dies. The F₇ t = 6 single-piece slacks narrow to
+  {1, 2, 10, 11, 19, 20}.
+
+  Internal audit: pending.

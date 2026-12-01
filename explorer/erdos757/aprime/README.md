@@ -21,7 +21,7 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
   - The tight families (A), (B3′) and (S-a) at 9k + 2 ≥ 29 points, and the base cell (28,25,12).
   - (S-b) at piece slack 5. There L contains a whole 14-point block with the door edge as its tripod edge.
   - F₇ blocker: a single outside piece carrying all 5 or 6 links, with slack in {3, 12} (t = 5) or
-    {0–2, 8–11, 17–20} (t = 6). The single-piece restriction at t = 6 also assumes H⁺ is sparse; without that,
+    {1, 2, 10, 11, 19, 20} (t = 6; `DOORS.md` §6). The single-piece restriction at t = 6 also assumes H⁺ is sparse; without that,
     three 2+4 splits survive.
   - Q8 blocker: a single piece carrying all 6 links, with slack 7 or 16.
   - (B1) regimes II–IV beyond 12 points (empty up to 12 points, data only).

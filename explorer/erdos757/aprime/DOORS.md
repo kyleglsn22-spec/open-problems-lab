@@ -132,9 +132,42 @@ the counterexample inequalities for every D''.
 
 Logs: `results/conjb_doorlp.log`, `results/conjb_doorlp_tripod.log`, `results/conjb_doorlp_svals.log` (seconds each).
 
+## 6. The leaf-graph gadget (LG) (notes 757-34b; idea seat, on-call 41)
+
+**Lemma LG.** Let V be links of one piece, and let G be a nonempty 3-graph on the leaves of R_V that is linear,
+sparse and of maximum degree ≤ 2. Assume H⁺ is sparse and that no edge of G is an exempt triple. Then:
+- R_V + E(G) is in Q;
+- its τ gain is g = min over leaf transversals Z of G of |Z| + c(V − Z);
+- s_j + 4|V| + e(G) − 9g ≥ 0, and ≥ 1 if some leaf is in no edge of G;
+- forced leaves (a leaf in no optimal Z) add the 3 / 6 / 7 bounds.
+
+*Proof* (the idea seat's, checked here).
+- *Sparsity.* H⁺ sparse gives e[S] + k_S ≤ |S| for S ⊆ V(R) holding k_S pairs, as in (T). Add the sparsity of G.
+- *Copies through a leaf.* A leaf in a copy K of F₇ or Q8 has K-degree ≥ 2 but only one pendant edge, so it lies in
+  a G-edge of K.
+- *Q8.* The twin on a G-edge is a leaf z whose two G-edges and pendant edge are all in K. The other twin y has three
+  edges partitioning the six other points of z's edges, four of which are leaves.
+  - If y is in R, a y-edge holding two of these leaves would be the pendant edge of both, which is impossible.
+  - If y is a leaf, its pendant pair lies in that six-set, so P_y = P_z, which breaks linearity of L.
+- *F₇* (centre 0).
+  - Suppose a G-edge of K avoids 0, say it is 135. Then 012, 034 and 056 each meet two leaves or are pendant edges.
+    If 0 were a leaf they would be three G-edges at 0, so 0 is in R, the pairs are 02, 04, 06, and 246 is an edge of
+    R. That is an exempt triple.
+  - Suppose a G-edge contains 0. Then 0 is a leaf of K-degree 3: two G-edges, say 012 and 034, plus its pendant 056.
+    So 135 holds the leaves 1 and 3, hence is a G-edge, which forces 5 to be a leaf. Contradiction. ∎
+
+`conjb_doorlp.py lg` adds (LG) for every V ⊆ links and every such G. There are 1, 4, 25 and 270 labelled graphs on
+3, 4, 5 and 6 leaves. The exempt triples are chosen as in (T). The result:
+- No further (door set, partition) case dies.
+- Piece slacks narrow only for F₇ with t = 6: from {0–2, 8–11, 17–20} to **{1, 2, 10, 11, 19, 20}**.
+- F₇ with t = 5 stays at {3, 12}, and Q8 with t = 6 at {7, 16}.
+
+Logs: `results/conjb_doorlp_lg.log` and `results/conjb_doorlp_svals.log` (third block).
+
 ## 5. What is left of the F₇/Q8 blockers (one-door links)
 
-- F₇: a single outside piece carrying all t = 5 or 6 links, with the slacks above.
+- F₇: a single outside piece carrying all t = 5 or 6 links, with slack 3 or 12 (t = 5) or one of
+  1, 2, 10, 11, 19, 20 (t = 6, after LG in §6).
 - Q8: a single piece carrying all six links, with s ∈ {7, 16}.
 - As before: two-door links, mixed obstructions, and (K1)/(K2) failures.
 - New, and explicit: **an F₇/Q8 copy together with a sparsity circuit, P ⊆ S0**. This is allowed by (K1) and is not
