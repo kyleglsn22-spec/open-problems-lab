@@ -248,10 +248,52 @@ Remarks.
   its new edge has three degree-2 points, which neither F₇ (with N ≥ 5) nor Q8 can absorb.
 - Log: `results/gad_tripod_blocks.log` (under a second).
 
+## G9. The tripod on stars, and the collinear-door stars (S-b) (proved; notes 757-33)
+
+Setting as in G8, now with N = 4: the star with pairs {y, x1}, {y, x2}, {y, x3}. Here R⁺⁺ = R + z_i y x_i
+(i = 1, 2, 3) + z1z2z3.
+
+**Lemma T3.** T1 holds as stated, so s(R⁺⁺) = s(R) − 5. Moreover, R⁺⁺ is in Q exactly when x1x2x3 is not an edge
+of R.
+
+*Proof.*
+- T1 uses only the regime-(I) profile.
+- *Linear.* The pendant edges pairwise share only y, and the tripod edge meets each of them only in z_i.
+- *Sparse.* Use the count of T2. With |Z′| = 3 and t = 3, S contains {y, x1, x2, x3}, and SP gives
+  e[S] ≤ |S| − 3. The other cases are as in T2: two star pairs span 3 points.
+- *No Q8.* As in T2.
+- *F₇.* A copy through some z_i uses all four new edges, as in T2. These cover exactly the 7 points z1, z2, z3, y,
+  x1, x2, x3, so the copy has one more edge on these points.
+  - That edge avoids the z_i, whose two edges are already used.
+  - It avoids y, which already has degree 3 in the copy, the maximum in F₇.
+  - So it is x1x2x3.
+  - Conversely, if x1x2x3 is an edge of R, then the pencil at y with the transversals z1z2z3 and x1x2x3 is F₇. ∎
+
+**Theorem G9.** In the hull setting, let R be a regime-(I) star.
+(a) If x1x2x3 is not an edge of R, then s(R) = 5 and R⁺⁺ is a block. So R is a block minus the three points of an
+    edge whose points all have degree 2. These are the 12 cases listed by `gad_tripod_blocks.py`, and all of them do
+    have the regime-(I) profile.
+(b) So s(R) = 4 forces x1x2x3 to be an edge of R. G0 (CASEB §9.3) is the smallest example.
+(c) **Collinear doors.** Suppose the doors form an edge d1d2d3 of L, as in (S-b). Then x1x2x3 is not an edge of R:
+    otherwise the pencil at y (the links d_i y x_i) with the transversals d1d2d3 and x1x2x3 is F₇ inside L ∈ Q.
+    By (a), s(R) = 5. So **(S-b) at s(R) = 4 is dead**. At s(R) = 5, R is one of the 12 block-minus-tripod pieces,
+    and R + links + d1d2d3 is a copy of that block inside L, with the doors in place of z1, z2, z3.
+
+*Proof.* (a) As in G8 steps 1–3, using T3 for Q-membership. (b) is (a) read backwards. (c) is above. ∎
+
+Remarks.
+- (S-b) is now: L contains a 14-point block B as a subgraph. The door edge is an edge of B whose three points have
+  degree 2 in B, and the rest of L meets B only at the doors. In CASEB's σ language, (S-b) needs σ(Z) = −3. The value
+  −2 belonged to s = 4, which is gone.
+- (S-a), the case s = 4 with R = G0 and non-collinear doors, is untouched: there x1x2x3 is an edge and the tripod is F₇.
+- EDGE3 (`EDGE3.md`) has the same shape read backwards (H = B⁺⁺). G8/G9 do not make its corollary unconditional:
+  there R⁺⁺ is the counterexample H itself, so T\* is not available for it.
+
 ## What is left for GAD
 
 1. Nothing for regime (I) in the hull setting: it is the star only (G8).
-2. The star pieces in the sparsity blocker are still CASEB's (S-a) and (S-b). G6 and G8 do not touch them.
+2. The star pieces in the sparsity blocker: (S-a) is untouched. (S-b) is reduced by G9 to s(R) = 5 with R a block
+   minus a tripod, which means L contains a block attached to the rest only at the doors.
 
 ## Files
 
