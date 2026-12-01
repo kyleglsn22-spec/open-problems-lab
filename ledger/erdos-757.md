@@ -361,4 +361,5 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   edges at a pair of doors leaves a member of Q with slack −1, or else gives a too-small transversal through the
   pair. This uses the hull side, as G10 said it must. Only (S-a) is left among the star cases.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 3994; Step 1 rechecked against CONJB's exact formula and C0, Y0 ∈ Q via the unique
+  circuit, pair argument checked; nit applied: why W has c − 1 points, by Lemma CI).
