@@ -126,6 +126,18 @@ Notes.
 - For |I| ≥ 4 at s ≤ 2 the bound 6k + s − 10 is at least 3k, so counting alone forces nothing. CO-OPT there rests on
   the data of §4.
 
+**Lemma 2P (idea seat, proved; parks the triple case).** In a slack-1 member K of Q, with T\* up to |K| + 2 points,
+any two pairs, each lying in no edge, are met by one minimum transversal of K.
+
+*Proof.* Add pendant edges on both pairs. The result is in Q. If no minimum transversal meets both pairs, τ rises by
+1, so the slack is 1 + 8 − 9 = 0 on a component with leaves, which is not a block. That contradicts T\*. ∎
+
+Why this does not finish the triple case. Give K capacity 2 and each block capacity 2. A Hall violation whose
+neighbourhood includes K only gives |S| ≤ 2j' + (n_K − m_K), so the argument closes only when K is tight. Pairs that
+straddle K and a block cannot be routed to K either: "a point plus a pair" in a slack-1 K costs 1 + 4 + 7 − 9 = 3,
+which is no contradiction. CO-OPT for triples at slack 1–2 is **parked**. Even a full proof would give only the
+lower-bound side on τ.
+
 ## Files
 
 - `star_account.py`, `results/star_account.log`, `results/star_account_all.log`
