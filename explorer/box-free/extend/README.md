@@ -75,7 +75,7 @@ Write `K(z)` for the corner cell (new x, new y, z). If `K(z₁) ≠ K(z₂)`, th
 
 **C4 implies rigidity for every doubled 16-cube.** Pick one layer from each of any 7 (or all 8) residue classes of z. Two
 colours on 7 corner cells give 4 of one colour; restricted to those 4 layers the cube is of the C4 form (`g = f + h(z)`
-is affine-box-free), so no (1,1,0) extension exists. Status: C4 is supported by 140 / 140 sampled tests, unproved.
+is affine-box-free), so no (1,1,0) extension exists. Status: C4 is supported by 140 / 140 sampled tests, and **`c4chunk.py` found all 512 cubes UNSAT** (Dec 1, about 33 CPU-hours; logs `../logs/c4-chunk-*.jsonl`): computer-verified, no DRAT certificates yet.
 
 `joint4.py ... sb` breaks symmetry soundly: swapping `x ↔ x+8` for one residue flips one x-slice of `g`, so
 `g(r,0,0) = 0` and `g(0,s,0) = 0` may be assumed; permuting residues `r, s ≥ 1` then allows double-lex order on the

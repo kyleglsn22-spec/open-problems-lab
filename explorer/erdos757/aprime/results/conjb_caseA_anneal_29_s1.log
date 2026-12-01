@@ -1,0 +1,15 @@
+step 2: tau 10 (4k = 12), min transversals 1
+step 185: tau 11 (4k = 12), min transversals 79
+step 348: tau 11 (4k = 12), min transversals 72
+step 873: tau 11 (4k = 12), min transversals 70
+step 1023: tau 11 (4k = 12), min transversals 61
+step 1035: tau 11 (4k = 12), min transversals 58
+step 1190: tau 11 (4k = 12), min transversals 50
+step 2485: tau 11 (4k = 12), min transversals 48
+step 2536: tau 11 (4k = 12), min transversals 40
+step 2783: tau 11 (4k = 12), min transversals 36
+step 5475: tau 11 (4k = 12), min transversals 32
+step 10954: tau 11 (4k = 12), min transversals 16
+BEST n=29 seed=1: tau 11, 4k = 12, min transversals 16
+edges [(0, 1, 6), (0, 3, 5), (0, 15, 21), (1, 14, 15), (1, 18, 21), (2, 3, 28), (2, 4, 18), (2, 19, 26), (3, 10, 19), (4, 7, 25), (5, 15, 24), (5, 17, 23), (6, 9, 22), (6, 14, 16), (7, 11, 13), (7, 14, 23), (8, 9, 10), (8, 11, 25), (8, 17, 26), (9, 17, 24), (10, 11, 12), (12, 13, 21), (12, 27, 28), (13, 25, 28), (16, 19, 20), (16, 22, 27), (20, 22, 24), (20, 23, 26)]
+doors [4, 18, 27]
