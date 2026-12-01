@@ -1,0 +1,2 @@
+{"version": "box-free/c4chunk.py v1", "chunk": 55, "cube": 440, "result": "UNSAT", "secs": 60.0}
+{"version": "box-free/c4chunk.py v1", "chunk": 55, "cube": 441, "result": "UNSAT", "secs": 825.2}
