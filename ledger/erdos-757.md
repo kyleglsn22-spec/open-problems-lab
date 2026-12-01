@@ -345,3 +345,13 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
 
   Internal audit: pass (PR 3989; LG+U survivor profiles rechecked with independent code, Γ counts and potential-copy
   test matched; M3 violators confirmed and matched one-to-one with the MIX classes; two cosmetic nits, no effect).
+- 2026-12-01: Notes 757-35 (`aprime/GAD.md` §G10, finite check, a negative result). For the collinear-door stars
+  (S-b) at piece slack 5, no replacement gadget on the doors plus at most 10 new points (keeping the door edge and
+  the exact door profile) satisfies the value bound and the local Q conditions. Hand cases plus CP-SAT
+  (`conjb_sb_gadget.py`) and an exhaustive search over door-free parts up to isomorphism (`conjb_sb_replace.py`).
+  At 9 new points, 31 candidates have the right profile and value; all fail sparsity on a set holding all three
+  doors, by one edge. So a local exchange cannot remove (S-b); it needs the rest of L.
+
+  Internal audit: pass (PR 3991; hand cases and necessity of the local conditions checked; both scripts reread and
+  rerun; own brute force for P ≤ 5 agrees; fix applied: all small cases now also run exhaustively, since the (8, 3)
+  CP-SAT run is borderline at its time limit; nits on the edge cap and b = 0 applied).

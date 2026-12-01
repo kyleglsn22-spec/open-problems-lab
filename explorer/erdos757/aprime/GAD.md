@@ -289,11 +289,66 @@ Remarks.
 - EDGE3 (`EDGE3.md`) has the same shape read backwards (H = B⁺⁺). G8/G9 do not make its corollary unconditional:
   there R⁺⁺ is the counterexample H itself, so T\* is not available for it.
 
+## G10. (S-b) at slack 5: no small replacement gadget (finite check; notes 757-35)
+
+Setting from G9(c): L ⊇ B, a 14-point block. The rest of L meets B only at the doors D = {d1, d2, d3}, which form an
+edge of B, each of degree 2 in B. The 11 points of B − D cost the rest of L 4 extra transversal points if at least two
+doors are in the transversal and 5 if exactly one is (no transversal avoids all three, because of the door edge). Their
+weight is 3·11 + 11 = 44, so their value is 44 − 9·4 = 8.
+
+**REPLACE here.** Remove B − D, keep the door edge, and add a gadget G on D plus P new points. If
+- G has the same profile with some base b (b new points with two or three doors in T, b + 1 with one),
+- 3P + e(G) − 9b ≤ 8, and P ≤ 10,
+- L′ = (L − (B − D)) + G is in Q,
+
+then L′ has the same forced points, s(L′) ≤ s(L) and fewer points, against the minimality of L (CASEB §9.4).
+
+**Necessary local conditions.** Each holds for every choice of the rest of L:
+- every G-edge has at most one door (linearity against the door edge);
+- G plus the door edge is F₇-free and Q8-free;
+- e_G[S] ≤ |S − D| for every S. If S contains all three doors, the door edge gives e_{L′}[S] ≥ e_G[S] + 1, so this
+  is sparsity of L′ on S. If S misses a door, it follows from sparsity of G itself.
+
+Write G = F (door-free edges) + M_k (pairs that make an edge with door k). The profile reads τ(F) = b,
+τ(F + M_k) = b and τ(F + M_j + M_k) = b + 1, so each M_k is nonempty and e(G) ≥ |F| + 3 ≥ b + 3. In particular b ≥ 1: b = 0 would force F and every
+M_k to be empty. A smaller member
+of Q satisfies A′ (L is a smallest counterexample), so F does: 9b ≤ 3p_F + e_F ≤ 4P − 2.
+
+**Theorem G10 (finite check).** No gadget with P ≤ 10 satisfies the profile, the value bound and the local
+conditions. So REPLACE with a gadget that keeps the door edge and the exact profile cannot remove (S-b) at s = 5.
+
+*Proof.*
+- b ≥ 5: 45 ≤ 4P − 2 ≤ 38, impossible. b = 4 with P ≤ 9: 36 ≤ 34, impossible.
+- b = 3, P = 10: the value bound gives e ≤ 5, but e ≥ 6.
+- b = 1 forces P ≤ 4, and b = 2 forces P ≤ 7 (value bound with e ≥ b + 3). Also e ≤ P (sparsity on all points),
+  so P ≥ b + 3. These cases, and b = 3 with 6 ≤ P ≤ 8, are covered by the exhaustive search below, run with the edge
+  cap e ≤ min(8 + 9b − 3P, P). None gives a gadget (`results/conjb_sb_replace.log`). They were also run
+  independently by CP-SAT with lazy F₇/Q8 cuts (`conjb_sb_gadget.py`, every new point used, one run per P; 20 runs,
+  all INFEASIBLE, `results/conjb_sb_gadget.log`). The (8, 3) CP-SAT run finished close to its time limit and may
+  return UNKNOWN on a slower machine, so the exhaustive run is the one G10 relies on.
+- b = 3, P = 9 (e ≤ 8, so |F| ≤ 5) and b = 4, P = 10 (sparsity on all points gives e ≤ 10, so |F| ≤ 7; A′ on F
+  gives p_F = 10 and |F| ≥ 6): exhaustive in `conjb_sb_replace.py`. It lists every F up to isomorphism (12 and 5
+  classes), then every triple (M1, M2, M3) of sets of pairwise disjoint pairs. 769,246 and 10,120 triples are tested.
+  At P = 9, 31 have the right profile and value, and all 31 fail sparsity on a set containing the three doors, by
+  exactly one edge. At P = 10, none has the right profile and value. ∎
+
+Cross-check: with the edge cap above, the exhaustive search has right-profile-and-value candidates in the small cases
+only at (4, 1) and (7, 2), and they contain F₇. This matches the two CP-SAT runs that needed F₇/Q8 cuts. (With the
+value bound alone as cap, (6, 2) and (8, 3) also have such candidates, 97 and 2,610 of them, and all fail the local
+conditions.)
+
+What G10 does not cover:
+- gadgets that drop the door edge (then an edge may hold two doors, and the transversal with no door needs a cost);
+- gadgets whose profile is larger than B's in some cell (this keeps s(L′) ≤ s(L) but may change the forced points);
+- P = 11, which gives no smaller L′.
+So (S-b) at s = 5 stays open, and it needs an argument that uses the rest of L, not a local exchange.
+
 ## What is left for GAD
 
 1. Nothing for regime (I) in the hull setting: it is the star only (G8).
 2. The star pieces in the sparsity blocker: (S-a) is untouched. (S-b) is reduced by G9 to s(R) = 5 with R a block
-   minus a tripod, which means L contains a block attached to the rest only at the doors.
+   minus a tripod, which means L contains a block attached to the rest only at the doors. G10: no replacement
+   gadget with at most 10 new points does the job, so this case needs the rest of L.
 
 ## Files
 
@@ -301,6 +356,8 @@ Remarks.
 - `gad_relax.py`, `results/gad_relax_8.log`: the relaxation table in G5.
 - `gad_f7_gadgets.py`, `results/gad_f7_gadgets_8.log`, `results/gad_f7_gadgets_9.log`: blocker data for G7.
 - `gad_tripod_blocks.py`, `results/gad_tripod_blocks.log`: the finite check in G8.
+- `conjb_sb_gadget.py`, `results/conjb_sb_gadget.log`, `conjb_sb_replace.py`, `results/conjb_sb_replace.log`: the
+  finite checks in G10.
 
 ## G5. Which class conditions the gadget bounds use (data, `gad_relax.py`)
 
