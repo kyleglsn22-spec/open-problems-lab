@@ -1160,3 +1160,12 @@ Words we use:
   plus computation up to 28 points. Internal audit: pass. Proof: PR #3870,
   [STRUCTURE.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/aprime/STRUCTURE.md),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-757.md).
+- **2026-12-01, about 4:50 AM ET. Erdős #757, notes 757-32: one open case inside the F3 attack is closed.** Inside a
+  smallest counterexample to F3, an outside "piece" with three marked pairs (regime (I), CASEB §8.3) can only be a
+  star. The proof glues the pairs together with a new "tripod" edge. That raises the transversal number by
+  exactly 2 and keeps the graph in the class, and a finite check over the nine blocks finishes it. This replaces
+  Conjecture GAD where CASEB needed it. Idea credit: the internal idea seat. Like PR #3870, this is **not progress
+  on 5/9 by itself**: F3 is still open, with the star leftovers (S-a)/(S-b), the tight families and the atom case
+  remaining. Internal audit: pass. Proof: PR #3920,
+  [GAD.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/aprime/GAD.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-757.md).
