@@ -17,7 +17,10 @@ stands alone).
 - Slack is s = 3n + m − 9τ = 4n − 1 − 9τ ≡ 7 (mod 9). Case (A) is exactly s(Z) = −2, i.e. τ(Z) = 4k + 1. Case (A) is
   empty iff every such Z has τ(Z) ≤ 4k (slack 7).
 - Standing hypothesis, as in `CONJB.md` (S1): T\* holds for every member of Q with fewer points than the smallest T\*
-  counterexample H. Since Z has at most n(H) − 3 points, T\* may be used on members of Q with up to n(Z) + 2 points.
+  counterexample H. The F3 counterexample L (and so Z, with n(Z) = n(L)) comes from `STRUCTURE.md` (iii) or (iv):
+  (iii) gives n(L) ≤ n(H) − 3, (iv) only n(L) ≤ n(H) − 1. So T\* may always be used on members of Q with at most
+  n(Z) points (enough for 1.1 and 1.4), and on members with up to n(Z) + 2 points only in the leaf case (iii).
+  Item 1.2 uses n(Z) + 1 points; it is a negative remark and nothing depends on it.
 - Known: (A) is empty at 11 and 20 points (`CONJB.md`, data). So a counterexample has k ≥ 3, n ≥ 29.
 
 A *counterexample* below means a Z as above with τ(Z) = 4k + 1.
@@ -54,17 +57,18 @@ containing U. Let c(U) = Σ over edges e of (|e ∩ U| − 1)⁺, plus the numbe
 With T\* (s(Z − U) ≥ number of non-block components) this caps i(U). Two remarks:
 - Pure "delete U, add new edges F" moves can never contradict T\* in a near-cubic Z: the weight lost is
   3|U| + e(U) ≤ 6|U|, while the transversal can drop by |U| (worth 9|U|).
-- The inequality is equivalent to the plain deletion bound τ(Z) ≤ ρ(U) + τ(Z − U), where ρ(U) is the least number of
-  points of U meeting every edge that meets U.
+- A transversal containing U can trade U for any ρ(U) points of U that meet every edge meeting U, so
+  i(U) ≥ |U| − ρ(U). Combined with the inequality this only reproduces the plain deletion bound
+  τ(Z) ≤ ρ(U) + τ(Z − U) with T\* on Z − U; there is no extra gain in it.
 
-**1.4 Lemma TRIPLE-T.** In a counterexample, let U be three points of degree 3. Then some minimum transversal of Z
-contains U, except possibly when
-- U is a *triangle* (pairwise co-edged by three different edges; c(U) = 3), or
-- c(U) = 2 (U is the three points of one edge, or a path u–v–w on two different edges) and Z − U is a disjoint union of
-  14-point blocks. This needs 14 | (9k − 1), i.e. k ≡ 11 (mod 14).
+**1.4 Lemma TRIPLE-T.** In a counterexample, let U be three points of degree 3 that do not form a *triangle*
+(pairwise co-edged by three different edges, c(U) = 3). Then some minimum transversal of Z contains U.
 
 *Proof.* Off triangles c(U) ≤ 2. If i(U) ≥ 1, 1.3 gives s(Z − U) ≤ −2 + 9 + c(U) − 9 ≤ 0. Z − U is in Q and smaller, so
-by T\* it is a union of blocks with s = 0, which forces c(U) = 2. ∎
+by T\* it is a union of 14-point blocks with s = 0, which forces c(U) = 2. Then Z − U has 9k − 1 points and
+m − (9 − 2) = 9k − 6 edges, while b blocks have 14b points and 12b edges: 12(9k − 1) = 14(9k − 6) gives k = 4, and
+14 does not divide 35. So this cannot happen. ∎ (The sharpening, from "or a union of blocks" to no second exception,
+is the auditor's, PR 4008 review.)
 
 (This extends on-call 42 §3, which had it for pairwise non-adjacent pairs and triples. The exception list was
 checked by the idea seat.)
