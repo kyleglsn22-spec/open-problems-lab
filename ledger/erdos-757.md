@@ -419,6 +419,7 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   union of b blocks, sparsity of L lets each block take at most two edges at v, Hall plus Fact P cover all edges at v
   with block minimum transversals, so τ(H⁺) = 6b and s(H⁺) > 0. Hence (Lemma XD) points of X have degree ≤ 3 in H⁺.
   Mixed F₇/Q8 obstructions: of the 35 shapes of two copies through efx (`conjb_mixed_cores.py`), 31 put degree ≥ 4 on
-  an efx point and die by XD; four shapes (9–11 points) are left.
+  an efx point and die by XD; of the four left, the two 10-point cores die by Lemma V at a degree-4 point lying in
+  every obstruction (no third copy fits, `conjb_mixed_four.py`). Left: Q8+Q8 on 9 points, F₇+F₇ on 11 points.
 
   Internal audit: pending.

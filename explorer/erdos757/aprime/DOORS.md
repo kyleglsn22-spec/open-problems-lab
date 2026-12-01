@@ -438,5 +438,18 @@ efx with its other points old or new:
 - In each of the four, the efx points carry no edge outside K. Two of them (10 points with 9 edges, 9 points with
   8 edges) contain the sparsity circuit of H⁺ as well.
 
-With three or more copies, every two of them must form one of the four shapes. So the mixed F₇/Q8 case is reduced
-to these four cores, and to a copy together with the circuit when P ⊄ S0. Neither is done here.
+**The four cores** (`conjb_mixed_four.py`, `results/conjb_mixed_four.log`, 1 min):
+- **No third copy.** In none of the four can a third F₇/Q8 copy through efx with a new edge be added while keeping
+  Lemma XD and K − efx in C. So the F₇/Q8 obstructions of H⁺ are exactly the copies inside K.
+- **The two 10-point cores die.** F₇+F₇ (10 points) and F₇+Q8 (10 points) each contain a sparsity violation, which is
+  then the unique circuit of H⁺. Every obstruction of H⁺ (each copy in K, and the circuit, since every sparsity
+  violation contains the circuit) contains a point v of K-degree 4. Then H⁺ − v is in Q, and Lemma V with Lemma K2
+  gives deg(v) ≤ 3, a contradiction. All 96 labelled 10-point unions have such a point.
+- **Two cores are left:**
+  - Q8+Q8 on 9 points, with three copies and the circuit equal to all of K. Its six points in every obstruction have
+    K-degree 3 and so carry no outside edge. The other three, 2, 4 and 8, have K-degree 2. It is a 9-point circuit
+    with three degree-2 doors, but (K1) fails at those doors.
+  - F₇+F₇ on 11 points, with no sparsity violation inside K. Only the efx points lie in both copies.
+
+So the mixed F₇/Q8 case is down to these two cores, plus a single copy together with the circuit when P ⊄ S0. None
+of these is done here.
