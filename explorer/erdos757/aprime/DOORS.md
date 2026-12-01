@@ -438,13 +438,14 @@ efx with its other points old or new:
 - In each of the four, the efx points carry no edge outside K. Two of them (10 points with 9 edges, 9 points with
   8 edges) contain the sparsity circuit of H⁺ as well.
 
-**The four cores** (`conjb_mixed_four.py`, `results/conjb_mixed_four.log`, 1 min):
+**The four cores** (`conjb_mixed_four.py`, `results/conjb_mixed_four.log`, 2 min):
 - **No third copy.** In none of the four can a third F₇/Q8 copy through efx with a new edge be added while keeping
   Lemma XD and K − efx in C. So the F₇/Q8 obstructions of H⁺ are exactly the copies inside K.
 - **The two 10-point cores die.** F₇+F₇ (10 points) and F₇+Q8 (10 points) each contain a sparsity violation, which is
   then the unique circuit of H⁺. Every obstruction of H⁺ (each copy in K, and the circuit, since every sparsity
   violation contains the circuit) contains a point v of K-degree 4. Then H⁺ − v is in Q, and Lemma V with Lemma K2
-  gives deg(v) ≤ 3, a contradiction. All 96 labelled 10-point unions have such a point.
+  gives deg(v) ≤ 3, a contradiction. The script checks this on every one of the 96 labelled 10-point unions, not
+  only on one representative per class: each has such a point.
 - **The 9-point Q8+Q8 core dies** (`conjb_mixed_q8q8.py`, `results/conjb_mixed_q8q8.log`, 4 s). K has 8 edges on 9
   points, so it is the circuit of H⁺, and H⁺[V(K)] = K. Its three copies miss the doors 4, 8 and 2 respectively.
   - The other six points lie in every obstruction, so Lemma V with K2 gives them degree ≤ 3. That equals their

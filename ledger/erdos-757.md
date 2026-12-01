@@ -423,4 +423,6 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   every obstruction (no third copy fits, `conjb_mixed_four.py`); the 9-point Q8+Q8 core dies by door accounting with
   the pair caps of Lemma V2 (`conjb_mixed_q8q8.py`). Left: the F₇+F₇ core on 11 points.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 4027; K2 and XD checked line by line, the 114 labelled unions and 4 classes reproduced by an
+  independent enumeration, the degree-4 kill confirmed on all 96 labelled 10-point unions; the q8q8 forced count was
+  then tightened to one point per door, same result).

@@ -2,13 +2,15 @@
 inside K, the sparsity circuits inside K, the set I of points lying in all of them (with K-degrees), and every way to
 add a THIRD copy through efx that uses a new edge, keeping every efx point of K-degree <= 3 (Lemma XD) and
 K - efx linear, sparse, F7-free and Q8-free.
-usage: python3 conjb_mixed_four.py   (about 1 min; reads results/conjb_mixed_cores.log)
+Finally, the degree-4 kill is checked on EVERY labelled 10-point union (not only one representative per class):
+some point of K-degree >= 4 lies in every copy through efx and every sparsity violation inside K.
+usage: python3 conjb_mixed_four.py   (about 2 min; reads results/conjb_mixed_cores.log)
 """
 import contextlib, io, itertools, os, sys, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from aprime_core import H, has_f7, has_q8
 with contextlib.redirect_stdout(io.StringIO()):
-    from conjb_mixed_cores import sparse, linear, wl, T
+    from conjb_mixed_cores import sparse, linear, wl, T, surv_labelled
 import re
 cores = []
 for line in open(os.path.join(HERE, 'results', 'conjb_mixed_cores.log')):
@@ -69,3 +71,11 @@ for n, U, efx in cores:
                     found.setdefault(wl(nn, U2), (nn, U2))
     print('   third copies (new edges):', len(found))
     for nn, U2 in found.values(): print('   EXT', nn, len(U2), U2, analyse(nn, U2, efx))
+
+ok = bad = 0
+for n, U, efx in sorted(surv_labelled):
+    if n != 10: continue
+    _, _, I, degI = analyse(n, list(U), efx)
+    if any(d >= 4 for d in degI.values()): ok += 1
+    else: bad += 1; print('   NO DEGREE-4 POINT IN ALL OBSTRUCTIONS:', n, U, efx)
+print('labelled 10-point unions: %d with a point of K-degree >= 4 in every obstruction, %d without' % (ok, bad))
