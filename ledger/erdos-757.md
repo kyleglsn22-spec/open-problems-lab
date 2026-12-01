@@ -268,4 +268,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   points the first failure is at slack 6 (|I| = 2). This is a regularity statement, not a step to A′ by itself.
   Idea credit: idea seat (on-call 39).
 
-  Internal audit: pending.
+  Internal audit: pass (PR 3887).

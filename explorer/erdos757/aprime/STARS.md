@@ -54,8 +54,8 @@ transversal, then Σ_{v∈I} d(v) ≤ 6|I| + s(M) − 9.
 *Proof.* The edges at the points of I are distinct, so M − I has n − |I| points and m − Σ d(v) edges. Since I lies in
 no minimum transversal, τ(M − I) ≥ τ(M) − |I| + 1. So 0 ≤ s(M − I) ≤ s(M) − 3|I| − Σ d(v) + 9|I| − 9. ∎
 
-So a set I is *non-trivial* when |I| ≥ 3 and Σ d(v) ≤ 6|I| + s − 9. For smaller or heavier sets, J-count already gives
-CO-OPT from A′ below.
+So a set I is *non-trivial* when |I| ≥ 3 and Σ d(v) ≤ 6|I| + s − 9. For heavier sets, and at s ≤ 2 for all sets with
+|I| ≤ 2 (J-count would need 3 ≤ s − 3 or 6 ≤ s + 3), J-count already gives CO-OPT from A′ below.
 
 ## 4. Evidence (`co_opt.py`, `results/co_opt.log`)
 
