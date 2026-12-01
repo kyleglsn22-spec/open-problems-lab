@@ -9,6 +9,35 @@ four non-blocking notes applied). Target from `../tight/TIGHT.md`:
 smallest counterexample, with a table of which lemma and which audited PR each clause rests on. `NEGATIVE.md` lists
 routes that were tried and fail. This README holds the original lemmas and proofs.
 
+**Open items as of 2026-12-01 (all audited unless marked).** A′ is still open. The main route is: smallest
+counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3, attacked in `CONJB.md` and
+`CASEB.md`. What is closed and what is left of the F3 attack:
+- *Closed:*
+  - Regime (I) pieces are stars only (`GAD.md` §G8, the tripod, PR 3920).
+  - Collinear-door stars (S-b) at piece slack 4 (`GAD.md` §G9, PR 3921).
+  - Q8 blocker with 5 one-door links, and F₇ blocker with 4 one-door links (`DOORS.md`, PR 3925). The F₇ part
+    assumes H⁺ is sparse, or that its sparsity circuit contains P (`DOORS.md` §7).
+- *Left:*
+  - The tight families (A), (B3′) and (S-a) at 9k + 2 ≥ 29 points, and the base cell (28,25,12).
+  - (S-b) at piece slack 5. There L contains a whole 14-point block with the door edge as its tripod edge.
+    No replacement gadget with at most 10 new points removes it (`GAD.md` §G10).
+  - F₇ blocker: a single outside piece carrying all 5 or 6 links, with slack in {3, 12} (t = 5) or
+    {1, 2, 10, 11, 19, 20} (t = 6; `DOORS.md` §6). The single-piece restriction holds when H⁺ is sparse and,
+    by `DOORS.md` §7, also when its sparsity circuit contains P. Gadgets with up to two extra points whose safety
+    does not depend on the pairs kill none of these (`DOORS.md` §8): they need the geometry of the pairs.
+  - Q8 blocker: a single piece carrying all 6 links, with slack 7 or 16.
+  - (B1) regimes II–IV beyond 12 points (empty up to 12 points, data only).
+  - Hull size c = 14.
+  - Two-door links, and (K1)/(K2) failures (mixed obstructions). (An F₇/Q8 copy together with a sparsity circuit,
+    P ⊆ S0, gives the same survivors and slacks as the sparse case: `DOORS.md` §7, 757-34c.)
+  - The atom case of `STRUCTURE.md` (29 or more points).
+- *Refuted (757-34d, data; the same 30 classes as MIX in `NEGATIVE.md` §5):* the idea seat's Conjecture M3, 9τ_X ≤ 3n + m + Σ_X (2d(x) − 3) for pairwise non-adjacent
+  X, where τ_X is the least size of a transversal avoiding X. It holds on all 118,969 members of Q up to 12 points.
+  It fails at 17 points: a slack-2 member with three pairwise non-adjacent leaves (`m3_check.py`,
+  `results/m3_check_*.log`). So "slack ≥ number of non-adjacent leaves" fails at three leaves. The variant with leaf
+  weight 0 (M3′) is an open conjecture. It has no violation on the near-tight file up to 19 points, nor on 135
+  leaf-merged hosts (where it is tight). Evidence and consequences are in `NEGATIVE.md` §5.
+
 A′ implies Conjecture A for (4,5)-sets, hence `c = 5/9` exactly. **This note does not prove A′.** It proves four
 lemmas (paper proofs, for the Auditor) that pin down what a smallest counterexample can look like. It also explains
 where Q8 enters: **Q8 is exactly what allows an exactly tight structure with a dangling edge**, and every
@@ -531,6 +560,7 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
 - `leaf_merge.py` (`results/leaf_merge.log`, seconds): which class rule blocks `L + abq` in the tight Q8 leaf cases of C.
 - `q8_f7.py` (`results/q8_f7.log`, seconds): Lemma 13.
 - `CONJB.md` with `conjb_circuit775.py`, `conjb_doors.py`, `conjb_caseA.py`: the Conjecture B reductions (757-20).
+- `DOORS.md` (757-34) with `conjb_doorlp.py`, `conjb_doorlp_svals.py` (`results/conjb_doorlp*.log`): the door accounting of CONJB Parts II/III solved exactly for one-door links. Q8 with t = 5 is dead, F₇ with t = 4 is dead (tripod), and only single pieces remain at t = 5, 6.
 - `pendant_leafpair.py` (`results/pendant_leafpair_11.log`, about 2.5 minutes; `results/pendant_leafpair_12.log`, about an hour): Lemma 9 identity and Conjecture LP.
 - `CASEB.md` and its scripts (`conjb_ext20.py`, `conjb_b1_search.py`, `conjb_b1_union.py`, `conjb_gadgets.py`, `conjb_dooredge.py`, `conjb_sb.py`, `pair_e_slack.py`, `make_classes_pkl.py`): notes 757-22, see the data section of `CASEB.md`.
 - `JOBA.md` and its scripts (`joba_d2.py`, `joba_d2_shapes.py`, `joba_r3.py`, `joba_r3s.py`, `joba_q56.py`, `joba_expand.py`, `joba_nest.py`, `joba_cuts.py`, `joba_cuts2.py`, `joba_mixed.py`): notes 757-23, see the data section of `JOBA.md`.

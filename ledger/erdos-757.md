@@ -307,3 +307,51 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   s(R) = 4 is dead**. At s(R) = 5, L contains a whole block with the door edge as its tripod edge.
 
   Internal audit: pass (PR 3921; the F₇ characterisation was rechecked on all 272 star gadgets up to 8 points; one nit applied).
+- 2026-12-01: Notes 757-34 (`aprime/DOORS.md`, idea credit: the idea seat suggested the tripod here). The door
+  accounting of CONJB Parts II/III (F₇ and Q8 blockers, one-door links) is solved exactly by an integer-feasibility
+  check (`conjb_doorlp.py`) over all door sets and piece splits, using only proved per-piece constraints (leaf
+  gadgets, forced-point bounds, Lemma BR), plus hand proofs of the two headline cases.
+  - **Q8 with t = 5 links is dead**, with no new gadget.
+  - **F₇ with t = 4 links is dead** using the tripod. This needs H⁺ sparse, which is CONJB's convention that F₇ is
+    the only obstruction.
+  - At t = 5 and t = 6 only a single outside piece carrying all links survives. Its slack is 3 or 12 (F₇, t = 5),
+    one of 0–2, 8–11, 17–20 (F₇, t = 6), or 7 or 16 (Q8, t = 6).
+
+  Internal audit: pass (PR 3925; solver re-encoded independently in z3 with matching survivors and slacks; open-list
+  entry "F₇/Q8 copy with a sparsity circuit, P ⊆ S0" added; one wording fix applied).
+- 2026-12-01: Notes 757-34b (`aprime/DOORS.md` §6, idea credit: the idea seat, Lemma LG). The leaf-graph gadget
+  generalises the leaves and the tripod: any linear, sparse, maximum-degree-2 3-graph G on the leaves. It is added to
+  the exact check (`conjb_doorlp.py lg`). No further case dies. The F₇ t = 6 single-piece slacks narrow to
+  {1, 2, 10, 11, 19, 20}.
+
+  Internal audit: pass (PR 3929; Lemma LG rechecked by hand, leaf-graph counts 1/4/25/270 and all survivors and slacks reproduced by an independent re-encoding). The survivor-profile data (`conjb_doorlp_witness.py`) was rechecked in a second review; one wording fix applied (at F₇ t = 5, s = 12 not every link need be pair-forced).
+- 2026-12-01: Notes 757-34c (`aprime/DOORS.md` §7, idea credit: the idea seat, Lemmas MX1 and MX2, on-call 43). The
+  mixed case, an F₇/Q8 copy together with the sparsity circuit of H⁺ with P ⊆ S0: there are at least 3 circuit
+  links (MX1), and a tripod or LG gadget can fail sparsity only if every circuit link lies in a G-tight leaf set
+  (MX2). The exact check rerun with an unknown circuit set (`conjb_doorlp.py tripod mixed`, `lg mixed`) gives the
+  same survivors and slacks as the sparse case. So the one-door F₇/Q8 conclusions of 757-34/34b no longer assume H⁺
+  sparse when its circuit contains P. Data only, same PR: `conjb_caseA_anneal.py` (case (A) anneal; at 29 points
+  τ ≤ 11 found, 12 = 4k not reached; at 20 points 224 pairwise non-isomorphic τ = 8 circuits, structurally diverse).
+
+  Internal audit: pass (PR 3969; MX1 and MX2 rechecked, mixed rerun reproduced by an independent encoding, all anneal states rechecked: circuit, linear, F₇/Q8-free, stated τ, pairwise non-isomorphic).
+- 2026-12-01: Notes 757-34d (data and one refutation). (1) `aprime/DOORS.md` §8, LG+U (idea seat's suggestion):
+  gadgets with one or two extra new points, admitted only if no F₇/Q8 copy through them can exist for any R and any
+  choice of pairs (`conjb_doorlp_lgu.py`). Every single-piece survivor stays feasible at every slack. So the survivors
+  need the geometry of the pairs. (2) The idea seat's Conjecture M3 (9τ_X ≤ 3n + m + Σ_X (2d − 3)) is FALSE: a
+  17-point slack-2 member of Q with three pairwise non-adjacent leaves (`m3_check.py`). It holds on all 118,969
+  members up to 12 points. The leaf-weight-0 variant has no counterexample in the near-tight file up to 19 points or
+  in 135 leaf-merged hosts. M3 is the OUT form of MIX at w2 = 3, refuted on the same 30 classes in 757-25
+  (`NEGATIVE.md` §5); M3′ is recorded there as an open conjecture.
+
+  Internal audit: pass (PR 3989; LG+U survivor profiles rechecked with independent code, Γ counts and potential-copy
+  test matched; M3 violators confirmed and matched one-to-one with the MIX classes; two cosmetic nits, no effect).
+- 2026-12-01: Notes 757-35 (`aprime/GAD.md` §G10, finite check, a negative result). For the collinear-door stars
+  (S-b) at piece slack 5, no replacement gadget on the doors plus at most 10 new points (keeping the door edge and
+  the exact door profile) satisfies the value bound and the local Q conditions. Hand cases plus CP-SAT
+  (`conjb_sb_gadget.py`) and an exhaustive search over door-free parts up to isomorphism (`conjb_sb_replace.py`).
+  At 9 new points, 31 candidates have the right profile and value; all fail sparsity on a set holding all three
+  doors, by one edge. So a local exchange cannot remove (S-b); it needs the rest of L.
+
+  Internal audit: pass (PR 3991; hand cases and necessity of the local conditions checked; both scripts reread and
+  rerun; own brute force for P ≤ 5 agrees; fix applied: all small cases now also run exhaustively, since the (8, 3)
+  CP-SAT run is borderline at its time limit; nits on the edge cap and b = 0 applied).

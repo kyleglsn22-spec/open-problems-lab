@@ -1026,6 +1026,14 @@ Words we use:
   to 20 would need a different construction. Internal audit: pass. Proof:
   [counting.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/doubling/counting.md),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+- **BF-7: no doubled 16-cube can be grown, so no 17-cube contains one** (2026-12-01, about 9 AM ET). A doubled
+  16-cube cannot gain a new slice on two axes at once. The proof reduces the question to 4 levels on which the new
+  corner cells share a colour (pigeonhole; audited, PR #3888) and checks that case for every possible 8 × 8 × 4
+  building block by computer: all 512 pieces of a split SAT search are impossible (about 33 CPU-hours). The idea of
+  looking at the corner came from our idea seat. Computer-verified (SAT verdicts, no proof certificates yet). Proof:
+  [c4chunk.py](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/extend/c4chunk.py),
+  [notes](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/extend/README.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
 
 - **CNG-1: A 2026 Nordhaus–Gaddum conjecture for the Cheeger constant is false, checked in Lean** (2026-11-29,
   about 10:10 PM ET). The Cheeger constant measures how hard it is to cut a network into two well-sized pieces.
@@ -1169,3 +1177,12 @@ Words we use:
   remaining. Internal audit: pass. Proof: PR #3920,
   [GAD.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/aprime/GAD.md),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-757.md).
+- **2026-12-01, about 10:35 AM ET. Box-free bricks: the 3 × 8 and 4 × 8 cases of Alm–Miller Problem 3 are settled at 84 layers.**
+  We 2-coloured the 3 × 8 × 84 and 4 × 8 × 84 grids with no monochromatic box. That meets the layer bound of 84 (Alm–Miller,
+  arXiv 2611.19635, Table 3), so N(3, 8) = N(4, 8) = 84 exactly. The method doubles along one axis: take 42 layers whose
+  monochromatic rectangles never share a position, then add the colour-flipped copy of each. The same method rebuilds
+  3 × 7 × 126 and 4 × 7 × 126 in seconds. These are the first published explicit constructions, as far as we know. They are not
+  in Alm–Miller's paper or in their certificate repository. Cooper–Fenner–Purewal (2011) mention unlisted "matching lower
+  bounds in many cases", so the values may have been known to them. Internal audit: pass. Proof: PR #3978,
+  [certs](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/brick57/certs/),
+  [README](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/brick57/README.md).

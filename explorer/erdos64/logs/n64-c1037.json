@@ -48,9 +48,51 @@
    "hits": 0,
    "nodes": 33922,
    "secs": 8.5
+  },
+  {
+   "res": 232,
+   "sub": 40,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 10399318,
+   "secs": 2066.6
+  },
+  {
+   "res": 232,
+   "sub": 41,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1279781,
+   "secs": 269.7
+  },
+  {
+   "res": 232,
+   "sub": 42,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1489870,
+   "secs": 287.8
+  },
+  {
+   "res": 232,
+   "sub": 43,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 185211,
+   "secs": 32.8
+  },
+  {
+   "res": 232,
+   "sub": 44,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 1590,
+   "secs": 0.1
   }
  ],
  "hits": [],
- "complete": false,
- "started_utc": "2026-11-30T18:34:46Z"
+ "complete": true,
+ "started_utc": "2026-11-30T18:34:46Z",
+ "finished_utc": "2026-12-01T08:24:28Z",
+ "total_nodes": 42878374
 }

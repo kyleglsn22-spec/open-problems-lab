@@ -153,7 +153,9 @@ single outside piece.
 ## Open after this
 
 (B) three doors; (A) at 29 points and beyond; F7 with t ≥ 4 or two-door links;
-Q8 with t ≥ 5 or two-door links; mixed obstructions (failure of (K1)); c = 14;
+Q8 with t ≥ 5 or two-door links (update, 757-34, `DOORS.md`: F7 t = 4 and Q8 t = 5 are dead; for one-door links only
+a single outside piece with t = 5, 6 remains; by 757-34c, `DOORS.md` §7, this also holds for an F7/Q8 copy together
+with a sparsity circuit, P ⊆ S0); mixed obstructions (failure of (K1)); c = 14;
 job (a). (The adjacent sub-case is closed by README Lemma 14, 757-21.)
 
 ## Also for the record
@@ -178,6 +180,12 @@ job (a). (The adjacent sub-case is closed by README Lemma 14, 757-21.)
   non-adjacent pairs. In none of them does τ rise, so there is no 20-point case-(A) counterexample. This relies on
   the near-tight log being complete for that cell (`../tight/TIGHT.md`), and holds modulo "some X point has degree 2
   in L, or (K1) at a degree-3 point".
+- `conjb_caseA_anneal.py` (757-34c, data only, for the idea seat's circuit form of (A)): annealing over linear,
+  F₇/Q8-free circuits on 9k + 2 points, cubic except three doors, maximising τ. At 29 points two runs of 20,000 steps
+  reach τ = 11 (`results/conjb_caseA_anneal_29_s*.log`); a counterexample needs 13, and even 12 = 4k was not reached. At
+  20 points, 224 pairwise non-isomorphic circuits with τ = 8 = 4k turned up. Most have no tight proper set below 18
+  points, and only 5 contain a 9-point tight set (`conjb_caseA_analyze.py`, `results/conjb_caseA_anneal_20_*`). So the
+  extremal circuits are not chains of segments. Sampling only.
 
 Why K1 is needed in C1. The test was: circuits up to 12 points, X forced in Z − X plus a pendant edge at the
 used door. There `a_d ≥ −2` everywhere except one 8-point circuit, Z = 012 034 057 245 356 467 137 with X = 012 and

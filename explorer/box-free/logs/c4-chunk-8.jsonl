@@ -1,0 +1,8 @@
+{"version": "box-free/c4chunk.py v1", "chunk": 8, "cube": 64, "result": "UNSAT", "secs": 4.5}
+{"version": "box-free/c4chunk.py v1", "chunk": 8, "cube": 65, "result": "UNSAT", "secs": 6.3}
+{"version": "box-free/c4chunk.py v1", "chunk": 8, "cube": 66, "result": "UNSAT", "secs": 49.4}
+{"version": "box-free/c4chunk.py v1", "chunk": 8, "cube": 67, "result": "UNSAT", "secs": 85.2}
+{"version": "box-free/c4chunk.py v1", "chunk": 8, "cube": 68, "result": "UNSAT", "secs": 15.7}
+{"version": "box-free/c4chunk.py v1", "chunk": 8, "cube": 69, "result": "UNSAT", "secs": 62.1}
+{"version": "box-free/c4chunk.py v1", "chunk": 8, "cube": 70, "result": "UNSAT", "secs": 61.7}
+{"version": "box-free/c4chunk.py v1", "chunk": 8, "cube": 71, "result": "UNSAT", "secs": 18.7}

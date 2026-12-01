@@ -1,0 +1,264 @@
+# The F₇ and Q8 blockers with one-door links: the door accounting solved exactly (notes 757-34)
+
+Status: hand arguments plus an exact integer-feasibility check (`conjb_doorlp.py`, CP-SAT). Unaudited until this
+PR's audit. Idea credit: the idea seat suggested trying the tripod gadget (GAD.md §G8) on these leftovers.
+
+**Results.** These are for one-door links, in the setting of `CONJB.md` Parts II and III.
+- **Q8 blocker, t = 5 links: dead.** This needs no new gadget. Theorem III had left t ≥ 5. Now t = 6 remains, and
+  only with a single outside piece of slack 7 or 16.
+- **F₇ blocker, t = 4 links: dead**, using the tripod. Theorem II had left t ≥ 4.
+- **F₇ blocker, t = 5 and t = 6:** every split into two or more outside pieces is dead. Only a single piece carrying
+  all links remains. Its slack is 3 or 12 (t = 5), or one of 0–2, 8–11, 17–20 (t = 6).
+- Two-door links, and the mixed obstructions (failure of (K1)), are untouched, as before.
+- **Dependence on H⁺ sparse.** Only the tripod conclusions use it: F₇ with t = 4, and the F₇ split eliminations at
+  t = 6. Q8 with t = 5 does not. CONJB's caveat (K1) on P does *not* imply that H⁺ is sparse. An F₇/Q8 copy together
+  with the sparsity circuit, with P ⊆ S0, satisfies (K1). **Update (757-34c, §7):** that case gives the same
+  survivors and slacks, so the results above no longer depend on H⁺ being sparse.
+
+## 1. Setting and the accounting
+
+This is `CONJB.md` Parts II and III, under (S1)–(S4), (K1) and (K2) on P.
+- H⁺ = L + efx contains a copy of F₇ (or Q8) on a point set P, and **F₇ (or Q8) is the only obstruction**. In
+  particular, H⁺ is sparse (this is how CONJB splits the cases; mixed obstructions are listed there separately).
+- Every link edge has exactly one point in P, its door. A door carries at most one link (Lemma V). The centre of F₇
+  and the twins of Q8 carry none.
+- t is the number of links.
+- Pieces are the components of the outside when link pairs count as edges. Piece j has k_j links, slack s_j, and
+  c_j(U), the least number of extra points (over τ(R_j)) for a transversal of R_j that meets the outside pair of
+  every link in U.
+
+The exact formula (CONJB Part I, used in Parts II and III) is
+
+    s(H⁺) = max over D'' ⊆ used doors of [ a(D'') + Σ_j ( s_j + k_j − 9·c_j(U_j) ) ],
+
+where a(D'') = W(F) − 9·τ_F(D'') (table: `conjb_doors.py`) and U_j is the set of links of piece j whose doors are
+not in D''. A counterexample has s(H⁺) = −2, so **every** D'' gives a value ≤ −2.
+
+## 2. What is known about one piece (all proved earlier)
+
+(c) c(∅) = 0 and c(U) ≤ c(U + i) ≤ c(U) + 1.
+
+(V) **Leaves.** For V ≠ ∅, R_V = R + a leaf edge z_i ∪ P_i for each i ∈ V is in Q, and τ(R_V) = τ(R) + c(V).
+- Proof of the τ formula: a cover uses some leaves Z ⊆ V and meets the other pairs, so the gain is
+  min over Z of |Z| + c(V − Z), which is c(V) by (c).
+- So s(R_V) = s + 4|V| − 9c(V) ≥ 1 by T\*: the component holding a leaf is not a block.
+- The leaf z_i is forced in R_V exactly when c(V − i) = c(V).
+- With f forced leaves: s(R_V) ≥ 3 if f = 1, ≥ 6 if f = 2, ≥ 7 if f ≥ 3. These come from Lemma 8, Lemmas 9/14, and
+  Theorem 10 with F3 below L. Split over components, the bound is at least 9.
+- |R_V| ≤ |R| + 6 < |L|, since R misses the 7 points of P. So all of these apply.
+
+(P) **Forced pairs.** If c({i}) ≥ 1, both points of P_i are forced in R. One such pair gives s ≥ 6, and two give s ≥ 7.
+
+(BR) **One-link pieces.** A one-link piece is a pendant edge (Lemma BR): s = 6 and c = 1.
+
+(T) **Tripod** (GAD.md §G8, Lemmas T1–T3).
+- Take links V of one piece, |V| ≥ 3, and a triple T ⊆ V. Form R_V plus the edge on the three leaves of T.
+- Its τ gain is g = min over leaf sets Z with Z ∩ T ≠ ∅ of |Z| + c(V − Z). So s_j + 4|V| + 1 − 9g ≥ 0, and ≥ 1 if
+  |V| > 3.
+- This needs the graph to be in Q:
+  - *Linear and Q8-free:* as in T2.
+  - *Sparse:* this needs e[S] ≤ |S| − 3 for every S ⊆ V(R) containing the three pairs of T. If instead
+    e[S] ≥ |S| − 2, then in H⁺ the set S ∪ P spans at least (|S| − 2) + 3 links + 5 edges of the copy (when T is
+    three links). That is |S ∪ P| − 1 edges, which contradicts the sparsity of H⁺.
+  - *F₇-free:* this holds unless T is a star whose three outer points form an edge of R (T3). Call such a triple
+    *exempt*.
+- Two exempt triples share at most one link. Sharing two pairs forces the same centre, and two outer triples that
+  share two points cannot both be edges (linearity).
+
+For Q8, a(D'') uses W = 30. The "+5 edges of the copy" in the sparsity step becomes "+6".
+
+## 3. Two hand proofs
+
+**Q8, t = 5 (dead).**
+- Theorem III leaves a single piece R with five links.
+- For each choice of five doors among the six non-twins, exactly one triple D₀ of them has a(D₀) = 3. Let U₀ be the
+  other two links.
+- The formula at D'' = D₀ gives 3 + s + 5 − 9c(U₀) ≤ −2, so 9c(U₀) ≥ s + 10.
+- The leaf bound (V) on U₀ gives s + 8 − 9c(U₀) ≥ 1, so 9c(U₀) ≤ s + 7.
+- These contradict each other. ∎
+
+**F₇, t = 4 (dead).**
+- By Theorem II, the doors are two full pencil pairs. Then a(D'') = −1 for |D''| ≤ 2, −10 for |D''| = 3 and −19 for
+  |D''| = 4.
+- *Splits.*
+  - 1+1+1+1: D'' = two doors gives −1 + 7 + 7 − 2 − 2 > −2.
+  - 2+1+1: D'' = the two pendant doors gives ≥ −1 + 14 + (1 + 2 − 8) > −2.
+  - 3+1: D'' = the pendant door plus one other gives ≥ −1 + 7 + (1 + 3 − 8) > −2.
+  - 2+2, with pieces A (links a, b) and B (links c, d):
+    - D'' = {a′, c′}, with a′ ∈ {a, b} and c′ ∈ {c, d}, leaves one link of each piece open. Every such choice needs
+      c_A(open) + c_B(open) ≥ 1. So one piece, say A, has both singles ≥ 1. By (P), s_A ≥ 7.
+    - D'' = {c, d} gives 9c_A(ab) ≥ s_A + s_B + 5, so c_A(ab) ≥ 2. Then (V) gives s_A ≥ 11.
+    - D'' = all four gives s_A + s_B ≤ 13, so s_B ≤ 2.
+    - D'' = {a, b, c} gives 9c_B(d) ≥ s_A + s_B + 6, so c_B(d) ≥ 1. By (P), s_B ≥ 6, a contradiction.
+- *One piece with four links.*
+  - From D'' = all, s ≤ 13. From the six D'' of size 2, 9c(pair) ≥ s + 5 for every pair of links.
+  - If s ≤ 4:
+    - Every pair has c ≥ 1.
+    - Some single has c ≥ 1? Then it is a forced pair, so s ≥ 6. So all singles are 0.
+    - Leaves on three links: a triple with c = 2 gives slack s − 6 < 0. So c(triple) = 1. All three leaves are
+      forced, which gives s + 3 ≥ 7 and so s = 4.
+    - At most one point is forced (two forced points give s ≥ 6). Shared points of pairs are forced, so either some
+      three pairs span ≥ 5 points or all four share a point y.
+    - In the second case, at most one of the four outer triples is an edge (linearity). So some triple T is not
+      exempt.
+    - The tripod on T has gain 2 and slack 4 + 13 − 18 < 0.
+  - If 5 ≤ s ≤ 13:
+    - c(pair) ≥ 2, so every single is ≥ 1 and every pair point is forced.
+    - Leaves on two links: s − 10 ≥ 1, so s ≥ 11.
+    - Leaves on three links: c(triple) ≥ 2. Gain 3 would give s − 15 < 0, so c(triple) = 2.
+    - Then all three leaves are forced, so s − 6 ≥ 7 and s = 13.
+    - Some triple T is not exempt. Here every pair point is forced, so the earlier argument does not apply; argue
+      directly instead. If two triples of the four pairs are both stars, they share two pairs and hence the same
+      centre y. So either some triple is not a star, or all four pairs pass through y, and then at most one of the
+      four outer triples is an edge (linearity).
+    - The tripod on T has gain min(1 + 2, 2 + c(single), 3) = 3, since c(single) ≥ 1. Its slack is
+      13 + 13 − 27 < 0. ∎
+
+## 4. The exact check (`conjb_doorlp.py`)
+
+For F₇ with t ≥ 4 and Q8 with t ≥ 5, the solver enumerates every set of used doors and every partition of the links
+into pieces: 740 and 515 cases. It asks whether integers s_j and c_j(U) exist that satisfy (c), (V), (P), (BR) and
+the counterexample inequalities for every D''.
+- Run with the argument `tripod`, it adds (T). The solver may mark any family of triples exempt, subject to the
+  sharing rule.
+- `conjb_doorlp_svals.py` lists the feasible piece slacks of the survivors.
+
+| case | without (T) | with (T) |
+|---|---|---|
+| F₇, t = 4 | one piece, s ∈ {4, 13} (three door sets) | none |
+| F₇, t = 5 | one piece, s ∈ {3, 12} (all six door sets) | same |
+| F₇, t = 6 | one piece, s ∈ {0–2, 8–11, 17–20}; split 2+4 with (s_A, s_B) ∈ {(7, 4), (7, 13)} | one piece only, same slacks |
+| Q8, t = 5 | none | none |
+| Q8, t = 6 | one piece, s ∈ {7, 16} | same |
+
+Logs: `results/conjb_doorlp.log`, `results/conjb_doorlp_tripod.log`, `results/conjb_doorlp_svals.log` (seconds each).
+
+## 6. The leaf-graph gadget (LG) (notes 757-34b; idea seat, on-call 41)
+
+**Lemma LG.** Let V be links of one piece, and let G be a nonempty 3-graph on the leaves of R_V that is linear,
+sparse and of maximum degree ≤ 2. Assume H⁺ is sparse and that no edge of G is an exempt triple. Then:
+- R_V + E(G) is in Q;
+- its τ gain is g = min over leaf transversals Z of G of |Z| + c(V − Z);
+- s_j + 4|V| + e(G) − 9g ≥ 0, and ≥ 1 if some leaf is in no edge of G;
+- forced leaves (a leaf in no optimal Z) add the 3 / 6 / 7 bounds.
+
+*Proof* (the idea seat's, checked here).
+- *Sparsity.* H⁺ sparse gives e[S] + k_S ≤ |S| for S ⊆ V(R) holding k_S pairs, as in (T). Add the sparsity of G.
+- *Copies through a leaf.* A leaf in a copy K of F₇ or Q8 has K-degree ≥ 2 but only one pendant edge, so it lies in
+  a G-edge of K.
+- *Q8.* The twin on a G-edge is a leaf z whose two G-edges and pendant edge are all in K. The other twin y has three
+  edges partitioning the six other points of z's edges, four of which are leaves.
+  - If y is in R, a y-edge holding two of these leaves would be the pendant edge of both, which is impossible.
+  - If y is a leaf, its pendant pair lies in that six-set, so P_y = P_z, which breaks linearity of L.
+- *F₇* (centre 0).
+  - Suppose a G-edge of K avoids 0, say it is 135. Then 012, 034 and 056 each meet two leaves or are pendant edges.
+    If 0 were a leaf they would be three G-edges at 0, so 0 is in R, the pairs are 02, 04, 06, and 246 is an edge of
+    R. That is an exempt triple.
+  - Suppose a G-edge contains 0. Then 0 is a leaf of K-degree 3: two G-edges, say 012 and 034, plus its pendant 056.
+    So 135 holds the leaves 1 and 3, hence is a G-edge, which forces 5 to be a leaf. Contradiction. ∎
+
+`conjb_doorlp.py lg` adds (LG) for every V ⊆ links and every such G. There are 1, 4, 25 and 270 labelled graphs on
+3, 4, 5 and 6 leaves. The exempt triples are chosen as in (T). The result:
+- No further (door set, partition) case dies.
+- Piece slacks narrow only for F₇ with t = 6: from {0–2, 8–11, 17–20} to **{1, 2, 10, 11, 19, 20}**.
+- F₇ with t = 5 stays at {3, 12}, and Q8 with t = 6 at {7, 16}.
+
+Logs: `results/conjb_doorlp_lg.log` and `results/conjb_doorlp_svals.log` (third block).
+
+**What the survivors use** (`conjb_doorlp_witness.py`, log `results/conjb_doorlp_witness.log`). The log gives one
+full feasible c-profile for every surviving case and slack: c(U) for all U, the pair-forced links, the forced leaves
+of R_V for V = all links, the exempt triples, and the door sets at the bound −2. Rerunning with restrictions:
+- Forbidding exempt triples kills nothing. No survivor needs a collinear star.
+- Forbidding pair-forced links (c({i}) = 0 for all i) kills exactly the upper slack of each list: 12 (F₇, t = 5),
+  19 and 20 (F₇, t = 6), and 16 (Q8). At t = 6 (s = 19, 20) and for Q8 (s = 16) every link must be pair-forced
+  (c({i}) = 1 for all i). At t = 5, s = 12, some link must be pair-forced, but not necessarily all.
+- With both restrictions, F₇ t = 5 at s = 3, F₇ t = 6 at s ∈ {1, 2, 10, 11}, and Q8 at s = 7 survive. The witness
+  profiles printed for them (one per case) have c({i}) = 0 for every i. At s = 1, 2 every pair has c = 0, c reaches 1 on some triples, and c(all) = 2. At
+  s = 3 (t = 5), 10, 11 and 7 (Q8), c(all) = 3 except at s = 3, where c(all) = 2.
+So a sharper lemma for these cases has to use the c-profile itself (how the pairs P_i sit in R), not exemption and
+not pair forcedness.
+
+## 7. The mixed case: an F₇/Q8 copy plus the sparsity circuit, P ⊆ S0 (notes 757-34c; idea seat, on-call 43)
+
+Status: two short lemmas (idea credit: the idea seat; the proofs below are re-derived) plus a rerun of the exact
+check. Setting: §1, except that H⁺ need not be sparse. Its edges are L (sparse) plus one edge, so H⁺ has exactly one
+sparsity circuit C₀, with point set S0 ⊇ P, and e[S] ≤ |S| − 1 for every S. Put S1 = S0 − P. A *circuit link* is a
+link whose outside pair lies in S1. Let t_C be the number of circuit links.
+
+**Lemma MX1.** t_C ≥ 3.
+
+*Proof.* Every S has e[S] ≤ |S| − 1, so the edges inside S0 are exactly C₀, with |S0| − 1 edges. They are the
+copy's edges (5 for F₇, 6 for Q8), the circuit links, and the edges inside S1. Links have one point in P, so no
+other edge meets both P and S1. Since |S0| = |P| + |S1|, we get |P| + |S1| − 1 = (|P| − 2) + t_C + e[S1], that is
+t_C = |S1| + 1 − e[S1]. (In F₇ and Q8 the copy has |P| − 2 edges.) Each circuit link has two points in S1, so
+|S1| ≥ 2, and S1 is a proper subset of L, so e[S1] ≤ |S1| − 2. Hence t_C ≥ 3, with equality iff S1 is tight. ∎
+
+**Lemma MX2.** Let V be links of one piece R, and G a linear 3-graph on the leaves of V with e_G[Z′] ≤ |Z′| − 2 for
+|Z′| ≥ 2. Then R_V + E(G) is sparse unless every circuit link is in V and there is a leaf set Z′ that contains the
+leaves of all circuit links and has e_G[Z′] = |Z′| − 2 ≥ 1.
+
+*Proof.* Take S ⊆ V(R) holding k_S link pairs, and leaves Z′ with k′ ≤ k_S of their pendant edges inside S. In H⁺,
+S ∪ P spans e[S] + k_S + (|P| − 2) edges, so e[S] + k_S ≤ |S| + ε, where ε = 1 only if S ∪ P ⊇ S0. That needs
+S ⊇ S1, so every circuit link has its pair in S.
+- If e_G[Z′] = 0, sparsity of R and k′ ≤ |Z′| give the bound, as in §6.
+- Otherwise the count is e[S] + k′ + e_G[Z′] ≤ (|S| + ε − (k_S − k′)) + (|Z′| − 2). This exceeds |S| + |Z′| − 2 only
+  if ε = 1, k′ = k_S and e_G[Z′] = |Z′| − 2. Then every link with pair in S, in particular every circuit link, is in
+  V with its leaf in Z′. ∎
+
+For the tripod (G one edge T), the only leaf set with e_G[Z′] = |Z′| − 2 ≥ 1 is T itself. So the tripod on T is
+sparse unless t_C = 3 and T is exactly the set of circuit links. The proofs that the tripod and the LG graphs are
+F₇-free and Q8-free (T2, T3, §6) never use sparsity of H⁺. Nor do (c), (V), (P) and (BR).
+
+**The rerun** (`conjb_doorlp.py tripod mixed`, `conjb_doorlp.py lg mixed`). The solver gets one more unknown: a set of
+at least 3 used links marked "circuit", allowed to spread over several pieces. A tripod or LG constraint on links V of
+piece j is imposed only when MX2 certifies sparsity: not when all circuit links lie in some leaf set Z′ ⊆ V with
+e_G[Z′] = |Z′| − 2 ≥ 1. The result is the same as in the sparse case:
+- F₇: 740 cases, 7 survivors, all single pieces. t = 4 is dead, and so are all splits at t = 5, 6.
+- Q8: 515 cases, 1 survivor.
+- Piece slacks (`conjb_doorlp_svals.py`, last two blocks): F₇ t = 5 {3, 12}; F₇ t = 6 {0–2, 8–11, 17–20} with the
+  tripod only, and **{1, 2, 10, 11, 19, 20}** with LG; Q8 {7, 16}.
+
+So the mixed case adds nothing new: it has the same survivors and the same slacks as §5 and §6. Logs:
+`results/conjb_doorlp_tripod_mixed.log` and `results/conjb_doorlp_lg_mixed.log`.
+
+## 8. Gadgets with extra points (LG+U), and what the survivors need (notes 757-34d; idea seat's suggestion)
+
+The constraints so far come from gadgets whose new points are all leaves. LG+U adds u extra new points U.
+- Γ is a linear, sparse 3-graph on the leaves of V together with U, and every point of U lies in a Γ-edge.
+- Gain: g = min over transversals X of Γ of |X| + c(V − (X ∩ leaves)).
+- The slack bound is s + 4|V| + 3u + e(Γ) − 9g ≥ 0, or ≥ 1 if a new point has degree 1.
+- Forced new points add the 3 / 6 / 7 bounds. The bound 7 is used only when R_V + Γ has fewer points than L = R + P,
+  that is when |V| + u ≤ 6; Lemmas 8, 9 and 14 need only T\*.
+- Sparsity of R_V + Γ follows from sparsity of Γ, as in §6 and MX2.
+
+**F₇/Q8 safety.** `potential_copy` admits Γ only if no copy of F₇ or Q8 through a new point can exist for *any* R
+and *any* choice of the pairs. In such a copy:
+- edges with three new points are Γ-edges;
+- an edge with one new point is that leaf's pendant edge, and its other two points form the leaf's pair;
+- edges with no new point are R-edges.
+- The only restrictions are that pairs of distinct leaves differ and that no R-edge contains a pair.
+
+This rejects every Γ that needs special pair geometry to be safe. That includes the single tripod (its exempt star),
+and F₇ itself or F₇ minus a line on six leaves plus one point of U. If the F₇-minus-a-line graphs were admitted, they would kill the
+F₇ t = 6 slacks 1, 10 and 19. So whether those slacks die depends on the geometry of the pairs.
+
+**Result** (`conjb_doorlp_lgu.py 1` and `2`, lazy constraints over every V ⊆ links; logs `results/conjb_doorlp_lgu_*.log`).
+Every survivor stays feasible at every slack, with u = 1 and with u = 2:
+- F₇ t = 5: {3, 12};
+- F₇ t = 6: {1, 2, 10, 11, 19, 20};
+- Q8: {7, 16}.
+
+So gadgets whose safety does not depend on the pairs, with up to two extra points, kill nothing more. Together with
+§6 (exempt triples are never needed), this says the survivors can only be attacked through the geometry of the pairs
+P_i inside R, meaning which coincidences and edges among the pairs exist. More gadgets of this kind will not do it.
+
+## 5. What is left of the F₇/Q8 blockers (one-door links)
+
+- F₇: a single outside piece carrying all t = 5 or 6 links, with slack 3 or 12 (t = 5) or one of
+  1, 2, 10, 11, 19, 20 (t = 6, after LG in §6).
+- Q8: a single piece carrying all six links, with s ∈ {7, 16}.
+- Gadgets with up to two extra points whose safety does not depend on the pairs kill nothing more (§8). What remains
+  needs the geometry of the pairs inside R.
+- These hold whether or not H⁺ is sparse. The case of an F₇/Q8 copy together with a sparsity circuit, P ⊆ S0, gives
+  the same survivors and slacks (§7).
+- As before: two-door links, mixed obstructions, and (K1)/(K2) failures.
