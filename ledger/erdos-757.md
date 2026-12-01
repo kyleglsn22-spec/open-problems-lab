@@ -355,3 +355,10 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   Internal audit: pass (PR 3991; hand cases and necessity of the local conditions checked; both scripts reread and
   rerun; own brute force for P ≤ 5 agrees; fix applied: all small cases now also run exhaustively, since the (8, 3)
   CP-SAT run is borderline at its time limit; nits on the edge cap and b = 0 applied).
+- 2026-12-01: Notes 757-36 (`aprime/GAD.md` §G11, a hand proof). **The collinear-door stars (S-b) are dead at piece
+  slack 5**, so at every slack (G9 did 4). The exact formula forces s(Z) = −1 on the hull circuit and
+  τ_Z(d_i, d_j) ≥ τ(Z) + 1 for each pair of doors. Then Y0 = Z − d1d2d3 has slack 7, and deleting the two other
+  edges at a pair of doors leaves a member of Q with slack −1, or else gives a too-small transversal through the
+  pair. This uses the hull side, as G10 said it must. Only (S-a) is left among the star cases.
+
+  Internal audit: pending.
