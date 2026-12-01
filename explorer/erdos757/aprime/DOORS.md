@@ -221,11 +221,44 @@ e_G[Z′] = |Z′| − 2 ≥ 1. The result is the same as in the sparse case:
 So the mixed case adds nothing new: it has the same survivors and the same slacks as §5 and §6. Logs:
 `results/conjb_doorlp_tripod_mixed.log` and `results/conjb_doorlp_lg_mixed.log`.
 
+## 8. Gadgets with extra points (LG+U), and what the survivors need (notes 757-34d; idea seat's suggestion)
+
+The constraints so far come from gadgets whose new points are all leaves. LG+U adds u extra new points U.
+- Γ is a linear, sparse 3-graph on the leaves of V together with U, and every point of U lies in a Γ-edge.
+- Gain: g = min over transversals X of Γ of |X| + c(V − (X ∩ leaves)).
+- The slack bound is s + 4|V| + 3u + e(Γ) − 9g ≥ 0, or ≥ 1 if a new point has degree 1.
+- Forced new points add the 3 / 6 / 7 bounds. The bound 7 is used only when R_V + Γ has fewer points than L = R + P,
+  that is when |V| + u ≤ 6; Lemmas 8, 9 and 14 need only T\*.
+- Sparsity of R_V + Γ follows from sparsity of Γ, as in §6 and MX2.
+
+**F₇/Q8 safety.** `potential_copy` admits Γ only if no copy of F₇ or Q8 through a new point can exist for *any* R
+and *any* choice of the pairs. In such a copy:
+- edges with three new points are Γ-edges;
+- an edge with one new point is that leaf's pendant edge, and its other two points form the leaf's pair;
+- edges with no new point are R-edges.
+- The only restrictions are that pairs of distinct leaves differ and that no R-edge contains a pair.
+
+This rejects every Γ that needs special pair geometry to be safe. That includes the single tripod (its exempt star),
+and F₇ itself or F₇ minus a line on six leaves plus one point of U. If the F₇-minus-a-line graphs were admitted, they would kill the
+F₇ t = 6 slacks 1, 10 and 19. So whether those slacks die depends on the geometry of the pairs.
+
+**Result** (`conjb_doorlp_lgu.py 1` and `2`, lazy constraints over every V ⊆ links; logs `results/conjb_doorlp_lgu_*.log`).
+Every survivor stays feasible at every slack, with u = 1 and with u = 2:
+- F₇ t = 5: {3, 12};
+- F₇ t = 6: {1, 2, 10, 11, 19, 20};
+- Q8: {7, 16}.
+
+So gadgets whose safety does not depend on the pairs, with up to two extra points, kill nothing more. Together with
+§6 (exempt triples are never needed), this says the survivors can only be attacked through the geometry of the pairs
+P_i inside R, meaning which coincidences and edges among the pairs exist. More gadgets of this kind will not do it.
+
 ## 5. What is left of the F₇/Q8 blockers (one-door links)
 
 - F₇: a single outside piece carrying all t = 5 or 6 links, with slack 3 or 12 (t = 5) or one of
   1, 2, 10, 11, 19, 20 (t = 6, after LG in §6).
 - Q8: a single piece carrying all six links, with s ∈ {7, 16}.
+- Gadgets with up to two extra points whose safety does not depend on the pairs kill nothing more (§8). What remains
+  needs the geometry of the pairs inside R.
 - These hold whether or not H⁺ is sparse. The case of an F₇/Q8 copy together with a sparsity circuit, P ⊆ S0, gives
   the same survivors and slacks (§7).
 - As before: two-door links, mixed obstructions, and (K1)/(K2) failures.
