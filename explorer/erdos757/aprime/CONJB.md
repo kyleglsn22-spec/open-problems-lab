@@ -154,7 +154,8 @@ single outside piece.
 
 (B) three doors; (A) at 29 points and beyond; F7 with t ≥ 4 or two-door links;
 Q8 with t ≥ 5 or two-door links (update, 757-34, `DOORS.md`: F7 t = 4 and Q8 t = 5 are dead; for one-door links only
-a single outside piece with t = 5, 6 remains); mixed obstructions (failure of (K1)); c = 14;
+a single outside piece with t = 5, 6 remains; the F7 conclusions assume H+ sparse); an F7/Q8 copy together with a
+sparsity circuit, P ⊆ S0 (allowed by (K1), added in 757-34); mixed obstructions (failure of (K1)); c = 14;
 job (a). (The adjacent sub-case is closed by README Lemma 14, 757-21.)
 
 ## Also for the record

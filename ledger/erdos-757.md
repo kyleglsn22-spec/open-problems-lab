@@ -317,4 +317,5 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   - At t = 5 and t = 6 only a single outside piece carrying all links survives. Its slack is 3 or 12 (F₇, t = 5),
     one of 0–2, 8–11, 17–20 (F₇, t = 6), or 7 or 16 (Q8, t = 6).
 
-  Internal audit: pending.
+  Internal audit: pass (PR 3925; solver re-encoded independently in z3 with matching survivors and slacks; open-list
+  entry "F₇/Q8 copy with a sparsity circuit, P ⊆ S0" added; one wording fix applied).

@@ -10,6 +10,9 @@ PR's audit. Idea credit: the idea seat suggested trying the tripod gadget (GAD.m
 - **F₇ blocker, t = 5 and t = 6:** every split into two or more outside pieces is dead. Only a single piece carrying
   all links remains. Its slack is 3 or 12 (t = 5), or one of 0–2, 8–11, 17–20 (t = 6).
 - Two-door links, and the mixed obstructions (failure of (K1)), are untouched, as before.
+- **Dependence on H⁺ sparse.** Only the tripod conclusions use it: F₇ with t = 4, and the F₇ split eliminations at
+  t = 6. Q8 with t = 5 does not. CONJB's caveat (K1) on P does *not* imply that H⁺ is sparse. An F₇/Q8 copy together
+  with the sparsity circuit, with P ⊆ S0, satisfies (K1). That case is now listed as open (§5 and CONJB).
 
 ## 1. Setting and the accounting
 
@@ -103,8 +106,12 @@ For Q8, a(D'') uses W = 30. The "+5 edges of the copy" in the sparsity step beco
     - Leaves on two links: s − 10 ≥ 1, so s ≥ 11.
     - Leaves on three links: c(triple) ≥ 2. Gain 3 would give s − 15 < 0, so c(triple) = 2.
     - Then all three leaves are forced, so s − 6 ≥ 7 and s = 13.
-    - Some triple T is not exempt (the same argument as above), and the tripod on T has gain min(1 + 2, 2 + 1, 3) = 3.
-      Its slack is 13 + 13 − 27 < 0. ∎
+    - Some triple T is not exempt. Here every pair point is forced, so the earlier argument does not apply; argue
+      directly instead. If two triples of the four pairs are both stars, they share two pairs and hence the same
+      centre y. So either some triple is not a star, or all four pairs pass through y, and then at most one of the
+      four outer triples is an edge (linearity).
+    - The tripod on T has gain min(1 + 2, 2 + c(single), 3) = 3, since c(single) ≥ 1. Its slack is
+      13 + 13 − 27 < 0. ∎
 
 ## 4. The exact check (`conjb_doorlp.py`)
 
@@ -130,3 +137,5 @@ Logs: `results/conjb_doorlp.log`, `results/conjb_doorlp_tripod.log`, `results/co
 - F₇: a single outside piece carrying all t = 5 or 6 links, with the slacks above.
 - Q8: a single piece carrying all six links, with s ∈ {7, 16}.
 - As before: two-door links, mixed obstructions, and (K1)/(K2) failures.
+- New, and explicit: **an F₇/Q8 copy together with a sparsity circuit, P ⊆ S0**. This is allowed by (K1) and is not
+  covered by the tripod steps above.
