@@ -2565,3 +2565,8 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 | 2026-12-01 | #64 n=64 c397-c408 (c397 partial) | PR 3900 | PASS | 7 complete OK; c397 partial 4/9 units OK; rerun c398 matched 200988 |
 | 2026-12-01 | #64 n=62 c146 piece 0 q00-q02 (#3781-#3783) | PR 3901 | PASS | per-issue OK; no unit rerun (1.5 h units) |
 | 2026-12-01 | #64 n=62 c146 piece 0 q03, q05 (#3784, #3786) | PR 3902 | PASS | per-issue OK; no unit rerun (1.5 h units) |
+| 2026-12-01 | #64 logs: 1 issue logs + c373,c436,c426,c402,c410,c418 | PR 3903 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 226 --sub 22:4096:183:184 = 104971 identical |
+| 2026-12-01 | #64 logs: 4 issue logs | PR 3904 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 226 --sub 22:4096:200:201 = 123231 identical |
+| 2026-12-01 | #64 logs: 8 issue logs | PR 3905 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 226 --sub 22:4096:302:303 = 169950 identical |
+| 2026-12-01 | #64 logs: 8 issue logs | PR 3906 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 224 --sub 22:512:403:404 = 118989 identical |
+| 2026-12-01 | #64 logs: 5 issue logs | PR 3907 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 226 --sub 22:4096:318:319 = 164496 identical |
