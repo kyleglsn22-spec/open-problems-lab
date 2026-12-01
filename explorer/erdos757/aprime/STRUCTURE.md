@@ -96,9 +96,14 @@ atom on 29 or more points has slack ≤ 0.
   attacks on F3 itself. They cut a smallest F3 counterexample down to explicit leftover cases, all still open:
   - the tight families at 9k + 2 ≥ 29 points;
   - the base cell (28,25,12);
-  - the collinear-door stars (S-b) beyond 12 points. (Regime (I) is the star only by `GAD.md` §G8, audited in
-    PR 3920, so the Pasch and other N = 5, 6 pieces are dead in that setting.);
-  - F₇ and Q8 blockers with many one-door links.
+  - the collinear-door stars (S-b) at piece slack 5, where L contains a 14-point block with the door edge as its
+    tripod edge (`GAD.md` §G9, PR 3921; slack 4 is dead). Regime (I) is the star only by `GAD.md` §G8 (PR 3920), so
+    the Pasch and other N = 5, 6 pieces are dead in that setting;
+  - (B1) regimes II–IV beyond 12 points (data only up to 12);
+  - hull size c = 14, and failures of (K1)/(K2);
+  - F₇ and Q8 blockers with many one-door links. By `DOORS.md` (PR 3925), only a single outside piece carrying
+    all t = 5 or 6 links is left (F₇; at t = 6 this assumes H⁺ sparse), or all six (Q8). Also the new mixed case: an F₇/Q8 copy with a sparsity
+    circuit, P ⊆ S0.
 
   F3 itself holds on all connected members of Q up to 12 points (`forced_vertices.py`, 118,969 classes). By the
   converse of Theorem 7 (README), it also holds in the leaf-gadget form for every L with at most 25 points.

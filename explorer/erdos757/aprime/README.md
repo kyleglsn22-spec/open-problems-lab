@@ -9,6 +9,27 @@ four non-blocking notes applied). Target from `../tight/TIGHT.md`:
 smallest counterexample, with a table of which lemma and which audited PR each clause rests on. `NEGATIVE.md` lists
 routes that were tried and fail. This README holds the original lemmas and proofs.
 
+**Open items as of 2026-12-01 (all audited unless marked).** A′ is still open. The main route is: smallest
+counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3, attacked in `CONJB.md` and
+`CASEB.md`. What is closed and what is left of the F3 attack:
+- *Closed:*
+  - Regime (I) pieces are stars only (`GAD.md` §G8, the tripod, PR 3920).
+  - Collinear-door stars (S-b) at piece slack 4 (`GAD.md` §G9, PR 3921).
+  - Q8 blocker with 5 one-door links, and F₇ blocker with 4 one-door links (`DOORS.md`, PR 3925). The F₇ part
+    assumes H⁺ is sparse.
+- *Left:*
+  - The tight families (A), (B3′) and (S-a) at 9k + 2 ≥ 29 points, and the base cell (28,25,12).
+  - (S-b) at piece slack 5. There L contains a whole 14-point block with the door edge as its tripod edge.
+  - F₇ blocker: a single outside piece carrying all 5 or 6 links, with slack in {3, 12} (t = 5) or
+    {0–2, 8–11, 17–20} (t = 6). The single-piece restriction at t = 6 also assumes H⁺ is sparse; without that,
+    three 2+4 splits survive.
+  - Q8 blocker: a single piece carrying all 6 links, with slack 7 or 16.
+  - (B1) regimes II–IV beyond 12 points (empty up to 12 points, data only).
+  - Hull size c = 14.
+  - Two-door links, and (K1)/(K2) failures (mixed obstructions), including an F₇/Q8 copy together with a sparsity
+    circuit, P ⊆ S0.
+  - The atom case of `STRUCTURE.md` (29 or more points).
+
 A′ implies Conjecture A for (4,5)-sets, hence `c = 5/9` exactly. **This note does not prove A′.** It proves four
 lemmas (paper proofs, for the Auditor) that pin down what a smallest counterexample can look like. It also explains
 where Q8 enters: **Q8 is exactly what allows an exactly tight structure with a dangling edge**, and every
