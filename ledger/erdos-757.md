@@ -343,4 +343,5 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   in 135 leaf-merged hosts. M3 is the OUT form of MIX at w2 = 3, refuted on the same 30 classes in 757-25
   (`NEGATIVE.md` §5); M3′ is recorded there as an open conjecture.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 3989; LG+U survivor profiles rechecked with independent code, Γ counts and potential-copy
+  test matched; M3 violators confirmed and matched one-to-one with the MIX classes; two cosmetic nits, no effect).
