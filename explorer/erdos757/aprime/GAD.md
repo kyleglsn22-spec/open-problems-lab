@@ -1,7 +1,9 @@
 # Conjecture GAD: partial results (notes 757-27)
 
-Status: hand arguments, unaudited, plus one finite computation. **This does not prove GAD.** It reduces the
-non-star shapes of GAD to slack exactly 5, under a stated hypothesis (the join graphs below lie in Q).
+Status: hand arguments plus finite block checks. **Regime (I) is the star only (G8, notes 757-32, idea credit: the
+idea seat's tripod).** In the CONJB/CASEB hull setting (Lemma SP, T\* up to |R| + 4 points, s(R) ≤ 5 from CASEB §8.3),
+N = 5 and N = 6 do not occur in regime (I). This is what CASEB §10.4 says GAD is needed for. It is not GAD as a
+statement about arbitrary gadgets outside that setting. Sections G2–G7 are earlier partial results, kept for the record.
 
 ## Setting (from `CASEB.md` §8.3 and §10.4)
 
@@ -188,17 +190,73 @@ joins on disjoint couples were classified.
 - So on these sizes the situation left open by Corollary G7 does not occur, and a blocked join costs slack ≥ 6.
   This is small-size data about gadgets, not about R, and proves nothing about larger pieces.
 
+## G8. The tripod: regime (I) is the star only (proved, plus a finite check; notes 757-32)
+
+Idea credit: the idea seat (on-call answer to the G7 blocker question). Setting as in G6: regime (I), N ∈ {5, 6},
+Lemma SP, T\* for members of Q with at most |R| + 4 points, and s(R) ≤ 5 (CASEB §8.3).
+
+Let R⁺⁺ = R + z1, z2, z3 + the edges z1 ∪ P1, z2 ∪ P2, z3 ∪ P3 and the *tripod edge* z1z2z3, with z1, z2, z3 new points.
+
+**Lemma T1.** τ(R⁺⁺) = τ(R) + 2, so s(R⁺⁺) = s(R) + 3·3 + 4 − 18 = s(R) − 5.
+
+*Proof.* An A3 transversal plus z1 covers R⁺⁺, so τ(R⁺⁺) ≤ τ(R) + 2. Let X cover R⁺⁺ with |X| = τ(R) + 1. X meets the
+tripod edge, so it contains some z_i.
+- If X contains exactly one, say z1, then X − z1 has τ(R) points, covers R, and must meet P2 and P3 (z2 and z3 are not
+  in X). That is a minimum transversal of R meeting two pairs, which regime (I) forbids.
+- If X contains two or more of the z_i, fewer than τ(R) points are left to cover R. ∎
+
+**Lemma T2.** For N ≥ 5, R⁺⁺ is in Q.
+
+*Proof.*
+- *Linear.* The pendant edges are linear as in G6, and the tripod edge meets z_i ∪ P_i only in z_i.
+- *Sparse.* Take S ⊆ V(R) and Z′ ⊆ {z1, z2, z3}, and let t be the number of pairs inside S. The edges inside S ∪ Z′
+  number at most e[S] + (number of i with z_i ∈ Z′ and P_i ⊆ S) + [Z′ = all three].
+  - If |Z′| ≤ 2: when e[S] ≥ 1 this is at most (|S| − 2) + |Z′|. When e[S] = 0 it is at most |Z′|, and any new edge
+    needs a pair inside S, so |S| ≥ 2.
+  - If |Z′| = 3: the bound is e[S] + t + 1, and we need e[S] + t ≤ |S|. With t ≤ 2 this follows from e[S] ≤ |S| − 2,
+    or, when e[S] = 0, from t pairs spanning at least t + 1 points. With t = 3 we need e[S] ≤ |S| − 3, which is
+    exactly Lemma SP (when e[S] = 0 it follows from |S| ≥ N ≥ 5).
+- *No F₇.* Every point of F₇ has degree at least 2 in F₇. Each z_i has degree 2 in R⁺⁺, so a copy through z_i uses
+  both of its edges. Then it uses the tripod edge, so all three z_i, and so all four new edges. That is
+  3 + N ≥ 8 points, more than F₇ has. A copy avoiding the z_i lies in R, which is F₇-free.
+- *No Q8.* In Q8 = (035)(046)(145)(167)(236)(257), every edge contains a twin (5 or 6), which has degree 3 in Q8.
+  The tripod edge has three points of degree 2 in R⁺⁺, so no copy uses it. A copy through some z_i would use both
+  edges at z_i, including the tripod edge. So every copy lies in R, which is Q8-free. ∎
+
+(For N = 4 the F₇ count fails: the star with pairs 02, 04, 06 and tripod edge 135 is F₇ itself.)
+
+**Theorem G8.** In regime (I), N = 5 and N = 6 are impossible. So a regime-(I) piece is a star.
+
+*Proof.*
+1. R⁺⁺ has |R| + 3 points and lies in Q (T2), so T\* applies: 0 ≤ nb(R⁺⁺) ≤ s(R⁺⁺) = s(R) − 5 (T1). With
+   s(R) ≤ 5, this gives s(R) = 5 and s(R⁺⁺) = 0. (This also kills slack 4 with no J-Q at all.)
+2. R⁺⁺ is connected, since R is connected once its pairs count as edges (CASEB §12, C1). With slack 0 and nb = 0 it is
+   a 14-point block B. So |R| = 11, and z1z2z3 is an edge of B whose three points have degree 2 in B.
+3. Conversely, R = B − {z1, z2, z3}, with P_i the link pair of z_i, meaning its other edge minus z_i.
+4. `gad_tripod_blocks.py` lists every edge with three degree-2 points in every entry of `slack/blocks.py`. There are
+   13, in MT and S1–S8; S6 and S9 have none. MT and S5 are the same block up to isomorphism, so this is 12 edges over
+   the nine blocks, the same count as JOBA. In all of them the three link pairs span N = 4 points, that is, a star.
+   So N ≥ 5 never arises, which is a contradiction. ∎
+
+Remarks.
+- In all 13 star cases R does have the regime-(I) profile, with τ(R) = 4 and τ(B) = 6. So the star at slack 5 really
+  occurs as a block minus a tripod. This matches the JOBA data (`joba_f123.py`: the 12 all-degree-2 edges of the blocks are
+  stars, with s(B − edge points) = 5).
+- G2–G7 (joins, J-Q, the F₇/Q8 blockers) are no longer needed for regime (I). The tripod avoids the blockers because
+  its new edge has three degree-2 points, which neither F₇ (with N ≥ 5) nor Q8 can absorb.
+- Log: `results/gad_tripod_blocks.log` (under a second).
+
 ## What is left for GAD
 
-1. Slack 4: rule out F₇ and Q8 through the join point (G7). Sparsity is handled by G7b.
-2. Kill slack 5 for N = 5 and N = 6, starting from G4 and G6.
-3. The star case of GAD is proved (G6). The star pieces in the sparsity blocker are still CASEB's (S-a) and (S-b);
-   G6 does not touch them.
+1. Nothing for regime (I) in the hull setting: it is the star only (G8).
+2. The star pieces in the sparsity blocker are still CASEB's (S-a) and (S-b). G6 and G8 do not touch them.
 
 ## Files
 
 - `gad_s4_blocks.py`, `results/gad_s4_blocks.log`: the finite check in G3.
 - `gad_relax.py`, `results/gad_relax_8.log`: the relaxation table in G5.
+- `gad_f7_gadgets.py`, `results/gad_f7_gadgets_8.log`, `results/gad_f7_gadgets_9.log`: blocker data for G7.
+- `gad_tripod_blocks.py`, `results/gad_tripod_blocks.log`: the finite check in G8.
 
 ## G5. Which class conditions the gadget bounds use (data, `gad_relax.py`)
 

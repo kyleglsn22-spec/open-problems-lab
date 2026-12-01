@@ -292,3 +292,11 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   The F₇ blocker shape is recorded.
 
   Internal audit: pass (PR 3917; G7a's finite check independently rechecked, 0 hits; two wording nits applied).
+- 2026-12-01: Notes 757-32 (`aprime/GAD.md` §G8, idea credit: the idea seat). The tripod R⁺⁺ = R + three pendant
+  edges z_i ∪ P_i + the edge z1z2z3 has τ + 2 and slack s − 5. For N ≥ 5 it lies in Q: sparsity needs exactly
+  Lemma SP; F₇ and Q8 cannot use the tripod edge. So regime (I) needs s ≥ 5, and at s = 5 the tripod is a 14-point
+  block. A finite check over the blocks (`gad_tripod_blocks.py`) shows that every edge of a block with three
+  degree-2 points has a star as its link pairs. So **regime (I) is the star only** in the hull setting. This is what
+  CASEB §10.4 needed GAD for. It also makes J-Q and the F₇/Q8 blockers of §G7 unnecessary.
+
+  Internal audit: pending.
