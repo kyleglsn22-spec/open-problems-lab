@@ -235,3 +235,9 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   blocks match line by line; 3-edge-cut data for atoms of slack ≤ 2. Closes no case.
 
   Internal audit: pass (PR 3851).
+- 2026-11-30: Notes 757-25 (`aprime/NEGATIVE.md`, with the internal idea seat). Negative results for job (a), each with a
+  witness: a 21-point slack-1 atom refutes "T*1" and "ATOM-GAP"; P4 needs 7m ≥ 6n (counting); MIX(3, 6) holds up to
+  11 points but fails on 30 Q8-free 17-point classes with 3 leaf-edges. Positive leftovers as data (CAP rehearsal,
+  FLEX checks). No new lemma.
+
+  Internal audit: pass (PR 3867).
