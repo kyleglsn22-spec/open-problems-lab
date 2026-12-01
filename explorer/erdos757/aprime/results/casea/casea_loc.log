@@ -7,3 +7,4 @@ n=11 LOC(2,2): circuits 300, with a bad local optimum 0; histogram of (best val 
 n=20 LOC(2,2): circuits 224, with a bad local optimum 0; histogram of (best val - (k+1)): [(0, 224)]
 n=20 LOC(2,2): circuits 150, with a bad local optimum 0; histogram of (best val - (k+1)): [(0, 17), (2, 133)]
 n=29 LOC(2,2): circuits 20, with a bad local optimum 0; histogram of (best val - (k+1)): [(2, 9), (4, 11)]
+n=38 LOC(1,1): circuits 10, with a bad local optimum 0; histogram of (best val - (k+1)): [(4, 10)]

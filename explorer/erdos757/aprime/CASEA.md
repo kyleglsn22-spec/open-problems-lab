@@ -126,7 +126,7 @@ annealing run (τ = 4k). Log: `results/casea/casea_loc.log`.
 | 20 (2) | 224 extremal (τ = 8) | 0 on all | 0 | 0 |
 | 20 (2) | 150 random | 0 on 17, 2 on 133 | 0 | 0 |
 | 29 (3) | 20 random | 2 on 9, 4 on 11 | 0 | 0 |
-| 38 (4) | 10 random | running, added to the log when done | | |
+| 38 (4) | 10 random | 4 on all | 0 | – |
 
 Facts behind the table:
 - **Small-size failure.** At 11 points LOC(1,1), LOC(1,2) and LOC(2,1) fail, e.g. on
@@ -145,7 +145,12 @@ Facts behind the table:
   LOC(1,1)-local optimum. Two 1,500-step runs at 29 points are still going; so far they only reach circuits with
   best val = k + 3 (τ ≤ 11), like the τ-annealing of `conjb_caseA_anneal.py`. **Caveat:** we have no 29-point
   circuit with τ = 12 = 4k, so beyond 20 points LOC has only been tested on circuits with room to spare. The real test
-  set is the 224 extremal 20-point circuits.
+  set is the 224 extremal 20-point circuits. Both 29-point runs ended (best val = k + 3, no bad local optimum).
+- **No hard 29-point circuit found (data, not a proof).** Two further τ-annealing runs of `conjb_caseA_anneal.py` at 29
+  points (seeds 11, 12, 150,000 steps) stayed at τ = 11 after more than 20,000 steps each. Gluing an extremal 20-point
+  circuit minus a degree-3 point to an 11-point circuit minus a door, plus 4 new crossing edges (`casea_glue29.py`,
+  `results/casea/casea_glue29_s1.log`), gave 2,934 valid circuits, all with τ ≤ 11. So case (A) at 29 points would need
+  τ = 13 where nothing we can reach exceeds 11.
 
 ### 3.4 What a proof of LOC needs (plan, not done)
 
