@@ -398,3 +398,12 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
 
   Internal audit: pass (PR 3999; hull and piece constraints checked against their sources, Lemma OUT proved,
   independent enumeration matches all counts incl. c = 14; fix applied: tripod in Q argued for every pair shape).
+- 2026-12-01: Notes 757-41 (`aprime/DOORS.md` §10). **Lemma CG**: with a single outside piece and t links,
+  s(R) ≡ −2 − W(F) − t (mod 9), because every term of the exact formula is congruent to W(F) + s + t and the maximum
+  is exactly −2. This removes the F₇ t = 6 slacks 1, 10, 19, so what is left is F₇ t = 5 {3, 12}, F₇ t = 6 {2, 11, 20}
+  and Q8 {7, 16}. Data: sub-webs R + links + part of L[P] = F − efx (in Q by heredity), with X forced in L, kill nothing
+  beyond CG at any position of efx (`conjb_doorlp_sub.py`). Realisation test R-1 (`conjb_r1_realise.py`): no Q8-free
+  slack-1/2 class in the near-tight list (connected, slack 2 up to 17 points, slack 1 up to 19) carries six pairs
+  meeting the hull conditions for F₇ t = 6. Idea credit: the internal idea seat proposed sub-webs and R-1.
+
+  Internal audit: pending.
