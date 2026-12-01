@@ -98,7 +98,9 @@ atom on 29 or more points has slack ≤ 0.
   - the base cell (28,25,12);
   - the collinear-door stars (S-b) beyond 12 points. (Regime (I) is the star only by `GAD.md` §G8, audited in
     PR 3920, so the Pasch and other N = 5, 6 pieces are dead in that setting.);
-  - F₇ and Q8 blockers with many one-door links.
+  - F₇ and Q8 blockers with many one-door links. By `DOORS.md` (PR 3925), only a single outside piece carrying
+    all t = 5 or 6 links is left (F₇), or all six (Q8). Also the new mixed case: an F₇/Q8 copy with a sparsity
+    circuit, P ⊆ S0.
 
   F3 itself holds on all connected members of Q up to 12 points (`forced_vertices.py`, 118,969 classes). By the
   converse of Theorem 7 (README), it also holds in the leaf-gadget form for every L with at most 25 points.
