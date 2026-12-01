@@ -1,0 +1,6 @@
+P = 9, b = 3: F classes 12, door-pair triples tested 769246, right profile and value 31, gadgets 0
+P = 10, b = 4: F classes 5, door-pair triples tested 10120, right profile and value 0, gadgets 0
+
+real	0m8.143s
+user	0m8.044s
+sys	0m0.008s
