@@ -285,3 +285,25 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   for triples at slack 1–2 parked.
 
   Internal audit: pass (PR 3895), size-range wording added.
+
+- 2026-12-01: Notes 757-31 (`aprime/GAD.md` §G7). For slack 4 in regime (I): one join in Q already gives a
+  contradiction (G7a, with the existing finite check), and sparsity can block at most one join (G7b, by
+  submodularity and Lemma SP). So J-Q at slack 4 is needed only against F₇ and Q8 copies through the join point.
+  The F₇ blocker shape is recorded.
+
+  Internal audit: pass (PR 3917; G7a's finite check independently rechecked, 0 hits; two wording nits applied).
+- 2026-12-01: Notes 757-32 (`aprime/GAD.md` §G8, idea credit: the idea seat). The tripod R⁺⁺ = R + three pendant
+  edges z_i ∪ P_i + the edge z1z2z3 has τ + 2 and slack s − 5. For N ≥ 5 it lies in Q: sparsity needs exactly
+  Lemma SP; F₇ and Q8 cannot use the tripod edge. So regime (I) needs s ≥ 5, and at s = 5 the tripod is a 14-point
+  block. A finite check over the blocks (`gad_tripod_blocks.py`) shows that every edge of a block with three
+  degree-2 points has a star as its link pairs. So **regime (I) is the star only** in the hull setting. This is what
+  CASEB §10.4 needed GAD for. It also makes J-Q and the F₇/Q8 blockers of §G7 unnecessary.
+
+  Internal audit: pass (PR 3920; finite check rerun independently, T1/T2 also sanity-checked on all regime-(I)
+  gadgets up to 8 points; the bound s ≤ 5 is inherited from CASEB §8.3; nits applied).
+- 2026-12-01: Notes 757-33 (`aprime/GAD.md` §G9). The tripod on a regime-(I) star R is in Q exactly when the three
+  outer points x1x2x3 are not an edge of R. Without that edge, s(R) = 5 and R is a block minus an all-degree-2
+  edge. So s(R) = 4 needs x1x2x3 to be an edge. With collinear doors, that edge would make F₇ in L, so **(S-b) at
+  s(R) = 4 is dead**. At s(R) = 5, L contains a whole block with the door edge as its tripod edge.
+
+  Internal audit: pass (PR 3921; the F₇ characterisation was rechecked on all 272 star gadgets up to 8 points; one nit applied).
