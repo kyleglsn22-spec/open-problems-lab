@@ -45,6 +45,8 @@ Proof tasks often sit on the critical path of a bigger proof, so a claim must ne
 - **Progress note every 24 hours.** While you hold a proof task, post a short progress comment at least once every
   24 hours, for example `progress: reduced to the case d = 2; writing it up`. A claim with no comment, commit or PR
   for 24 hours counts as stale.
+  The claims bot counts a `progress:` comment as renewing the claim, so a claim with regular progress notes does not
+  expire. Without one, the bot treats a claim as expired after 48 hours and accepts the next `claiming`.
 - **Status check.** If a claim goes stale, or if the task becomes **blocking** (the rest of the proof is done and
   only this piece is left), a maintainer posts `status check: is this still actively worked?`. Answer with
   `progress: ...` to keep the claim.
