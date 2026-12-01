@@ -94,76 +94,21 @@
    "secs": 5653.5,
    "ckpt": "34:16",
    "sub2": 54
+  },
+  {
+   "res": 226,
+   "sub": 0,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 862232,
+   "secs": 5522.5,
+   "ckpt": "34:16",
+   "sub2": 55
   }
  ],
  "hits": [],
- "complete": false,
+ "complete": true,
  "started_utc": "2026-12-01T02:18:14Z",
- "partial": {
-  "226/0/55|34:16": [
-   {
-    "slice": 0,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 43101,
-    "secs": 245.3
-   },
-   {
-    "slice": 1,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 60648,
-    "secs": 389.5
-   },
-   {
-    "slice": 2,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 59572,
-    "secs": 370.1
-   },
-   {
-    "slice": 3,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 56916,
-    "secs": 349.6
-   },
-   {
-    "slice": 4,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 56816,
-    "secs": 385.1
-   },
-   {
-    "slice": 5,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 47147,
-    "secs": 292.2
-   },
-   {
-    "slice": 6,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 50864,
-    "secs": 312.3
-   },
-   {
-    "slice": 7,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 50462,
-    "secs": 325.5
-   },
-   {
-    "slice": 8,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 50797,
-    "secs": 338.5
-   }
-  ]
- }
+ "finished_utc": "2026-12-01T15:01:53Z",
+ "total_nodes": 7445998
 }
