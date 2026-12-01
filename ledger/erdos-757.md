@@ -333,4 +333,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   sparse when its circuit contains P. Data only, same PR: `conjb_caseA_anneal.py` (case (A) anneal; at 29 points
   τ ≤ 11 found, 12 = 4k not reached; at 20 points 224 pairwise non-isomorphic τ = 8 circuits, structurally diverse).
 
-  Internal audit: pending.
+  Internal audit: pass (PR 3969; MX1 and MX2 rechecked, mixed rerun reproduced by an independent encoding, all anneal states rechecked: circuit, linear, F₇/Q8-free, stated τ, pairwise non-isomorphic).
