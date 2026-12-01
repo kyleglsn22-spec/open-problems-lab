@@ -388,10 +388,12 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
 
   Internal audit: pass (PR 3997; all constraints checked by hand; counts and the 20 survivors reproduced by an
   independent encoding; the boundary case n(R_V) + 1 = |L| checked to change nothing; nit applied).
-- 2026-12-01: Notes 757-40 (`aprime/GAD.md` §G14, a finite accounting check). **Case (B1) of Theorem I is dead for
-  c ≠ 14**, in all regimes. Hull constraints (C0, C1, the pair counts of G11–G13, Lemma D2) and piece constraints
+- 2026-12-01: Notes 757-40 (`aprime/GAD.md` §G14, a finite accounting check). **Case (B1) of Theorem I is dead**,
+  in all regimes and for every hull size. Hull constraints (C0, C1, the pair counts of G11–G13, Lemma D2) and piece constraints
   ((c), (V), (FP), the tripod for collinear doors) leave no profile (`gad_b1_acct.py`, plain enumeration). New
   Lemma OUT: in R_V, the pair of a link k outside V is forced when every cover through it costs more than c(V). It
-  kills the last non-collinear profile (s = 7, all pairs forced). This replaces the 12-point data for regimes II–IV.
+  kills the last non-collinear profile (s = 7, all pairs forced). At c = 14 (C1 relaxed to −4) one profile is
+  left, and it needs Z − d to be a block at every door; `gad_b1_c14.py` shows no such circuit exists over the ten
+  blocks. This replaces the 12-point data for regimes II–IV.
 
   Internal audit: pending.

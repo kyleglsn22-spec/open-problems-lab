@@ -19,9 +19,11 @@ Piece side (s = s(R), c(U) = extra transversal points to meet the pairs of the l
        triple is exempt (a star whose outer points form an edge of R, Lemma T3). With collinear doors no triple is
        exempt (G9(c): that edge would make F7 in L).
 Exact formula: for every D, a(D) + s + 3 - 9 c(links whose door is not in D) <= -2.
-usage: python3 gad_b1_acct.py
+With the argument c14, (H1) is relaxed to a(d) >= -4 (C1 at c = 14, where Z - d may be a 14-point block).
+usage: python3 gad_b1_acct.py [c14]
 """
-import itertools
+import itertools, sys
+C14 = 'c14' in sys.argv[1:]
 
 L = (0, 1, 2)
 SUBS = [U for r in range(4) for U in itertools.combinations(L, r)]
@@ -73,7 +75,7 @@ def hull_profiles(collinear):
                 continue
             a = {U: a0 - 9 * qq[U] for U in SUBS}
             pairs = [U for U in SUBS if len(U) == 2]
-            if any(a[(d,)] < -3 for d in L) or any(a[p] < -9 for p in pairs): continue
+            if any(a[(d,)] < (-4 if C14 else -3) for d in L) or any(a[p] < -9 for p in pairs): continue
             if collinear:
                 if a0 != max(a[(d,)] for d in L): continue
                 if a0 == -1 and any(a[p] != -1 for p in pairs): continue

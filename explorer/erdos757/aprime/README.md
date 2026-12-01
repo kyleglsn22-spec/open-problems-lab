@@ -19,8 +19,8 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
   - The star family (S-a) at 9k + 2 points (`GAD.md` §G12, Lemma D2: some pair of non-collinear doors has
     a_ij ≥ −8; PR 3995).
   - The tight family (B3′) (`GAD.md` §G13, the same pair count on D'' = {d1, d3}; PR 3996).
-  - Case (B1) of Theorem I for c ≠ 14, all regimes (`GAD.md` §G14, a finite accounting check with Lemma OUT; needs
-    audit).
+  - Case (B1) of Theorem I, all regimes and all hull sizes (`GAD.md` §G14, a finite accounting check with Lemma OUT,
+    plus a block check at c = 14; needs audit).
   - Q8 blocker with 5 one-door links, and F₇ blocker with 4 one-door links (`DOORS.md`, PR 3925). The F₇ part
     assumes H⁺ is sparse, or that its sparsity circuit contains P (`DOORS.md` §7).
 - *Left:*

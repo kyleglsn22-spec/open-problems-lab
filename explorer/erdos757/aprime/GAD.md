@@ -444,13 +444,13 @@ Remarks.
   through d1 and d3 meets both links.
 - The same argument with D'' = {d2, d3} also works. Only (S1) is used, not F3.
 
-## G14. (B1) is dead for c ≠ 14 (finite accounting check; notes 757-40)
+## G14. (B1) is dead (finite accounting check; notes 757-40)
 
-Setting: CONJB Part I under (K1), (K2), c ≠ 14, case (B1) of Theorem I: one outside piece R with three one-door
+Setting: CONJB Part I under (K1), (K2), case (B1) of Theorem I: one outside piece R with three one-door
 links. The exact formula reads a(D) + s(R) + 3 − 9c(Ū) ≤ −2 for every door set D, where Ū is the set of links whose
 door is not in D. G8–G13 used the hull side one pair at a time. Here all the hull and piece constraints go into one
 finite check (`gad_b1_acct.py`, plain Python enumeration, `results/gad_b1_acct.log`):
-- **Hull.** a(∅) ≥ −1 (C0). a(d) ≥ −3 (C1, uses c ≠ 14). a(D + d) is a(D) or a(D) − 9. Every pair has a_ij ≥ −9
+- **Hull.** a(∅) ≥ −1 (C0). a(d) ≥ −3 (C1, for c ≠ 14; see below for c = 14). a(D + d) is a(D) or a(D) − 9. Every pair has a_ij ≥ −9
   (the G12/G13 count, with k ≥ 3). Non-collinear doors: some pair has a_ij ≥ −8 (Lemma D2). Collinear doors:
   a(∅) = max a(d), and a(∅) = −1 forces every a_ij = −1 (G11).
 - **Piece.** (c); (V) with the 3 / 6 / 7 forced-point bounds; (FP); and, for collinear doors, the tripod on all
@@ -466,6 +466,13 @@ finite check (`gad_b1_acct.py`, plain Python enumeration, `results/gad_b1_acct.l
 
 **Theorem G14.** No profile survives, for collinear or non-collinear doors. So case (B1) of Theorem I does not occur
 when c ≠ 14. This covers all regimes II–IV beyond 12 points, and it gives regime (I) again.
+
+**c = 14.** C1 then only gives a(d) ≥ −4, with −4 only when Z − d is a 14-point block. Rerun with that bound
+(`gad_b1_acct.py c14`, `results/gad_b1_acct_c14.log`), one non-collinear profile survives: s(R) = 8, all pairs
+forced, a(d) = −4 at every door. So Z − d is a block for every door d. Then Z is a block plus one point with two
+disjoint edges into it. `gad_b1_c14.py` (`results/gad_b1_c14.log`) tries every such Z over the ten blocks: 50 of the
+10,962 candidates are circuits with three doors of degree 2 and all other points of degree 3, and in none of them is
+Z − d′ a block at every door. So (B1) is dead at c = 14 too.
 
 Remarks.
 - Control: if the target −2 is relaxed to −1, then 4 + 3 profiles survive (18 + 19 at 0). So the check has no slack.
@@ -484,7 +491,7 @@ Remarks.
    gadget with at most 10 new points does the job. G11 kills it with the hull side, so (S-b) is dead. G12 kills
    (S-a) with a pair-of-doors count. No star case is left.
 3. Outside GAD proper: the same pair count kills the tight family (B3′) (G13).
-4. Case (B1) of Theorem I is dead for c ≠ 14 (G14), so the (B1) regimes II–IV need no more data.
+4. Case (B1) of Theorem I is dead (G14, including c = 14), so the (B1) regimes II–IV need no more data.
 
 ## Files
 
@@ -495,7 +502,8 @@ Remarks.
 - `conjb_sb_gadget.py`, `results/conjb_sb_gadget.log`, `conjb_sb_replace.py`, `results/conjb_sb_replace.log`: the
   finite checks in G10.
 - `gad_d2_check.py`, `results/gad_d2_check_11.log`: data for Lemma D2 (G12).
-- `gad_b1_acct.py`, `results/gad_b1_acct.log`: the finite accounting check in G14.
+- `gad_b1_acct.py`, `results/gad_b1_acct.log`, `results/gad_b1_acct_c14.log`, `gad_b1_c14.py`,
+  `results/gad_b1_c14.log`: the finite checks in G14.
 
 ## G5. Which class conditions the gadget bounds use (data, `gad_relax.py`)
 
