@@ -444,6 +444,38 @@ Remarks.
   through d1 and d3 meets both links.
 - The same argument with D'' = {d2, d3} also works. Only (S1) is used, not F3.
 
+## G14. (B1) is dead for c ≠ 14 (finite accounting check; notes 757-40)
+
+Setting: CONJB Part I under (K1), (K2), c ≠ 14, case (B1) of Theorem I: one outside piece R with three one-door
+links. The exact formula reads a(D) + s(R) + 3 − 9c(Ū) ≤ −2 for every door set D, where Ū is the set of links whose
+door is not in D. G8–G13 used the hull side one pair at a time. Here all the hull and piece constraints go into one
+finite check (`gad_b1_acct.py`, plain Python enumeration, `results/gad_b1_acct.log`):
+- **Hull.** a(∅) ≥ −1 (C0). a(d) ≥ −3 (C1, uses c ≠ 14). a(D + d) is a(D) or a(D) − 9. Every pair has a_ij ≥ −9
+  (the G12/G13 count, with k ≥ 3). Non-collinear doors: some pair has a_ij ≥ −8 (Lemma D2). Collinear doors:
+  a(∅) = max a(d), and a(∅) = −1 forces every a_ij = −1 (G11).
+- **Piece.** (c); (V) with the 3 / 6 / 7 forced-point bounds; (FP); and, for collinear doors, the tripod on all
+  three links (no exempt triple, by G9(c)). (V) uses one new rule for forced points:
+
+  **Lemma OUT.** Let V be a set of links and k ∉ V. If min over Z ⊆ V of |Z| + c((V − Z) + k) > c(V), then both
+  points of P_k are forced in R_V.
+  *Proof.* A minimum transversal T of R_V has τ(R) + c(V) points. Let Z be its leaves. T ∩ V(R) covers R and meets
+  the pairs of V − Z, and also P_k if T contains a point of P_k. Then |T| ≥ τ(R) + |Z| + c((V − Z) + k) > τ(R) + c(V). ∎
+
+  (P) is the case V = ∅. Distinct links have distinct pairs (linearity), so f forced points with f ≥ 3 always
+  means at least three distinct points.
+
+**Theorem G14.** No profile survives, for collinear or non-collinear doors. So case (B1) of Theorem I does not occur
+when c ≠ 14. This covers all regimes II–IV beyond 12 points, and it gives regime (I) again.
+
+Remarks.
+- Control: if the target −2 is relaxed to −1, then 4 + 3 profiles survive (18 + 19 at 0). So the check has no slack.
+- Without Lemma OUT, the only non-collinear survivor has s(R) = 7 and all three pairs forced, with a = (6; −3, −3, −3;
+  −3, −3, −3; −12). Lemma OUT kills it through R_{ij}: the leaves of i and j and the pair of the third link give at
+  least 4 forced points, but s(R_{ij}) = 7 + 8 − 9 = 6.
+- With collinear doors, the profiles that survive without the tripod are s = 4 (the star of G9) and s = 13 with
+  every pair forced. The tripod kills both.
+- Lemma OUT changes nothing in the F₇/Q8 door accounting (the 13 + 1 one-door survivors stay).
+
 ## What is left for GAD
 
 1. Nothing for regime (I) in the hull setting: it is the star only (G8).
@@ -452,6 +484,7 @@ Remarks.
    gadget with at most 10 new points does the job. G11 kills it with the hull side, so (S-b) is dead. G12 kills
    (S-a) with a pair-of-doors count. No star case is left.
 3. Outside GAD proper: the same pair count kills the tight family (B3′) (G13).
+4. Case (B1) of Theorem I is dead for c ≠ 14 (G14), so the (B1) regimes II–IV need no more data.
 
 ## Files
 
@@ -462,6 +495,7 @@ Remarks.
 - `conjb_sb_gadget.py`, `results/conjb_sb_gadget.log`, `conjb_sb_replace.py`, `results/conjb_sb_replace.log`: the
   finite checks in G10.
 - `gad_d2_check.py`, `results/gad_d2_check_11.log`: data for Lemma D2 (G12).
+- `gad_b1_acct.py`, `results/gad_b1_acct.log`: the finite accounting check in G14.
 
 ## G5. Which class conditions the gadget bounds use (data, `gad_relax.py`)
 

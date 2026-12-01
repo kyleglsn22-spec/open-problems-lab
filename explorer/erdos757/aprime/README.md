@@ -19,6 +19,8 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
   - The star family (S-a) at 9k + 2 points (`GAD.md` §G12, Lemma D2: some pair of non-collinear doors has
     a_ij ≥ −8; PR 3995).
   - The tight family (B3′) (`GAD.md` §G13, the same pair count on D'' = {d1, d3}; PR 3996).
+  - Case (B1) of Theorem I for c ≠ 14, all regimes (`GAD.md` §G14, a finite accounting check with Lemma OUT; needs
+    audit).
   - Q8 blocker with 5 one-door links, and F₇ blocker with 4 one-door links (`DOORS.md`, PR 3925). The F₇ part
     assumes H⁺ is sparse, or that its sparsity circuit contains P (`DOORS.md` §7).
 - *Left:*
@@ -28,7 +30,6 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
     by `DOORS.md` §7, also when its sparsity circuit contains P. Gadgets with up to two extra points whose safety
     does not depend on the pairs kill none of these (`DOORS.md` §8): they need the geometry of the pairs.
   - Q8 blocker: a single piece carrying all 6 links, with slack 7 or 16.
-  - (B1) regimes II–IV beyond 12 points (empty up to 12 points, data only).
   - Hull size c = 14.
   - Two-door links: by `DOORS.md` §9 (data, PR 3997) only a single outside piece through all six doors is left,
     14 cases for F₇ and 6 for Q8. Also (K1)/(K2) failures (mixed obstructions). (An F₇/Q8 copy together with a sparsity circuit,
