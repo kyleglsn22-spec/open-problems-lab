@@ -324,4 +324,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   the exact check (`conjb_doorlp.py lg`). No further case dies. The F₇ t = 6 single-piece slacks narrow to
   {1, 2, 10, 11, 19, 20}.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 3929; Lemma LG rechecked by hand, leaf-graph counts 1/4/25/270 and all survivors and slacks reproduced by an independent re-encoding). The survivor-profile data (`conjb_doorlp_witness.py`, added after the audit) is data only, not audited.
