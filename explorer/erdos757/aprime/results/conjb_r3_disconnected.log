@@ -1,0 +1,6 @@
+blocks 9, MAX2 10, MAX1 10
+block + slack-2: 657 unions, 0 with a hull-feasible pair choice
+block + slack-1: 45 unions, 0 with a hull-feasible pair choice
+two slack-1: 15 unions, 0 with a hull-feasible pair choice
+(python3 conjb_r3_disconnected.py 10 10; the fourth case, block + two slack-1 on 34 points, did not finish in two
+hours and is not covered)

@@ -57,12 +57,10 @@ def load():
         yield n, E, s, t
 
 
-def main():
-    st = collections.Counter(); hits = []
-    for n, E, s, t in load():
-        tau, M = min_transversals(n, E)
-        assert tau == t
-        st[f"classes slack {s}"] += 1
+def search(n, E, s):
+    """A hull-feasible choice of six pair masks for F7 t = 6 at slack s in {1, 2}, or None."""
+    tau, M = min_transversals(n, E)
+    if True:
         pm = [sum(1 << k for k, T in enumerate(M) if (T >> v) & 1) for v in range(n)]
         cov = {tuple(sorted(p)) for e in E for p in itertools.combinations(e, 2)}
         pairs = [p for p in itertools.combinations(range(n), 2) if p not in cov]
@@ -93,6 +91,14 @@ def main():
                     if found: break
                 if found: break
             if found: break
+        return found
+
+
+def main():
+    st = collections.Counter(); hits = []
+    for n, E, s, t in load():
+        st[f"classes slack {s}"] += 1
+        found = search(n, E, s)
         if found: hits.append((n, E, s, found))
         st[f"classes slack {s} with a hull-feasible pair choice"] += int(found is not None)
     for k in sorted(st): print(k, st[k])

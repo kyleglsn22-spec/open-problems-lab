@@ -408,3 +408,10 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
 
   Internal audit: pass (PR 4005; CG proof checked, incl. the mixed case; sub-web and R-1 runs reproduced, R-1
   independently re-implemented on all classes up to 12 points; fix applied: full sub-web log regenerated).
+- 2026-12-01: Notes 757-42 (`aprime/DOORS.md` §11, data only, necessary conditions). Realisation tests for every
+  smallest single-piece survivor: R-2 (hard triples of pairs get rarer as slack-2 webs grow: ≤ 4 among six pairs from
+  15 points on), R-3 (disconnected R: block + slack-2 / slack-1 class, two slack-1 classes, all ≤ 10-point
+  components: no hits), R-4 (all 118,969 classes up to 12 points: no web carries the pairs for F₇ t = 5 at s = 3 or Q8
+  at s = 7). Recorded as Conjecture HT and siblings. Idea credit: the internal idea seat proposed R-2 to R-4.
+
+  Internal audit: pass (PR 4013; R-2, R-3 and the R-1 refactor rerun exactly, R-4 rerun up to 11 points; all data or conjecture, labelled as such).
