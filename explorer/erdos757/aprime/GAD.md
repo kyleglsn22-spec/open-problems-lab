@@ -112,3 +112,20 @@ joins on {a,b},{d,e} and {b,c},{d,e}, and also FD at the forced point b (d_R(b) 
 ## Files
 
 - `gad_s4_blocks.py`, `results/gad_s4_blocks.log`: the finite check in G3.
+- `gad_relax.py`, `results/gad_relax_8.log`: the relaxation table in G5.
+
+## G5. Which class conditions the gadget bounds use (data, `gad_relax.py`)
+
+Least slack of regime-(I) gadgets on at most 8 points, with conditions dropped (m ≤ n − 2 and linearity always kept):
+
+| shape | full (SP, F7, Q8) | plain sparsity, F7/Q8-free | SP, F7 and Q8 allowed | linear only |
+|---|---|---|---|---|
+| N = 6 | 7 | 4 (Pasch) | 7 | 4 (Pasch) |
+| N = 5 | 6 | 6 | 6 | 6 (also at 9 points) |
+
+- For N = 6, only SP matters at this size. The Pasch configuration has slack 4 and dies by SP (CASEB §9.2).
+- For N = 5, nothing beyond linearity matters up to 9 points. This is a small-size artefact, not a lead: adding k
+  disjoint copies of F₇ (slack −1 each, m = n − 2 kept overall) to the 7-point gadget gives linear examples of slack
+  6 − k. So any proof of GAD for N = 5 must use membership in Q (through T\* or F3 on smaller members), just as G2–G4 do.
+
+Logs: `results/gad_relax_8.log`.
