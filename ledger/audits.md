@@ -2514,3 +2514,24 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 | 2026-11-30 | #64 logs: 11 issue logs | PR 3858 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 232 --sub 22:1024:385:386 = 232806 identical |
 | 2026-11-30 | #64 logs: 1 issue logs + c1066,c1071,c892,c893,c890,c1068,c894,c891,c1070,c1067,c1069,c889 | PR 3832 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 229 --sub 22:1024:211:212 = 95897 identical |
 | 2026-11-30 | #64 logs: 3 issue logs | PR 3831 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:201:202 = 24581 identical |
+| 2026-11-30 | #64 n=64 c886-c894 carry-over of 3832 | PR 3861 | PASS | blobs identical to 3832 head 8882cf4; c1066-c1071 dup runs agree with main |
+| 2026-11-30 | #64 logs: 1 issue logs | PR 3863 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 201 --sub 22:256:141:142 = 77373 identical |
+| 2026-11-30 | #64 n=62 c46 (#1465) | PR 3863 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 201 --sub 22:256:141:142 matched 77373 |
+| 2026-12-01 | Erdős #757 757-25: NEGATIVE.md (job (a) negative results) | PR 3867 | PASS | 21-pt slack-1 atom and MIX(3,6) witness rechecked library-free; x1/x2/p4/t3/h1b reruns match; FLEX labelled proved without proof in repo (relabel); CLASSES_PKL/NMAX undocumented |
+| 2026-12-01 | Erdős #757 757-26: STRUCTURE.md (conditional structure theorem, smallest T* counterexample) | PR 3870 | PASS | (n,m) order and F3 consistent across README/JOBA/EDGE3; EC only edge-count use; Theorem 6 (757-16, PR 3115, no prior recorded audit) rechecked by hand here; fixes: carry PR 2592 'limit' caveat into (i), T* nb-form note, cite this audit for Thm 6 |
+| 2026-12-01 | QUEUE: c1257 (#3598) and c146 piece 0 #3416-#3418 to long lane / short ban | PR 3872 | PASS | issue titles/labels match; ban closes 3845 gap; nit: lane header order omits A3/A4 |
+| 2026-11-30 | #64 logs: 16 issue logs | PR 3853 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 221 --sub 22:64:5:6 --sub2 30:64:49:50 = 14118 identical |
+| 2026-11-30 | #64 logs: 3 issue logs | PR 3852 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:255:256 = 48671 identical |
+| 2026-11-30 | #64 logs: 4 issue logs | PR 3855 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:269:270 = 72055 identical |
+| 2026-11-30 | #64 logs: 4 issue logs | PR 3857 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:281:282 = 85795 identical |
+| 2026-11-30 | #64 logs: 3 issue logs | PR 3864 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:307:308 = 37563 identical |
+| 2026-12-01 | #64 n=64 partial logs c252 (#2538), c885 (#3492) | PR 3850 | PASS (partial) | params match; complete false, no hits, no dup units; rerun c885 sub162 matched 124849 |
+| 2026-12-01 | #64 n=62 c146 piece 1 parts 0-2 partial (#3419-#3421) | PR 3862 | PASS (partial) | params match; 4-5 of 8 units each, no hits; rerun sub2 16 matched 591648; units 13-23 min |
+| 2026-12-01 | #64 seat 21 batch: n=62 c146/c326 pieces, n=64 bundles (15 issues) | PR 3856 | PASS | per-issue check 27 logs OK; rerun c1263 matched 241729 |
+| 2026-12-01 | #64 n=64 c100, c102; n=62 c107 r0p00-r0p03 | PR 3869 | PASS | per-issue check 6 logs OK; rerun c102 matched 44900 |
+| 2026-12-01 | #64 n=64 c886-c894 dup, n=62 c146 r2p03/r2p04 | PR 3859 | PASS (conflict) | 11 logs OK; c886-c894 identical to main (PR 3861); rerun c893 matched 95897; needs main merged |
+| 2026-12-01 | #64 n=64 55 logs c1081-c1341 range | PR 3854 | FAIL (closes) | 55 logs OK but each closed issue has 2-3 chunks; ~105 chunk logs missing; change closes to Refs |
+| 2026-11-30 | #64 logs: 1 issue logs | PR 3865 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 201 --sub 22:256:76:77 = 184746 identical |
+| 2026-11-30 | #64 logs: 11 issue logs | PR 3866 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 229 --sub 22:512:1:2 --sub2 30:64:3:4 = 387789 identical |
+| 2026-11-30 | #64 logs: 4 issue logs | PR 3868 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:341:342 = 73674 identical |
+| 2026-11-30 | #64 logs: 14 issue logs | PR 3871 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 232 --sub 22:1024:242:243 = 112689 identical |
