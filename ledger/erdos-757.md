@@ -380,3 +380,10 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   Internal audit: pass (PR 3996; profile and direct count rechecked, W ∈ Q and the arithmetic checked; independent
   data: in all 5,352 F₇/Q8-free circuits with three doors up to 11 points every door pair has a_ij ≥ −6; optional
   nit applied).
+- 2026-12-01: Notes 757-39 (`aprime/DOORS.md` §9, data with proved constraints; idea credit: the idea seat chose
+  two-door links). The F₇/Q8 door accounting with two-door links {p, q, y} (`conjb_doorlp2.py`): pendant-edge
+  gadget at y (weight 7), Lemma BR(b) for one-link pieces, and a new Fact P constraint (a slack-0 piece has
+  c(U) = 0 for |U| ≤ 2). Of 1,159 F₇ and 1,865 Q8 placements with at least one two-door link, 14 and 6 survive, and
+  every survivor is a single piece through all six doors. Tripod/LG and the mixed case are not yet applied.
+
+  Internal audit: pending.

@@ -261,4 +261,31 @@ P_i inside R, meaning which coincidences and edges among the pairs exist. More g
   needs the geometry of the pairs inside R.
 - These hold whether or not H⁺ is sparse. The case of an F₇/Q8 copy together with a sparsity circuit, P ⊆ S0, gives
   the same survivors and slacks (§7).
-- As before: two-door links, mixed obstructions, and (K1)/(K2) failures.
+- As before: mixed obstructions and (K1)/(K2) failures. Two-door links: §9 (only a single piece through all six
+  doors is left, as for one-door links).
+
+## 9. Two-door links (notes 757-39; idea seat's pick; data with proved constraints)
+
+Setting as in §1, but a link may now have two points in P: a two-door link {p, q, y} with y outside. Since H⁺[P] is
+the copy and H⁺ is linear, {p, q} is a pair of P that no copy edge covers. The centre of F₇ and the twins of Q8 still
+carry no link, and every other point of P carries at most one (Lemma V). A link is covered by D'' when one of its
+doors is in D''. For a piece, c(U) now asks for a transversal of R that meets the pair of every one-door link in U and
+contains the outside point y of every two-door link in U. The exact formula is unchanged.
+
+Constraints (`conjb_doorlp2.py`):
+- (c) as before.
+- (V) R_V = R plus a leaf edge on the pair of each one-door link in V, plus a pendant edge y z z′ at each two-door
+  link in V. Leaves and pendant edges lie in no F₇, Q8 or sparsity violation, |R_V| ≤ |R| + 6 < |L|, and
+  τ(R_V) = τ(R) + c(V) (swap a pendant point for y). So s + 4|V₁| + 7|V₂| − 9c(V) ≥ 1. A link i is forced in R_V when
+  c(V − i) = c(V); a forced two-door link gives two forced points. The 3 / 6 / 7 bounds apply as before.
+- (P) as before for one-door links. For a two-door link, c({i}) ≥ 1 means y is forced in R, so s ≥ 3 (Lemma 8).
+- (BR) A one-link piece carrying a two-door link is a single point (Lemma BR(b)): s = 3 and c = 1.
+- (FP) s = 0 means R is a disjoint union of blocks. Any two points of a block lie in a common minimum transversal
+  (README, Fact P), and different blocks are independent, so c(U) = 0 for |U| ≤ 2. This one is new; without it,
+  18 more Q8 cases survive (9 of them with two pieces).
+
+**Result (data, all constraints proved).** Over every placement with at least one two-door link (1,159 cases for
+F₇, 1,865 for Q8, up to the partition into pieces), the survivors are 14 for F₇ and 6 for Q8
+(`results/conjb_doorlp2.log`). Every survivor is a single outside piece that uses all six doors. So two-door links
+add nothing new in kind: as with one-door links, only a single piece through every door is left. Not yet applied
+here: the tripod and LG gadgets (which need the two-door analogue of their Q-membership checks) and the mixed case.
