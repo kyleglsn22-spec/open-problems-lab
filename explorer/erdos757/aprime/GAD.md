@@ -454,15 +454,21 @@ finite check (`gad_b1_acct.py`, plain Python enumeration, `results/gad_b1_acct.l
   (the G12/G13 count, with k ≥ 3). Non-collinear doors: some pair has a_ij ≥ −8 (Lemma D2). Collinear doors:
   a(∅) = max a(d), and a(∅) = −1 forces every a_ij = −1 (G11).
 - **Piece.** (c); (V) with the 3 / 6 / 7 forced-point bounds; (FP); and, for collinear doors, the tripod on all
-  three links (no exempt triple, by G9(c)). (V) uses one new rule for forced points:
+  three links, with no exempt triple. The tripod graph is in Q for every shape of the three link pairs: it is
+  linear and Q8-free as in T2, and sparse by T2's count with CASEB Lemma SP. For F₇-freeness, a copy of F₇ through
+  some z_i uses all four new edges. With N ≥ 5 pair points that needs at least 8 points (T2). For the star, G9(c)
+  applies: the exempt edge x1x2x3 would make F₇ with the door edge. For the path {a,b}, {b,c}, {c,d}, the new edges
+  give a and d degree 1, so the fifth edge is {a,b,d} or {a,c,d}, which contains a link pair, against linearity of L.
+  For the triangle {a,b}, {b,c}, {a,c}, the fifth edge needs two of a, b, c, again a link pair.
+  (V) uses one new rule for forced points:
 
   **Lemma OUT.** Let V be a set of links and k ∉ V. If min over Z ⊆ V of |Z| + c((V − Z) + k) > c(V), then both
   points of P_k are forced in R_V.
   *Proof.* A minimum transversal T of R_V has τ(R) + c(V) points. Let Z be its leaves. T ∩ V(R) covers R and meets
   the pairs of V − Z, and also P_k if T contains a point of P_k. Then |T| ≥ τ(R) + |Z| + c((V − Z) + k) > τ(R) + c(V). ∎
 
-  (P) is the case V = ∅. Distinct links have distinct pairs (linearity), so f forced points with f ≥ 3 always
-  means at least three distinct points.
+  (P) is the case V = ∅. Distinct links have distinct pairs (linearity), and two pairs share at most one point, so
+  two forced pairs give at least three distinct points. The thresholds stop at 3, so counting 2 per pair is safe.
 
 **Theorem G14.** No profile survives, for collinear or non-collinear doors. So case (B1) of Theorem I does not occur
 when c ≠ 14. This covers all regimes II–IV beyond 12 points, and it gives regime (I) again.

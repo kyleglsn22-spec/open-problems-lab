@@ -396,4 +396,5 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   left, and it needs Z − d to be a block at every door; `gad_b1_c14.py` shows no such circuit exists over the ten
   blocks. This replaces the 12-point data for regimes II–IV.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 3999; hull and piece constraints checked against their sources, Lemma OUT proved,
+  independent enumeration matches all counts incl. c = 14; fix applied: tripod in Q argued for every pair shape).
