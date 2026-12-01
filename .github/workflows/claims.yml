@@ -13,7 +13,7 @@ jobs:
   claim:
     if: >-
       !github.event.issue.pull_request &&
-      contains(github.event.issue.labels.*.name, 'team-search') &&
+      (contains(github.event.issue.labels.*.name, 'team-search') || contains(github.event.issue.labels.*.name, 'proof-task')) &&
       (startsWith(github.event.comment.body, 'claiming') || startsWith(github.event.comment.body, 'Claiming') ||
        startsWith(github.event.comment.body, 'releasing') || startsWith(github.event.comment.body, 'Releasing'))
     runs-on: ubuntu-latest
