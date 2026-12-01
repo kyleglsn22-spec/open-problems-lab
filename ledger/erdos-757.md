@@ -269,3 +269,11 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   Idea credit: idea seat (on-call 39).
 
   Internal audit: pass (PR 3887).
+
+- 2026-12-01: Notes 757-29 (`aprime/STARS.md` §6). Lemma CO-SHARP: a set of k ≥ 2 pairwise non-adjacent points
+  lying in no minimum transversal has degree sum ≤ 6k + s − 10 (one better than J-count), given T* below and Fact
+  P. It generalises the first bound of Lemma 11. Consequence: CO-OPT holds for triples at slack 0, and the slack-1/2
+  triple cases are cut down to degree sums 9 (s = 1) and 9 or 10 (s = 2), with M − I made of blocks plus non-block
+  parts of total slack 1 or 2. Data check on all classes up to 12 points: 0 violations.
+
+  Internal audit: pending.
