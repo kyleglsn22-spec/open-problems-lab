@@ -301,3 +301,9 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
 
   Internal audit: pass (PR 3920; finite check rerun independently, T1/T2 also sanity-checked on all regime-(I)
   gadgets up to 8 points; the bound s ≤ 5 is inherited from CASEB §8.3; nits applied).
+- 2026-12-01: Notes 757-33 (`aprime/GAD.md` §G9). The tripod on a regime-(I) star R is in Q exactly when the three
+  outer points x1x2x3 are not an edge of R. Without that edge, s(R) = 5 and R is a block minus an all-degree-2
+  edge. So s(R) = 4 needs x1x2x3 to be an edge. With collinear doors, that edge would make F₇ in L, so **(S-b) at
+  s(R) = 4 is dead**. At s(R) = 5, L contains a whole block with the door edge as its tripod edge.
+
+  Internal audit: pending.
