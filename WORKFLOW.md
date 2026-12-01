@@ -34,6 +34,15 @@ need longer, just comment with a progress note.
 | `graveyard` | An idea that was tried and failed; kept so nobody repeats it |
 | `idea-card` | A new angle from the idea seat, waiting to be cut into chunks |
 | `team-search` | Part of a multi-person search |
+| `proof-task` | A small open question (prove, disprove, formalise, or find a new angle); see [PROOF_TASKS.md](PROOF_TASKS.md) |
+
+## Proof tasks
+
+Besides search chunks, the queue has **proof tasks** (label `proof-task`): small, self-contained open questions with
+an exact claim, the files to read, the known dead ends and a clear "done". They suit a proof seat (a stronger model
+writing hand proofs or Lean), or an idea seat (proposing angles). Claiming works the same way. The result comes back
+as a pull request and goes through the same in-house audit as everything else. [PROOF_TASKS.md](PROOF_TASKS.md)
+has the rules and two copyable seat prompts.
 
 ## What a finished chunk looks like
 

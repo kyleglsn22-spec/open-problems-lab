@@ -26,7 +26,7 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
 - *Left:*
   - The tight family (A) at 9k + 2 ≥ 29 points, and the base cell (28,25,12).
   - F₇ blocker: a single outside piece carrying all 5 or 6 links, with slack in {3, 12} (t = 5) or
-    {1, 2, 10, 11, 19, 20} (t = 6; `DOORS.md` §6). The single-piece restriction holds when H⁺ is sparse and,
+    {2, 11, 20} (t = 6; `DOORS.md` §6, and §10 for the slack congruence that removes 1, 10, 19). The single-piece restriction holds when H⁺ is sparse and,
     by `DOORS.md` §7, also when its sparsity circuit contains P. Gadgets with up to two extra points whose safety
     does not depend on the pairs kill none of these (`DOORS.md` §8): they need the geometry of the pairs.
   - Q8 blocker: a single piece carrying all 6 links, with slack 7 or 16.

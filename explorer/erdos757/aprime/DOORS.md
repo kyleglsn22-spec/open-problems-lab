@@ -245,7 +245,7 @@ F₇ t = 6 slacks 1, 10 and 19. So whether those slacks die depends on the geome
 **Result** (`conjb_doorlp_lgu.py 1` and `2`, lazy constraints over every V ⊆ links; logs `results/conjb_doorlp_lgu_*.log`).
 Every survivor stays feasible at every slack, with u = 1 and with u = 2:
 - F₇ t = 5: {3, 12};
-- F₇ t = 6: {1, 2, 10, 11, 19, 20};
+- F₇ t = 6: {1, 2, 10, 11, 19, 20} (1, 10, 19 later die by the congruence of §10);
 - Q8: {7, 16}.
 
 So gadgets whose safety does not depend on the pairs, with up to two extra points, kill nothing more. Together with
@@ -294,3 +294,55 @@ here: the tripod and LG gadgets (which need the two-door analogue of their Q-mem
 Boundary case (audit of PR 3997): the forced-point bounds need T\* up to n(R_V) + 1 points, which can equal |L| for
 F₇ with L = P + R and V through all six doors. Rerun with those bounds dropped in that case, the 14 F₇ survivors are
 the same, so the result does not depend on them.
+
+## 10. Sub-webs of L, the slack congruence, and a realisation test (notes 757-41; idea seat's suggestions)
+
+**Lemma CG (slack congruence).** For a single outside piece with t links,
+    s(R) ≡ −2 − W(F) − t (mod 9),
+with W(F) = 26 for F₇ and 30 for Q8.
+
+*Proof.* Every term of the exact formula is a(D'') + s + t − 9c(U) ≡ W(F) + s + t (mod 9), and the maximum
+equals s(H⁺) = −2. The solver of §4 only asked for "≤ −2" for every D''. ∎
+
+So F₇ with t = 5 has s ≡ 3, F₇ with t = 6 has s ≡ 2, and Q8 with t = 6 has s ≡ 7 (mod 9). This removes the F₇ t = 6
+slacks 1, 10 and 19. The other slacks of §6 already satisfy it. The two-door survivors of §9 satisfy it as well, so
+it pins their slack mod 9 but kills none of them.
+
+**Sub-webs of L (data, all constraints proved; `conjb_doorlp_sub.py`).** The copy F contains efx (otherwise L would
+contain F), and H⁺[P] = F, so L[P] = F − efx. For every set V of links and every subfamily Γ of the edges of F − efx,
+G(V, Γ) = R + (link edges of V) + Γ is a sub-web of L. It is in Q by heredity, with no gadget certificate needed, and
+(S1)/(S2) apply. With g = min over door sets D ⊆ V of τ_Γ(D) + c(V − D), where τ_Γ(D) is the least set of points of
+P covering Γ and containing D, we have s(G) = s + 3·n_new + |V| + |Γ| − 9g. Added constraints:
+- (G0) s(G) ≥ 0, and ≥ 1 if some door of V is in no Γ-edge.
+- (GF) For forced points of P in G, the 3 / 6 / 7 bounds, with 7 used only when G misses a point of P.
+- (X) each point of efx is forced in L (S4).
+- (EQ) some D'' attains −2.
+
+Every position of efx and every door set was tried, on top of tripod and LG, with one piece:
+- Nothing dies: F₇ 35 of 35 (efx, door set) cases survive, and Q8 6 of 6 (`results/conjb_doorlp_sub.log`, 9 min).
+- Per slack (`conjb_doorlp_sub_svals.py`, `results/conjb_doorlp_sub_svals.log`), exactly the F₇ t = 6 slacks 1, 10
+  and 19 die at every efx position. That is Lemma CG; the sub-web constraints add nothing beyond it.
+- A sanity check confirms the constraints are wired in: demanding a gap of 2 in (X) kills the case.
+
+**What is left of the F₇/Q8 one-door blockers:**
+- F₇ t = 5, s ∈ {3, 12};
+- F₇ t = 6, s ∈ {2, 11, 20};
+- Q8 t = 6, s ∈ {7, 16};
+
+always a single piece through every used door.
+
+**Realisation test R-1 (data, necessary conditions only; `conjb_r1_realise.py`).** For F₇ with t = 6 and s ≤ 2, the
+hull side alone says c(U) ≥ 1 for nine sets U: the complements of the door sets D with τ_F₇(D) = 3. These are the six
+"mixed" triples {x, y, z} with x ∈ {1, 2}, y ∈ {3, 4}, z ∈ {5, 6} (not 135 or 246), and the 4-sets 1234, 1256 and
+3456. In words, no minimum transversal of R meets all those pairs at once. (V) adds c({i}) = 0 for each i, and
+c({i, j}) = 0 when s = 1. Pairs are pairs of points of R not inside an R-edge, and distinct links have distinct pairs.
+The test was run on every Q8-free class of slack 1 or 2 in the near-tight list: 1,136 classes of slack 1 up to 19
+points, and 7,347 of slack 2 up to 17 points, all connected. **No class admits such a choice of six pairs**
+(`results/conjb_r1_realise.log`, 6 min). With the six triple conditions dropped, every class admits one, so the
+test itself is not vacuous. Caveats:
+- this is data on connected R only;
+- larger R is not covered;
+- a disconnected R with slack 2, such as a block plus a slack-2 web, is not covered.
+
+At s = 2 the obstruction is that small webs have few "hard" triples of pairs (three pairs that no minimum
+transversal meets together). For example, 1,213 of the 7,244 slack-2 classes on 17 points have none.
