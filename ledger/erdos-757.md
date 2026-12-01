@@ -372,3 +372,11 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
 
   Internal audit: pass (PR 3995; D2 checked by hand and the data rerun; wording fix applied: the twelve circuits
   with a pair at −10 have W_ij ≅ F₇ and lie outside the setting, so "every pair ≥ −8" is open, not refuted).
+- 2026-12-01: Notes 757-38 (`aprime/GAD.md` §G13, a hand proof; idea credit: the idea seat checked the profile and
+  gave the count). **The tight family (B3′) is dead.** For D'' = {d1, d3} both links are covered, so the exact formula
+  gives a_13 ≤ −10. Deleting d1, d3 and their k ≥ 3 edges from the hull circuit leaves a member of Q, so
+  a_13 ≥ s(W) + k − 12 ≥ −9. Of the tight families of Theorem I, only (A) is left.
+
+  Internal audit: pass (PR 3996; profile and direct count rechecked, W ∈ Q and the arithmetic checked; independent
+  data: in all 5,352 F₇/Q8-free circuits with three doors up to 11 points every door pair has a_ij ≥ −6; optional
+  nit applied).

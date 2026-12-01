@@ -422,6 +422,28 @@ Remarks.
 - With collinear doors the pair bound is only a_ij ≥ −9 (W_ij loses the door edge too, and the third door keeps
   its other edge). That is why (S-b) needed the extra step through Y0 in G11.
 
+## G13. The tight family (B3′) is dead (proved; notes 757-38; idea credit: the idea seat checked the profile and gave the count in this form)
+
+Setting: CASEB §5. L = Y + {d1, d2, y} + {d3, y, p}, where Y = L[S0], so the outside is one piece R = {y, p} (two
+points, no edges, s(R) = 6) with a two-door link {d1, d2, y} and a one-door link {d3, y, p}.
+
+**Step 1.** The two-door link is covered when d1 or d2 is in D'', and the one-door link when d3 is. Both are covered
+for D'' = {d1, d3}, and then R costs nothing extra, so the exact formula (CONJB) gives
+−2 = s(H⁺) ≥ a_13 + W(R) + 2 − 9τ(R) = a_13 + s(R) + 2 = a_13 + 8. So a_13 ≤ −10.
+
+**Step 2 (the pair count of G12).** Z = H⁺[S0] has c + 1 points and c edges (Lemma CI), and the doors have
+circuit-degree 2 under (K1), (K2). Let k be the number of Z-edges meeting {d1, d3}; since the two doors share at most
+one edge, k ≥ 3. Let W = Z − d1 − d3, with c − 1 points and c − k edges. As in Lemma D2, W is in Q (it is linear and F₇/Q8-free as a
+subgraph of H⁺ under (K1), and deleting circuit edges leaves H⁺ sparse) and has fewer points than L, and τ_Z(d1, d3) ≤ τ(W) + 2. So
+a_13 = 4c + 3 − 9τ_Z(d1, d3) ≥ 4c + 3 − 9τ(W) − 18 = s(W) + k − 12 ≥ −9, by (S1). This contradicts Step 1. ∎
+
+**Theorem G13.** (B3′) does not occur. Of the tight families of Theorem I, only (A) (L = Y, no outside) is left.
+
+Remarks.
+- The idea seat checked β = 8 for D'' = {d1, d3} by a direct count: W(H⁺) = (4c + 3) + 6 + 2, and a transversal of Z
+  through d1 and d3 meets both links.
+- The same argument with D'' = {d2, d3} also works. Only (S1) is used, not F3.
+
 ## What is left for GAD
 
 1. Nothing for regime (I) in the hull setting: it is the star only (G8).
@@ -429,6 +451,7 @@ Remarks.
    minus a tripod, which means L contains a block attached to the rest only at the doors. G10: no replacement
    gadget with at most 10 new points does the job. G11 kills it with the hull side, so (S-b) is dead. G12 kills
    (S-a) with a pair-of-doors count. No star case is left.
+3. Outside GAD proper: the same pair count kills the tight family (B3′) (G13).
 
 ## Files
 
