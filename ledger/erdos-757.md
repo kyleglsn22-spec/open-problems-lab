@@ -241,3 +241,10 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   FLEX checks). No new lemma.
 
   Internal audit: pass (PR 3867).
+- 2026-12-01: Notes 757-26 (`aprime/STRUCTURE.md`). Assembles 757-16 to 757-24 into one conditional theorem: a
+  counterexample to T* least in (n, m) has n ≥ 29, is connected with no cut vertex, has every edge critical, satisfies
+  EDGE3, and if it has a leaf or a partition crossed by ≤ 2 edges then F3 fails on fewer points. So given F3, it is an
+  atom on ≥ 29 points. No new mathematics; not a proof of A′.
+
+  Internal audit: pass (PR 3870). That review also serves as the recorded audit of README Theorem 6 (757-16), which
+  had no recorded review on PR 3115.
