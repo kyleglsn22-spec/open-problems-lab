@@ -182,9 +182,9 @@ six degree-2 points of Q8). Neither is ruled out here.
 **Data on the blockers (`gad_f7_gadgets.py`, logs `results/gad_f7_gadgets_8.log`, `results/gad_f7_gadgets_9.log`).**
 Over all gadgets of `conjb_gadgets.py` (regime-(I) profile, linear, F₇-free, Q8-free, SP) on at most 9 points, the
 joins on disjoint couples were classified.
-- N = 5: every join of every gadget is in Q (8,588 labelled gadgets at 9 points).
+- N = 5: every join of every gadget is in Q (8,588 labelled gadgets on at most 9 points, counted with repetition).
 - N = 6: no join is ever F₇-blocked. Q8 blocks one join in 432 labelled gadgets, all on 9 points with slack ≥ 6.
-  Sparsity blocks one join in 144. No gadget has every couple join blocked.
+  Sparsity blocks one join in 144 (on at most 9 points, with repetition). No gadget has every couple join blocked.
 - So on these sizes the situation left open by Corollary G7 does not occur, and a blocked join costs slack ≥ 6.
   This is small-size data about gadgets, not about R, and proves nothing about larger pieces.
 
