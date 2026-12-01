@@ -71,9 +71,9 @@ Write `K(z)` for the corner cell (new x, new y, z). If `K(z₁) ≠ K(z₂)`, th
 | `joint3.py 4 aff 1000` | SAT (5 s) |
 
 **Conjecture C4.** For every affine-box-free `g` on `[8]×[8]×[4]`, the `16×16×4` colouring
-`g(x mod 8, y mod 8, z) + [x≥8] + [y≥8]` has no extension by one new x value and one new y value with `K` constant.
+`g(x mod 8, y mod 8, z) + [x≥8] + [y≥8]` has no extension by one new x value and one new y value with `K` constant. (`joint4.py` encodes `K ≡ 0`; `K ≡ 1` follows by complementing `g`, which keeps it affine-box-free and keeps box-freeness.)
 
-**C4 implies rigidity for every doubled 16-cube.** Pick one layer from each of 7 of the 8 residue classes of z. Two
+**C4 implies rigidity for every doubled 16-cube.** Pick one layer from each of any 7 (or all 8) residue classes of z. Two
 colours on 7 corner cells give 4 of one colour; restricted to those 4 layers the cube is of the C4 form (`g = f + h(z)`
 is affine-box-free), so no (1,1,0) extension exists. Status: C4 is supported by 140 / 140 sampled tests, unproved.
 
