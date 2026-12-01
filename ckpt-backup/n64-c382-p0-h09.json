@@ -34,103 +34,120 @@
    "secs": 3786.1,
    "ckpt": "34:16",
    "sub2": 36
+  },
+  {
+   "res": 226,
+   "sub": 0,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 690495,
+   "secs": 4213.4,
+   "ckpt": "34:16",
+   "sub2": 37
   }
  ],
  "hits": [],
  "complete": false,
  "started_utc": "2026-12-01T16:23:02Z",
  "partial": {
-  "226/0/37|34:16": [
+  "226/0/38|34:16": [
    {
     "slice": 0,
     "accepted": 0,
     "hits": [],
-    "nodes": 36348,
-    "secs": 220.5
+    "nodes": 50523,
+    "secs": 347.3
    },
    {
     "slice": 1,
     "accepted": 0,
     "hits": [],
-    "nodes": 31937,
-    "secs": 182.2
+    "nodes": 55845,
+    "secs": 419.0
    },
    {
     "slice": 2,
     "accepted": 0,
     "hits": [],
-    "nodes": 40218,
-    "secs": 239.0
+    "nodes": 33800,
+    "secs": 189.3
    },
    {
     "slice": 3,
     "accepted": 0,
     "hits": [],
-    "nodes": 64140,
-    "secs": 444.9
+    "nodes": 61385,
+    "secs": 449.4
    },
    {
     "slice": 4,
     "accepted": 0,
     "hits": [],
-    "nodes": 50703,
-    "secs": 329.8
+    "nodes": 56556,
+    "secs": 406.9
    },
    {
     "slice": 5,
     "accepted": 0,
     "hits": [],
-    "nodes": 35960,
-    "secs": 206.3
+    "nodes": 57314,
+    "secs": 395.8
    },
    {
     "slice": 6,
     "accepted": 0,
     "hits": [],
-    "nodes": 28839,
-    "secs": 165.9
+    "nodes": 54465,
+    "secs": 385.6
    },
    {
     "slice": 7,
     "accepted": 0,
     "hits": [],
-    "nodes": 45054,
-    "secs": 267.3
+    "nodes": 48984,
+    "secs": 357.0
    },
    {
     "slice": 8,
     "accepted": 0,
     "hits": [],
-    "nodes": 56665,
-    "secs": 364.5
+    "nodes": 49158,
+    "secs": 358.8
    },
    {
     "slice": 9,
     "accepted": 0,
     "hits": [],
-    "nodes": 34469,
-    "secs": 187.5
+    "nodes": 39046,
+    "secs": 231.7
    },
    {
     "slice": 10,
     "accepted": 0,
     "hits": [],
-    "nodes": 48735,
-    "secs": 280.7
+    "nodes": 41875,
+    "secs": 260.7
    },
    {
     "slice": 11,
     "accepted": 0,
     "hits": [],
-    "nodes": 32141,
-    "secs": 181.3
+    "nodes": 45873,
+    "secs": 303.9
    },
    {
     "slice": 12,
     "accepted": 0,
     "hits": [],
-    "nodes": 37743,
-    "secs": 228.9
+    "nodes": 39372,
+    "secs": 247.5
+   },
+   {
+    "slice": 13,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 53149,
+    "secs": 356.1
    }
   ]
  }
