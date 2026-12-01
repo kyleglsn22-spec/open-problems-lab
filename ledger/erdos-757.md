@@ -414,4 +414,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   components: no hits), R-4 (all 118,969 classes up to 12 points: no web carries the pairs for F₇ t = 5 at s = 3 or Q8
   at s = 7). Recorded as Conjecture HT and siblings. Idea credit: the internal idea seat proposed R-2 to R-4.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 4013; R-2, R-3 and the R-1 refactor rerun exactly, R-4 rerun up to 11 points; all data or conjecture, labelled as such).
