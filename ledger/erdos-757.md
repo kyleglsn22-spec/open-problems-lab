@@ -269,3 +269,19 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   Idea credit: idea seat (on-call 39).
 
   Internal audit: pass (PR 3887).
+
+- 2026-12-01: Notes 757-29 (`aprime/STARS.md` §6). Lemma CO-SHARP: a set of k ≥ 2 pairwise non-adjacent points
+  lying in no minimum transversal has degree sum ≤ 6k + s − 10 (one better than J-count), given T* below and Fact
+  P. It generalises the first bound of Lemma 11. Consequence: CO-OPT holds for triples at slack 0, and the slack-1/2
+  triple cases are cut down to degree sums 9 (s = 1) and 9 or 10 (s = 2), with M − I made of blocks plus non-block
+  parts of total slack 1 or 2. Data check on all classes up to 12 points: 0 violations.
+
+  Internal audit: pass (PR 3893).
+
+- 2026-12-01: Notes 757-30 (`aprime/GAD.md` §G6, `aprime/STARS.md` Lemma 2P). Lemma P3: three pendant edges on the
+  pairs of a regime-(I) piece give a connected member of Q with three forced points and slack s + 3, so s ≥ 4 by
+  Theorem 10 and F3 below, with no J-Q hypothesis. This proves the star part of GAD and narrows regime (I) to
+  s ∈ {4, 5}. Lemma 2P (idea seat): in a slack-1 member, any two edge-free pairs share a minimum transversal. CO-OPT
+  for triples at slack 1–2 parked.
+
+  Internal audit: pass (PR 3895), size-range wording added.
