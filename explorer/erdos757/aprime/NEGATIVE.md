@@ -88,6 +88,23 @@ Side results:
   class needs length 7.
 - The block shrinks are in `joba_t3.py`.
 
+**Re-found as M3 (757-34d, on-call 44).** M3 states 9τ_X ≤ 3n + m + Σ_X (2d(x) − 3) for pairwise non-adjacent X,
+where τ_X is the least size of a transversal avoiding X. It is the OUT form of MIX with w2 = 3: removing x from its
+d(x) edges turns them into 2-edges and deletes one point, which gives 3d − 3 − d = 2d − 3. `m3_check.py` reproduces
+both facts above:
+- it holds for every X on all 118,969 members of Q up to 12 points;
+- it fails exactly on the same 30 classes at 17 points (m = 14, slack 2, X = three pairwise non-adjacent leaves).
+
+The variant **M3′** gives every leaf weight 0, that is max(2d − 3, 0). It is an open conjecture (OUT form only).
+- Evidence: no violation on the near-tight file (slack ≤ 2, up to 19 points, all X). No violation on the 135 hosts
+  obtained by merging two non-adjacent leaves of a near-tight class into one point, when the merge stays in Q.
+- It is tight on all 135 merged hosts, with X = {merged point}. That point lies in every minimum transversal, has
+  degree 2, and its host has slack 8.
+- Caveat: above 12 points only near-tight hosts and their leaf merges were tested.
+- Consequences: a point of degree d that lies in every minimum transversal needs slack ≥ 12 − 2d, which is sharp at
+  d = 2 by the merged hosts. On a leafless member, M3′ and M3 say the same thing.
+- It is not an induction scheme. With leaf weight 0, the mixed class is no longer closed under shrinking.
+
 ## 6. Positive leftovers (data only, for later use)
 
 - **CAP rehearsal** (`joba_h123.py`, `results/joba_h123.log`).

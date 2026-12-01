@@ -30,12 +30,12 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
   - Two-door links, and (K1)/(K2) failures (mixed obstructions). (An F₇/Q8 copy together with a sparsity circuit,
     P ⊆ S0, gives the same survivors and slacks as the sparse case: `DOORS.md` §7, 757-34c.)
   - The atom case of `STRUCTURE.md` (29 or more points).
-- *Refuted (757-34d, data):* the idea seat's Conjecture M3, 9τ_X ≤ 3n + m + Σ_X (2d(x) − 3) for pairwise non-adjacent
+- *Refuted (757-34d, data; the same 30 classes as MIX in `NEGATIVE.md` §5):* the idea seat's Conjecture M3, 9τ_X ≤ 3n + m + Σ_X (2d(x) − 3) for pairwise non-adjacent
   X, where τ_X is the least size of a transversal avoiding X. It holds on all 118,969 members of Q up to 12 points.
   It fails at 17 points: a slack-2 member with three pairwise non-adjacent leaves (`m3_check.py`,
   `results/m3_check_*.log`). So "slack ≥ number of non-adjacent leaves" fails at three leaves. The variant with leaf
-  weight 0 (M3′) has no violation on the near-tight file up to 19 points, nor on 135 leaf-merged hosts (where it is
-  tight), and it is untested beyond that.
+  weight 0 (M3′) is an open conjecture. It has no violation on the near-tight file up to 19 points, nor on 135
+  leaf-merged hosts (where it is tight). Evidence and consequences are in `NEGATIVE.md` §5.
 
 A′ implies Conjecture A for (4,5)-sets, hence `c = 5/9` exactly. **This note does not prove A′.** It proves four
 lemmas (paper proofs, for the Auditor) that pin down what a smallest counterexample can look like. It also explains

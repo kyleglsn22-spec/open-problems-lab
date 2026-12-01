@@ -340,6 +340,7 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   need the geometry of the pairs. (2) The idea seat's Conjecture M3 (9τ_X ≤ 3n + m + Σ_X (2d − 3)) is FALSE: a
   17-point slack-2 member of Q with three pairwise non-adjacent leaves (`m3_check.py`). It holds on all 118,969
   members up to 12 points. The leaf-weight-0 variant has no counterexample in the near-tight file up to 19 points or
-  in 135 leaf-merged hosts.
+  in 135 leaf-merged hosts. M3 is the OUT form of MIX at w2 = 3, refuted on the same 30 classes in 757-25
+  (`NEGATIVE.md` §5); M3′ is recorded there as an open conjecture.
 
   Internal audit: pending.
