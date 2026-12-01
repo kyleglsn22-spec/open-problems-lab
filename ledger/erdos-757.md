@@ -248,3 +248,15 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
 
   Internal audit: pass (PR 3870). That review also serves as the recorded audit of README Theorem 6 (757-16), which
   had no recorded review on PR 3115.
+
+- 2026-12-01: Notes 757-27 (`aprime/GAD.md`). Partial results on Conjecture GAD (regime (I) of CASEB §8.3). Proved:
+  N = 3 is impossible and N = 4 is the star; the two-pair join has slack s − 4 (Lemma J). Under the unproved
+  hypothesis J-Q (the joins lie in Q), slack 4 is impossible for N = 5 and N = 6 (a hand reduction to blocks plus a
+  finite check, `gad_s4_blocks.py`), and slack 5 is narrowed (G4). GAD itself remains open. Also in this PR:
+  `f3_hunt.py`, an F3 counterexample hunt up to 30 points that found no hit (data only; about 165,000 webs over
+  300,000 steps; the 27-point slack-7 witness with 3 forced points is printed and rechecked by
+  `f3_witness_check.py`).
+
+  Internal audit: pass (PR 3879), fixes applied: G4 now assumes T* up to |R| + 4 explicitly; Lemma 8 citation and
+  the u-argument in G4.3 tightened. G5 (relaxation data) and `saturated_ladder.py` were added after the review and
+  are unaudited data.
