@@ -69,6 +69,9 @@ contradiction.
 
 So s(R) = 4 is impossible. ∎
 
+See G7: J-Q is needed here only against F₇ and Q8 copies through w, because one join in Q already suffices and
+sparsity blocks at most one join.
+
 Log: `results/gad_s4_blocks.log` (9 s).
 
 ## G4. What slack 5 must look like, given J-Q (proved, conditional)
@@ -127,7 +130,7 @@ the T\* counterexample, which is larger than L.
 Consequences.
 - CASEB §8.3 had 3 ≤ s ≤ 5, from a single leaf. Now regime (I) needs s ∈ {4, 5}.
 - The **star part of GAD (s ≥ 4) is proved**. With G1 (N = 3 impossible), GAD is now open only for N = 5 and N = 6.
-- Corollary J (s ≥ 4) no longer needs J-Q. J-Q is still used in G3 to kill s = 4, and in G4.
+- Corollary J (s ≥ 4) no longer needs J-Q. J-Q is still used in G3 to kill s = 4 (reduced by G7 to F₇/Q8 through w), and in G4.
 - The same pendant trick with only two pairs gives R + z1 ∪ P_i + z2 ∪ P_j with τ + 1 and slack s − 1, again in Q
   with no hypothesis. At s ∈ {4, 5} that is slack 3 or 4. By Lemma 8 and Lemmas 9/14, at most one point is forced
   there, even if the graph is disconnected.
@@ -136,11 +139,49 @@ Consequences.
     transversal of R meeting two pairs.
   - So, unconditionally, at most one point of each pair misses every A3 transversal.
 
+## G7. Slack 4: J-Q reduced to F₇/Q8 through the join point (proved)
+
+Setting as in G3: regime (I), N ∈ {5, 6}, s(R) = 4. The pieces sit in the CONJB/CASEB hull setting, so Lemma SP
+holds: no subset of R that contains all three pairs is tight.
+
+**Lemma G7a (one join is enough).** If some join R^{ij} on a disjoint couple lies in Q, there is a contradiction.
+
+*Proof.*
+1. As in G3 steps 1–2, R^{ij} has slack 0, so it is a union of blocks. The block B containing w has w of degree 2,
+   with edges w ∪ P_i and w ∪ P_j. R = G ∪ (other blocks), with G = B − w.
+2. Let P_k be the third pair. Suppose P_k has a point y in another block C. Take a minimum transversal of R meeting
+   P_i (regime (I)). Replace its part in C by a minimum transversal of C through y, which exists because blocks have
+   no forced points. The result is a minimum transversal of R meeting P_i and P_k, which regime (I) forbids.
+3. So P_k ⊆ G. Because R is G plus whole blocks, the profile of R equals the profile of G.
+4. `gad_s4_blocks.py` (check (a), "profile ok") shows the regime-(I) profile fails on G for every block B,
+   degree-2 point w and admissible P_k: 1,282 choices for N = 6 and 1,874 for N = 5. ∎
+
+So G3 never needed the second join. Its "both joins slack 0" check is a second, independent kill.
+
+**Lemma G7b (sparsity blocks at most one join).** Among the joins on disjoint couples (three for N = 6, two for
+N = 5), at most one fails sparsity.
+
+*Proof.*
+- A join R^{ij} fails sparsity exactly when R has a tight set S_ij ⊇ P_i ∪ P_j. The new point w adds 2 edges and
+  1 point.
+- Any two disjoint couples share a pair. For N = 6 the couples are 12, 13, 23. For N = 5 they are (ab, de) and
+  (bc, de). So two blocking sets A and B meet in at least two points.
+- Then e(A ∪ B) ≥ e(A) + e(B) − e(A ∩ B) ≥ (|A| − 2) + (|B| − 2) − (|A ∩ B| − 2) = |A ∪ B| − 2. So A ∪ B is a tight
+  set containing all three pairs, which contradicts SP. ∎
+
+**Corollary G7.** s(R) = 4 is impossible unless every join on a disjoint couple that passes sparsity contains a copy
+of F₇ or Q8 through w. For N = 6 at least two joins pass sparsity; for N = 5 at least one does. So **J-Q is now
+needed only for F₇ and Q8**, not for sparsity.
+
+**Shape of an F₇ blocker.** In F₇ = {012, 034, 056, 135, 246}, w must be a degree-2 point. Up to symmetry, w = 1,
+and its edges 012 and 135 are w ∪ P_i and w ∪ P_j. Name the pairs so that P_i = {a, b} is the one through the
+degree-3 point 0 of the copy, and P_j = {c, d}. Then R contains the three edges acx, ady and bxy for some points
+x, y. One point of P_i lies on an edge with each point of P_j. A Q8 blocker is similar but larger (w is one of the
+six degree-2 points of Q8). Neither is ruled out here.
+
 ## What is left for GAD
 
-1. Prove J-Q, or route around it. The sparsity blocker is a tight subset of R holding two pairs. In the hull setting,
-   Lemma SP only forbids tightness for sets holding all three pairs. The §8.1 device ("some Z − g is in Q") is the
-   natural tool.
+1. Slack 4: rule out F₇ and Q8 through the join point (G7). Sparsity is handled by G7b.
 2. Kill slack 5 for N = 5 and N = 6, starting from G4 and G6.
 3. The star case of GAD is proved (G6). The star pieces in the sparsity blocker are still CASEB's (S-a) and (S-b);
    G6 does not touch them.
