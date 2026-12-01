@@ -34,14 +34,18 @@ jobs:
             // Replay the comments as a stack: `claiming` pushes, `releasing` pops the most recent claim.
             // Helpers may share one account, so claims are matched by order, not by author.
             // A claim older than 48 h has expired. The active claim is the oldest one left.
+            // On `proof-task` issues a `progress:` comment refreshes the active claim's clock
+            // (PROOF_TASKS.md asks for one every 24 h), so a seat that keeps posting progress keeps its claim.
+            const proofTask = (context.payload.issue.labels || []).some(l => l.name === 'proof-task');
             let stack = [];
             for (const c of comments) {
               const b = c.body.trim().toLowerCase();
               const t = new Date(c.created_at).getTime();
-              stack = stack.filter(x => t - new Date(x.created_at).getTime() < 48 * 3600 * 1000);
+              stack = stack.filter(x => t - x.t < 48 * 3600 * 1000);
               if (c.id === me.id) break;
-              if (b.startsWith('claiming')) stack.push(c);
+              if (b.startsWith('claiming')) stack.push({ c, t });
               else if (b.startsWith('releasing')) stack.pop();
+              else if (proofTask && b.startsWith('progress') && stack.length) stack[0].t = t;
             }
             if (body.startsWith('claiming')) {
               if (stack.length) {
