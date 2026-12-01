@@ -242,11 +242,11 @@ L2: reverse paths from the reader members (first legal step each time)
     S_2: [(29, 6), ('H1', 28, 2), ('H1', 27, 7), ('H2', 26, 3), ('H2', 25, 8), ('H2', 24, 13), ('H2', 23, 9), ('H2', 22, 14), ('H2', 21, 10), ('H1', 20, 6), 'stuck']
 
 L2 full search (ladder/l2_paths.py, l2_terminals.py, l2_reasons.py): exhaustive over reverse steps, no path from S_0, S_1 or S_2 reaches the single edge.
-Traceback (most recent call last):
-  File "/home/user/open-problems-lab/explorer/erdos757/aprime/ladder/l2_terminals.py", line 4, in <module>
-    import saturated_ladder as S
-ModuleNotFoundError: No module named 'saturated_ladder'
-Traceback (most recent call last):
-  File "/home/user/open-problems-lab/explorer/erdos757/aprime/ladder/l2_reasons.py", line 4, in <module>
-    import saturated_ladder as S
-ModuleNotFoundError: No module named 'saturated_ladder'
+S_0 nodes 84 NO path within budget; deepest stuck path: [('start', 11, 6), ('H1', 10, 2), ('H1', 9, 7), ('H2', 8, 3), ('H2', 7, 8), ('H1', 6, 4)]
+S_1 nodes 422 NO path within budget; deepest stuck path: [('start', 20, 6), ('H1', 19, 2), ('H1', 18, 7), ('H2', 17, 3), ('H2', 16, 8), ('H2', 15, 4), ('H2', 14, 9), ('H2', 13, 5), ('H1', 12, 10)]
+S_2 nodes 2117 NO path within budget; deepest stuck path: [('start', 29, 6), ('H1', 28, 2), ('H1', 27, 7), ('H2', 26, 3), ('H2', 25, 8), ('H2', 24, 13), ('H2', 23, 9), ('H2', 22, 14), ('H2', 21, 10), ('H2', 20, 15), ('H1', 19, 11)]
+S_0 labelled nodes 36 terminal (n, slack, degrees): count {(6, 4, (2, 2, 2, 2, 2, 2)): 2}
+S_1 labelled nodes 144 terminal (n, slack, degrees): count {(12, 10, (2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3)): 1, (13, 5, (2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3)): 3}
+S_2 labelled nodes 576 terminal (n, slack, degrees): count {(20, 15, (2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3)): 1, (19, 11, (2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3)): 1, (21, 10, (2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3)): 3, (20, 6, (2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3)): 3}
+S_1 stuck rungs: reasons H2 fails {'linear': 96}
+S_2 stuck rungs: reasons H2 fails {'linear': 192}
