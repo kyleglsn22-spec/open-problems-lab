@@ -1,0 +1,20 @@
+H1:
+    ('blocks', 14, 'j', 0, 'N cell (n,m,tau)', (10, 8, 4), 's(N)', 2, 'N not an atom') 1
+    ('blocks', 14, 'j', 1, 'N cell (n,m,tau)', (10, 7, 4), 's(N)', 1, 'N atom') 1
+    ('blocks', 14, 'j', 1, 'N cell (n,m,tau)', (10, 7, 4), 's(N)', 1, 'N not an atom') 10
+    ('slack 1', 10, 'j', 0, 'N cell (n,m,tau)', (6, 3, 2), 's(N)', 3, 'N not an atom') 1
+    ('slack 1', 12, 'j', 0, 'N cell (n,m,tau)', (8, 6, 3), 's(N)', 3, 'N not an atom') 2
+    ('slack 1', 12, 'j', 1, 'N cell (n,m,tau)', (8, 5, 3), 's(N)', 2, 'N not an atom') 37
+H2:
+    ('distinct R sides', 815) 0
+    ('s(R)', 6, 'FLEX single holds', True, 'pair failures', ((('adjacent', 'deg sum in R_P <= 5'), 1),)) 76
+    ('s(R)', 6, 'FLEX single holds', True, 'pair failures', ()) 412
+    ('s(R)', 7, 'FLEX single holds', True, 'pair failures', ((('adjacent', 'deg sum in R_P <= 5'), 1),)) 424
+    ('s(R)', 7, 'FLEX single holds', True, 'pair failures', ((('adjacent', 'deg sum in R_P <= 5'), 2),)) 231
+    ('s(R)', 7, 'FLEX single holds', True, 'pair failures', ((('adjacent', 'deg sum in R_P <= 5'), 3),)) 158
+    ('s(R)', 7, 'FLEX single holds', True, 'pair failures', ()) 341
+H3:
+    (17, 'routable') 441350
+    (19, 'N has a leaf (skipped)') 3
+    (19, 'routable') 2341920
+H3 failure examples:
