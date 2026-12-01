@@ -400,19 +400,22 @@ Setting: CONJB (S1)–(S4), H⁺ = L + efx with s(H⁺) = −2 and X = {e, f, x}
 **Lemma K2.** For no point v is H⁺ − v a disjoint union of 14-point blocks. So caveat (K2) of CONJB holds everywhere.
 
 *Proof.* Suppose H⁺ − v is the disjoint union of b blocks B_1, …, B_b, and let d be the degree of v.
-- Since W(B_i) = 54 = 9τ(B_i), we have s(H⁺) = 3 + d + 54b − 9τ(H⁺). From s(H⁺) = −2 and τ(H⁺) ≤ 6b + 1 we get
-  d ≤ 4.
-- From τ(H⁺) ≥ 6b we get τ(H⁺) = 6b + 1. Hence no choice of minimum transversals T_i of the blocks covers all edges
-  at v.
-- Call an edge at v *inside* B_i when its two other points lie in B_i.
-- In L, the set B_i ∪ {v} spans the edges of B_i other than efx (12, or 11 if efx ⊆ B_i) plus the inside edges of
-  L at v. Sparsity of L gives at most 13 edges. So B_i receives at most one inside L-edge, or two if efx ⊆ B_i.
-- Adding efx back (when it is an edge at v), every block receives at most **two** inside edges of H⁺.
+- H⁺ has 14b + 1 points and 12b + d edges, so 9τ(H⁺) = 54b + 5 + d. Then τ(H⁺) ≥ 6b and τ(H⁺) ≤ 6b + 1 force
+  **d = 4** and τ(H⁺) = 6b + 1. Hence no choice of minimum transversals T_i of the blocks covers all edges at v.
+- Call an edge at v *inside* B_i when its two other points lie in B_i. Sparsity of L on B_i ∪ {v} allows at most 13
+  edges.
+  - If v ∉ X, efx lies in one block B_0. Then B_0 − efx has 11 L-edges, so B_0 takes at most two inside edges at v,
+    and every other block at most one.
+  - If v ∈ X, every block lies in L, so each takes at most one inside L-edge at v, plus efx itself when e and f share
+    a block.
+
+  Either way, every block receives at most **two** inside edges of H⁺.
 - Assign each edge at v to one block that contains one of its other points, with at most two edges per block. By
   Hall's theorem this is possible: a set S of edges that meets only one block consists of inside edges, so |S| ≤ 2;
-  otherwise |S| ≤ d ≤ 4 ≤ 2·(number of blocks met).
-- In each block pick one assigned point per assigned edge, so at most two points. By Fact P (README.md) they lie in a
-  common minimum transversal T_i.
+  otherwise |S| ≤ d = 4 ≤ 2·(number of blocks met).
+- In each block pick, for each assigned edge, its point in that block, so at most two points. By Fact P (README.md,
+  checked on all ten 14-point sets by `block_pairs.py`) any two points of a block, co-edged or not, lie in a common
+  minimum transversal T_i.
 - The union of the T_i covers every edge at v, so τ(H⁺) = 6b. Contradiction. ∎
 
 **Lemma XD.** Each point of X has degree at most 3 in H⁺.
