@@ -402,8 +402,9 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   s(R) ≡ −2 − W(F) − t (mod 9), because every term of the exact formula is congruent to W(F) + s + t and the maximum
   is exactly −2. This removes the F₇ t = 6 slacks 1, 10, 19, so what is left is F₇ t = 5 {3, 12}, F₇ t = 6 {2, 11, 20}
   and Q8 {7, 16}. Data: sub-webs R + links + part of L[P] = F − efx (in Q by heredity), with X forced in L, kill nothing
-  beyond CG at any position of efx (`conjb_doorlp_sub.py`). Realisation test R-1 (`conjb_r1_realise.py`): no Q8-free
+  beyond CG at any position of efx (`conjb_doorlp_sub.py`). Realisation test R-1 (data, necessary conditions only; `conjb_r1_realise.py`): no Q8-free
   slack-1/2 class in the near-tight list (connected, slack 2 up to 17 points, slack 1 up to 19) carries six pairs
   meeting the hull conditions for F₇ t = 6. Idea credit: the internal idea seat proposed sub-webs and R-1.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 4005; CG proof checked, incl. the mixed case; sub-web and R-1 runs reproduced, R-1
+  independently re-implemented on all classes up to 12 points; fix applied: full sub-web log regenerated).
