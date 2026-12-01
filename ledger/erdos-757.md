@@ -276,4 +276,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   triple cases are cut down to degree sums 9 (s = 1) and 9 or 10 (s = 2), with M − I made of blocks plus non-block
   parts of total slack 1 or 2. Data check on all classes up to 12 points: 0 violations.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 3893).
