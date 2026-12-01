@@ -370,4 +370,5 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   needs a_ij ≤ −5 − s(R) for every pair, so s(R) ≤ 3, while (S-a) has s(R) = 4. Data: 5,740 circuits up to 11
   points, no exception (`gad_d2_check.py`). With 757-33 and 757-36, no star case is left.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 3995; D2 checked by hand and the data rerun; wording fix applied: the twelve circuits
+  with a pair at −10 have W_ij ≅ F₇ and lie outside the setting, so "every pair ≥ −8" is open, not refuted).

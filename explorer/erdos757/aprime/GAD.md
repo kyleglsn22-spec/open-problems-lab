@@ -401,7 +401,8 @@ transversal X of W_ij plus d_i, d_j meets every edge of Z, so τ_Z(d_i, d_j) ≤
 - If every pair of doors lies in a common edge, these three edges are distinct (the doors are not collinear), and
   each door lies in exactly two of them. So for a pair i, j, both edges at the third door d_k are deleted in W_ij,
   and d_k is an isolated point of W_ij. W_ij has c − 1 points and c − 3 edges, so a_ij ≥ s(W_ij) − 9. An isolated
-  point is a non-block component, so (S1) gives s(W_ij) ≥ 1 and a_ij ≥ −8. ∎
+  point is a non-block component, so (S1) gives s(W_ij) ≥ 1 and a_ij ≥ −8. (Deleting the isolated door too and
+  using slack ≥ 0 gives a_ij ≥ −6.) ∎
 
 **Theorem G12.** The star family (S-a) does not occur. More generally, if the three doors carry one-door links of a
 single outside piece R in regime (I), and they are not collinear, then s(R) ≤ 3.
@@ -415,7 +416,9 @@ Remarks.
   impossible), without the gadget work of G6–G8.
 - Data: `gad_d2_check.py` (`results/gad_d2_check_11.log`) builds 5,740 circuits with three doors up to 11 points
   (Y + g with Y from the class list). No non-adjacent pair has a_ij < −8, and every non-collinear circuit has a pair
-  with a_ij ≥ −8. Twelve non-collinear circuits do have a pair at −10, so "some pair" cannot be "every pair".
+  with a_ij ≥ −8. Twelve non-collinear circuits have a pair at −10. In all twelve, W_ij is a copy of F₇, so it is
+  not in Q and these circuits lie outside the setting. In the setting every adjacent pair has a_ij ≥ −9 (the count
+  above with c − 3 edges). Whether every pair has a_ij ≥ −8 is open.
 - With collinear doors the pair bound is only a_ij ≥ −9 (W_ij loses the door edge too, and the third door keeps
   its other edge). That is why (S-b) needed the extra step through Y0 in G11.
 
