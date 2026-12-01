@@ -343,12 +343,56 @@ What G10 does not cover:
 - P = 11, which gives no smaller L′.
 So (S-b) at s = 5 stays open, and it needs an argument that uses the rest of L, not a local exchange.
 
+## G11. (S-b) at slack 5 is dead (proved; notes 757-36)
+
+Setting: CONJB Part I under (K1), (K2). H⁺ = L + efx has a unique circuit C with point set S0, |S0| = c + 1, and
+Z = H⁺[S0] has c edges. The doors d1, d2, d3 are the three points of circuit-degree 2. In (S-b) they form an edge
+d1d2d3 of L, so each door lies in exactly one other edge e_i of Z, and e_i ≠ e_j (two doors in one more edge would
+break linearity). By G9, the outside is one piece R, a block minus the tripod edge, with s(R) = 5 and three
+one-door links. Notation as in CONJB: a(D) = 4c + 3 − 9τ_Z(D), where τ_Z(D) is the least transversal of Z
+containing D, and a0 = a(∅) = s(Z).
+
+**Step 1 (what (S-b) at s = 5 needs).** The exact formula (CONJB) gives s(H⁺) = max over D'' ⊆ D of
+a(D'') + β(D''), where β(D'') = W(R) + 3 − 9·(least transversal of R meeting the pairs of the links whose door is not
+in D''). R is in regime (I) with s(R) = 5, so β = s(R) + 3 = 8 if |D''| ≥ 2, and β = 8 − 9 = −1 if |D''| ≤ 1.
+Since s(H⁺) = −2, D'' = ∅ gives a0 ≤ −1, and C0 (L ≠ Y here) gives a0 ≥ −1, so a0 = −1. Each pair D'' = {d_i, d_j}
+gives a_ij ≤ −10, so τ_Z(d_i, d_j) ≥ τ(Z) + 1. This is σ(Z) = −3 in the language of CASEB §11.
+
+**Step 2 (Y0).** Let Y0 = Z − d1d2d3 (an edge deletion, so Y0 keeps all c + 1 points) and t = τ(Z) − 1. Y0 is in Q: it is linear and F₇/Q8-free as part of H⁺, and
+sparse because removing an edge of the unique circuit leaves H⁺ sparse. It has fewer points than L (R is not
+empty), so (S1) applies to it and to its subgraphs. τ(Y0) is τ(Z) or t. If it were τ(Z), then
+s(Y0) = s(Z) − 1 = −2, against (S1). So τ(Y0) = t and s(Y0) = 3(c + 1) + (c − 1) − 9t = a0 + 8 = 7.
+
+**Step 3 (a pair of doors).** Fix i ≠ j and let W = Y0 − e_i − e_j, with the now isolated points d_i, d_j deleted.
+W is in Q (a subgraph of Y0) and has c − 1 points and c − 3 edges: by Lemma CI only the doors have
+circuit-degree 2, so every other point of e_i or e_j keeps an edge in W. (Deleting further isolated points would
+only lower s(W).)
+- If τ(W) ≤ t − 1, take a transversal X of W of that size. Then X + d_i + d_j meets every edge of Z: d_i meets the
+  door edge and e_i, d_j meets e_j, and X meets the rest. So τ_Z(d_i, d_j) ≤ t + 1 = τ(Z), against Step 1.
+- So τ(W) = t, and s(W) = 3(c − 1) + (c − 3) − 9t = s(Y0) − 8 = −1, against (S1).
+
+Either way there is a contradiction. ∎
+
+Steps 2 and 3 use only (S1) in its weakest form, slack ≥ 0 for members of Q with fewer points than H. They do
+not use T\*, F3 or the forcedness of the doors.
+
+**Theorem G11.** The collinear-door stars (S-b) do not occur at any piece slack. G9 killed s(R) = 4, and this section
+kills s(R) = 5. With G8, this leaves (S-a) as the only star case in the sparsity blocker.
+
+Remarks.
+- Only one pair of doors is used, and forcedness of the doors is not used. The general form is this: if a0 = −1
+  (with Z, Y0 as above and the doors pairwise joined by the edge d1d2d3), then a_ij = a0 for every pair. The 9-point
+  circuit in `results/conjb_sb.log` has a0 = −1 and a_ij = −1, as it must.
+- G10 showed that a local exchange cannot do this. The argument here instead uses the hull side Z, a part of the web
+  outside the block.
+
 ## What is left for GAD
 
 1. Nothing for regime (I) in the hull setting: it is the star only (G8).
 2. The star pieces in the sparsity blocker: (S-a) is untouched. (S-b) is reduced by G9 to s(R) = 5 with R a block
    minus a tripod, which means L contains a block attached to the rest only at the doors. G10: no replacement
-   gadget with at most 10 new points does the job, so this case needs the rest of L.
+   gadget with at most 10 new points does the job. G11 kills it with the hull side, so (S-b) is dead and only
+   (S-a) is left.
 
 ## Files
 
