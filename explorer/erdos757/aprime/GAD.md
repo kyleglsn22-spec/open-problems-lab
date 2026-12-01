@@ -259,8 +259,8 @@ of R.
 *Proof.*
 - T1 uses only the regime-(I) profile.
 - *Linear.* The pendant edges pairwise share only y, and the tripod edge meets each of them only in z_i.
-- *Sparse.* Use the count of T2. With |Z′| = 3 and t = 3, S contains {y, x1, x2, x3}. If e[S] ≥ 1, SP gives
-  e[S] ≤ |S| − 3. If e[S] = 0, then t = 3 ≤ |S|. The other cases are as in T2: two star pairs span 3 points.
+- *Sparse.* Use the count of T2. With |Z′| = 3 and t = 3, S contains {y, x1, x2, x3}, and SP gives
+  e[S] ≤ |S| − 3. The other cases are as in T2: two star pairs span 3 points.
 - *No Q8.* As in T2.
 - *F₇.* A copy through some z_i uses all four new edges, as in T2. These cover exactly the 7 points z1, z2, z3, y,
   x1, x2, x3, so the copy has one more edge on these points.
