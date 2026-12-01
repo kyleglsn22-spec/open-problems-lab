@@ -363,3 +363,11 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
 
   Internal audit: pass (PR 3994; Step 1 rechecked against CONJB's exact formula and C0, Y0 ∈ Q via the unique
   circuit, pair argument checked; nit applied: why W has c − 1 points, by Lemma CI).
+- 2026-12-01: Notes 757-37 (`aprime/GAD.md` §G12, a hand proof plus a data check; idea credit: the idea seat chose
+  (S-a) and suggested deleting door edges on the hull side). **The star family (S-a) is dead.** Lemma D2: if the
+  three doors of the hull circuit Z are not collinear, some pair has a_ij ≥ −8 (delete the two doors and their
+  edges, then apply (S1); when all three pairs share edges, the third door becomes isolated). A regime-(I) piece
+  needs a_ij ≤ −5 − s(R) for every pair, so s(R) ≤ 3, while (S-a) has s(R) = 4. Data: 5,740 circuits up to 11
+  points, no exception (`gad_d2_check.py`). With 757-33 and 757-36, no star case is left.
+
+  Internal audit: pending.

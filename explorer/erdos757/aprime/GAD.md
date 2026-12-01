@@ -386,13 +386,46 @@ Remarks.
 - G10 showed that a local exchange cannot do this. The argument here instead uses the hull side Z, a part of the web
   outside the block.
 
+## G12. (S-a) is dead: two doors that do not share the door edge (proved; notes 757-36)
+
+Same setting as G11 (CONJB Part I under (K1), (K2)), but now the doors need not form an edge. Each door d_i lies in
+exactly two edges of Z.
+
+**Lemma D2.** If d1d2d3 is not an edge of Z, then a_ij ≥ −8 for some pair i < j.
+
+*Proof.* For a pair i, j let W_ij = Z − d_i − d_j (delete the two points and their edges). W_ij is in Q, because
+deleting edges of the unique circuit leaves H⁺ sparse, and it has fewer points than H, so (S1) applies to it. A
+transversal X of W_ij plus d_i, d_j meets every edge of Z, so τ_Z(d_i, d_j) ≤ τ(W_ij) + 2.
+- If d_i and d_j lie in no common edge, W_ij has c − 1 points and c − 4 edges, so
+  a_ij = 4c + 3 − 9τ_Z(d_i, d_j) ≥ 4c + 3 − 9τ(W_ij) − 18 = s(W_ij) − 8 ≥ −8.
+- If every pair of doors lies in a common edge, these three edges are distinct (the doors are not collinear), and
+  each door lies in exactly two of them. So for a pair i, j, both edges at the third door d_k are deleted in W_ij,
+  and d_k is an isolated point of W_ij. W_ij has c − 1 points and c − 3 edges, so a_ij ≥ s(W_ij) − 9. An isolated
+  point is a non-block component, so (S1) gives s(W_ij) ≥ 1 and a_ij ≥ −8. ∎
+
+**Theorem G12.** The star family (S-a) does not occur. More generally, if the three doors carry one-door links of a
+single outside piece R in regime (I), and they are not collinear, then s(R) ≤ 3.
+
+*Proof.* In regime (I), β(D'') = s(R) + 3 when |D''| ≥ 2, as in G11 Step 1 (at most one pair has to be met, and
+each pair meets a minimum transversal of R). By the exact formula, −2 = s(H⁺) ≥ a_ij + s(R) + 3 for every pair, and
+Lemma D2 gives s(R) ≤ 3. (S-a) has s(R) = 4 (R = G0, CASEB §10.2). ∎
+
+Remarks.
+- This also gives regime (I) with non-collinear doors directly from CASEB §8.3 (3 ≤ s(R) ≤ 5) and §10.2 (s = 3 is
+  impossible), without the gadget work of G6–G8.
+- Data: `gad_d2_check.py` (`results/gad_d2_check_11.log`) builds 5,740 circuits with three doors up to 11 points
+  (Y + g with Y from the class list). No non-adjacent pair has a_ij < −8, and every non-collinear circuit has a pair
+  with a_ij ≥ −8. Twelve non-collinear circuits do have a pair at −10, so "some pair" cannot be "every pair".
+- With collinear doors the pair bound is only a_ij ≥ −9 (W_ij loses the door edge too, and the third door keeps
+  its other edge). That is why (S-b) needed the extra step through Y0 in G11.
+
 ## What is left for GAD
 
 1. Nothing for regime (I) in the hull setting: it is the star only (G8).
 2. The star pieces in the sparsity blocker: (S-a) is untouched. (S-b) is reduced by G9 to s(R) = 5 with R a block
    minus a tripod, which means L contains a block attached to the rest only at the doors. G10: no replacement
-   gadget with at most 10 new points does the job. G11 kills it with the hull side, so (S-b) is dead and only
-   (S-a) is left.
+   gadget with at most 10 new points does the job. G11 kills it with the hull side, so (S-b) is dead. G12 kills
+   (S-a) with a pair-of-doors count. No star case is left.
 
 ## Files
 
@@ -402,6 +435,7 @@ Remarks.
 - `gad_tripod_blocks.py`, `results/gad_tripod_blocks.log`: the finite check in G8.
 - `conjb_sb_gadget.py`, `results/conjb_sb_gadget.log`, `conjb_sb_replace.py`, `results/conjb_sb_replace.log`: the
   finite checks in G10.
+- `gad_d2_check.py`, `results/gad_d2_check_11.log`: data for Lemma D2 (G12).
 
 ## G5. Which class conditions the gadget bounds use (data, `gad_relax.py`)
 

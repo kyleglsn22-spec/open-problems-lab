@@ -1,0 +1,15 @@
+circuits with 3 doors 5740
+collinear 60
+collinear: min over pairs of a_ij = -1 3
+collinear: min over pairs of a_ij = -2 50
+collinear: min over pairs of a_ij = -6 7
+non-adjacent pairs 13383
+not collinear 5680
+not collinear: min over pairs of a_ij = -1 38
+not collinear: min over pairs of a_ij = -10 12
+not collinear: min over pairs of a_ij = -2 5096
+not collinear: min over pairs of a_ij = -5 4
+not collinear: min over pairs of a_ij = -6 483
+not collinear: min over pairs of a_ij = 0 2
+not collinear: min over pairs of a_ij = 3 38
+not collinear: min over pairs of a_ij = 7 7
