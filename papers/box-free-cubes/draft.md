@@ -30,8 +30,8 @@ and they conjectured `m(11) = 8`.
 
 A box-free 11-cube was then posted publicly with a Lean proof [J]. It is diagonally circulant:
 `colour(x,y,z) = M[(x − z) mod 11][(y − z) mod 11]` for an `11 × 11` table `M`. So `m(11) = 0`, which answers
-Problem 1, refutes the conjecture, and gives `N ≥ 11`. **That 11-cube is not ours.** We later found a different
-symmetric 11-cube independently (§2.1), after [J] was public.
+Problem 1, refutes the conjecture, and gives `N ≥ 11`. **That 11-cube is not ours.** We later found an 11-cube
+with extra symmetry (9 bits) independently (§2.1), after [J] was public.
 
 ### 1.3 Why the ceiling is 20
 
@@ -50,9 +50,9 @@ needs
 
   `n² · q(n)  ≤  2 · C(n,2) · z(n)`.
 
-| n | needed `n²q(n)` | allowed `2C(n,2)z(n)` | z(n) | slack |
+| n | needed `n²q(n)` | allowed `2C(n,2)z(n)` | z(n) | slack (share of allowed) |
 | --- | --- | --- | --- | --- |
-| 16 | 14,336 | 16,080 | 67 | 12% |
+| 16 | 14,336 | 16,080 | 67 | 10.8% |
 | 19 | 29,241 | 30,096 | 88 | 2.8% |
 | 20 | 36,000 | 36,480 | 96 | 1.3% |
 | 21 | 44,100 | 44,100 | 105 | 0 |
@@ -139,7 +139,7 @@ The 16-cube is perfectly balanced: every line has exactly 8 red points, so its s
 
 ---
 
-## 3. Other routes to 16: pairs and singles
+## 3. Pairs and singles, and growing cores
 
 ### 3.1 The pairs-and-singles family
 
@@ -156,12 +156,16 @@ coordinate that is the second member of its pair:
 
 So every colouring sits somewhere on this scale, and the number of pairs measures how much doubling structure it has.
 
-### 3.2 A hybrid 16-cube with 7 pairs and 2 singles (new)
+### 3.2 Seven pairs and two singles gives a doubled cube again
 
 With `p = 7` and `s = 2`, SAT finds a table `T` (729 unknown values instead of 4,096) in 14 s, giving a box-free
 16-cube (`explorer/box-free/extend/cube16_pairs7_singles2.txt`, `pairs_singles.py 7 2`; 0 monochromatic boxes by
-brute force). Its 14 × 14 × 14 core is a doubled 7-cube, and its two single slices on each axis are themselves
-doubled in the other two directions.
+brute force). Its 14 × 14 × 14 core is a doubled 7-cube. **But it is not a new kind of 16-cube:** on every axis the
+two single slices turn out to be complementary to each other, so each axis splits into 8 complementary pairs, and
+after renumbering the cube is a doubled 8-block (the 8-block has no affine box). The solver re-found the doubled type
+of §2.4 by itself. Whether `p = 7, s = 2` always forces this is open: asking for the two singles *not* to be
+complementary on one axis did not finish in 25 minutes, against 14 s without that condition. The genuinely
+non-doubled 16-cubes we know come from growing cores (§3.3).
 
 ### 3.3 Growing doubled cores freely
 
@@ -175,10 +179,11 @@ We also asked whether a doubled cube can be the *core* of a larger colouring wit
 | doubled 14 | (2,2,2) | satisfiable | a 16-cube that is not doubled |
 | doubled 14 | (3,3,0), (3,3,2), (3,3,3) | unsatisfiable (3 samples each) | none |
 | doubled 12 | (4,4,4) | satisfiable | another non-doubled 16-cube |
-| doubled 12 | (5,5,5) | unsatisfiable (1 sample) | none |
+| doubled 12 | (5,5,5) | unsatisfiable (1 sample; a second did not finish in 28 min) | none |
 | doubled 10 | (6,6,6) | unsatisfiable (1 sample) | none |
 
-Every route reaches 16, and none reached 17. Free new slices include every possible formula for them, so these
+Every route reaches 16, and none reached a 17-cube; doubled 14 does reach the boxes `17 × 16 × 16` and
+`18 × 16 × 16` with `(3,2,2)` and `(4,2,2)`, but never `+3` on two axes. Free new slices include every possible formula for them, so these
 negative results also cover pairs-and-singles tables built on those cores (for the sampled cores).
 
 ---
@@ -223,8 +228,8 @@ C4 together with the reduction gives: **no doubled 16-cube can gain a slice on t
 doubled 16-cube.** (The reduction is audited, PR 3888.)
 
 *Evidence.* C4 held in 140 of 140 sampled tests (our block and 20 random blocks). With 3 levels instead of 4 the
-extension always exists, so 4 is the threshold. The obstruction is global: shrinking the residue grid keeps an `8 × 8`
-or `7 × 8` core in all 12 cases tried, so there is no small local reason.
+extension existed in every test (some block extends, `joint3.py 3`, and 40 of 40 samples on our cube, `perf.py 3`),
+so 4 appears to be the threshold.
 
 *Status: computer-verified (SAT verdicts, no proof certificates).* `explorer/box-free/extend/c4chunk.py` splits the
 full check into 512 pieces, using sound symmetry breaking (per-residue slice swaps, then double-lex order). **All 512
@@ -250,7 +255,7 @@ symmetric searches.
 The research direction, the questions asked and the decisions about what to pursue were Christopher Gilson's. The
 searches, proofs and write-up were produced with AI assistance (Claude, Anthropic), including an in-house audit
 process in which a separate AI session re-derives each proof and re-runs each computation before it is recorded.
-Ben Bailey (RocketSloth) ran helper search chunks for this project on their own computer, also with AI assistance,
+Ben Bailey (RocketSloth) ran helper search chunks for this project, also with AI assistance,
 including chunks of the 17/18-cube symmetric searches and the `k = 9` doubling search. We thank Jeremy Alm for the
 problem and for correspondence. The box-free 11-cube of [J] predates our work and is credited to its author.
 
