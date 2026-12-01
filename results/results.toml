@@ -1241,3 +1241,14 @@ note = "Not a proof of 5/9: the reductions land on F3, which is open, and the at
 prs = [3870]
 links = [["STRUCTURE.md", "explorer/erdos757/aprime/STRUCTURE.md"], ["ledger", "ledger/erdos-757.md"]]
 
+
+[[result]]
+kind = "ours"
+date = "2026-12-01"
+title = "Box-free bricks: N(3,8) = N(4,8) = 84 (Alm–Miller Problem 3)"
+line = "Explicit box-free 2-colourings of 3×8×84 and 4×8×84 meeting the layer bound, built by one-axis doubling (42 layers with disjoint monochromatic-rectangle positions plus their colour flips)."
+status = ["computer search", "audited"]
+novelty = "unknown"
+note = "First published explicit constructions as far as we know (not in Alm–Miller arXiv 2611.19635 or their certificate repo). Cooper–Fenner–Purewal (2011) mention unlisted matching lower bounds, so the values may have been known. 5×7 (Alm–Miller conjecture 50, bound 52) is open; helper tasks #3979–#3984."
+prs = [3978]
+links = [["certs", "explorer/box-free/brick57/certs/"], ["README", "explorer/box-free/brick57/README.md"]]
