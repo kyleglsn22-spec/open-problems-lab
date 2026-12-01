@@ -284,4 +284,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   s ∈ {4, 5}. Lemma 2P (idea seat): in a slack-1 member, any two edge-free pairs share a minimum transversal. CO-OPT
   for triples at slack 1–2 parked.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 3895), size-range wording added.

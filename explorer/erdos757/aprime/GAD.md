@@ -104,8 +104,10 @@ joins on {a,b},{d,e} and {b,c},{d,e}, and also FD at the forced point b (d_R(b) 
 ## G6. Three pendant edges: s ≥ 4 for every regime-(I) shape, without J-Q (proved)
 
 **Lemma P3.** In regime (I), whatever the shape (N = 4, 5 or 6), s(R) ≥ 4. This uses F3 for members of Q with at most
-|R| + 3 points, and T\* up to |R| + 4 points. Both hold inside a smallest F3 counterexample, which has more than
-|R| + 3 points.
+|R| + 3 points, and T\* up to |R| + 4 points. Both hold in the CONJB/CASEB setting. There L = H⁺ − efx, the piece R
+lies outside the hull S0, and |S0| = c + 1 ≥ 4, so |L| ≥ |R| + 4. F3 holds below the smallest F3 counterexample, whose
+L-part has at least |R| + 4 points. T\* up to |R| + 4 ≤ |L| comes from the ambient hypothesis that T\* holds below
+the T\* counterexample, which is larger than L.
 
 *Proof.*
 1. Let R⁺ = R + z1 ∪ P1 + z2 ∪ P2 + z3 ∪ P3, with z1, z2, z3 new points.
