@@ -260,3 +260,12 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   Internal audit: pass (PR 3879), fixes applied: G4 now assumes T* up to |R| + 4 explicitly; Lemma 8 citation and
   the u-argument in G4.3 tightened. G5 (relaxation data) and `saturated_ladder.py` were added after the review and
   are unaudited data.
+
+- 2026-12-01: Notes 757-28 (`aprime/STARS.md`). Star account: s = def + max over star partitions of Σ(4k − 9)
+  (exact), and its two-stage form for maximum degree ≤ 3. Lemma J-count (proved). Conjecture CO-OPT: in a connected
+  member of Q with slack ≤ 2, every set of pairwise non-adjacent points of degree ≥ 3 lies in a minimum
+  transversal. No failure on the near-tight classes to 19 points (22,544 non-trivial sets). Over all slacks to 12
+  points the first failure is at slack 6 (|I| = 2). This is a regularity statement, not a step to A′ by itself.
+  Idea credit: idea seat (on-call 39).
+
+  Internal audit: pass (PR 3887).
