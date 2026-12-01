@@ -536,6 +536,7 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
 - `JOBA.md` and its scripts (`joba_d2.py`, `joba_d2_shapes.py`, `joba_r3.py`, `joba_r3s.py`, `joba_q56.py`, `joba_expand.py`, `joba_nest.py`, `joba_cuts.py`, `joba_cuts2.py`, `joba_mixed.py`): notes 757-23, see the data section of `JOBA.md`.
 - `EDGE3.md` and its scripts (`joba_edge3.py`, `joba_f123.py`, `joba_cuts3.py`, `joba_cuts3b.py`): notes 757-24, see the data section of `EDGE3.md`.
 - `STRUCTURE.md`: notes 757-26, the assembled conditional structure theorem (no new mathematics).
+- `joba_sk.py` (`results/joba_sk.log`): skeleton-lens checks S1–S2 after 757-26, unaudited data.
 - `NEGATIVE.md` and its scripts (`joba_g1.py`, `joba_g2.py`, `joba_p4.py`, `joba_h123.py`, `joba_h1b.py`, `joba_k2.py`, `joba_k2_verify21.py`, `joba_k3.py`, `joba_mix.py`, `joba_moves.py`, `joba_t1.py`, `joba_t3.py`, `joba_t4.py`, `joba_x1.py`, `joba_x2.py`): notes 757-25.
 - `edge_drop.py` (`results/edge_drop_11.log`, about 1.5 minutes; `results/edge_drop_12.log`, about 3 minutes from a cached class list): Lemma 14.
 

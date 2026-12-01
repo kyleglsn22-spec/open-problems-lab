@@ -1150,3 +1150,13 @@ Words we use:
   every species plays the same role, a closed formula for the first Lyapunov coefficient shows at most 1 small cycle,
   stable whenever everything else is stable. Internal audit: pass. Proof: PR #3113,
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv4-cycle-caps.md).
+- **2026-11-30, about 7:15 PM ET. Erdős #757: a conditional structure theorem for a smallest counterexample to T\*
+  (the Q8-free strengthening that would give 5/9 exactly).** A counterexample to T\* that is least in (n, m) has at
+  least 29 points and no cut vertex, and every edge is critical. If it has a leaf, or splits apart when at most two
+  edges are cut, then a smaller member violates the open statement F3 ("a connected slack-6 member of Q has at most
+  two forced points"). So, given F3, it must be an "atom" on 29 or more points. This is a conditional structure
+  result, **not progress on the value 5/9 itself**: both reductions land on F3, which is unproved, and the atom case
+  is open (we also found that slack-1 atoms exist at 21 points, so atoms cannot be bounded in size). Hand proofs
+  plus computation up to 28 points. Internal audit: pass. Proof: PR #3870,
+  [STRUCTURE.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/aprime/STRUCTURE.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-757.md).
