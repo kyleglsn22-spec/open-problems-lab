@@ -4,3 +4,5 @@
 {"version": "box-free/c4chunk.py v1", "chunk": 39, "cube": 315, "result": "UNSAT", "secs": 398.2}
 {"version": "box-free/c4chunk.py v1", "chunk": 39, "cube": 316, "result": "UNSAT", "secs": 57.5}
 {"version": "box-free/c4chunk.py v1", "chunk": 39, "cube": 317, "result": "UNSAT", "secs": 1988.6}
+{"version": "box-free/c4chunk.py v1", "chunk": 39, "cube": 318, "result": "UNSAT", "secs": 6615.2}
+{"version": "box-free/c4chunk.py v1", "chunk": 39, "cube": 319, "result": "UNSAT", "secs": 74.4}
