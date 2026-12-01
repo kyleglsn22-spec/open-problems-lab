@@ -346,3 +346,49 @@ test itself is not vacuous. Caveats:
 
 At s = 2 the obstruction is that small webs have few "hard" triples of pairs (three pairs that no minimum
 transversal meets together). For example, 1,213 of the 7,244 slack-2 classes on 17 points have none.
+
+## 11. Realisation tests for every smallest survivor (notes 757-42; idea seat's R-2 to R-4; data only)
+
+These are necessary-condition tests. The pairs P_i of the links must sit in a real web R in a way that satisfies the
+hull lower bounds 9c(U_D) ≥ a(D) + s + t + 2 together with the (V)/(P) upper bounds. None of them is a proof.
+
+**R-2, hard triples (`conjb_r2_hard.py`, `results/conjb_r2_hard_s2.log`).** At s = 2 the F₇ t = 6 profile needs six
+hard triples of pairs, in a fixed pattern. A triple is hard if no minimum transversal of R meets all three pairs. The
+table gives, for each Q8-free slack-2 class in the near-tight list, the largest number of hard triples among six
+distinct non-co-edged pairs with single costs 0.
+
+| points | max hard triples on six pairs (number of classes) |
+|---|---|
+| 8 | 6 (2) |
+| 10 | 2 (9), 3 (10), 4 (30), 5 (6), 6 (13), 7 (3) |
+| 15 | 2 (26), 3 (4) |
+| 17 | 0 (1,213), 2 (5,871), 3 (156), 4 (4) |
+
+So the small webs fail on the pattern and the 4-set conditions, and from 15 points on they fail on the count. Two
+hard triples sharing two pairs, which the pattern needs (145 and 146), do occur. A remark on hardness at s = 2: it can
+already start at pairs. With c({i}) = c({j}) = 0 and c({i, j}) = 1, neither leaf of R_{ij} is forced, so (V) allows
+it.
+
+**R-3, disconnected R (`conjb_r3_disconnected.py`, `results/conjb_r3_disconnected.log`).** Slack adds over
+components, so a disconnected R of slack ≤ 2 is blocks plus one slack-1 or slack-2 component, or blocks plus two
+slack-1 components. Pairs may lie inside or across components. No hits for:
+- a block plus a slack-2 class of ≤ 10 points (657 unions);
+- a block plus a slack-1 class of ≤ 10 points (45 unions);
+- two slack-1 classes of ≤ 10 points (15 unions).
+
+Not covered: a block plus two slack-1 classes (too slow), more than one block, and larger components.
+
+**R-4, the other smallest survivors (`conjb_r4_realise.py`, `results/conjb_r4_realise_12.log`).** The hull and
+(V)/(P) bounds are taken in general form, for every door set. The test checks c(U) ≤ j through transversals of size
+τ + j. It was run on all 118,969 connected Q8-free members of C up to 12 points (`make_classes_pkl.py 12`):
+- F₇ t = 5, s = 3, each of the six door sets: 4 classes, 0 hits;
+- F₇ t = 6, s = 2: 73 classes, 0 hits (agrees with R-1);
+- Q8 t = 6, s = 7: 132 classes, 0 hits. Here c(all) ≥ 3 is needed: a minimum transversal plus three points.
+
+With the lower bounds dropped, every slack-7 class up to 11 points admits a choice, so the test is not vacuous. The
+evidence for F₇ t = 5 and Q8 is thin, because classes of slack 3 or 7 are rare up to 12 points.
+
+**Conjecture HT (and siblings).** Take the smallest survivor profiles: F₇ t = 6 at s = 2, F₇ t = 5 at s = 3, and Q8
+at s = 7. Conjecture: no member R of Q with that slack carries pairs meeting the hull conditions. If true, each kills
+its profile, but not the slacks s + 9 and s + 18. R itself has |L| − |P| ≥ 21 points (|L| ≥ 29), beyond every file
+used here.
