@@ -246,4 +246,5 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   EDGE3, and if it has a leaf or a partition crossed by ≤ 2 edges then F3 fails on fewer points. So given F3, it is an
   atom on ≥ 29 points. No new mathematics; not a proof of A′.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 3870). That review also serves as the recorded audit of README Theorem 6 (757-16), which
+  had no recorded review on PR 3115.

@@ -151,7 +151,8 @@ isolated vertex counts as a component) that are **not** in 𝔅.
 
 T\* implies T, because a component with a leaf is not a block, and T implies A′. T\* holds for all of Q up to 28
 points, conditional on PR 2592 (TIGHT.md and PR 2592: the only connected Q8-free tight classes are the nine
-blocks; an independent rerun of PR 2592 is in progress). It is the analogue of
+blocks; PR 2592 passed audit with a limit: its 56 classes were checked independently, but the from-scratch rerun
+stopped at the 2-hour limit, so completeness rests on the audited engine). It is the analogue of
 the Heckman–Thomas correction term. Extra components that are not blocks give extra slack, and that makes the
 case analysis much tighter.
 

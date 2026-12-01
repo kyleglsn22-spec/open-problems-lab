@@ -17,7 +17,10 @@ reductions below land on the same open statement F3, which is not proved.
 - **Forced point.** A point that lies in no minimum transversal.
 - **A′.** Every H ∈ Q has s(H) ≥ 0. A′ implies Conjecture A for (4,5)-sets, hence c = 5/9 exactly for Erdős #757
   (README, `../tight/TIGHT.md`).
-- **T\*.** Every connected H ∈ Q has s(H) ≥ 1, except the nine blocks. T\* implies A′.
+- **T\*.** Every connected H ∈ Q has s(H) ≥ 1, except the nine blocks. T\* implies A′. Because slack adds over
+  components and an isolated point has slack 3, this is equivalent to README's form s(H) ≥ nb(H) for every H ∈ Q,
+  connected or not (nb counts the components that are not blocks). That form is the one Lemma EC applies to H − g,
+  which may be disconnected.
 - **F3.** Every connected member of Q with slack exactly 6 has at most two forced points.
 
 For a hypothesis on smaller members we write "F3 below n" for "F3 holds for every member of Q with fewer than n
@@ -55,8 +58,8 @@ atom on 29 or more points has slack ≤ 0.
 | Clause | Proof | Where | Internal audit |
 |---|---|---|---|
 | (i) | Computation, see "Computation behind (i)" below. | `../cell25/`, `../tight/TIGHT.md`, README Theorem 6 | 757-13 PR 351, 757-14 PR 835, 757-15 PR 1363 and PR 2592, README PR 3115 |
-| (ii) | Hand. Components and the cut-vertex argument with slacks. | README, Theorem 6 (757-16) | pass, PR 3115 |
-| (iii) | Hand. Theorem 6 leaf items give the gadget; Theorem 7 gives s(L) = 6 with 3–4 forced attachment points in L = H − {u,a,b}; Lemma 8 puts them in one component M (spread over components they cost ≥ 8 > 6); Theorem 10 gives s(M) = 6; Lemma 14 gives non-adjacency. | README Theorems 6, 7, 10; Lemmas 8, 9, 14 | pass: PR 3115 (Thm 6), PR 3139 (Thm 7, Lemma 8), PR 3378 (Lemma 9, Thm 10), PR 3829 (Lemma 14) |
+| (ii) | Hand. Components and the cut-vertex argument with slacks. | README, Theorem 6 (757-16) | recorded audit: the review on PR 3870 rechecked the Theorem 6 proof step by step (PR 3115 carried no recorded review) |
+| (iii) | Hand. Theorem 6 leaf items give the gadget; Theorem 7 gives s(L) = 6 with 3–4 forced attachment points in L = H − {u,a,b}; Lemma 8 puts them in one component M (spread over components they cost ≥ 8 > 6); Theorem 10 gives s(M) = 6; Lemma 14 gives non-adjacency. | README Theorems 6, 7, 10; Lemmas 8, 9, 14 | pass: review on PR 3870 (Thm 6), PR 3139 (Thm 7, Lemma 8), PR 3378 (Lemma 9, Thm 10), PR 3829 (Lemma 14) |
 | (iv) | Hand. Lemma CUT2 and Theorem CUT, all cut types (one crossing edge, two at one point, two standard, two mixed). The only surviving profile is s(K) = 1, s(R) = 6 with ≥ 3 forced points in one component of R. | `JOBA.md` §4 (757-23) | pass, PR 3848 |
 | (v) | Hand. Lemma EC. | `JOBA.md` §1 (757-23) | pass, PR 3848 |
 | (vi) | Hand. Lemma EDGE3 (1)–(3). Uses (v). | `EDGE3.md` (757-24) | pass, PR 3851 |
@@ -78,6 +81,9 @@ atom on 29 or more points has slack ≤ 0.
 - At every tight cell up to 28 points, the Q8-free classes are exactly the realisable ones (757-15 and its addendum,
   PR 2592). The only connected Q8-free tight classes up to 28 points are the nine blocks (README, Theorem 6).
 - The cell (30,27,13) was not finished, which is why (i) stops at 28 rather than 30.
+- Caveat, carried from the ledger: PR 2592 passed with a limit. Its 56 classes were checked independently, but
+  completeness of the (28,24,12) cell rests on the audited engine, because the from-scratch rerun stopped at the
+  2-hour limit. So (i) is as strong as that engine.
 - These computations were run by the lab's burst seats. As far as the ledger records, no outside helper chunks fed
   them.
 
