@@ -96,7 +96,7 @@ atom on 29 or more points has slack ≤ 0.
   attacks on F3 itself. They cut a smallest F3 counterexample down to explicit leftover cases, all still open:
   - the tight families at 9k + 2 ≥ 29 points;
   - the base cell (28,25,12);
-  - (the collinear-door stars (S-b) are now dead at both piece slacks: `GAD.md` §G9 and §G11. Regime (I) is the star
+  - (the star cases are now dead: (S-b) at both piece slacks by `GAD.md` §G9 and §G11, and (S-a) by §G12. Regime (I) is the star
     only by `GAD.md` §G8 (PR 3920), so the Pasch and other N = 5, 6 pieces are dead in that setting);
   - (B1) regimes II–IV beyond 12 points (data only up to 12);
   - hull size c = 14, and failures of (K1)/(K2);

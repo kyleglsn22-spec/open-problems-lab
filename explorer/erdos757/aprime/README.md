@@ -15,11 +15,13 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
 - *Closed:*
   - Regime (I) pieces are stars only (`GAD.md` §G8, the tripod, PR 3920).
   - Collinear-door stars (S-b): piece slack 4 (`GAD.md` §G9, PR 3921) and piece slack 5 (`GAD.md` §G11, a
-    hull-side argument; needs audit). A local replacement cannot do slack 5 (`GAD.md` §G10).
+    hull-side argument, PR 3994). A local replacement cannot do slack 5 (`GAD.md` §G10).
+  - The star family (S-a) at 9k + 2 points (`GAD.md` §G12, Lemma D2: some pair of non-collinear doors has
+    a_ij ≥ −8; needs audit).
   - Q8 blocker with 5 one-door links, and F₇ blocker with 4 one-door links (`DOORS.md`, PR 3925). The F₇ part
     assumes H⁺ is sparse, or that its sparsity circuit contains P (`DOORS.md` §7).
 - *Left:*
-  - The tight families (A), (B3′) and (S-a) at 9k + 2 ≥ 29 points, and the base cell (28,25,12).
+  - The tight families (A) and (B3′) at 9k + 2 ≥ 29 points, and the base cell (28,25,12).
   - F₇ blocker: a single outside piece carrying all 5 or 6 links, with slack in {3, 12} (t = 5) or
     {1, 2, 10, 11, 19, 20} (t = 6; `DOORS.md` §6). The single-piece restriction holds when H⁺ is sparse and,
     by `DOORS.md` §7, also when its sparsity circuit contains P. Gadgets with up to two extra points whose safety
