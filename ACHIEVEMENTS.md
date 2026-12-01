@@ -1186,3 +1186,14 @@ Words we use:
   bounds in many cases", so the values may have been known to them. Internal audit: pass. Proof: PR #3978,
   [certs](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/brick57/certs/),
   [README](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/brick57/README.md).
+- **2026-12-01, about 2:00 PM ET. Erdős #757, notes 757-36 to 757-38: three leftover cases of the F3 attack are closed.**
+  The star leftovers (S-a) and (S-b) and the tight family (B3′) cannot occur in a smallest F3 counterexample. All
+  three proofs are short counts on the hull side of the web: delete two doors, or the door edge and the two other
+  edges at a pair of doors, and the remaining member of the class would have negative slack, or else a too-small
+  transversal through the pair. A finite check (757-35, PR #3991) had first shown that no local "replacement gadget"
+  with at most 10 new points could do this. Idea credit: the internal idea seat chose (S-a) and two-door links,
+  suggested deleting door edges, and gave the count for (B3′). Like the entries above, this is **not progress on 5/9
+  by itself**: F3 is still open, with the tight family (A), the single-piece F₇/Q8 survivors (now including
+  two-door links, 757-39) and the atom case remaining. Internal audit: pass. Proof: PRs #3994, #3995, #3996,
+  [GAD.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/aprime/GAD.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-757.md).
