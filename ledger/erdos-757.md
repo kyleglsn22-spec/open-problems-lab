@@ -415,3 +415,10 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   at s = 7). Recorded as Conjecture HT and siblings. Idea credit: the internal idea seat proposed R-2 to R-4.
 
   Internal audit: pending.
+- 2026-12-01: Notes 757-43 (`aprime/DOORS.md` §12). **Lemma K2: caveat (K2) of CONJB never fails.** If H⁺ − v were a
+  union of b blocks, sparsity of L lets each block take at most two edges at v, Hall plus Fact P cover all edges at v
+  with block minimum transversals, so τ(H⁺) = 6b and s(H⁺) > 0. Hence (Lemma XD) points of X have degree ≤ 3 in H⁺.
+  Mixed F₇/Q8 obstructions: of the 35 shapes of two copies through efx (`conjb_mixed_cores.py`), 31 put degree ≥ 4 on
+  an efx point and die by XD; four shapes (9–11 points) are left.
+
+  Internal audit: pending.
