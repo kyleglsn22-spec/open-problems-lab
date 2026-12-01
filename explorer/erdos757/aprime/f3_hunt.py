@@ -6,7 +6,7 @@ Simulated annealing on connected members of Q with at most NMAX points.  Moves: 
 point with two edges; new edge among old points; delete an edge (stay connected); delete a point of degree <= 2.
 Class tests are incremental (aprime_core.H: linearity, Hall-type sparsity test, Q8 through the new edge) plus a
 full F7 test.  tau and forced points by SAT.
-usage: python3 f3_hunt.py SEED STEPS NMAX CLASSES_PKL"""
+usage: python3 f3_hunt.py SEED STEPS NMAX CLASSES_PKL   (prints a full summary every 20,000 steps)"""
 import collections, itertools, math, pickle, random, sys, os, time
 from fractions import Fraction as Fr
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -90,6 +90,7 @@ def main():
     for step in range(STEPS):
         if step % 400 == 0 and step:
             n, E = seeds[rng.randrange(len(seeds))]; cur = evaluate(n, E)[2]   # restart
+        if step % 20000 == 0 and step: report(seed, step, t0, stats, best, hits)
         p = propose(n, E, NMAX, rng)
         if p is None: stats['bad proposal'] += 1; continue
         n2, E2 = p
@@ -102,11 +103,15 @@ def main():
             hits.append((n2, s, k, sorted(E2))); print("HIT", n2, s, k, sorted(E2), flush=True)
         if sc <= cur or rng.random() < math.exp((cur - sc) / T):
             n, E, cur = n2, E2, sc
-    print(f"seed {seed}: {STEPS} steps, {time.time()-t0:.0f}s, stats {dict(stats)}")
+    report(seed, step + 1, t0, stats, best, hits)
+
+
+def report(seed, steps, t0, stats, best, hits):
+    print(f"seed {seed}: {steps} steps, {time.time()-t0:.0f}s, stats {dict(stats)}")
     print("least slack per (n, min(k,3)) -> (s, k):")
     for kk in sorted(best): print("   ", kk, best[kk][:2])
     print("F+ check: any (n, k>=3) with s < 7?", [kk for kk in best if kk[1] >= 3 and best[kk][0] < 7])
-    print("hits:", len(hits))
+    print("hits:", len(hits), flush=True)
 
 
 if __name__ == '__main__':

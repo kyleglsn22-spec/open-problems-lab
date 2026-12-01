@@ -537,6 +537,7 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
 - `EDGE3.md` and its scripts (`joba_edge3.py`, `joba_f123.py`, `joba_cuts3.py`, `joba_cuts3b.py`): notes 757-24, see the data section of `EDGE3.md`.
 - `STRUCTURE.md`: notes 757-26, the assembled conditional structure theorem (no new mathematics).
 - `joba_sk.py` (`results/joba_sk.log`): skeleton-lens checks S1–S2 after 757-26, unaudited data.
+- `f3_hunt.py` (`results/f3_hunt_seed11..13.log`): simulated-annealing hunt for F3 counterexamples among connected members of Q up to 30 points (3 seeds, about 100,000 steps each). No hit. Least slack seen with at least 3 forced points was 7 (at 7, 9 and 27 points), so F+ held on everything visited. Unaudited data, and a local search proves nothing.
 - `NEGATIVE.md` and its scripts (`joba_g1.py`, `joba_g2.py`, `joba_p4.py`, `joba_h123.py`, `joba_h1b.py`, `joba_k2.py`, `joba_k2_verify21.py`, `joba_k3.py`, `joba_mix.py`, `joba_moves.py`, `joba_t1.py`, `joba_t3.py`, `joba_t4.py`, `joba_x1.py`, `joba_x2.py`): notes 757-25.
 - `edge_drop.py` (`results/edge_drop_11.log`, about 1.5 minutes; `results/edge_drop_12.log`, about 3 minutes from a cached class list): Lemma 14.
 
