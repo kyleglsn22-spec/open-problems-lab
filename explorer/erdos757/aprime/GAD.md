@@ -386,7 +386,7 @@ Remarks.
 - G10 showed that a local exchange cannot do this. The argument here instead uses the hull side Z, a part of the web
   outside the block.
 
-## G12. (S-a) is dead: two doors that do not share the door edge (proved; notes 757-36)
+## G12. (S-a) is dead: two doors that do not share the door edge (proved; notes 757-37)
 
 Same setting as G11 (CONJB Part I under (K1), (K2)), but now the doors need not form an edge. Each door d_i lies in
 exactly two edges of Z.
