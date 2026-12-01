@@ -94,7 +94,7 @@ atom on 29 or more points has slack ≤ 0.
 - (iii) and (iv) produce a violation of F3 on fewer points. Nothing else is assumed.
 - The theorem does **not** use anything from `CONJB.md` (757-20) or `CASEB.md` (757-22). Those notes are partial
   attacks on F3 itself. They cut a smallest F3 counterexample down to explicit leftover cases, all still open:
-  - the tight families at 9k + 2 ≥ 29 points;
+  - the tight family (A) at 9k + 2 ≥ 29 points ((B3′) is dead by `GAD.md` §G13);
   - the base cell (28,25,12);
   - (the star cases are now dead: (S-b) at both piece slacks by `GAD.md` §G9 and §G11, and (S-a) by §G12. Regime (I) is the star
     only by `GAD.md` §G8 (PR 3920), so the Pasch and other N = 5, 6 pieces are dead in that setting);
