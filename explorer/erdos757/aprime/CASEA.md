@@ -1,0 +1,166 @@
+# Case (A): circuit facts, a base-cell negative, and a local-search conjecture (notes 757-HC1)
+
+Status: three short hand proofs (section 1, **unaudited until the in-house audit signs off**), one negative
+computational result (section 2), and one new conjecture with exhaustive evidence on the circuits tested (section 3).
+**Nothing here proves case (A), F3, T\* or A′.** The point of section 3 is to propose a *global* route for (A): one
+statement about every near-cubic circuit at once, instead of more case checks.
+
+## 0. Setting
+
+Case (A) of `CONJB.md` Theorem I, in the circuit form of the idea seat's on-call 42
+(`/notes/erdos757-review-2026-11-30/oncall-42-caseA-circuit.md` in the project files; summarised here so this file
+stands alone).
+
+- Z is a linear 3-graph on n = 9k + 2 points with m = n − 1 = 9k + 1 edges. Every point has degree 3 except three
+  points (the *doors*) of degree 2. Z is a circuit of the count matroid: every proper point set S has
+  e[S] ≤ |S| − 2. Z is F₇-free and Q8-free.
+- Slack is s = 3n + m − 9τ = 4n − 1 − 9τ ≡ 7 (mod 9). Case (A) is exactly s(Z) = −2, i.e. τ(Z) = 4k + 1. Case (A) is
+  empty iff every such Z has τ(Z) ≤ 4k (slack 7).
+- Standing hypothesis, as in `CONJB.md` (S1): T\* holds for every member of Q with fewer points than the smallest T\*
+  counterexample H. Since Z has at most n(H) − 3 points, T\* may be used on members of Q with up to n(Z) + 2 points.
+- Known: (A) is empty at 11 and 20 points (`CONJB.md`, data). So a counterexample has k ≥ 3, n ≥ 29.
+
+A *counterexample* below means a Z as above with τ(Z) = 4k + 1.
+
+## 1. Small proved facts
+
+**1.1 Criticality.** For every edge g, Z − g is in Q (a proper sub-structure of a circuit is sparse; F₇/Q8-freeness is
+inherited), connected, and not a block, so T\* gives s(Z − g) ≥ 1, i.e. τ(Z − g) ≤ 4k.
+- Hence: if some edge g is *non-critical* (τ(Z − g) = τ(Z)), then τ(Z) ≤ 4k.
+- In a counterexample every edge is critical, every point lies in a minimum transversal, and Z − v has slack
+  4 − d(v) for every point v (Lemma V of `CONJB.md`).
+- The converse fails in principle: τ(Z) = 4k with every edge critical (Z − g at slack 15) is not excluded by this.
+
+**1.2 Splitting a point gives nothing.** Let v have degree 3 with edges A₁, A₂, A₃. Replace v by two new points:
+v′ on A₁, A₂ and v″ on A₃ (so v″ is a leaf). Call the result Y.
+- Y is in Q. *Sparsity:* a point set S of Y maps to a point set S′ of Z (merge v′, v″ back to v) with
+  e_Y[S] ≤ e_Z[S′], and |S′| = |S| − 1 exactly when both v′, v″ ∈ S. If S′ ≠ V(Z) this gives e_Y[S] ≤ |S| − 2 in every
+  case. If S′ = V(Z) and S contains both halves, then S = V(Y) and e = n − 1 = |V(Y)| − 2. If S′ = V(Z) but S misses one
+  half, then S misses an edge, so e_Y[S] ≤ m − 1 = |S| − 2. *Linearity* is clear. *F₇, Q8:* a copy in Y using both
+  halves merges to 6 points with 5 edges (F₇) or 7 points with 6 edges (Q8) in Z, a proper set violating sparsity; a
+  copy using at most one half is a copy in Z.
+- τ(Y) ≥ τ(Z) (map v′, v″ to v), so s(Y) ≤ s(Z) + 3 = 1, and T\* gives s(Y) ≥ 1.
+- So in a counterexample every such split is a slack-1 member of Q with a leaf. No contradiction. (A guessed
+  strengthening "a leaf whose two neighbours have degree 3 forces slack ≥ 2" is **false**: 19 slack-1 Q8-free classes
+  at 12 points have such a leaf, e.g. (0,5,6) (1,2,3) (1,4,11) (2,9,11) (3,10,11) (4,7,8) (5,7,9) (5,8,10) (6,7,10)
+  (6,8,9), leaf 0. Data from `../tight/results/near_tight_classes.log.gz`.)
+
+**1.3 Deletion inequality.** For a point set U let i(U) = τ_U(Z) − τ(Z), where τ_U is the least size of a transversal
+containing U. Let c(U) = Σ over edges e of (|e ∩ U| − 1)⁺, plus the number of doors in U. Then Z − U has
+3(n − |U|) + (m − 3|U| + c(U)) weight, τ(Z − U) ≥ τ_U(Z) − |U|, and
+
+    s(Z − U) ≤ s(Z) + 3|U| + c(U) − 9 i(U).
+
+With T\* (s(Z − U) ≥ number of non-block components) this caps i(U). Two remarks:
+- Pure "delete U, add new edges F" moves can never contradict T\* in a near-cubic Z: the weight lost is
+  3|U| + e(U) ≤ 6|U|, while the transversal can drop by |U| (worth 9|U|).
+- The inequality is equivalent to the plain deletion bound τ(Z) ≤ ρ(U) + τ(Z − U), where ρ(U) is the least number of
+  points of U meeting every edge that meets U.
+
+**1.4 Lemma TRIPLE-T.** In a counterexample, let U be three points of degree 3. Then some minimum transversal of Z
+contains U, except possibly when
+- U is a *triangle* (pairwise co-edged by three different edges; c(U) = 3), or
+- c(U) = 2 (U is the three points of one edge, or a path u–v–w on two different edges) and Z − U is a disjoint union of
+  14-point blocks. This needs 14 | (9k − 1), i.e. k ≡ 11 (mod 14).
+
+*Proof.* Off triangles c(U) ≤ 2. If i(U) ≥ 1, 1.3 gives s(Z − U) ≤ −2 + 9 + c(U) − 9 ≤ 0. Z − U is in Q and smaller, so
+by T\* it is a union of blocks with s = 0, which forces c(U) = 2. ∎
+
+(This extends on-call 42 §3, which had it for pairwise non-adjacent pairs and triples. The exception list was
+checked by the idea seat.)
+
+## 2. Negative: the base cell (28,25,12) is out of reach for the cell25 engine
+
+For a degree-3 point v of a 29-point counterexample, Z − v is automatically in Q and T\* pins τ(Z − v) = 12, so
+Z − v lies in cell(28,25,12) with maximum degree 3. Enumerating that cell and re-adding v (as `conjb_caseA.py` did at
+20 points from cell (19,16,8)) would settle (A) at 29 points.
+
+We ran `../cell25/engine.py 28 25 12 3` (the I11-window recursion, nauty 2.8.8, 4 cores). It completed about 200
+small cells, then reached the intermediate cell (25,16,9,3) (I11-slack 8): 485,000 inputs, and after roughly
+40 minutes the four `ext` workers had written more than 5 GB of labelled hits for that one cell, with more cells of the
+same kind to follow. We stopped it. The recursion window grows by 2 at each deletion step, and at 25–27 points that is
+too wide. The base cell needs a different method (for example a recursion that uses T\* and Q8-freeness as guards
+instead of I11, or a direct structured search for near-cubic circuits). Nothing was concluded about the cell.
+
+## 3. A global route: the local-search conjecture LOC
+
+### 3.1 Star account, recalled
+
+For a set I of pairwise non-adjacent degree-3 points of Z, let R = the edges avoiding I, and δ(I) = |R| − 2ν, where ν
+is a maximum matching of the intersection graph of R (two edges adjacent when they share a point). Using I as centres
+of 3-stars, matched pairs as 2-stars and unmatched edges as 1-stars gives a transversal of size
+(m − |I| + δ(I))/2, and τ(Z) is the minimum of this over all I (`STARS.md`, exact since Δ ≤ 3). Put
+
+    val(I) = |I| − δ(I).
+
+Then **τ(Z) ≤ 4k ⟺ some I has val(I) ≥ k + 1.** (On-call 42 §2.)
+
+### 3.2 The conjecture
+
+**LOC(r, a).** Let Z be as in section 0 (any k ≥ 2, any τ). Call I a *local optimum* if no I′ obtained from I by
+removing at most r points and then adding at most a points (I′ still pairwise non-adjacent) has
+(val(I′), |I′|) > (val(I), |I|) lexicographically. Then every local optimum has val(I) ≥ k + 1.
+
+LOC for any fixed (r, a) implies (A) is empty: a global optimum of (val, |I|) is a local optimum. It says more: the
+landscape of val has no bad local optima, so the proof can be a *local exchange argument* (choose I optimal, assume
+val(I) ≤ k, exhibit an improving swap) plus a *counting step* that uses sparsity. That is the semi-local optimisation
+of Duh and Fürer for 3-set cover (STOC 1997), compared here with the uniform fractional cover (1/3 on every point,
+total n/3) instead of with an integral optimum: the target 4k ≈ (4/3)(n/3) is exactly their ratio.
+
+The lexicographic tie-break matters: with val alone, a single point with a perfectly matchable remainder is a local
+optimum (val = 1) on every circuit tested, because adding a point leaves val unchanged.
+
+### 3.3 Evidence (exhaustive per circuit: every independent set I is listed and tested)
+
+Script `casea_loc.py` (self-test: the 11-point example below). Circuits from `casea_gen.py` (random near-cubic
+F₇/Q8-free linear circuits via `conjb_caseA_anneal.random_start`) and the 224 extremal 20-point circuits of the
+annealing run (τ = 4k). Log: `results/casea/casea_loc.log`.
+
+| n (k) | circuits | best val − (k+1) | LOC(1,1) bad | LOC(2,2) bad |
+|---|---|---|---|---|
+| 11 (1) | 300 random | 0 on all (τ = 4 always) | 17 | 0 |
+| 20 (2) | 224 extremal (τ = 8) | 0 on all | 0 | 0 |
+| 20 (2) | 150 random | 0 on 17, 2 on 133 | 0 | 0 |
+| 29 (3) | 20 random | 2 on 9, 4 on 11 | 0 | 0 |
+| 38 (4) | 10 random | running, added to the log when done | | |
+
+Facts behind the table:
+- **Small-size failure.** At 11 points LOC(1,1), LOC(1,2) and LOC(2,1) fail, e.g. on
+  (0,1,3) (0,2,5) (0,6,7) (1,4,5) (1,8,10) (2,4,7) (2,6,9) (3,4,10) (3,7,8) (5,9,10) with I = {3,5}, val 0 < 2,
+  while LOC(2,2) holds there. So the move size needed may be 2-for-2, and k = 1 is special (the allowed deficiency
+  below is negative there).
+- **F₇ matters.** A 20-point near-cubic linear circuit *containing* F₇ (`results/casea/circ20_f7_planted.txt`,
+  τ = 8 = 4k) has LOC(1,1)-local optima with val 1 < 3, e.g. I = {4, 10, 17, 18}. So LOC(1,1) is false without
+  F₇-freeness even when τ ≤ 4k; the hypotheses are doing real work. (LOC(2,2) holds on that circuit.)
+- **Random near-cubic linear 3-graphs** at 20 points (400 samples) were all circuits and all F₇/Q8-free, so random
+  sampling says nothing about the hypotheses. Planting Q8, F₇, the Pappus 9₃ or the Möbius–Kantor 8₃ gives the
+  checks above; Möbius–Kantor plants (non-circuits containing Q8) have τ up to 4k + 1 and bad local optima, as they
+  must.
+- **Adversarial search** (`casea_loc_anneal.py`, first version run from the scratch area with the same objective):
+  two 8,000-step runs at 20 points (seeds 1, 2) reached extremal circuits (best val = k + 1) but never a bad
+  LOC(1,1)-local optimum. Two 1,500-step runs at 29 points are still going; so far they only reach circuits with
+  best val = k + 3 (τ ≤ 11), like the τ-annealing of `conjb_caseA_anneal.py`. **Caveat:** we have no 29-point
+  circuit with τ = 12 = 4k, so beyond 20 points LOC has only been tested on circuits with room to spare. The real test
+  set is the 224 extremal 20-point circuits.
+
+### 3.4 What a proof of LOC needs (plan, not done)
+
+Fix I optimal for (val, |I|) and let D, A, C be the Gallai–Edmonds decomposition of the intersection graph G of R, so
+δ = c(D) − |A| with c(D) the number of (odd, factor-critical) components of G[D].
+- *Add move:* adding a free degree-3 point v (no I-neighbour) must lower val, so δ rises by 3: all three edges at v are
+  covered by every maximum matching, in sequence.
+- *Remove move:* putting u ∈ I back (its three edges return to R) must not lower δ by 3.
+- *Swap move:* for v whose only I-neighbour is u, replacing u by v must not lower δ.
+- *Counting:* m = 3|I| + |A| + |C| + Σ|K| over D-components K, and val ≤ k means c(D) ≥ |I| + |A| − k. Sparsity of the
+  point set spanned by a D-component K forces at least 6 − (doors) incidences leaving it, all through A-edges or
+  centre edges (on-call 42 §4 has this count for bridge pieces).
+- The missing step is the exchange rule: show that when c(D) is that large, some ≤ 2-for-≤ 2 swap of centres next to a
+  small D-component lowers δ. The statistics of local optima at 20 and 29 points (D-components of size 1 to 13, A often
+  non-empty, many optima non-maximal) say the rule cannot be a single local picture; it has to be a counting
+  (discharging) argument over all D-components at once.
+
+## Files
+
+- `casea_loc.py` (exhaustive LOC(r, a) check, `--selftest`), `casea_gen.py` (random circuits),
+  `casea_loc_anneal.py` (adversarial search).
+- `results/casea/`: the circuit files used and `casea_loc.log`.
