@@ -30,3 +30,20 @@ python3 -I brick.py run --rep K --secs 4500 --log logs/rep-K.json
 
 `SAT` = a box-free 5 × 7 × 52 (the script re-checks every box itself). `UNSAT` for all six classes would
 show that one-axis doubling cannot reach 52 (it would *not* prove N(5, 7) < 52). `TIMEOUT` is inconclusive.
+
+## Evidence on smaller bricks (2026-12-01)
+
+The same construction with no symmetry split (`smaller.py`, at most 15 min each, one core) gives:
+
+| Brick | Layer bound (Alm–Miller Table 3) | One-axis doubling | Time |
+| --- | --- | --- | --- |
+| 3 × 7 | 126 (attained in their paper) | **126** | 3 s |
+| 4 × 7 | 126 (attained in their paper) | **126** | 16 s |
+| 3 × 8 | 84 (not marked attained) | **84**, so N(3, 8) = 84 | 1 s |
+| 4 × 8 | 84 (not marked attained) | **84**, so N(4, 8) = 84 | 18 s |
+| 5 × 8, 6 × 7, 6 × 8, 7 × 7 | 46, 52, 46, 42 | no answer in 15 min | |
+
+Certificates are in `certs/` (one layer per entry, rows of 0/1). Each one was checked by `brick.verify` and by a second independent
+counter (every rectangle position is monochromatic at most once per colour across all layers). Cooper, Fenner and
+Purewal (2011) say they had matching lower bounds "in many cases" without listing them, so N(3, 8) and N(4, 8) may
+already be known to them. Alm–Miller's table does not mark them as attained.
