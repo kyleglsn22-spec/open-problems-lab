@@ -531,6 +531,7 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
 - `leaf_merge.py` (`results/leaf_merge.log`, seconds): which class rule blocks `L + abq` in the tight Q8 leaf cases of C.
 - `q8_f7.py` (`results/q8_f7.log`, seconds): Lemma 13.
 - `CONJB.md` with `conjb_circuit775.py`, `conjb_doors.py`, `conjb_caseA.py`: the Conjecture B reductions (757-20).
+- `DOORS.md` (757-34) with `conjb_doorlp.py`, `conjb_doorlp_svals.py` (`results/conjb_doorlp*.log`): the door accounting of CONJB Parts II/III solved exactly for one-door links. Q8 with t = 5 is dead, F₇ with t = 4 is dead (tripod), and only single pieces remain at t = 5, 6.
 - `pendant_leafpair.py` (`results/pendant_leafpair_11.log`, about 2.5 minutes; `results/pendant_leafpair_12.log`, about an hour): Lemma 9 identity and Conjecture LP.
 - `CASEB.md` and its scripts (`conjb_ext20.py`, `conjb_b1_search.py`, `conjb_b1_union.py`, `conjb_gadgets.py`, `conjb_dooredge.py`, `conjb_sb.py`, `pair_e_slack.py`, `make_classes_pkl.py`): notes 757-22, see the data section of `CASEB.md`.
 - `JOBA.md` and its scripts (`joba_d2.py`, `joba_d2_shapes.py`, `joba_r3.py`, `joba_r3s.py`, `joba_q56.py`, `joba_expand.py`, `joba_nest.py`, `joba_cuts.py`, `joba_cuts2.py`, `joba_mixed.py`): notes 757-23, see the data section of `JOBA.md`.
