@@ -2514,3 +2514,33 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 | 2026-11-30 | #64 logs: 11 issue logs | PR 3858 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 232 --sub 22:1024:385:386 = 232806 identical |
 | 2026-11-30 | #64 logs: 1 issue logs + c1066,c1071,c892,c893,c890,c1068,c894,c891,c1070,c1067,c1069,c889 | PR 3832 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 229 --sub 22:1024:211:212 = 95897 identical |
 | 2026-11-30 | #64 logs: 3 issue logs | PR 3831 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:201:202 = 24581 identical |
+| 2026-11-30 | #64 n=64 c886-c894 carry-over of 3832 | PR 3861 | PASS | blobs identical to 3832 head 8882cf4; c1066-c1071 dup runs agree with main |
+| 2026-11-30 | #64 logs: 1 issue logs | PR 3863 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 201 --sub 22:256:141:142 = 77373 identical |
+| 2026-11-30 | #64 n=62 c46 (#1465) | PR 3863 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 201 --sub 22:256:141:142 matched 77373 |
+| 2026-12-01 | Erdős #757 757-25: NEGATIVE.md (job (a) negative results) | PR 3867 | PASS | 21-pt slack-1 atom and MIX(3,6) witness rechecked library-free; x1/x2/p4/t3/h1b reruns match; FLEX labelled proved without proof in repo (relabel); CLASSES_PKL/NMAX undocumented |
+| 2026-12-01 | Erdős #757 757-26: STRUCTURE.md (conditional structure theorem, smallest T* counterexample) | PR 3870 | PASS | (n,m) order and F3 consistent across README/JOBA/EDGE3; EC only edge-count use; Theorem 6 (757-16, PR 3115, no prior recorded audit) rechecked by hand here; fixes: carry PR 2592 'limit' caveat into (i), T* nb-form note, cite this audit for Thm 6 |
+| 2026-12-01 | QUEUE: c1257 (#3598) and c146 piece 0 #3416-#3418 to long lane / short ban | PR 3872 | PASS | issue titles/labels match; ban closes 3845 gap; nit: lane header order omits A3/A4 |
+| 2026-11-30 | #64 logs: 16 issue logs | PR 3853 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 221 --sub 22:64:5:6 --sub2 30:64:49:50 = 14118 identical |
+| 2026-11-30 | #64 logs: 3 issue logs | PR 3852 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:255:256 = 48671 identical |
+| 2026-11-30 | #64 logs: 4 issue logs | PR 3855 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:269:270 = 72055 identical |
+| 2026-11-30 | #64 logs: 4 issue logs | PR 3857 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:281:282 = 85795 identical |
+| 2026-11-30 | #64 logs: 3 issue logs | PR 3864 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:307:308 = 37563 identical |
+| 2026-12-01 | #64 n=64 partial logs c252 (#2538), c885 (#3492) | PR 3850 | PASS (partial) | params match; complete false, no hits, no dup units; rerun c885 sub162 matched 124849 |
+| 2026-12-01 | #64 n=62 c146 piece 1 parts 0-2 partial (#3419-#3421) | PR 3862 | PASS (partial) | params match; 4-5 of 8 units each, no hits; rerun sub2 16 matched 591648; units 13-23 min |
+| 2026-12-01 | #64 seat 21 batch: n=62 c146/c326 pieces, n=64 bundles (15 issues) | PR 3856 | PASS | per-issue check 27 logs OK; rerun c1263 matched 241729 |
+| 2026-12-01 | #64 n=64 c100, c102; n=62 c107 r0p00-r0p03 | PR 3869 | PASS | per-issue check 6 logs OK; rerun c102 matched 44900 |
+| 2026-12-01 | #64 n=64 c886-c894 dup, n=62 c146 r2p03/r2p04 | PR 3859 | PASS (conflict) | 11 logs OK; c886-c894 identical to main (PR 3861); rerun c893 matched 95897; needs main merged |
+| 2026-12-01 | #64 n=64 55 logs c1081-c1341 range | PR 3854 | FAIL (closes) | 55 logs OK but each closed issue has 2-3 chunks; ~105 chunk logs missing; change closes to Refs |
+| 2026-11-30 | #64 logs: 1 issue logs | PR 3865 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 201 --sub 22:256:76:77 = 184746 identical |
+| 2026-11-30 | #64 logs: 11 issue logs | PR 3866 | PASS | names/params/coverage/complete/no hits; rerun --n 62 --res 229 --sub 22:512:1:2 --sub2 30:64:3:4 = 387789 identical |
+| 2026-11-30 | #64 logs: 4 issue logs | PR 3868 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 201 --sub 22:512:341:342 = 73674 identical |
+| 2026-11-30 | #64 logs: 14 issue logs | PR 3871 | PASS | names/params/coverage/complete/no hits; rerun --n 64 --res 232 --sub 22:1024:242:243 = 112689 identical |
+| 2026-12-01 | #64 re-check at ed25656: n=62 c146 r2p03/r2p04, n=64 c860/c861 (#3483) | PR 3859 | PASS | 4 logs per-issue OK; c859 on main; reruns c860 sub17 201442, c861 sub22 64087 exact |
+| 2026-12-01 | #64 n=62 c146 r0q18, r0q19, r1p07, r2p05 | PR 3874 | PASS | per-issue 4 logs OK; rerun r2p05 sub2 47 matched 113731 |
+| 2026-12-01 | hunt64.py --ckpt LEVEL:MOD (in-unit checkpoint) + QUEUE long-lane note | PR 3880 | PASS | own partition test n=20 -f 4: 3010=3010; n=26/28 plain vs --ckpt 20:7 accepted/hits equal; notes: hit marks unit done after partial slices; ckpt not in params |
+| 2026-12-01 | Erdős #757 757-27: GAD.md (Lemma J, Cor J, Prop S4, G4) + F3 annealing hunt | PR 3879 | PASS with required fix | G1/J/S4 1-5/G4 checked; S4 step 6 own brute force 1282+1874, no slack-0 join; FIX: G4.3 uses Lemmas 9/14 at |R|+3 pts, needs T* to |R|+4 (Setting gives |R|+1); hunt ~165k webs evaluated, 0 hits, 27-pt witness not printed |
+| 2026-12-01 | #64 n=64 c26 h30, h31 (#2295, #2296) | PR 3873 | PASS | per-issue OK, 4/4 units each; rerun h31 sub2 126 matched 35801 (1.7 h) |
+| 2026-12-01 | Erdős #757 star-account data (on-call 39) | PR 3886 | PASS | own partition brute force: formula holds on 2886 max-deg-3 classes <=11 pts, all slacks; logs match body; P2b worst loss 18 vs body 'loss 9' wording |
+| 2026-12-01 | Erdős #757 757-28: STARS.md (star account identity, two-stage form, Lemma J-count, Conjecture CO-OPT) | PR 3887 | PASS | proofs checked incl own algebra for 2s formula; 3 threshold witnesses rechecked in Q; own CO-OPT test s<=2 up to 11 pts 381 sets 0 failures |
+| 2026-12-01 | Box-free corner-column conjecture C4 (notes, 140 sampled tests) | PR 3888 | PASS | joint3/perf/perf2 reruns identical; own full-grid encoder: 10 more 4-layer instances UNSAT; C4=>rigidity reduction checked; note K=1 by complement |
+| 2026-12-01 | Erdős #757 757-29: Lemma CO-SHARP (STARS.md §6) | PR 3893 | PASS | proof steps 1-6 checked (capacitated Hall from sparsity, Fact P routing); consequences arithmetic checked; data rerun on own cache <=11 pts identical |

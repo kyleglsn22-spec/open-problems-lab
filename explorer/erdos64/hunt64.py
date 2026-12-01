@@ -16,6 +16,14 @@ Wraps the C generator cubgen.c (in this folder).  Commands:
   python3 hunt64.py run --n 58 --res 226 --sub 22:256:0:1 --sub2 30:32:0:4 --log logs/n58-c24-s00.json
       For a piece that is still too heavy: cut it again at a deeper vertex (here 30) into 32 pieces, pieces 0..3.
 
+  Add --ckpt LEVEL:MOD to any run to checkpoint INSIDE each unit (for long units that a restart
+  would otherwise lose).  Each unit is then run as MOD slices at a vertex LEVEL deeper than any
+  --sub/--sub2 level, and every finished slice is saved in the log under "partial".  Rerunning the
+  same command (same --ckpt) resumes at the next unfinished slice.  When all MOD slices are done
+  they are merged into one normal "done" entry, marked "ckpt": "LEVEL:MOD".  "accepted" and "hits"
+  are exactly what an unsplit run gives; "nodes" is a bit higher, because the part of the tree
+  above LEVEL is walked once per slice.  Example: --ckpt 34:16 for a unit split with --sub2 at 30.
+
 Exit code 2 and a line starting with "HIT" means a counterexample candidate was found:
 stop and post the graph6 string in the issue.
 """
@@ -172,6 +180,13 @@ def run(a):
     elif log["params"] != params:
         sys.exit("log file %s was made with different parameters; use a new --log name" % a.log)
     done = {(d["res"], d.get("sub"), d.get("sub2")) for d in log["done"]}
+    ck = None
+    if a.ckpt:
+        cl, cm = [int(x) for x in a.ckpt.split(":")]
+        deepest = max([SPLIT_LEVEL] + ([sub["level"]] if sub else []) + ([sub2["level"]] if sub2 else []))
+        if cl <= deepest:
+            sys.exit("--ckpt level must be deeper than every split level (deepest is %d)" % deepest)
+        ck = (cl, cm)
     for r, k, j in units:
         if (r, k, j) in done:
             continue
@@ -180,10 +195,37 @@ def run(a):
             args += ["-S", "%d:%d:%d" % (sub["level"], sub["mod"], k)]
         if j is not None:
             args += ["-S", "%d:%d:%d" % (sub2["level"], sub2["mod"], j)]
-        t0 = time.time()
-        acc, hits, nodes, _ = run_cubgen(args)
-        secs = round(time.time() - t0, 1)
+        if ck is None:
+            t0 = time.time()
+            acc, hits, nodes, _ = run_cubgen(args)
+            secs = round(time.time() - t0, 1)
+        else:
+            key = "%d/%s/%s|%d:%d" % (r, k, j, ck[0], ck[1])
+            part = log.setdefault("partial", {}).setdefault(key, [])
+            have = {e["slice"] for e in part}
+            for t in range(ck[1]):
+                if t in have:
+                    continue
+                t0 = time.time()
+                acc_t, hits_t, nodes_t, _ = run_cubgen(args + ["-S", "%d:%d:%d" % (ck[0], ck[1], t)])
+                part.append({"slice": t, "accepted": acc_t, "hits": hits_t, "nodes": nodes_t,
+                             "secs": round(time.time() - t0, 1)})
+                save_log(a.log, log)
+                print("  checkpoint %s slice %d/%d: %d nodes, hits %d" % (key, t + 1, ck[1], nodes_t, len(hits_t)),
+                      flush=True)
+                if hits_t:
+                    break
+            acc = sum(e["accepted"] for e in part)
+            hits = [h for e in part for h in e["hits"]]
+            nodes = sum(e["nodes"] for e in part)
+            secs = round(sum(e["secs"] for e in part), 1)
+            if not hits:
+                del log["partial"][key]
+                if not log["partial"]:
+                    del log["partial"]
         entry = {"res": r, "sub": k, "accepted": acc, "hits": len(hits), "nodes": nodes, "secs": secs}
+        if ck is not None:
+            entry["ckpt"] = "%d:%d" % ck
         if j is not None:
             entry["sub2"] = j
         log["done"].append(entry)
@@ -215,6 +257,7 @@ def main():
     r.add_argument("--res", required=True, help="top shards: A:B (B excluded), A, or a comma list of those")
     r.add_argument("--sub", help="LEVEL:MOD:A:B extra split of each top shard")
     r.add_argument("--sub2", help="LEVEL:MOD:A:B second, deeper split inside each --sub piece")
+    r.add_argument("--ckpt", help="LEVEL:MOD checkpoint inside each unit (see top of file)")
     r.add_argument("--log", required=True)
     a = ap.parse_args()
     if a.cmd == "selftest":
