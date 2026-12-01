@@ -377,4 +377,6 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   gives a_13 ≤ −10. Deleting d1, d3 and their k ≥ 3 edges from the hull circuit leaves a member of Q, so
   a_13 ≥ s(W) + k − 12 ≥ −9. Of the tight families of Theorem I, only (A) is left.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 3996; profile and direct count rechecked, W ∈ Q and the arithmetic checked; independent
+  data: in all 5,352 F₇/Q8-free circuits with three doors up to 11 points every door pair has a_ij ≥ −6; optional
+  nit applied).

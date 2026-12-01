@@ -18,7 +18,7 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
     hull-side argument, PR 3994). A local replacement cannot do slack 5 (`GAD.md` §G10).
   - The star family (S-a) at 9k + 2 points (`GAD.md` §G12, Lemma D2: some pair of non-collinear doors has
     a_ij ≥ −8; PR 3995).
-  - The tight family (B3′) (`GAD.md` §G13, the same pair count on D'' = {d1, d3}; needs audit).
+  - The tight family (B3′) (`GAD.md` §G13, the same pair count on D'' = {d1, d3}; PR 3996).
   - Q8 blocker with 5 one-door links, and F₇ blocker with 4 one-door links (`DOORS.md`, PR 3925). The F₇ part
     assumes H⁺ is sparse, or that its sparsity circuit contains P (`DOORS.md` §7).
 - *Left:*

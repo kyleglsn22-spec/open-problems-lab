@@ -433,8 +433,8 @@ for D'' = {d1, d3}, and then R costs nothing extra, so the exact formula (CONJB)
 
 **Step 2 (the pair count of G12).** Z = H⁺[S0] has c + 1 points and c edges (Lemma CI), and the doors have
 circuit-degree 2 under (K1), (K2). Let k be the number of Z-edges meeting {d1, d3}; since the two doors share at most
-one edge, k ≥ 3. Let W = Z − d1 − d3, with c − 1 points and c − k edges. As in Lemma D2, W is in Q (deleting circuit
-edges leaves H⁺ sparse) and has fewer points than L, and τ_Z(d1, d3) ≤ τ(W) + 2. So
+one edge, k ≥ 3. Let W = Z − d1 − d3, with c − 1 points and c − k edges. As in Lemma D2, W is in Q (it is linear and F₇/Q8-free as a
+subgraph of H⁺ under (K1), and deleting circuit edges leaves H⁺ sparse) and has fewer points than L, and τ_Z(d1, d3) ≤ τ(W) + 2. So
 a_13 = 4c + 3 − 9τ_Z(d1, d3) ≥ 4c + 3 − 9τ(W) − 18 = s(W) + k − 12 ≥ −9, by (S1). This contradicts Step 1. ∎
 
 **Theorem G13.** (B3′) does not occur. Of the tight families of Theorem I, only (A) (L = Y, no outside) is left.
