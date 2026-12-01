@@ -325,3 +325,12 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   {1, 2, 10, 11, 19, 20}.
 
   Internal audit: pass (PR 3929; Lemma LG rechecked by hand, leaf-graph counts 1/4/25/270 and all survivors and slacks reproduced by an independent re-encoding). The survivor-profile data (`conjb_doorlp_witness.py`) was rechecked in a second review; one wording fix applied (at F₇ t = 5, s = 12 not every link need be pair-forced).
+- 2026-12-01: Notes 757-34c (`aprime/DOORS.md` §7, idea credit: the idea seat, Lemmas MX1 and MX2, on-call 43). The
+  mixed case, an F₇/Q8 copy together with the sparsity circuit of H⁺ with P ⊆ S0: there are at least 3 circuit
+  links (MX1), and a tripod or LG gadget can fail sparsity only if every circuit link lies in a G-tight leaf set
+  (MX2). The exact check rerun with an unknown circuit set (`conjb_doorlp.py tripod mixed`, `lg mixed`) gives the
+  same survivors and slacks as the sparse case. So the one-door F₇/Q8 conclusions of 757-34/34b no longer assume H⁺
+  sparse when its circuit contains P. Data only, same PR: `conjb_caseA_anneal.py` (case (A) anneal; at 29 points
+  τ ≤ 11 found, 12 = 4k not reached; at 20 points 224 pairwise non-isomorphic τ = 8 circuits, structurally diverse).
+
+  Internal audit: pending.

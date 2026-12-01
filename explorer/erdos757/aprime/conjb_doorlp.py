@@ -27,7 +27,7 @@ Prints every (door set, partition) that survives, with one witness.
       g = min over leaf transversals Z of G of |Z| + c(V - Z), and slack s_j + 4|V| + e(G) - 9g >= 0 (>= 1 if some
       leaf is in no edge of G), unless some edge of G is an exempt triple. Forced leaves add the 3 / 6 / 7 bounds.
       Needs H+ sparse. (T) is the case of G a single edge.
-usage: python3 conjb_doorlp.py [tripod | lg]
+usage: python3 conjb_doorlp.py [tripod | lg] [mixed]
 """
 import itertools, sys
 from ortools.sat.python import cp_model
@@ -80,9 +80,27 @@ def leaf_graphs(V):
     return out
 
 
-def feasible(used, parts, a, fix=None, tripod=False, lg=False, full=False, no_exempt=False, no_pair_forced=False):
-    """full: return every c value and the exempt triples. no_exempt: forbid exempt triples. no_pair_forced: c({i}) = 0."""
+def feasible(used, parts, a, fix=None, tripod=False, lg=False, full=False, no_exempt=False, no_pair_forced=False,
+             mixed=False):
+    """full: return every c value and the exempt triples. no_exempt: forbid exempt triples. no_pair_forced: c({i}) = 0.
+    mixed: H+ is not assumed sparse; it has one sparsity circuit through P (on-call 43, MX1-MX3). An unknown set of
+    at least 3 links is marked "circuit". A tripod or LG gadget on links V of one piece is used only when it is
+    certainly sparse: not when every circuit link lies in some leaf set Z' with e_G[Z'] = |Z'| - 2 (MX2)."""
     m = cp_model.CpModel(); S = {}; C = {}; B = {}
+    circ = {i: m.NewBoolVar(f"circ{i}") for i in used}
+    if mixed: m.Add(sum(circ.values()) >= 3)
+    else:
+        for i in used: m.Add(circ[i] == 0)
+
+    def csub(X):
+        # true iff every circuit link lies in X (only meaningful when mixed)
+        v = m.NewBoolVar("")
+        if not mixed: m.Add(v == 0); return v
+        out = [circ[i] for i in used if i not in X]
+        m.AddBoolAnd([o.Not() for o in out]).OnlyEnforceIf(v)
+        if out: m.AddBoolOr(out).OnlyEnforceIf(v.Not())
+        else: m.Add(v == 1)
+        return v
     for j, L in enumerate(parts):
         S[j] = m.NewIntVar(0, 200, f"s{j}")
         if fix and j in fix: m.Add(S[j] == fix[j])
@@ -134,9 +152,16 @@ def feasible(used, parts, a, fix=None, tripod=False, lg=False, full=False, no_ex
                         g = gain()
                         covered = set(x for e in G for x in e)
                         sv = S[j] + 4 * len(V) + len(G) - 9 * g
-                        ok = m.NewBoolVar("")  # true when no edge of G is exempt
-                        m.AddBoolAnd([b[e].Not() for e in G]).OnlyEnforceIf(ok)
-                        m.AddBoolOr([b[e] for e in G]).OnlyEnforceIf(ok.Not())
+                        ok0 = m.NewBoolVar("")  # true when no edge of G is exempt
+                        m.AddBoolAnd([b[e].Not() for e in G]).OnlyEnforceIf(ok0)
+                        m.AddBoolOr([b[e] for e in G]).OnlyEnforceIf(ok0.Not())
+                        # MX2: sparsity can fail only if all circuit links lie in a G-tight leaf set
+                        tight = [Zp for Zp in subsets(V) if len(Zp) >= 3 and
+                                 sum(1 for e in G if set(e) <= set(Zp)) == len(Zp) - 2]
+                        fails = [csub(Zp) for Zp in tight]
+                        ok = m.NewBoolVar("")
+                        m.AddBoolAnd([ok0] + [f_.Not() for f_ in fails]).OnlyEnforceIf(ok)
+                        m.AddBoolOr([ok0.Not()] + fails).OnlyEnforceIf(ok.Not())
                         m.Add(sv >= (0 if covered == set(V) else 1)).OnlyEnforceIf(ok)
                         fl = []
                         for z in V:
@@ -157,7 +182,8 @@ def feasible(used, parts, a, fix=None, tripod=False, lg=False, full=False, no_ex
                         rest = tuple(x for x in V if x not in Z)
                         opts.append(len(Z) + C[j, rest])
                     m.AddMinEquality(g, opts)
-                    m.Add(S[j] + 4 * len(V) + 1 - 9 * g >= (0 if len(V) == 3 else 1)).OnlyEnforceIf(b[tri].Not())
+                    m.Add(S[j] + 4 * len(V) + 1 - 9 * g >= (0 if len(V) == 3 else 1)).OnlyEnforceIf(
+                        [b[tri].Not(), csub(tri).Not()])
         if no_pair_forced:
             for i in L: m.Add(C[j, (i,)] == 0)
         fp = []
@@ -178,6 +204,7 @@ def feasible(used, parts, a, fix=None, tripod=False, lg=False, full=False, no_ex
     r = sol.Solve(m)
     if r in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         w = {f"s{j}": sol.Value(S[j]) for j in S}
+        if mixed: w["circuit links"] = [i for i in used if sol.Value(circ[i])]
         if full:
             w["c"] = {(j, U): sol.Value(C[j, U]) for (j, U) in C}
             w["exempt"] = {j: [T for T in B[j] if sol.Value(B[j][T])] for j in B}
@@ -191,7 +218,8 @@ def feasible(used, parts, a, fix=None, tripod=False, lg=False, full=False, no_ex
 def main():
     tripod = len(sys.argv) > 1 and sys.argv[1] in ("tripod", "lg")
     lg = len(sys.argv) > 1 and sys.argv[1] == "lg"
-    print("tripod constraint:", tripod, "| leaf-graph constraint (LG):", lg)
+    mixed = "mixed" in sys.argv[2:]
+    print("tripod constraint:", tripod, "| leaf-graph constraint (LG):", lg, "| mixed case (circuit through P):", mixed)
     for name, E, n, W, special, tmin in [("F7", F7, 7, 26, [0], 4), ("Q8", Q8, 8, 30, [5, 6], 5)]:
         doors_all = [v for v in range(n) if v not in special]
         a = {}
@@ -202,7 +230,7 @@ def main():
                 au = {D: a[D] for D in subsets(used)}
                 for parts in partitions(list(used)):
                     total += 1
-                    w = feasible(used, parts, au, tripod=tripod, lg=lg)
+                    w = feasible(used, parts, au, tripod=tripod, lg=lg, mixed=mixed)
                     if w is not None:
                         surv += 1
                         print(f"{name} SURVIVES: doors {used}, pieces {parts}, witness {w}")

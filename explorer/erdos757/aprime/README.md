@@ -21,13 +21,13 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
   - The tight families (A), (B3′) and (S-a) at 9k + 2 ≥ 29 points, and the base cell (28,25,12).
   - (S-b) at piece slack 5. There L contains a whole 14-point block with the door edge as its tripod edge.
   - F₇ blocker: a single outside piece carrying all 5 or 6 links, with slack in {3, 12} (t = 5) or
-    {1, 2, 10, 11, 19, 20} (t = 6; `DOORS.md` §6). The single-piece restriction at t = 6 also assumes H⁺ is sparse; without that,
-    three 2+4 splits survive.
+    {1, 2, 10, 11, 19, 20} (t = 6; `DOORS.md` §6). The single-piece restriction holds when H⁺ is sparse and,
+    by `DOORS.md` §7, also when its sparsity circuit contains P.
   - Q8 blocker: a single piece carrying all 6 links, with slack 7 or 16.
   - (B1) regimes II–IV beyond 12 points (empty up to 12 points, data only).
   - Hull size c = 14.
-  - Two-door links, and (K1)/(K2) failures (mixed obstructions), including an F₇/Q8 copy together with a sparsity
-    circuit, P ⊆ S0.
+  - Two-door links, and (K1)/(K2) failures (mixed obstructions). (An F₇/Q8 copy together with a sparsity circuit,
+    P ⊆ S0, gives the same survivors and slacks as the sparse case: `DOORS.md` §7, 757-34c.)
   - The atom case of `STRUCTURE.md` (29 or more points).
 
 A′ implies Conjecture A for (4,5)-sets, hence `c = 5/9` exactly. **This note does not prove A′.** It proves four
