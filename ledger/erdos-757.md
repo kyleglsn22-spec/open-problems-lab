@@ -355,3 +355,46 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   Internal audit: pass (PR 3991; hand cases and necessity of the local conditions checked; both scripts reread and
   rerun; own brute force for P ≤ 5 agrees; fix applied: all small cases now also run exhaustively, since the (8, 3)
   CP-SAT run is borderline at its time limit; nits on the edge cap and b = 0 applied).
+- 2026-12-01: Notes 757-36 (`aprime/GAD.md` §G11, a hand proof). **The collinear-door stars (S-b) are dead at piece
+  slack 5**, so at every slack (G9 did 4). The exact formula forces s(Z) = −1 on the hull circuit and
+  τ_Z(d_i, d_j) ≥ τ(Z) + 1 for each pair of doors. Then Y0 = Z − d1d2d3 has slack 7, and deleting the two other
+  edges at a pair of doors leaves a member of Q with slack −1, or else gives a too-small transversal through the
+  pair. This uses the hull side, as G10 said it must. Only (S-a) is left among the star cases.
+
+  Internal audit: pass (PR 3994; Step 1 rechecked against CONJB's exact formula and C0, Y0 ∈ Q via the unique
+  circuit, pair argument checked; nit applied: why W has c − 1 points, by Lemma CI).
+- 2026-12-01: Notes 757-37 (`aprime/GAD.md` §G12, a hand proof plus a data check; idea credit: the idea seat chose
+  (S-a) and suggested deleting door edges on the hull side). **The star family (S-a) is dead.** Lemma D2: if the
+  three doors of the hull circuit Z are not collinear, some pair has a_ij ≥ −8 (delete the two doors and their
+  edges, then apply (S1); when all three pairs share edges, the third door becomes isolated). A regime-(I) piece
+  needs a_ij ≤ −5 − s(R) for every pair, so s(R) ≤ 3, while (S-a) has s(R) = 4. Data: 5,740 circuits up to 11
+  points, no exception (`gad_d2_check.py`). With 757-33 and 757-36, no star case is left.
+
+  Internal audit: pass (PR 3995; D2 checked by hand and the data rerun; wording fix applied: the twelve circuits
+  with a pair at −10 have W_ij ≅ F₇ and lie outside the setting, so "every pair ≥ −8" is open, not refuted).
+- 2026-12-01: Notes 757-38 (`aprime/GAD.md` §G13, a hand proof; idea credit: the idea seat checked the profile and
+  gave the count). **The tight family (B3′) is dead.** For D'' = {d1, d3} both links are covered, so the exact formula
+  gives a_13 ≤ −10. Deleting d1, d3 and their k ≥ 3 edges from the hull circuit leaves a member of Q, so
+  a_13 ≥ s(W) + k − 12 ≥ −9. Of the tight families of Theorem I, only (A) is left.
+
+  Internal audit: pass (PR 3996; profile and direct count rechecked, W ∈ Q and the arithmetic checked; independent
+  data: in all 5,352 F₇/Q8-free circuits with three doors up to 11 points every door pair has a_ij ≥ −6; optional
+  nit applied).
+- 2026-12-01: Notes 757-39 (`aprime/DOORS.md` §9, data with proved constraints; idea credit: the idea seat chose
+  two-door links). The F₇/Q8 door accounting with two-door links {p, q, y} (`conjb_doorlp2.py`): pendant-edge
+  gadget at y (weight 7), Lemma BR(b) for one-link pieces, and a new Fact P constraint (a slack-0 piece has
+  c(U) = 0 for |U| ≤ 2). Of 1,159 F₇ and 1,865 Q8 placements with at least one two-door link, 14 and 6 survive, and
+  every survivor is a single piece through all six doors. Tripod/LG and the mixed case are not yet applied.
+
+  Internal audit: pass (PR 3997; all constraints checked by hand; counts and the 20 survivors reproduced by an
+  independent encoding; the boundary case n(R_V) + 1 = |L| checked to change nothing; nit applied).
+- 2026-12-01: Notes 757-40 (`aprime/GAD.md` §G14, a finite accounting check). **Case (B1) of Theorem I is dead**,
+  in all regimes and for every hull size. Hull constraints (C0, C1, the pair counts of G11–G13, Lemma D2) and piece constraints
+  ((c), (V), (FP), the tripod for collinear doors) leave no profile (`gad_b1_acct.py`, plain enumeration). New
+  Lemma OUT: in R_V, the pair of a link k outside V is forced when every cover through it costs more than c(V). It
+  kills the last non-collinear profile (s = 7, all pairs forced). At c = 14 (C1 relaxed to −4) one profile is
+  left, and it needs Z − d to be a block at every door; `gad_b1_c14.py` shows no such circuit exists over the ten
+  blocks. This replaces the 12-point data for regimes II–IV.
+
+  Internal audit: pass (PR 3999; hull and piece constraints checked against their sources, Lemma OUT proved,
+  independent enumeration matches all counts incl. c = 14; fix applied: tripod in Q argued for every pair shape).

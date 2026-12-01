@@ -343,12 +343,161 @@ What G10 does not cover:
 - P = 11, which gives no smaller L′.
 So (S-b) at s = 5 stays open, and it needs an argument that uses the rest of L, not a local exchange.
 
+## G11. (S-b) at slack 5 is dead (proved; notes 757-36)
+
+Setting: CONJB Part I under (K1), (K2). H⁺ = L + efx has a unique circuit C with point set S0, |S0| = c + 1, and
+Z = H⁺[S0] has c edges. The doors d1, d2, d3 are the three points of circuit-degree 2. In (S-b) they form an edge
+d1d2d3 of L, so each door lies in exactly one other edge e_i of Z, and e_i ≠ e_j (two doors in one more edge would
+break linearity). By G9, the outside is one piece R, a block minus the tripod edge, with s(R) = 5 and three
+one-door links. Notation as in CONJB: a(D) = 4c + 3 − 9τ_Z(D), where τ_Z(D) is the least transversal of Z
+containing D, and a0 = a(∅) = s(Z).
+
+**Step 1 (what (S-b) at s = 5 needs).** The exact formula (CONJB) gives s(H⁺) = max over D'' ⊆ D of
+a(D'') + β(D''), where β(D'') = W(R) + 3 − 9·(least transversal of R meeting the pairs of the links whose door is not
+in D''). R is in regime (I) with s(R) = 5, so β = s(R) + 3 = 8 if |D''| ≥ 2, and β = 8 − 9 = −1 if |D''| ≤ 1.
+Since s(H⁺) = −2, D'' = ∅ gives a0 ≤ −1, and C0 (L ≠ Y here) gives a0 ≥ −1, so a0 = −1. Each pair D'' = {d_i, d_j}
+gives a_ij ≤ −10, so τ_Z(d_i, d_j) ≥ τ(Z) + 1. This is σ(Z) = −3 in the language of CASEB §11.
+
+**Step 2 (Y0).** Let Y0 = Z − d1d2d3 (an edge deletion, so Y0 keeps all c + 1 points) and t = τ(Z) − 1. Y0 is in Q: it is linear and F₇/Q8-free as part of H⁺, and
+sparse because removing an edge of the unique circuit leaves H⁺ sparse. It has fewer points than L (R is not
+empty), so (S1) applies to it and to its subgraphs. τ(Y0) is τ(Z) or t. If it were τ(Z), then
+s(Y0) = s(Z) − 1 = −2, against (S1). So τ(Y0) = t and s(Y0) = 3(c + 1) + (c − 1) − 9t = a0 + 8 = 7.
+
+**Step 3 (a pair of doors).** Fix i ≠ j and let W = Y0 − e_i − e_j, with the now isolated points d_i, d_j deleted.
+W is in Q (a subgraph of Y0) and has c − 1 points and c − 3 edges: by Lemma CI only the doors have
+circuit-degree 2, so every other point of e_i or e_j keeps an edge in W. (Deleting further isolated points would
+only lower s(W).)
+- If τ(W) ≤ t − 1, take a transversal X of W of that size. Then X + d_i + d_j meets every edge of Z: d_i meets the
+  door edge and e_i, d_j meets e_j, and X meets the rest. So τ_Z(d_i, d_j) ≤ t + 1 = τ(Z), against Step 1.
+- So τ(W) = t, and s(W) = 3(c − 1) + (c − 3) − 9t = s(Y0) − 8 = −1, against (S1).
+
+Either way there is a contradiction. ∎
+
+Steps 2 and 3 use only (S1) in its weakest form, slack ≥ 0 for members of Q with fewer points than H. They do
+not use T\*, F3 or the forcedness of the doors.
+
+**Theorem G11.** The collinear-door stars (S-b) do not occur at any piece slack. G9 killed s(R) = 4, and this section
+kills s(R) = 5. With G8, this leaves (S-a) as the only star case in the sparsity blocker.
+
+Remarks.
+- Only one pair of doors is used, and forcedness of the doors is not used. The general form is this: if a0 = −1
+  (with Z, Y0 as above and the doors pairwise joined by the edge d1d2d3), then a_ij = a0 for every pair. The 9-point
+  circuit in `results/conjb_sb.log` has a0 = −1 and a_ij = −1, as it must.
+- G10 showed that a local exchange cannot do this. The argument here instead uses the hull side Z, a part of the web
+  outside the block.
+
+## G12. (S-a) is dead: two doors that do not share the door edge (proved; notes 757-37)
+
+Same setting as G11 (CONJB Part I under (K1), (K2)), but now the doors need not form an edge. Each door d_i lies in
+exactly two edges of Z.
+
+**Lemma D2.** If d1d2d3 is not an edge of Z, then a_ij ≥ −8 for some pair i < j.
+
+*Proof.* For a pair i, j let W_ij = Z − d_i − d_j (delete the two points and their edges). W_ij is in Q, because
+deleting edges of the unique circuit leaves H⁺ sparse, and it has fewer points than H, so (S1) applies to it. A
+transversal X of W_ij plus d_i, d_j meets every edge of Z, so τ_Z(d_i, d_j) ≤ τ(W_ij) + 2.
+- If d_i and d_j lie in no common edge, W_ij has c − 1 points and c − 4 edges, so
+  a_ij = 4c + 3 − 9τ_Z(d_i, d_j) ≥ 4c + 3 − 9τ(W_ij) − 18 = s(W_ij) − 8 ≥ −8.
+- If every pair of doors lies in a common edge, these three edges are distinct (the doors are not collinear), and
+  each door lies in exactly two of them. So for a pair i, j, both edges at the third door d_k are deleted in W_ij,
+  and d_k is an isolated point of W_ij. W_ij has c − 1 points and c − 3 edges, so a_ij ≥ s(W_ij) − 9. An isolated
+  point is a non-block component, so (S1) gives s(W_ij) ≥ 1 and a_ij ≥ −8. (Deleting the isolated door too and
+  using slack ≥ 0 gives a_ij ≥ −6.) ∎
+
+**Theorem G12.** The star family (S-a) does not occur. More generally, if the three doors carry one-door links of a
+single outside piece R in regime (I), and they are not collinear, then s(R) ≤ 3.
+
+*Proof.* In regime (I), β(D'') = s(R) + 3 when |D''| ≥ 2, as in G11 Step 1 (at most one pair has to be met, and
+each pair meets a minimum transversal of R). By the exact formula, −2 = s(H⁺) ≥ a_ij + s(R) + 3 for every pair, and
+Lemma D2 gives s(R) ≤ 3. (S-a) has s(R) = 4 (R = G0, CASEB §10.2). ∎
+
+Remarks.
+- This also gives regime (I) with non-collinear doors directly from CASEB §8.3 (3 ≤ s(R) ≤ 5) and §10.2 (s = 3 is
+  impossible), without the gadget work of G6–G8.
+- Data: `gad_d2_check.py` (`results/gad_d2_check_11.log`) builds 5,740 circuits with three doors up to 11 points
+  (Y + g with Y from the class list). No non-adjacent pair has a_ij < −8, and every non-collinear circuit has a pair
+  with a_ij ≥ −8. Twelve non-collinear circuits have a pair at −10. In all twelve, W_ij is a copy of F₇, so it is
+  not in Q and these circuits lie outside the setting. In the setting every adjacent pair has a_ij ≥ −9 (the count
+  above with c − 3 edges). Whether every pair has a_ij ≥ −8 is open.
+- With collinear doors the pair bound is only a_ij ≥ −9 (W_ij loses the door edge too, and the third door keeps
+  its other edge). That is why (S-b) needed the extra step through Y0 in G11.
+
+## G13. The tight family (B3′) is dead (proved; notes 757-38; idea credit: the idea seat checked the profile and gave the count in this form)
+
+Setting: CASEB §5. L = Y + {d1, d2, y} + {d3, y, p}, where Y = L[S0], so the outside is one piece R = {y, p} (two
+points, no edges, s(R) = 6) with a two-door link {d1, d2, y} and a one-door link {d3, y, p}.
+
+**Step 1.** The two-door link is covered when d1 or d2 is in D'', and the one-door link when d3 is. Both are covered
+for D'' = {d1, d3}, and then R costs nothing extra, so the exact formula (CONJB) gives
+−2 = s(H⁺) ≥ a_13 + W(R) + 2 − 9τ(R) = a_13 + s(R) + 2 = a_13 + 8. So a_13 ≤ −10.
+
+**Step 2 (the pair count of G12).** Z = H⁺[S0] has c + 1 points and c edges (Lemma CI), and the doors have
+circuit-degree 2 under (K1), (K2). Let k be the number of Z-edges meeting {d1, d3}; since the two doors share at most
+one edge, k ≥ 3. Let W = Z − d1 − d3, with c − 1 points and c − k edges. As in Lemma D2, W is in Q (it is linear and F₇/Q8-free as a
+subgraph of H⁺ under (K1), and deleting circuit edges leaves H⁺ sparse) and has fewer points than L, and τ_Z(d1, d3) ≤ τ(W) + 2. So
+a_13 = 4c + 3 − 9τ_Z(d1, d3) ≥ 4c + 3 − 9τ(W) − 18 = s(W) + k − 12 ≥ −9, by (S1). This contradicts Step 1. ∎
+
+**Theorem G13.** (B3′) does not occur. Of the tight families of Theorem I, only (A) (L = Y, no outside) is left.
+
+Remarks.
+- The idea seat checked β = 8 for D'' = {d1, d3} by a direct count: W(H⁺) = (4c + 3) + 6 + 2, and a transversal of Z
+  through d1 and d3 meets both links.
+- The same argument with D'' = {d2, d3} also works. Only (S1) is used, not F3.
+
+## G14. (B1) is dead (finite accounting check; notes 757-40)
+
+Setting: CONJB Part I under (K1), (K2), case (B1) of Theorem I: one outside piece R with three one-door
+links. The exact formula reads a(D) + s(R) + 3 − 9c(Ū) ≤ −2 for every door set D, where Ū is the set of links whose
+door is not in D. G8–G13 used the hull side one pair at a time. Here all the hull and piece constraints go into one
+finite check (`gad_b1_acct.py`, plain Python enumeration, `results/gad_b1_acct.log`):
+- **Hull.** a(∅) ≥ −1 (C0). a(d) ≥ −3 (C1, for c ≠ 14; see below for c = 14). a(D + d) is a(D) or a(D) − 9. Every pair has a_ij ≥ −9
+  (the G12/G13 count, with k ≥ 3). Non-collinear doors: some pair has a_ij ≥ −8 (Lemma D2). Collinear doors:
+  a(∅) = max a(d), and a(∅) = −1 forces every a_ij = −1 (G11).
+- **Piece.** (c); (V) with the 3 / 6 / 7 forced-point bounds; (FP); and, for collinear doors, the tripod on all
+  three links, with no exempt triple. The tripod graph is in Q for every shape of the three link pairs: it is
+  linear and Q8-free as in T2, and sparse by T2's count with CASEB Lemma SP. For F₇-freeness, a copy of F₇ through
+  some z_i uses all four new edges. With N ≥ 5 pair points that needs at least 8 points (T2). For the star, G9(c)
+  applies: the exempt edge x1x2x3 would make F₇ with the door edge. For the path {a,b}, {b,c}, {c,d}, the new edges
+  give a and d degree 1, so the fifth edge is {a,b,d} or {a,c,d}, which contains a link pair, against linearity of L.
+  For the triangle {a,b}, {b,c}, {a,c}, the fifth edge needs two of a, b, c, again a link pair.
+  (V) uses one new rule for forced points:
+
+  **Lemma OUT.** Let V be a set of links and k ∉ V. If min over Z ⊆ V of |Z| + c((V − Z) + k) > c(V), then both
+  points of P_k are forced in R_V.
+  *Proof.* A minimum transversal T of R_V has τ(R) + c(V) points. Let Z be its leaves. T ∩ V(R) covers R and meets
+  the pairs of V − Z, and also P_k if T contains a point of P_k. Then |T| ≥ τ(R) + |Z| + c((V − Z) + k) > τ(R) + c(V). ∎
+
+  (P) is the case V = ∅. Distinct links have distinct pairs (linearity), and two pairs share at most one point, so
+  two forced pairs give at least three distinct points. The thresholds stop at 3, so counting 2 per pair is safe.
+
+**Theorem G14.** No profile survives, for collinear or non-collinear doors. So case (B1) of Theorem I does not occur
+when c ≠ 14. This covers all regimes II–IV beyond 12 points, and it gives regime (I) again.
+
+**c = 14.** C1 then only gives a(d) ≥ −4, with −4 only when Z − d is a 14-point block. Rerun with that bound
+(`gad_b1_acct.py c14`, `results/gad_b1_acct_c14.log`), one non-collinear profile survives: s(R) = 8, all pairs
+forced, a(d) = −4 at every door. So Z − d is a block for every door d. Then Z is a block plus one point with two
+disjoint edges into it. `gad_b1_c14.py` (`results/gad_b1_c14.log`) tries every such Z over the ten blocks: 50 of the
+10,962 candidates are circuits with three doors of degree 2 and all other points of degree 3, and in none of them is
+Z − d′ a block at every door. So (B1) is dead at c = 14 too.
+
+Remarks.
+- Control: if the target −2 is relaxed to −1, then 4 + 3 profiles survive (18 + 19 at 0). So the check has no slack.
+- Without Lemma OUT, the only non-collinear survivor has s(R) = 7 and all three pairs forced, with a = (6; −3, −3, −3;
+  −3, −3, −3; −12). Lemma OUT kills it through R_{ij}: the leaves of i and j and the pair of the third link give at
+  least 4 forced points, but s(R_{ij}) = 7 + 8 − 9 = 6.
+- With collinear doors, the profiles that survive without the tripod are s = 4 (the star of G9) and s = 13 with
+  every pair forced. The tripod kills both.
+- Lemma OUT changes nothing in the F₇/Q8 door accounting (the 13 + 1 one-door survivors stay).
+
 ## What is left for GAD
 
 1. Nothing for regime (I) in the hull setting: it is the star only (G8).
 2. The star pieces in the sparsity blocker: (S-a) is untouched. (S-b) is reduced by G9 to s(R) = 5 with R a block
    minus a tripod, which means L contains a block attached to the rest only at the doors. G10: no replacement
-   gadget with at most 10 new points does the job, so this case needs the rest of L.
+   gadget with at most 10 new points does the job. G11 kills it with the hull side, so (S-b) is dead. G12 kills
+   (S-a) with a pair-of-doors count. No star case is left.
+3. Outside GAD proper: the same pair count kills the tight family (B3′) (G13).
+4. Case (B1) of Theorem I is dead (G14, including c = 14), so the (B1) regimes II–IV need no more data.
 
 ## Files
 
@@ -358,6 +507,9 @@ So (S-b) at s = 5 stays open, and it needs an argument that uses the rest of L, 
 - `gad_tripod_blocks.py`, `results/gad_tripod_blocks.log`: the finite check in G8.
 - `conjb_sb_gadget.py`, `results/conjb_sb_gadget.log`, `conjb_sb_replace.py`, `results/conjb_sb_replace.log`: the
   finite checks in G10.
+- `gad_d2_check.py`, `results/gad_d2_check_11.log`: data for Lemma D2 (G12).
+- `gad_b1_acct.py`, `results/gad_b1_acct.log`, `results/gad_b1_acct_c14.log`, `gad_b1_c14.py`,
+  `results/gad_b1_c14.log`: the finite checks in G14.
 
 ## G5. Which class conditions the gadget bounds use (data, `gad_relax.py`)
 

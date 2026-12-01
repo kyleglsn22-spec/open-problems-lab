@@ -14,21 +14,25 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
 `CASEB.md`. What is closed and what is left of the F3 attack:
 - *Closed:*
   - Regime (I) pieces are stars only (`GAD.md` §G8, the tripod, PR 3920).
-  - Collinear-door stars (S-b) at piece slack 4 (`GAD.md` §G9, PR 3921).
+  - Collinear-door stars (S-b): piece slack 4 (`GAD.md` §G9, PR 3921) and piece slack 5 (`GAD.md` §G11, a
+    hull-side argument, PR 3994). A local replacement cannot do slack 5 (`GAD.md` §G10).
+  - The star family (S-a) at 9k + 2 points (`GAD.md` §G12, Lemma D2: some pair of non-collinear doors has
+    a_ij ≥ −8; PR 3995).
+  - The tight family (B3′) (`GAD.md` §G13, the same pair count on D'' = {d1, d3}; PR 3996).
+  - Case (B1) of Theorem I, all regimes and all hull sizes (`GAD.md` §G14, a finite accounting check with Lemma OUT,
+    plus a block check at c = 14; needs audit).
   - Q8 blocker with 5 one-door links, and F₇ blocker with 4 one-door links (`DOORS.md`, PR 3925). The F₇ part
     assumes H⁺ is sparse, or that its sparsity circuit contains P (`DOORS.md` §7).
 - *Left:*
-  - The tight families (A), (B3′) and (S-a) at 9k + 2 ≥ 29 points, and the base cell (28,25,12).
-  - (S-b) at piece slack 5. There L contains a whole 14-point block with the door edge as its tripod edge.
-    No replacement gadget with at most 10 new points removes it (`GAD.md` §G10).
+  - The tight family (A) at 9k + 2 ≥ 29 points, and the base cell (28,25,12).
   - F₇ blocker: a single outside piece carrying all 5 or 6 links, with slack in {3, 12} (t = 5) or
     {1, 2, 10, 11, 19, 20} (t = 6; `DOORS.md` §6). The single-piece restriction holds when H⁺ is sparse and,
     by `DOORS.md` §7, also when its sparsity circuit contains P. Gadgets with up to two extra points whose safety
     does not depend on the pairs kill none of these (`DOORS.md` §8): they need the geometry of the pairs.
   - Q8 blocker: a single piece carrying all 6 links, with slack 7 or 16.
-  - (B1) regimes II–IV beyond 12 points (empty up to 12 points, data only).
   - Hull size c = 14.
-  - Two-door links, and (K1)/(K2) failures (mixed obstructions). (An F₇/Q8 copy together with a sparsity circuit,
+  - Two-door links: by `DOORS.md` §9 (data, PR 3997) only a single outside piece through all six doors is left,
+    14 cases for F₇ and 6 for Q8. Also (K1)/(K2) failures (mixed obstructions). (An F₇/Q8 copy together with a sparsity circuit,
     P ⊆ S0, gives the same survivors and slacks as the sparse case: `DOORS.md` §7, 757-34c.)
   - The atom case of `STRUCTURE.md` (29 or more points).
 - *Refuted (757-34d, data; the same 30 classes as MIX in `NEGATIVE.md` §5):* the idea seat's Conjecture M3, 9τ_X ≤ 3n + m + Σ_X (2d(x) − 3) for pairwise non-adjacent
