@@ -14,7 +14,8 @@ Notation is as in `CONJB.md` and `README.md`.
   the σ formula.
 - **Data only** (pieces or hulls up to 12 points):
   - (B1) regimes II–IV are empty;
-  - regime (I) is stars only (Conjecture GAD), apart from Pasch, which SP kills;
+  - regime (I) is stars only (Conjecture GAD), apart from Pasch, which SP kills. **Now proved in this setting:
+    GAD.md §G8 (notes 757-32, the tripod), audited in PR 3920;**
   - (S-b) has no instance.
 - **Data at 20 points.** There is no F3 counterexample at 20 points in which H+ has a degree-3 point v with
   H+ − v in Q. (By Lemma V such a base H+ − v has slack 1 and lies in cell (19,16,8).) The base is automatically
@@ -24,7 +25,7 @@ Notation is as in `CONJB.md` and `README.md`.
 What remains of the sparsity blocker (under (K1), (K2), c ≠ 14):
 - the tight families (A), (B3′), (S-a) at 9k + 2 ≥ 29 points (Conjecture TIGHT-ALL, section 10.3);
 - (S-b) with hulls beyond 12 points;
-- (B1) pieces beyond 12 points (GAD).
+- (B1) pieces beyond 12 points: regime (I) is now settled (stars only, GAD.md §G8); regimes II–IV remain data only.
 
 ## 1. Tool FD (forced point with an edge)
 
@@ -363,7 +364,7 @@ C6. Section 9.3 sparsity of the swapped graph L': full check. For S with old par
 C7. Status labels. PROVED by hand (unaudited): Lemma 14 check, FD, (B2), (B3) down
     to (B3'), SP, Pasch, star for s = 3, 4, 5 down to (S-a)/(S-b), PD_s, the regime
     table, REPLACE, the σ formula (the six-point count is heuristic, see 8.3). DATA ONLY (≤ 12-point pieces
-    or hulls): (B1) regimes II–IV empty; regime (I) = stars (GAD); (S-b) has no
+    or hulls): (B1) regimes II–IV empty; regime (I) = stars (GAD; now proved, GAD.md §G8); (S-b) has no
     instance; (A), (B3'), (S-a) dead at 20 points. Each of the last three also
     depends on a degree-3 point v of the hull with H+ − v in Q (K1 at v).
 C8. The 20-point statement should say: "no F3 counterexample at 20 points in which

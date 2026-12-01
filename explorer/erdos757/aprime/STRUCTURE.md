@@ -96,8 +96,8 @@ atom on 29 or more points has slack ≤ 0.
   attacks on F3 itself. They cut a smallest F3 counterexample down to explicit leftover cases, all still open:
   - the tight families at 9k + 2 ≥ 29 points;
   - the base cell (28,25,12);
-  - the star and Pasch pieces of regime (I) beyond 12 points (GAD), and the collinear-door stars (S-b) beyond 12
-    points;
+  - the collinear-door stars (S-b) beyond 12 points. (Regime (I) is the star only by `GAD.md` §G8, audited in
+    PR 3920, so the Pasch and other N = 5, 6 pieces are dead in that setting.);
   - F₇ and Q8 blockers with many one-door links.
 
   F3 itself holds on all connected members of Q up to 12 points (`forced_vertices.py`, 118,969 classes). By the
