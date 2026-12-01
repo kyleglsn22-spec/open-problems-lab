@@ -1,0 +1,9 @@
+CORE 10 9 (1, 3, 5) (2, 1, [1, 3, 4, 5], {1: 3, 3: 3, 4: 4, 5: 3})
+   third copies (new edges): 0
+CORE 11 9 (1, 3, 5) (2, 0, [1, 3, 5], {1: 3, 3: 3, 5: 3})
+   third copies (new edges): 0
+CORE 10 9 (1, 3, 5) (2, 1, [0, 1, 3, 5, 6], {0: 4, 1: 3, 3: 3, 5: 3, 6: 3})
+   third copies (new edges): 0
+CORE 9 8 (0, 3, 5) (3, 1, [0, 1, 3, 5, 6, 7], {0: 3, 1: 3, 3: 3, 5: 3, 6: 3, 7: 3})
+   third copies (new edges): 0
+labelled 10-point unions: 96 with a point of K-degree >= 4 in every obstruction, 0 without
