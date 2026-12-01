@@ -31,6 +31,7 @@ for which some colouring has no monochromatic box?
 | BF-2 | No box-free 12-cube or 13-cube is invariant under any of the symmetry groups listed in `explorer/box-free/README.md` (about 90 groups) | Kyle + Claude (Opus 5.5), 2026-11-29 | draft (SAT verdicts, no proof certificates) | `explorer/box-free/logs/` |
 
 ## Log
+- 2026-12-01 13:56 UTC: conjecture C4 computer-verified (all 512 cube-and-conquer pieces UNSAT, `explorer/box-free/extend/c4chunk.py`, no DRAT yet). With the audited reduction (PR 3888): no doubled 16-cube gains a value on two axes, so no 17-cube contains a doubled 16-cube. Also a pairs-and-singles 16-cube (7 pairs + 2 singles, `extend/pairs_singles.py`).
 - 2026-11-30 ~19:30 UTC: experiments (`explorer/box-free/extend/`, no claim): the doubled 16-cube is rigid (never gains a value on two axes; 16×16×18 is its limit), and doubled 14-cubes grow to 16 but, in every sample, not +3 on two axes. A 17-cube would have to avoid both doubled cores.
 - 2026-11-30: working conjecture (Kyle, unproved, not a claim): the largest box-free cube has side 16, possibly 17. Motivation: every structured construction we know stops at 16 (BF-6). Caveat: the plain box-free counting bound is 20 with slack.
 - 2026-11-30 ~03:00 UTC: BF-6, doubling stops at 16 (paper proof: counting kills k ≥ 10, a determinant argument kills k = 9). The k = 9 helper chunks were closed.

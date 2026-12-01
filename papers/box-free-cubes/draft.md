@@ -204,7 +204,7 @@ integer. (This is the equality case of Barba's bound.) ∎
 
 Full proof: `explorer/box-free/doubling/counting.md` (PR 1342, audit pass).
 
-### 4.2 Doubled 16-cubes cannot grow (conjecture C4: computer proof pending)
+### 4.2 Doubled 16-cubes cannot grow (C4: computer-verified)
 
 BF-6 rules out bigger doubled cubes. A 17-cube could still contain a doubled 16-cube plus one extra slice per axis.
 We are closing that gap too.
@@ -226,10 +226,12 @@ doubled 16-cube.** (The reduction is audited, PR 3888.)
 extension always exists, so 4 is the threshold. The obstruction is global: shrinking the residue grid keeps an `8 × 8`
 or `7 × 8` core in all 12 cases tried, so there is no small local reason.
 
-*Status: pending.* `explorer/box-free/extend/c4chunk.py` splits the full check into 512 pieces, using sound
-symmetry breaking (per-residue slice swaps, then double-lex order). At the time of writing **488 of 512 pieces are
-unsatisfiable and none is satisfiable**; the rest are running (logs: `explorer/box-free/logs/c4-chunk-*.jsonl`).
-If all 512 are unsatisfiable, C4 becomes a computer-verified theorem.
+*Status: computer-verified (SAT verdicts, no proof certificates).* `explorer/box-free/extend/c4chunk.py` splits the
+full check into 512 pieces, using sound symmetry breaking (per-residue slice swaps, then double-lex order). **All 512
+pieces are unsatisfiable** (CaDiCaL 1.5.3 via PySAT; about 33 CPU-hours in total, the hardest piece 2.8 hours;
+logs: `explorer/box-free/logs/c4-chunk-*.jsonl`). So C4 holds, and with the reduction: **no doubled 16-cube can
+gain a slice on two axes, and no 17-cube contains a doubled 16-cube.** An independent re-check with proof
+certificates (DRAT) would make this airtight and is planned.
 
 ---
 
