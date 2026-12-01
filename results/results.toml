@@ -924,6 +924,17 @@ links = [["explorer/reintroduction", "explorer/reintroduction/"], ["ledger", "le
 
 [[result]]
 kind = "ours"
+date = "2026-12-01"
+title = "No doubled box-free 16-cube can grow (Alm–Miller)"
+line = "No doubled box-free 16-cube gains a new value on two axes, so no box-free 17-cube contains a doubled 16-cube; reduction by hand, the remaining case (conjecture C4) by exhaustive split SAT search."
+status = ["exhaustive search", "audited"]
+novelty = "new"
+note = "Pigeonhole on the corner column reduces to C4 (4 layers, constant corner; reduction audited in PR 3888). C4: all 512 cube-and-conquer pieces UNSAT, about 33 CPU-hours, CaDiCaL via PySAT, no DRAT certificates yet. Not a proof that no 17-cube exists."
+prs = [3972]
+links = [["c4chunk.py", "explorer/box-free/extend/c4chunk.py"], ["notes", "explorer/box-free/extend/README.md"], ["ledger", "ledger/box-free-cubes.md"]]
+
+[[result]]
+kind = "ours"
 date = "2026-11-30"
 title = "Doubling cannot beat 16 for box-free cubes (Alm–Miller)"
 line = "No 9 × 9 × 9 (or larger) F2-array avoids affine 2 × 2 × 2 boxes, so the doubling construction behind the box-free 16-cube cannot give 18 or 20; paper proof."
@@ -1230,3 +1241,14 @@ note = "Not a proof of 5/9: the reductions land on F3, which is open, and the at
 prs = [3870]
 links = [["STRUCTURE.md", "explorer/erdos757/aprime/STRUCTURE.md"], ["ledger", "ledger/erdos-757.md"]]
 
+
+[[result]]
+kind = "ours"
+date = "2026-12-01"
+title = "Box-free bricks: N(3,8) = N(4,8) = 84 (Alm–Miller Problem 3)"
+line = "Explicit box-free 2-colourings of 3×8×84 and 4×8×84 meeting the layer bound, built by one-axis doubling (42 layers with disjoint monochromatic-rectangle positions plus their colour flips)."
+status = ["computer proof", "audited"]
+novelty = "unknown"
+note = "First published explicit constructions as far as we know (not in Alm–Miller arXiv 2611.19635 or their certificate repo). Cooper–Fenner–Purewal (2011) mention unlisted matching lower bounds, so the values may have been known. 5×7 (Alm–Miller conjecture 50, bound 52) is open; helper tasks #3979–#3984."
+prs = [3978]
+links = [["certs", "explorer/box-free/brick57/certs/"], ["README", "explorer/box-free/brick57/README.md"]]
