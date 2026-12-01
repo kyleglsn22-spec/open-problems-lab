@@ -75,8 +75,13 @@ Log: `results/gad_s4_blocks.log` (9 s).
 
 Let N = 6 and s(R) = 5. Assume the three joins, and the graphs R^{ij} + (pendant edge on P_k) used below, are in Q.
 
+**Extra hypothesis for G4 (audit fix).** Step 3 applies Lemmas 9 and 14 to R^{ij} + (pendant edge on P_k), which has
+|R| + 3 points. Those lemmas need T\* for every member of Q with at most |R| + 4 points, more than the |R| + 1 granted
+in the Setting. G4 assumes this larger range explicitly. Whether the F3 context supplies it depends on how far R sits
+below the smallest T\* counterexample, and that is not checked here.
+
 1. **No forced points in the joins.** Each R^{ij} has slack 1. A forced point would give its component slack at
-   least 3 (Lemma 8), and blocks have no forced points (Fact P). So every point of R lies in a minimum transversal of
+   least 3 (the single-vertex fact in the first bullet of Lemma 8), and blocks have no forced points (Fact P). So every point of R lies in a minimum transversal of
    R, or in a (τ(R)+1)-transversal of R that meets P_i and P_j.
 2. **Almost every point lies in a minimum transversal.** In R^{ij}, w shares an edge only with the points of
    P_i ∪ P_j. A minimum transversal of R^{ij} through w is w plus a minimum transversal of R. By Lemma 11 applied
@@ -87,7 +92,8 @@ Let N = 6 and s(R) = 5. Assume the three joins, and the graphs R^{ij} + (pendant
    Then τ stays τ(R) + 1 (take w plus a minimum transversal of R meeting P_k), so the slack is 1 + 3 + 1 = 5.
    - A minimum transversal through a point x of P_i ∪ P_j cannot contain w, because the rest would be a minimum
      transversal of R meeting two pairs.
-   - It cannot contain u either, by the same argument. So it is an A3 transversal.
+   - It cannot contain u either: removing u would leave τ(R) points covering R^{ij}, but τ(R^{ij}) = τ(R) + 1 by
+     Lemma J. So it is an A3 transversal.
    - Hence every point of P_i ∪ P_j that lies in no A3 transversal is forced there.
    - By Lemmas 9 and 14, slack 5 allows at most one forced point.
    - Over the three choices of k, at most one of the six pair points lies in no A3 transversal.

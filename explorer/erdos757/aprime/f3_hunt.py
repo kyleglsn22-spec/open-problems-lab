@@ -111,6 +111,8 @@ def report(seed, steps, t0, stats, best, hits):
     print("least slack per (n, min(k,3)) -> (s, k):")
     for kk in sorted(best): print("   ", kk, best[kk][:2])
     print("F+ check: any (n, k>=3) with s < 7?", [kk for kk in best if kk[1] >= 3 and best[kk][0] < 7])
+    for kk in sorted(best):
+        if kk[1] >= 3 and best[kk][0] <= 7: print("    witness", kk, best[kk])
     print("hits:", len(hits), flush=True)
 
 
