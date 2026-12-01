@@ -5,6 +5,10 @@ four non-blocking notes applied). Target from `../tight/TIGHT.md`:
 
 > **A′.** Every Q8-free member of class C satisfies `9τ ≤ 3n + m`.
 
+**Start here.** `STRUCTURE.md` states in one place what is proved so far: a conditional structure theorem for a
+smallest counterexample, with a table of which lemma and which audited PR each clause rests on. `NEGATIVE.md` lists
+routes that were tried and fail. This README holds the original lemmas and proofs.
+
 A′ implies Conjecture A for (4,5)-sets, hence `c = 5/9` exactly. **This note does not prove A′.** It proves four
 lemmas (paper proofs, for the Auditor) that pin down what a smallest counterexample can look like. It also explains
 where Q8 enters: **Q8 is exactly what allows an exactly tight structure with a dangling edge**, and every
@@ -15,7 +19,9 @@ Notation. `H` is a 3-uniform hypergraph with `n` vertices and `m` edges, `τ` it
 A **leaf** is a vertex of degree 1. `H − Y` is the induced hypergraph on `V ∖ Y`. Class **C** = linear, `e[S] ≤ |S| − 2`
 for every `S` with `|S| ≥ 2`, and F₇-free in the sense of `Lab/HenningYeo/Basic.lean`: no copy of the 5-edge
 configuration {012, 034, 056, 135, 246}. Sparsity does not rule that one out (5 edges on 7 points), and it has
-τ = 3, so it violates A by itself. **Q** = Q8-free members of C.
+τ = 3, so it violates A by itself. **Q8** is the 8-point, 6-edge configuration (0,3,5) (0,4,6) (1,4,5) (1,6,7)
+(2,3,6) (2,5,7): two "twin" points 5 and 6 whose three edges each split the same six points into pairs (Lemma 1).
+It is in class C but is not realisable in any (4,5)-set (`../census/Q8.md`). **Q** = Q8-free members of C.
 Q is closed under deleting vertices, which is all the induction below uses.
 
 ## Lemma 1. Q8 is a pair of "twin" points
@@ -528,6 +534,7 @@ Over all 9,401 classes in the scanned near-tight cells (A-slack 0, 1, 2; connect
 - `CASEB.md` and its scripts (`conjb_ext20.py`, `conjb_b1_search.py`, `conjb_b1_union.py`, `conjb_gadgets.py`, `conjb_dooredge.py`, `conjb_sb.py`, `pair_e_slack.py`, `make_classes_pkl.py`): notes 757-22, see the data section of `CASEB.md`.
 - `JOBA.md` and its scripts (`joba_d2.py`, `joba_d2_shapes.py`, `joba_r3.py`, `joba_r3s.py`, `joba_q56.py`, `joba_expand.py`, `joba_nest.py`, `joba_cuts.py`, `joba_cuts2.py`, `joba_mixed.py`): notes 757-23, see the data section of `JOBA.md`.
 - `EDGE3.md` and its scripts (`joba_edge3.py`, `joba_f123.py`, `joba_cuts3.py`, `joba_cuts3b.py`): notes 757-24, see the data section of `EDGE3.md`.
+- `STRUCTURE.md`: notes 757-26, the assembled conditional structure theorem (no new mathematics).
 - `NEGATIVE.md` and its scripts (`joba_g1.py`, `joba_g2.py`, `joba_p4.py`, `joba_h123.py`, `joba_h1b.py`, `joba_k2.py`, `joba_k2_verify21.py`, `joba_k3.py`, `joba_mix.py`, `joba_moves.py`, `joba_t1.py`, `joba_t3.py`, `joba_t4.py`, `joba_x1.py`, `joba_x2.py`): notes 757-25.
 - `edge_drop.py` (`results/edge_drop_11.log`, about 1.5 minutes; `results/edge_drop_12.log`, about 3 minutes from a cached class list): Lemma 14.
 
