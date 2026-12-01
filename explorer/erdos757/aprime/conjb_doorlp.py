@@ -81,7 +81,7 @@ def leaf_graphs(V):
 
 
 def feasible(used, parts, a, fix=None, tripod=False, lg=False, full=False, no_exempt=False, no_pair_forced=False,
-             mixed=False):
+             mixed=False, extra=None):
     """full: return every c value and the exempt triples. no_exempt: forbid exempt triples. no_pair_forced: c({i}) = 0.
     mixed: H+ is not assumed sparse; it has one sparsity circuit through P (on-call 43, MX1-MX3). An unknown set of
     at least 3 links is marked "circuit". A tripod or LG gadget on links V of one piece is used only when it is
@@ -184,6 +184,7 @@ def feasible(used, parts, a, fix=None, tripod=False, lg=False, full=False, no_ex
                     m.AddMinEquality(g, opts)
                     m.Add(S[j] + 4 * len(V) + 1 - 9 * g >= (0 if len(V) == 3 else 1)).OnlyEnforceIf(
                         [b[tri].Not(), csub(tri).Not()])
+        if extra is not None: extra(m, S, C, j, L, B.get(j))
         if no_pair_forced:
             for i in L: m.Add(C[j, (i,)] == 0)
         fp = []

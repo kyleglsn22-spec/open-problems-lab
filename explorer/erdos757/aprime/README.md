@@ -16,19 +16,26 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
   - Regime (I) pieces are stars only (`GAD.md` §G8, the tripod, PR 3920).
   - Collinear-door stars (S-b) at piece slack 4 (`GAD.md` §G9, PR 3921).
   - Q8 blocker with 5 one-door links, and F₇ blocker with 4 one-door links (`DOORS.md`, PR 3925). The F₇ part
-    assumes H⁺ is sparse.
+    assumes H⁺ is sparse, or that its sparsity circuit contains P (`DOORS.md` §7).
 - *Left:*
   - The tight families (A), (B3′) and (S-a) at 9k + 2 ≥ 29 points, and the base cell (28,25,12).
   - (S-b) at piece slack 5. There L contains a whole 14-point block with the door edge as its tripod edge.
   - F₇ blocker: a single outside piece carrying all 5 or 6 links, with slack in {3, 12} (t = 5) or
     {1, 2, 10, 11, 19, 20} (t = 6; `DOORS.md` §6). The single-piece restriction holds when H⁺ is sparse and,
-    by `DOORS.md` §7, also when its sparsity circuit contains P.
+    by `DOORS.md` §7, also when its sparsity circuit contains P. Gadgets with up to two extra points whose safety
+    does not depend on the pairs kill none of these (`DOORS.md` §8): they need the geometry of the pairs.
   - Q8 blocker: a single piece carrying all 6 links, with slack 7 or 16.
   - (B1) regimes II–IV beyond 12 points (empty up to 12 points, data only).
   - Hull size c = 14.
   - Two-door links, and (K1)/(K2) failures (mixed obstructions). (An F₇/Q8 copy together with a sparsity circuit,
     P ⊆ S0, gives the same survivors and slacks as the sparse case: `DOORS.md` §7, 757-34c.)
   - The atom case of `STRUCTURE.md` (29 or more points).
+- *Refuted (757-34d, data; the same 30 classes as MIX in `NEGATIVE.md` §5):* the idea seat's Conjecture M3, 9τ_X ≤ 3n + m + Σ_X (2d(x) − 3) for pairwise non-adjacent
+  X, where τ_X is the least size of a transversal avoiding X. It holds on all 118,969 members of Q up to 12 points.
+  It fails at 17 points: a slack-2 member with three pairwise non-adjacent leaves (`m3_check.py`,
+  `results/m3_check_*.log`). So "slack ≥ number of non-adjacent leaves" fails at three leaves. The variant with leaf
+  weight 0 (M3′) is an open conjecture. It has no violation on the near-tight file up to 19 points, nor on 135
+  leaf-merged hosts (where it is tight). Evidence and consequences are in `NEGATIVE.md` §5.
 
 A′ implies Conjecture A for (4,5)-sets, hence `c = 5/9` exactly. **This note does not prove A′.** It proves four
 lemmas (paper proofs, for the Auditor) that pin down what a smallest counterexample can look like. It also explains
