@@ -277,7 +277,8 @@ Constraints (`conjb_doorlp2.py`):
 - (V) R_V = R plus a leaf edge on the pair of each one-door link in V, plus a pendant edge y z z′ at each two-door
   link in V. Leaves and pendant edges lie in no F₇, Q8 or sparsity violation, |R_V| ≤ |R| + 6 < |L|, and
   τ(R_V) = τ(R) + c(V) (swap a pendant point for y). So s + 4|V₁| + 7|V₂| − 9c(V) ≥ 1. A link i is forced in R_V when
-  c(V − i) = c(V); a forced two-door link gives two forced points. The 3 / 6 / 7 bounds apply as before.
+  c(V − i) = c(V); a forced two-door link gives two forced points z, z′ on one edge, so for f = 2 the bound 6 comes
+  from Lemma 14 (adjacent forced points give 7). The 3 / 6 / 7 bounds apply as before.
 - (P) as before for one-door links. For a two-door link, c({i}) ≥ 1 means y is forced in R, so s ≥ 3 (Lemma 8).
 - (BR) A one-link piece carrying a two-door link is a single point (Lemma BR(b)): s = 3 and c = 1.
 - (FP) s = 0 means R is a disjoint union of blocks. Any two points of a block lie in a common minimum transversal
@@ -289,3 +290,7 @@ F₇, 1,865 for Q8, up to the partition into pieces), the survivors are 14 for F
 (`results/conjb_doorlp2.log`). Every survivor is a single outside piece that uses all six doors. So two-door links
 add nothing new in kind: as with one-door links, only a single piece through every door is left. Not yet applied
 here: the tripod and LG gadgets (which need the two-door analogue of their Q-membership checks) and the mixed case.
+
+Boundary case (audit of PR 3997): the forced-point bounds need T\* up to n(R_V) + 1 points, which can equal |L| for
+F₇ with L = P + R and V through all six doors. Rerun with those bounds dropped in that case, the 14 F₇ survivors are
+the same, so the result does not depend on them.

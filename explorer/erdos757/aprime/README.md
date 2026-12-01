@@ -30,7 +30,7 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
   - Q8 blocker: a single piece carrying all 6 links, with slack 7 or 16.
   - (B1) regimes II–IV beyond 12 points (empty up to 12 points, data only).
   - Hull size c = 14.
-  - Two-door links: by `DOORS.md` §9 (data, needs audit) only a single outside piece through all six doors is left,
+  - Two-door links: by `DOORS.md` §9 (data, PR 3997) only a single outside piece through all six doors is left,
     14 cases for F₇ and 6 for Q8. Also (K1)/(K2) failures (mixed obstructions). (An F₇/Q8 copy together with a sparsity circuit,
     P ⊆ S0, gives the same survivors and slacks as the sparse case: `DOORS.md` §7, 757-34c.)
   - The atom case of `STRUCTURE.md` (29 or more points).

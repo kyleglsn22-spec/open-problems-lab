@@ -386,4 +386,5 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   c(U) = 0 for |U| ≤ 2). Of 1,159 F₇ and 1,865 Q8 placements with at least one two-door link, 14 and 6 survive, and
   every survivor is a single piece through all six doors. Tripod/LG and the mixed case are not yet applied.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 3997; all constraints checked by hand; counts and the 20 survivors reproduced by an
+  independent encoding; the boundary case n(R_V) + 1 = |L| checked to change nothing; nit applied).
