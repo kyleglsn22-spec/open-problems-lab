@@ -483,3 +483,23 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   was vacuous (stated in §20).
 
   Internal audit: pass (PR 4051; §20, README rewrite and ledger checked; two optional wording nits applied).
+
+- 2026-12-02: Notes 757-50 (data). `aprime/ATOM3.md`: a CUT2-style profile analysis of 3-edge cuts in a smallest T*
+  counterexample (`atom3_profiles.py`, `atom3_census.py`, `atom3_phi.py`; logs `results/atom3_*.log`). 9,934 profiles
+  survive the local lemmas. A census of profiles realised by small sides (7,283 classes) leaves 474 survivors if
+  unrealised profiles need slack ≥ 8, and 160 (all at s(H) = 0) if they are impossible. So 3-edge cuts reduce to F3-type
+  "high cost needs high slack" statements. Not a proof.
+
+  Internal audit: pass (PR 4056; wording fixes applied: "reduces to", s(H) = −1 with G0, limits on representative deletion and the UNSEEN cap, census command logged).
+- 2026-12-02: Notes 757-51 (hand argument). `aprime/ATOM3.md` §5, Lemma STAR3: the 160 survivors above are a single
+  profile pair (the EDGE3 shape, a pencil across the cut). A disconnected gadget G0 (slack 4) that the census missed
+  moves them to s(H) = −1. Swapping either side for its gadget (G0 or a single edge) shows that a smallest T*
+  counterexample with this cut has s ≥ −1 and is either an EDGE3 configuration or a 14-point block with one piece blown
+  up. Checks in `atom3_star.py` (log `results/atom3_star.log`).
+
+  Internal audit: pass (PR 4056; checked by hand, block fact re-run independently; note that blocks.py holds ten sets, MT ≅ S5).
+- 2026-12-02: Notes 757-52 (hand argument plus block check). `aprime/ATOM3.md` §6, Lemma STAR3+: in the blown-up-block
+  cases of STAR3, H keeps a second edge of three degree-2 points (EDGE3 again), except blow-ups of the single
+  all-degree-2 edge of S5 (≅ MT) or S8. Check: `atom3_star.py` (log `results/atom3_star.log`).
+
+  Internal audit: pass (PR 4126; pencil clause added; block list re-derived independently).
