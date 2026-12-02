@@ -32,8 +32,8 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
   - Q8 blocker: a single piece carrying all 6 links, with slack 7 or 16.
   - Hull size c = 14.
   - Two-door links: by `DOORS.md` §9 (data, PR 3997) only a single outside piece through all six doors is left,
-    14 cases for F₇ and 6 for Q8. Also (K1) failures (mixed obstructions; (K2) never fails, `DOORS.md` §12; with H⁺
-    sparse every double core dies, §13; left: the F₇+F₇ core on 11 points when H⁺ also has a circuit). (An F₇/Q8 copy together with a sparsity circuit,
+    14 cases for F₇ and 6 for Q8. Also (K1) failures (mixed obstructions; (K2) never fails, `DOORS.md` §12; every double
+    core dies, §12–§13; left: a single copy with the circuit when P ⊄ S0). (An F₇/Q8 copy together with a sparsity circuit,
     P ⊆ S0, gives the same survivors and slacks as the sparse case: `DOORS.md` §7, 757-34c.)
   - The atom case of `STRUCTURE.md` (29 or more points).
 - *Refuted (757-34d, data; the same 30 classes as MIX in `NEGATIVE.md` §5):* the idea seat's Conjecture M3, 9τ_X ≤ 3n + m + Σ_X (2d(x) − 3) for pairwise non-adjacent

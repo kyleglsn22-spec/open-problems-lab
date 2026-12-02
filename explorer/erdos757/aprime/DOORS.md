@@ -466,19 +466,17 @@ efx with its other points old or new:
 So the mixed F₇/Q8 case is down to this one core, plus a single copy together with the circuit when P ⊄ S0. Neither
 is done here.
 
-## 13. The 11-point F₇+F₇ core dies when H⁺ is sparse (notes 757-44)
+## 13. The 11-point F₇+F₇ core dies (notes 757-44)
 
 Setting: §12, with K = {012, 034, 056, 135, 178, 246, 379, 5 7 10, 8 9 10} and efx = 135, so two F₇ copies with
-centres 0 and 7 share only efx. Assume here that H⁺ is **sparse**, so its only obstructions are the two copies in K
-(no third copy fits, §12).
+centres 0 and 7 share only efx. By §12 the F₇/Q8 obstructions of H⁺ are exactly these two copies. H⁺ may also have
+its sparsity circuit, which contains efx; both cases are treated.
 
 **Where links can go.**
 - The points 1, 3, 5 of X have K-degree 3, so by Lemma XD they carry no outside edge.
-- Every pair inside P1 = {0, 2, 4, 6} or inside P2 = {7, 8, 9, 10} is covered by a K-edge. So an outside edge meeting K
-  is either a *one-door link* (one private point d and two outside points; any number per door) or a *two-door link*
-  {v, w, y} with v ∈ P1, w ∈ P2 (at most one per cross pair).
-- Lemma V2 with U = {v, w} applies to every cross pair, since U meets both copies: deg v + deg w ≤ 10, or 11 if a
-  two-door link joins them. So each door carries at most 6 one-door links.
+- Every pair inside P1 = {0, 2, 4, 6} or inside P2 = {7, 8, 9, 10} is covered by a K-edge. So H⁺ has no edge on V(K)
+  besides K, and an outside edge meeting K is either a *one-door link* (one private point d and two outside points;
+  any number per door) or a *two-door link* {v, w, y} with v ∈ P1, w ∈ P2 (at most one per cross pair).
 
 **Accounting** (`conjb_mixed_f7f7.py`, CP-SAT, links bundled per door). The outside is treated as one possibly
 disconnected piece R of slack s ≥ 0. For a door set E, C[E] is the extra cost of covering the links whose doors all lie
@@ -487,21 +485,23 @@ a(D) + s + t − 9C ≤ −2 with a(D) = 42 − 9τ_K(D). The constraints on the
 - monotonicity and unit steps, and (V) for R plus the links of E;
 - **sub-webs of L** (the idea seat's suggestion): for every Γ ⊆ K − efx and door set E′, R + (links of E′) + Γ lies in
   L, so its slack is ≥ 0. Doors of E′ that carry no link are counted as isolated points, which only weakens the bound;
-- **deletions of an X point**: for x ∈ {1, 3, 5}, H⁺ − x has no copy and is sparse, so it is in Q. Then
-  s(H⁺ − x) = −2 − 3 − 3 + 9j ≥ 0 with the **exact** drop j = τ(H⁺) − τ(H⁺ − x), read off the same table (j = 1 is
-  needed, so x lies in a minimum transversal of H⁺);
-- the Lemma V2 caps above.
+- **deletions**: for a set U ⊆ V(K) of at most two points such that H⁺ − U is in Q,
+  s(H⁺ − U) = −2 − 3|U| − e(U) + 9j ≥ 0 with the **exact** drop j = τ(H⁺) − τ(H⁺ − U), read off the same table. A set
+  U containing a point of X always qualifies, because H⁺ − U then lies in L. If H⁺ is sparse, so does any U meeting
+  both copies (Lemma V2), and this gives the pair caps deg v + deg w ≤ 10 (+1 with a shared two-door link).
+- Without V2, the deletion U = {x, d} with x ∈ X still caps every door: j ≤ 2 gives deg d ≤ 8, so at most 6 one-door
+  links per door, and the bound of 8 used in the model does not bind.
 
 **Result** (`results/conjb_mixed_f7f7.log`):
-- With exactly these families the model is **infeasible**. No equality (EQ), no forced-point bounds, (FP), (P), (MT) or
-  (X) are needed (38 s). With all of them added, it is also infeasible (15 s).
+- **H⁺ sparse:** sub-webs plus the three deletions {1}, {3}, {5} plus the V2 caps are infeasible (38 s). No equality
+  (EQ), no forced-point bounds, (FP), (P), (MT) or (X) are needed. With all of them added, it is also infeasible.
+- **H⁺ with a circuit:** with V2 switched off, sub-webs plus the deletions of at most two points containing an X point
+  are infeasible (59 s with the same families switched off, 37 s with all of them on).
 - Each family alone is not enough. Sub-webs without deletions leave s = 2 with one one-door link at every door.
   Deletions of up to two points without sub-webs leave s = 0 with 10 one-door links and one two-door link.
-- **Non-vacuity:** replacing −2 by +6 makes the full model feasible.
+- **Non-vacuity:** replacing −2 by +6 makes both models feasible.
 
-So if H⁺ is sparse, the F₇+F₇ core cannot occur, and **every mixed F₇/Q8 obstruction with H⁺ sparse is dead**.
+So the F₇+F₇ core cannot occur, and with §12 **every mixed F₇/Q8 obstruction (two copies through efx) is dead**, with
+or without a circuit.
 
-**Still open in the mixed case:**
-- The F₇+F₇ core when H⁺ also has a sparsity circuit. The circuit contains efx, so deletions and sub-webs must break
-  it as well.
-- A single copy together with the circuit when P ⊄ S0.
+**Still open in the mixed case:** a single copy together with the circuit when P ⊄ S0.

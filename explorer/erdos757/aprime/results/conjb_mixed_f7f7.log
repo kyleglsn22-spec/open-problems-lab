@@ -38,3 +38,27 @@ deletions up to size 2
 real	0m50.848s
 user	0m54.985s
 sys	0m0.203s
+== args: L del2 circ noV2
+sub-webs: L
+deletions up to size 2
+INFEASIBLE
+
+real	0m37.283s
+user	0m37.256s
+sys	0m0.259s
+== args: L del2 circ noV2 noeq noF noFP noP noMT noX
+sub-webs: L
+deletions up to size 2
+INFEASIBLE
+
+real	0m58.888s
+user	0m58.681s
+sys	0m0.393s
+== args: L del2 circ noV2 relax
+sub-webs: L
+deletions up to size 2
+{'s': 0, 'm': {0: 0, 2: 0, 4: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0}, 'x': [(0, 7), (2, 8), (4, 9), (6, 10)], 'c(all)': 1}
+
+real	2m18.893s
+user	3m29.442s
+sys	0m3.392s

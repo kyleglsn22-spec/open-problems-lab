@@ -1,7 +1,9 @@
-"""Door accounting for the 11-point F7+F7 double core (DOORS.md section 13), assuming H+ is sparse.
+"""Door accounting for the 11-point F7+F7 double core (DOORS.md section 13).
 
 K = {012, 034, 056, 135, 178, 246, 379, 5 7 10, 8 9 10}, efx = 135: two F7 copies (centres 0 and 7) sharing only efx.
-If H+ is sparse, its obstructions are exactly these two copies (no third copy fits, conjb_mixed_four.py).
+Its F7/Q8 obstructions are exactly these two copies (no third copy fits, conjb_mixed_four.py). H+ may in addition
+have its sparsity circuit (which contains efx): arg circ keeps only the deletions U that contain a point of X (so
+H+ - U lies in L and is in Q), and V2 must then be switched off with noV2; sub-webs of L (arg L) stay valid.
 - Points 1, 3, 5 (X) have K-degree 3, so by Lemma XD they carry no outside edge.
 - Private points P1 = {0, 2, 4, 6}, P2 = {7, 8, 9, 10} (the doors). Every pair inside P1 or inside P2 is covered by a
   K-edge, so an outside edge meets K in one door (one-door link, m_d of them at d) or in a cross pair (v, w), v in P1,
@@ -29,8 +31,9 @@ Constraints on the 256 values C[E] (each a valid relaxation):
        s(H+ - U) = -2 - 3|U| - e(U) + 9j >= 0 with the EXACT drop j = g - g_U, g_U the same minimum for H+ - U
        (links meeting U removed); plus the forced-point bounds for points of K - U. With K = 1 these are U = {1},
        {3}, {5}.
+circ: H+ may have a circuit (deletions must contain an X point; use with noV2 and L).
 Ablations: noeq noV2 noF noFP noP noMT noX drop one family each; relax replaces -2 by +6 (non-vacuity check).
-usage: python3 conjb_mixed_f7f7.py [L|P|both] [delK] [no...] [relax]
+usage: python3 conjb_mixed_f7f7.py [L|P|both] [delK] [circ] [no...] [relax]
 """
 import itertools, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -172,6 +175,7 @@ def solve(fix_s=None, sub=None, xforced=True, dele=0):
         for r in range(1, dele + 1):
             for U in itertools.combinations(range(11), r):
                 if not (set(U) & c1 and set(U) & c2): continue
+                if 'circ' in sys.argv[1:] and not set(U) & set(EFX): continue   # must also break the circuit
                 KU = [e for e in K if not set(e) & set(U)]
                 eKU = len(K) - len(KU)
                 rest = tuple(d for d in DOORS if d not in U)
