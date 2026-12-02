@@ -48,12 +48,13 @@ realises**:
 | impossible | 160, all at s(H) = 0 (−1 once the disconnected gadget G0 of §5 is counted) |
 
 Reading:
-- The 3-edge cut case is **equivalent to a family of statements "high cost on the crossing parts needs high slack"**:
+- The 3-edge cut case **reduces to a family of statements "high cost on the crossing parts needs high slack"**:
   for example, "a member of Q with three points pairwise in no common minimum transversal, plus slack 1, is small".
   These are of the same kind as F3 ("three forced points need slack 7"), one level more general. Small pieces never
   realise the costly low-slack profiles that the survivors need, but nothing here proves they can't occur in large
   pieces.
-- Even the strongest assumption leaves 160 profiles at s(H) = 0. A check on the most common family (K three points,
+- Even the strongest assumption leaves 160 profiles, at s(H) = 0 with the census as listed and at s(H) = −1 once the
+  disconnected gadget G0 is counted (§5). A check on the most common family (K three points,
   R three pairs through one point, t = 1) glued the smallest realisations: they give 14-point blocks (slack 0, not a
   counterexample) or webs with an F₇. So s(H) = 0 with a 3-edge cut looks like "block-shaped" gluing and needs its
   own argument.
@@ -65,6 +66,11 @@ Reading:
 - Sides of a 3-edge cut need not be connected. The census has only connected classes, so a disconnected side's
   profile is not looked up (it would combine the profiles of up to three components).
 - 12-point classes enter only up to slack 7, and nothing above 12 points enters at all.
+- Representative deletion assumes each crossing point has degree ≥ 1 inside its side (`e(A) ≥ ⌈|A|/3⌉`). The setting
+  does not exclude a crossing point, inside a pair part, that lies only on crossing edges. (In §5 the assumption holds:
+  every k_i and x_i lies in a minimum transversal of its side.)
+- `atom3_phi.py` uses min(UNSEEN, census minimum), so in the "slack ≥ 8" row a census class of slack above 8 is also
+  capped at 8. This is conservative.
 - "Dominates" compares c and δ only. A census class that dominates a profile is not checked to glue into a member of
   Q with the other side.
 
@@ -142,7 +148,8 @@ one of the following holds:
    Then either K = g (case E) or H′ = g + R is a 14-point block, which is case (B1).
 7. **Case (2, 4).** Under e_K, K→g is legal and gives slack −1 (K ≠ g, since s(g) = 1), a contradiction. So not e_K,
    and R→G0 gives slack 0. Then either R = G0 (case E) or K + G0 is a block with a pencil point of degree 3. Among the
-   13 all-degree-2 edges of the ten blocks, only one has a degree-3 pencil point: S1, at point 0, with edge
+   13 all-degree-2 edges of the ten 14-point sets in `../slack/blocks.py` (nine blocks up to isomorphism: MT is
+   isomorphic to S5), only one has a degree-3 pencil point: S1, at point 0, with edge
    {195, 212, 229} (`results/atom3_star.log`). That is case (B2). ∎
 
 **Reading.**

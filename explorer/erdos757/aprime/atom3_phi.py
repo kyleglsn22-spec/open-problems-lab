@@ -7,6 +7,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from atom3_profiles import *
 prof, minn = pickle.load(open(sys.argv[1], 'rb'))
 UNSEEN = int(sys.argv[2])   # slack assumed for a profile no census class realises (0 = no assumption)
+# phi() returns min(UNSEEN, least census slack): with UNSEEN > 0 a census class of higher slack is also capped at UNSEEN
+# (conservative).
 ORDER = [frozenset(c) for r in range(1,4) for c in itertools.combinations(range(3), r)]
 bypat = collections.defaultdict(list)
 for (sizes, pat, cvec, fl, dl), s in prof.items(): bypat[(sizes, pat)].append((cvec, s, dl))

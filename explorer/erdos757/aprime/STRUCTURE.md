@@ -67,7 +67,7 @@ atom on 29 or more points has slack ≤ 0.
 **Computations used inside the hand proofs.**
 - Fact P: any two points of a block lie in a common minimum transversal. Exhaustive over the ten 14-point sets,
   `block_pairs.py`.
-- The list of the nine blocks: `../slack/blocks.py`.
+- The list of the nine blocks: `../slack/blocks.py`. It holds ten 14-point sets, because MT (Ma–Tang) is isomorphic to S5.
 
 **T\* hypotheses on smaller members.**
 - Lemmas 9 and 14 and Theorem 10 assume T\* for members with at most n(M) + 1 points.
