@@ -430,7 +430,8 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   circuit in H⁺, so every mixed obstruction made of two F₇/Q8 copies through efx is dead. Door accounting with links
   bundled per door (`conjb_mixed_f7f7.py`, CP-SAT): the exact formula, (c), (V), sub-webs R + links + Γ of L (idea
   seat), and point deletions with the exact τ drop (an X point, or with H⁺ sparse any pair meeting both copies) are
-  infeasible together; with −2 relaxed to +6 the models are feasible. Left in the mixed case: copy + circuit with
-  P ⊄ S0. Idea credit: the internal idea seat proposed the sub-web families and the (MT) dichotomy.
+  infeasible together; with −2 relaxed to +6 the models are feasible. **Lemma MX3 and §14: a single copy plus the
+  circuit with P ⊄ S0 dies** (P ∩ S0 = X, only F₇ with efx off the centre, X saturated; same accounting with
+  `conjb_mixed_copycirc.py`). So the mixed obstructions leave nothing beyond the single-copy survivors. Idea credit: the internal idea seat proposed the sub-web families and the (MT) dichotomy.
 
   Internal audit: pending.

@@ -504,4 +504,49 @@ a(D) + s + t − 9C ≤ −2 with a(D) = 42 − 9τ_K(D). The constraints on the
 So the F₇+F₇ core cannot occur, and with §12 **every mixed F₇/Q8 obstruction (two copies through efx) is dead**, with
 or without a circuit.
 
-**Still open in the mixed case:** a single copy together with the circuit when P ⊄ S0.
+**Still open in the mixed case:** a single copy together with the circuit when P ⊄ S0 (§14).
+
+## 14. A single copy plus the circuit with P ⊄ S0 dies (notes 757-44)
+
+Setting: CONJB, H⁺ = L + efx. By §12–§13, H⁺ has at most one F₇/Q8 copy. Here it has exactly one, F on P, together
+with the sparsity circuit C₀ on S0, and P ⊄ S0. Both contain efx. Every S has e[S] ≤ |S| − 1, the edges inside S0
+are exactly C₀ (|S0| − 1 edges), and every point of S0 has circuit-degree ≥ 2 (else deleting it leaves a smaller
+violation). The copy has |P| − 2 edges.
+
+**Lemma MX3.** P ∩ S0 = X, H⁺ has no edge inside P ∪ S0 besides F and C₀, F is an F₇ with efx a line avoiding its
+centre, and each point of X has H⁺-degree exactly 3: its two F-edges (one is efx) and one circuit edge into
+S1 = S0 − X.
+
+*Proof.* Let I = P ∩ S0 ⊇ X, and let e_I be the number of F-edges inside I. The F-edges inside S0 are circuit edges,
+so P ∪ S0 spans at least (|P| − 2) + (|S0| − 1) − e_I edges. That is at most |P ∪ S0| − 1 = |P| + |S0| − |I| − 1,
+so e_I ≥ |I| − 2. For every copy and every position of efx, the only I with X ⊆ I ⊊ P and e_I ≥ |I| − 2 is I = X
+(`conjb_mixed_copycirc.py mx3`). With e_X = 1 = |X| − 2 the count is tight, so there is no further edge in P ∪ S0.
+Each x ∈ X has degree ≤ 3 by Lemma XD, and at least (copy-degree) + (circuit-degree) − 1 ≥ (copy-degree) + 1, since
+efx is counted in both. So every point of efx has copy-degree 2. Every Q8 edge contains a twin of copy-degree 3, and
+every F₇ line through the centre contains the centre (copy-degree 3). So F is an F₇ and efx is 135 or 246, which
+are symmetric. Then each x ∈ X has degree exactly 3 and circuit-degree exactly 2. ∎
+
+**Links.** With F = {012, 034, 056, 135, 246} and efx = 135:
+- Each x ∈ X carries exactly one outside edge, its circuit edge, whose other two points lie in S1. It is a one-door
+  link at x. It cannot contain a point of P − X, because P ∩ S0 = X.
+- Every pair inside {0, 2, 4, 6} is covered by an F-edge, and X is saturated. So the doors 0, 2, 4, 6 carry only
+  one-door links, any number of them.
+- The outside R (everything except F, with S1 in it) is one possibly disconnected piece in L.
+
+**Accounting** (`conjb_mixed_copycirc.py`, the model of §13 with K = F and all seven points as doors, X fixed at one
+link each). The exact formula is a(D) + s + t − 9C ≤ −2 with a(D) = 26 − 9τ_F(D). On top of it:
+- sub-webs R + (links of E′) + Γ with Γ ⊆ F − efx;
+- deletions U ⊆ P of at most two points that contain a point of X. Then H⁺ − U lies in L, so it is in Q, with the
+  exact drop j. With U = {x, d}, j ≤ 2 caps every door at degree 8, so the bound of 8 links per door does not bind
+  (the run with 30 agrees).
+- No Lemma V2 is needed. A pair meeting both obstructions would need a point of S1, which is outside the model.
+
+**Result** (`results/conjb_mixed_copycirc.log`, seconds):
+- Infeasible with only the exact formula, (c), (V), the sub-webs and the deletions. No (EQ), forced-point bounds,
+  (FP), (P), (MT) or (X) are needed. Deleting single X points already suffices.
+- Sub-webs alone and deletions alone each leave survivors.
+- **Non-vacuity:** with −2 relaxed to +6 the model is feasible.
+
+So the case dies. With §12 and §13, the mixed obstructions are done: two copies through efx are impossible, a copy
+with the circuit and P ⊄ S0 is impossible, and a copy with the circuit and P ⊆ S0 gives only the single-copy survivors
+(§7). What remains of the F₇/Q8 case is the single-piece survivor list of §5–§11.
