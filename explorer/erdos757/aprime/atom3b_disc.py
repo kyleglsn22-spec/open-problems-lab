@@ -62,7 +62,7 @@ def item_census(classes, smax):
                         if m: break
                     else: j = 3
                     cv.append(j)
-                pm = sum(1 << v for P in tup for v in P)
+                pm = sum(1 << v for v in set(x for P in tup for x in P))
                 d = min(best[pm], 5)
                 key = (r,) + patkey(tup) + (tuple(cv), d)
                 if s < out.get(key, 99): out[key] = s
