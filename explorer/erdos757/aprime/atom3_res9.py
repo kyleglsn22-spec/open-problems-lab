@@ -1,7 +1,7 @@
 """ATOM3.md section 12: data on the section 9(b) residues (EDGE3 star, s(H) = 0, hub degree 0).
 There M = B - y has slack 2 and three points x1, x2, x3 that are pairwise in no common minimum transversal, each lie in
 one, and do not form an edge. This lists every such triple in the slack-2 cells of the near-tight catalogue
-(REAL, Q8-free, connected classes; duplicates across runs removed), with e2 and the degrees.
+(Q8-free connected classes, realisable or not, since Q needs no realisability; duplicates across runs removed), with e2 and the degrees.
 usage: python3 atom3_res9.py NEAR_TIGHT_LOG.gz   (e.g. ../tight/results/near_tight_classes.log.gz; a few minutes)"""
 import gzip, itertools, collections, sys
 if len(sys.argv) < 2: sys.exit(__doc__)
@@ -10,7 +10,7 @@ for l in gzip.open(sys.argv[1], 'rt'):
     if not l.startswith('CLASS'): continue
     a = l.replace('(', '').replace(')', '').replace(',', '').split()
     n, m, t = map(int, a[1:4])
-    if 3 * n + m - 9 * t != 2 or a[5] != 'REAL' or a[6] != '-': continue
+    if 3 * n + m - 9 * t != 2 or a[6] != '-': continue
     E = tuple(sorted(tuple(map(int, x.split('.'))) for x in a if x.count('.') == 2))
     if E in seen: continue
     seen.add(E)
