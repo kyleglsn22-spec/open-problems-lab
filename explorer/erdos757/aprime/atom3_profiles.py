@@ -147,7 +147,7 @@ def perm_close(prof, minn=None):
             for P in P2: npat.append(tuple(lab.setdefault(v, len(lab)) for v in P))
             ncv = tuple(cmap[tuple(sorted(pi[i] for i in S))] for S in subs)
             inv = {new: old for old, new in lab.items()}
-            nfl = tuple(fl[inv[j]] for j in range(len(lab)))
+            nfl = tuple(fl[inv[j]] for j in range(len(lab))) if fl else ()
             key = (tuple(len(P) for P in P2), tuple(npat), ncv, nfl, kap)
             if s < out.get(key, 99):
                 out[key] = s
