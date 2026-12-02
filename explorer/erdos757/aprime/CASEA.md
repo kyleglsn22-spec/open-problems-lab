@@ -252,10 +252,11 @@ between A and the components other than K1, K2, K3). Then some maximum matching 
 its exposed vertex can be chosen adjacent to x's i-th edge (Ki is factor-critical). Removing x then gives
 ν′ = ν + 3, so val rises by 2 (§3.5, rule R1).
 
-**Swap criterion (proved).** Let I be maximal and swap a hub x for a non-hub y whose only hub neighbour is x
-(maximality forces this). Let f be their common edge, g1, g2 the other edges at y (in R), and e1, e2 the other
+**Swap criterion (proved).** Let I be maximal and swap a hub x for a degree-3 non-hub y whose only hub neighbour
+is x (maximality forces this). Let f be their common edge, g1, g2 the other edges at y (in R), and e1, e2 the other
 edges at x. Then |I| is unchanged, R′ = R − g1 − g2 + e1 + e2 and val′ − val = 2(ν′ − ν). With H = G − g1 − g2,
-and using ν(H + v) = ν(H) + 1 iff v has a neighbour in D(H), the swap improves iff either ν(H) = ν, or ν(H) = ν − 1
+and using ν(H + v) = ν(H) + 1 iff v has a neighbour in D(H), the swap improves iff either ν(H) = ν (sufficient because e1 and e2 share x, so they are adjacent in the new G and
+matching them to each other already gives ν′ ≥ ν + 1), or ν(H) = ν − 1
 and in some order e1 has a neighbour in D(H) and e2 has a neighbour in D(H + e1).
 
 **Data** (`casea_gr1.py`; logs `results/casea/casea_gr1_{20,29,38}.log`; random maximal I):
