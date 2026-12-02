@@ -421,7 +421,7 @@ Other sets cannot break sparsity: if S holds a of the x's and b = [p, q ∈ S], 
 a + b + 1 edges, and e_M(S) + a + b + 1 > |S| + 2 needs a + b = 4; adding fewer gadget points adds fewer edges per
 point. Also, for an HT5 web the gadget always costs 2 (no good minimum transversal holds two x's), so
 τ(H) = τ(M) + 2 and s(H) = s(M) + 12 + 5 − 18 = 0. So the hub-degree-1 case needs an HT5 web M whose extension H is
-in Q (sparse, F₇-free, realisable, Q8-free) and is an atom; conversely, any such H on at least 29 points would be a
+in Q (sparse, F₇-free, Q8-free; no realisability needed) and is an atom; conversely, any such H on at least 29 points would be a
 slack-0 atom, a counterexample to the atom statement. The size bound in HT5 is one way to rule this out; sparsity is
 another.
 
