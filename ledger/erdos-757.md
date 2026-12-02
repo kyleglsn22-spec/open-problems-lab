@@ -522,4 +522,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   triangle or two edges among the x's. What is left is hub degree 1, and hub degree 0 with at most one edge among the
   x's (forced structures at slack 5 to 8).
 
-  Internal audit: pending.
+  Internal audit: pass (PR 4181; wording nits applied: split y-pair is still a 1-edge cut, Δ = 0 excluded).

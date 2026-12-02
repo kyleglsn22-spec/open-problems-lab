@@ -324,7 +324,8 @@ deg_B(y) ∈ {0, 1, 2}. Isolated points are kept as slack-3 components throughou
   of B meeting two pairs {y, x_i}. The items are two x's and the two y-pairs. By sparsity, a block plus y (15 points,
   at most 13 edges) holds at most one whole y-pair.
 - Choosing the two x's freely, Hall's condition fails only if x1, x2, x3 and one y-pair all lie in one block X.
-- Any other block would then hang on the other y-edge alone, which is a 1-edge cut. So B − y = X and
+- Any other block would then hang on the other y-edge alone (also when that edge's pair is split between X and another
+  block), which is a 1-edge cut. So B − y = X and
   n = 14 + 1 + 3 = 18 < 29.
 
 **(b) deg_B(y) = 0: the x's span at most one edge.**
@@ -338,7 +339,8 @@ d_i + 1 ≥ 2, so d_i ≥ 1.
   - If they share one, Lemma 14 gives 8 − d_i ≥ 7, so d_i ≤ 1.
 - **e2 = 3** (triangle). Each d_i ≤ 1, but each x lies on two triangle edges. Contradiction.
 - **e2 = 2** (edges x1x2a, x1x3b). The key step gives d2 = d3 = 1 and d1 = 2. Put M′ = M − {x1, x2, x3}.
-  - x1 covers every edge at the x's, so τ(M) ≤ τ(M′) + 1. Then s(M′) = 2 − 9 − 2 + 9 = 0, so M′ is a union of blocks.
+  - x1 covers every edge at the x's, so τ(M) ≤ τ(M′) + 1. Δ = 0 would give slack −9, so Δ = 1, s(M′) = 2 − 9 − 2 + 9 = 0,
+    and M′ is a union of blocks.
   - Fact P gives a minimum transversal of M′ through a and b. It covers M with τ(M) − 1 points. Contradiction.
 - **e2 = 1** (edge x1x2a). The key step gives d3 = 1 (edge x3cc′) and d1, d2 ≤ 2. Write Δ = τ(M) − τ(M′) ≤ 2.
   - Δ = 1 forces d = (1, 1, 1) and s(M′) = 0. Then Fact P (a and c) covers M with τ(M) − 1 points. Contradiction.
