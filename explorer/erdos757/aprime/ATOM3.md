@@ -45,7 +45,15 @@ realises**:
 |---|---|
 | none (slack ≥ 0 only) | all 9,934 |
 | slack ≥ 8 | 474 (456 at s(H) = 0, 16 at −1, 2 at −3) |
-| impossible | 160, all at s(H) = 0 (−1 once the disconnected gadget G0 of §5 is counted) |
+| impossible | 160, all at s(H) = 0 (−1 once the disconnected gadget G0 of §5 is counted) — **corrected to 172, see below** |
+
+**Correction (2026-12-02).** `atom3_phi.py` looked profiles up in the cut's order of parts, while the census stores
+each triple of parts in one order, so reordered profiles were missed. With the fix (`perm_close` in
+`atom3_profiles.py`; `ATOM3B.md` §2, PR 4194, by the census-assumption seat) the "impossible" row has **172**
+survivors: the 160 STAR3 pencil profiles plus 12 of a new **bowtie** shape at s(H) = 0, t = 2 (K: points k1, k2 and
+the pair {k3, k4}, all forced, s(K) = 7; R: pairs {r0, r1}, {r0, r2} and the point r3, all forced, s(R) = 8). The
+bowtie is treated in `ATOM3B.md`. §§5–7 below concern the pencil shape only and are unaffected, but the conclusion
+"3-edge cuts leave only EDGE3" (§§7, 7 Reading) must read "leave EDGE3 and the bowtie".
 
 Reading:
 - The 3-edge cut case **reduces to a family of statements "high cost on the crossing parts needs high slack"**:
@@ -194,8 +202,9 @@ S8 with g = {499, 504, 509}.
 Status: hand argument, **unaudited**. It uses F3 (`STRUCTURE.md`), which the whole atom case assumes, together with T*
 below n, Fact P, Lemma 8 and Theorem 10.
 
-**Lemma BLOW.** Case (B1) of Lemma STAR3 cannot occur, for any block. So, under the strongest census assumption, a
-3-edge cut in a smallest T* atom leaves only the EDGE3 configuration.
+**Lemma BLOW.** Case (B1) of Lemma STAR3 cannot occur, for any block. So, under the strongest census assumption, the
+pencil shape of a 3-edge cut in a smallest T* atom leaves only the EDGE3 configuration (the bowtie of `ATOM3B.md` is
+a separate leftover; see the correction in §2).
 
 *Setting.* In (B1), e_K holds: g = k1k2k3 is an edge of K. So H contains the block B = g + R + pencil on 14 points,
 and K ≠ g. Put K′ = K − {k1, k2, k3}, on all the remaining points: a point that the deletion isolates stays in K′ as a single-vertex component of slack 3, which is what makes the slack identities below exact. Put d_i = deg_K(k_i) ≥ 1. Each edge of K at k_i other than g is
@@ -245,10 +254,12 @@ minimum transversal of K (c_K = 1 on pairs).
 
 **Reading.**
 - Combined with STAR3 and STAR3+: under the strongest census assumption (unseen profiles impossible), every 3-edge cut
-  in a smallest T* atom produces the EDGE3 configuration, i.e. an edge of three degree-2 points with a pencil.
+  in a smallest T* atom produces the EDGE3 configuration, i.e. an edge of three degree-2 points with a pencil, or the
+  bowtie shape (corrected 2026-12-02, see §2).
 - What is left for 3-edge cuts:
   - (i) the census assumption, i.e. the "high cost needs high slack" profile statements, plus disconnected sides;
-  - (ii) EDGE3 itself.
+  - (ii) EDGE3 itself;
+  - (iii) the bowtie shape (`ATOM3B.md`).
 
 ## 8. EDGE3 in an atom: why GAD is not available, and the star case at s(H) = −1 (757-54, hand argument, uses F3)
 
