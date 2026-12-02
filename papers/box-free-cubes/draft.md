@@ -265,31 +265,34 @@ At side 18 the sweep ruled out 291 of the 375 types it ran and stopped where eve
 ### 5.3 The rolling table
 
 The 11-cube of [J] has the form `c(x,y,z) = M[(x − z) mod 11][(y − z) mod 11]` for an `11 × 11` table `M`. This
-ansatz is satisfiable instantly for every side from 3 to 11 and stalls from 12 on (12, 13 and 15 unresolved after
-hours). At 17 we split the search by fixing the first row of `M` to one representative of each orbit under the
+ansatz is satisfiable instantly for every side from 3 to 11; at 12 there was no answer within 5 minutes, and at 13
+and 15 none within 2 hours (twice each; `symsweep/README.md`). Sides 14 and 16 were not tried. At 17 we split the search by fixing the first row of `M` to one representative of each orbit under the
 affine maps `b ↦ ub + s` of `Z/17` and colour swap (261 orbits, checked independently by Burnside counting) and ran
 each piece for one hour on helper seats (`explorer/box-free/rolltable/`, PR 4057, logs `logs/rt17-*.jsonl`). At the
-time of writing, every piece that has finished reached the cap without an answer. **No rolling-table 17-cube was
+time of writing, 248 of the 261 pieces have finished, and every one reached the cap without an answer. **No rolling-table 17-cube was
 found, and none was ruled out.**
 
 ### 5.4 Routes that cannot work as stated
 
-- *Geometry.* Near-extremal C4-free `17 × 17` patterns embed in `PG(2,4)` only at 72 to 74 ones, while a 17-cube
-  needs an average slot size of only 68. The plane structure appears too far above what a 17-cube requires to
-  constrain it.
+- *Geometry (pending: no script or log in the repository yet).* In our samples, C4-free `17 × 17` patterns embedded
+  in `PG(2,4)` only at 72 to 74 ones, while a 17-cube needs an average slot size of only 68. If that holds, the plane
+  structure sits too far above what a 17-cube requires to constrain it.
 - *Small stacks of slices.* The counting bound of §1.3 can be strengthened by asking how well three slices can do
-  at once. At side 18 a box-free `18 × 18 × 3` stack agrees on 72 cells, more than the 66 such an argument would need
-  to exclude, and at side 17 the counting bound has even more slack (a 17-cube needs about 92% of the maximum
-  possible slot sizes, a level 16-cubes reach). So small stacks cannot exclude 17.
+  at once. At side 18 a box-free `18 × 18 × 3` stack has 72 constant cells, more than the 66 such an argument would
+  need to exclude (witness and independent checker: `explorer/box-free/upper/stack18/`). At side 17 the counting
+  bound has more slack still: a 17-cube needs average slot size 68, which is 92% of `z(17) = 74`, while our 16-cubes
+  already average about 89% of `z(16) = 67` (largest slot 96%). So small stacks are unlikely to exclude 17.
 - *A freedom curve.* We measured how many random pre-filled cells a cube of each side tolerates before it can no
-  longer be completed (about `4n²` for sides 4 to 10). The curve declines smoothly, with no visible cliff, so it
+  longer be completed (half the trials succeed at about `4n²` cells for sides 7 to 9; side 10 had solver timeouts;
+  `explorer/box-free/freedom/prefill.py`, log `prefill.txt`). The curve declines smoothly, with no visible cliff, so it
   cannot distinguish 16 from 17.
 
 ### 5.5 The top rung: excluding 20
 
 The counting bound has only 1.3% slack at 20. A cap of 19 would follow from `S₃(20) ≤ 568`: every box-free
-`20 × 20 × 3` stack has at most 84 cells constant across its three slices (the trivial bound is 88). That forces
-either one slot to be `PG(2,4)` minus a flag, or all six slots to have exactly 95 ones. Nothing is published about
+`20 × 20 × 3` stack has at most 84 cells constant across its three slices (the trivial bound is 88). A stack with
+more than 84 constant cells would need either one slot equal to `PG(2,4)` minus a flag, or all six slots with exactly
+95 ones (since `S₃ = 400 + 2N` is even, `N ≥ 85` leaves a total deficit of at most 6; audited). Nothing is published about
 C4-free `20 × 20` matrices with 90 to 95 ones; Tan's SAT method [T] is the natural tool to list them. Off-the-shelf
 solvers do not settle either case in an hour, nor the analogous question at side 12, where our best construction
 reaches 51 of a trivial 63 (`explorer/box-free/upper/README.md`, PR 4155). The route may simply be false: at side 6
