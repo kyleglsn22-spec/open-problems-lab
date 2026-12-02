@@ -2668,3 +2668,11 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 | 2026-12-02 | #64 partial logs: c26 h23/h24/h25/h29 | PR 4054 | PASS | params/subset/no hits/partial section; no Closes; rerun skipped (units > cap) |
 | 2026-12-02 | #64 partial logs: c26 h02/h10/h13/h14 | PR 4055 | PASS | params/subset/no hits/partial section; main units kept; no Closes; rerun skipped |
 | 2026-12-02 | #64 logs c306 + n62 c115; LV4 tri08+mut s2 (RocketSloth) | PR 4047 | PASS | #64 full checks, rerun c115 unit 60,877 identical; LV4 additions-only, order 12 search-level (uncertified) |
+| 2026-12-02 | 757-53 | PR 4154 | Lemma BLOW (ATOM3 §7): blown-up blocks impossible (uses F3) | PASS (all 5 steps by hand: τ drops, Hall cap 2 with sparsity, Δ=2, cut t=min(β,ρ_i), Lemma 8/Thm 10/F3; nit: keep isolated points in K′) |
+| 2026-12-02 | #64 partial logs: c26 h04/h05/h11 + c97 | PR 4135 | PASS | params/subset/no hits/partial section; main units kept; no Closes; rerun skipped |
+| 2026-12-02 | #64 partial log: c26 h09 | PR 4134 | PASS | params/subset/no hits; issue left open; rerun skipped |
+| 2026-12-02 | box-free upper probe | PR 4155 | README negative section + 3 scripts (cap-19 route probe) | PASS notes-level (unaudited marks present; k=6 runs and k=12 N=51 reproduced; nits: MINSLOT at Q=2, no witness file) |
+| 2026-12-02 | 757-54 | PR 4164 | ATOM3 §8: GAD non-transfer; Lemma E4 (star at s(H)=−1 → slack-7 forced triple) | PASS (6 steps by hand; asks: B as stated (≥7) doesn't close equality — needs equality characterisation; define 'regime (I)') |
+| 2026-12-02 | 757-HC2 | PR 4165 | CASEA §3.5: parity, R1, Lemma COUNT, R1-failure dichotomy, open window | PASS (4 proofs by hand; n=20 data rerun exact; strengthening: pattern (iii) with a_x=6 is F₇, so a_x=6 always gives R1) |
+| 2026-12-02 | #64 logs: 4 issue logs | PR 4148 | PASS | names/params/coverage/complete/no hits; rerun c382 p0 h41 unit = 316,968 identical |
+| 2026-12-02 | #64 logs: h46 complete + h44/h47 partial (RocketSloth) | PR 4137 | PASS | h46 full checks, rerun = 382,824 identical; partials subset/no hits, Refs keep issues open |
