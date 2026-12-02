@@ -33,7 +33,7 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
   - **The tight family (A)** at 9k + 2 ≥ 29 points, and the base cell (28,25,12). Worked on in parallel (`CASEA.md`).
   - **F₇ blocker, single outside piece:** slack {3, 12} (t = 5) or {2, 11, 20} (t = 6; `DOORS.md` §6, §10). The same
     restriction holds when the sparsity circuit contains P (`DOORS.md` §7). Tried without success: gadgets with up to
-    two extra points (§8), sub-webs of L (§10), point deletions with the exact τ drop (`conjb_doorlp_del.py`, 757-45 data: all
+    two extra points (§8), sub-webs of L (§10), point deletions with the exact τ drop (`conjb_doorlp_del.py`, 757-46 data: all
     35 F₇ and 6 Q8 cases survive). Realisation tests R-1 to R-4 found no small web that carries the needed pairs (§11, data). The
     hard-triple census (§15, data) explains why: hard triples live in one set of at most 10 points that is within
     one edge of tight. That is an observation, not a proof.
