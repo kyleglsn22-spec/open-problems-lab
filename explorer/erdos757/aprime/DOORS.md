@@ -505,7 +505,7 @@ a(D) + s + t − 9C ≤ −2 with a(D) = 42 − 9τ_K(D), and the equality (EQ).
 
 ## 14. A single copy plus the circuit with P ⊄ S0: Lemma MX3 (notes 757-44)
 
-Setting: CONJB, H⁺ = L + efx. By §12–§13, H⁺ has at most one F₇/Q8 copy. Here it has exactly one, F on P, together
+Setting: CONJB, H⁺ = L + efx. The case of two copies is §12–§13 (the 11-point core is open). Here H⁺ has exactly one copy, F on P, together
 with the sparsity circuit C₀ on S0, and P ⊄ S0. Both contain efx. Every S has e[S] ≤ |S| − 1, the edges inside S0
 are exactly C₀ (|S0| − 1 edges), and every point of S0 has circuit-degree ≥ 2 (else deleting it leaves a smaller
 violation). The copy has |P| − 2 edges.

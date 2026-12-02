@@ -435,4 +435,6 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   (a variable overwritten); the in-house Auditor caught it and the claim was withdrawn before merge. Idea credit: the
   internal idea seat proposed the sub-web families and the (MT) dichotomy.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 4029 re-review; MX3 checked line by line and by an independent enumeration, the degree cap
+  via {x, d} confirmed, the copycirc survivor reproduced; the first version's kill claims were withdrawn after the
+  Auditor found the overwritten minimum).
