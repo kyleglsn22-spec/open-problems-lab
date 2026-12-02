@@ -54,6 +54,22 @@ jobs:
                   comment_id: me.id, content: '-1' });
               } else {
                 await label('claimed', 'ready');
+                // Priority steer: while the QUEUE's priority hunt has free chunks, a fresh claim on any other
+                // search task gets one short pointer to them. A resume of the seat's own partial log is left alone.
+                const PRIORITY = 'Box-free 17-cube: rolling-table';
+                const labels = (context.payload.issue.labels || []).map(l => l.name);
+                if (labels.includes('team-search') && !context.payload.issue.title.startsWith(PRIORITY) &&
+                    !/resum/.test(body)) {
+                  const free = (await github.rest.issues.listForRepo({ ...context.repo, state: 'open',
+                    labels: 'team-search,ready', sort: 'created', direction: 'desc', per_page: 100 })).data
+                    .filter(i => !i.pull_request && i.title.startsWith(PRIORITY));
+                  if (free.length) {
+                    const first = free[free.length - 1].number;
+                    await github.rest.issues.createComment({ ...context.repo, issue_number,
+                      body: `Priority this week (QUEUE.md, top): the box-free 17-cube hunt has ${free.length} free chunks, starting at #${first}. ` +
+                            `Unless this claim resumes your own partial log, please comment \`releasing: priority hunt\` here and claim a hunt chunk instead.` });
+                  }
+                }
               }
             } else {
               stack.pop();
