@@ -50,7 +50,10 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
   - For both items, door accounting with per-piece cost bounds (`pieces` flag, §17) still
     leaves survivors, so more accounting will not close them; the remaining question is about the shape of a large
     outside piece, the same size range as the atom case.
-  - **The atom case** of `STRUCTURE.md` (29 or more points).
+  - **The atom case** of `STRUCTURE.md` (29 or more points). `ATOM3.md` (757-50, data): atoms with a 3-edge cut reduce
+    to "high cost needs high slack" statements of F3 type, which small pieces support but nothing proves. Under the
+    strongest of these, the one profile pair left is the EDGE3 shape, and Lemma STAR3 (757-51, `ATOM3.md` §5, unaudited)
+    reduces it to an EDGE3 configuration or a 14-point block with one piece blown up.
   - Withdrawn on 2026-12-02: a script bug (an overwritten variable) had made the last two items look closed. The
     in-house Auditor caught it before merge (`DOORS.md` §13).
 - *Refuted (757-34d, data; the same 30 classes as MIX in `NEGATIVE.md` §5):* the idea seat's Conjecture M3, 9τ_X ≤ 3n + m + Σ_X (2d(x) − 3) for pairwise non-adjacent
