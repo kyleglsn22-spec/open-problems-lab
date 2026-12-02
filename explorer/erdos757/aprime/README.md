@@ -55,7 +55,9 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
     strongest of these, the one profile pair left is the EDGE3 shape, and Lemma STAR3 (757-51, `ATOM3.md` §5, unaudited)
     reduces it to an EDGE3 configuration or a 14-point block with one piece blown up. STAR3+ (757-52, §6) sends every
     blow-up except those of S5 and S8 back to EDGE3, and Lemma BLOW (757-53, §7, uses F3, unaudited) kills (B1) for
-    every block. So this leftover is EDGE3 alone. §8 (757-54, unaudited) shows GAD's tripod proof does not transfer
+    every block. So the pencil leftover is EDGE3 alone. (Correction: a lookup-order bug hid 24 more survivors, a
+    "bowtie" shape at s(H) = 0, t = 2; Lemma BOW, `ATOM3B.md` §4, reduces it to EDGE3, so 3-edge cuts still leave only
+    EDGE3 under the census assumption, which remains open.) §8 (757-54, unaudited) shows GAD's tripod proof does not transfer
     (the tripod web is H itself). It reduces the star case at s(H) = −1 to Conjecture B at equality, with s(H) = 0 partly done in §9 (757-55, audited): the hub of degree 2 dies, and degree 0 leaves only e2 ≤ 1. Hub degree 1 is the block case; §10 (757-56) reduces it
     to HT5 (slack-1 webs with a K3 × pair of point hard triples have at most 24 points). §11 (757-57, data): HT5 webs
     also exist at 12 and 19 points, but in every one the five points lie in a 12-point tight set, so the gadget breaks
