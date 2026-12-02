@@ -9,7 +9,7 @@ four non-blocking notes applied). Target from `../tight/TIGHT.md`:
 smallest counterexample, with a table of which lemma and which audited PR each clause rests on. `NEGATIVE.md` lists
 routes that were tried and fail. This README holds the original lemmas and proofs.
 
-**Open items as of 2026-12-01 (all audited unless marked).** A′ is still open. The main route is: smallest
+**Open items as of 2026-12-02 (all audited unless marked).** A′ is still open. The main route is: smallest
 counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3, attacked in `CONJB.md` and
 `CASEB.md`. What is closed and what is left of the F3 attack:
 - *Closed:*
@@ -19,24 +19,38 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
   - The star family (S-a) at 9k + 2 points (`GAD.md` §G12, Lemma D2: some pair of non-collinear doors has
     a_ij ≥ −8; PR 3995).
   - The tight family (B3′) (`GAD.md` §G13, the same pair count on D'' = {d1, d3}; PR 3996).
-  - Case (B1) of Theorem I, all regimes and all hull sizes (`GAD.md` §G14, a finite accounting check with Lemma OUT,
-    plus a block check at c = 14; needs audit).
+  - Case (B1) of Theorem I, all regimes and all hull sizes including c = 14 (`GAD.md` §G14, a finite accounting
+    check with Lemma OUT, plus a block check at c = 14; PR 3999).
   - Q8 blocker with 5 one-door links, and F₇ blocker with 4 one-door links (`DOORS.md`, PR 3925). The F₇ part
     assumes H⁺ is sparse, or that its sparsity circuit contains P (`DOORS.md` §7).
-- *Left:*
-  - The tight family (A) at 9k + 2 ≥ 29 points, and the base cell (28,25,12).
-  - F₇ blocker: a single outside piece carrying all 5 or 6 links, with slack in {3, 12} (t = 5) or
-    {2, 11, 20} (t = 6; `DOORS.md` §6, and §10 for the slack congruence that removes 1, 10, 19). The single-piece restriction holds when H⁺ is sparse and,
-    by `DOORS.md` §7, also when its sparsity circuit contains P. Gadgets with up to two extra points whose safety
-    does not depend on the pairs kill none of these (`DOORS.md` §8): they need the geometry of the pairs.
-  - Q8 blocker: a single piece carrying all 6 links, with slack 7 or 16.
-  - Hull size c = 14.
-  - Two-door links: by `DOORS.md` §9 (data, PR 3997) only a single outside piece through all six doors is left,
-    14 cases for F₇ and 6 for Q8. Also (K1) failures (mixed obstructions; (K2) never fails, `DOORS.md` §12; of the double
-    cores only F₇+F₇ on 11 points is left, §13; a copy with the circuit and P ⊄ S0 has the structure of Lemma MX3,
-    §14; both still open). (An F₇/Q8 copy together with a sparsity circuit,
-    P ⊆ S0, gives the same survivors and slacks as the sparse case: `DOORS.md` §7, 757-34c.)
-  - The atom case of `STRUCTURE.md` (29 or more points).
+  - Caveat (K2) never fails, and the points of X have degree ≤ 3 in H⁺ (Lemmas K2 and XD, `DOORS.md` §12, PR 4027).
+  - Mixed obstructions made of two F₇/Q8 copies through efx: 34 of the 35 shapes die (`DOORS.md` §12, PR 4027).
+  - Lemma CG: the slack of a single outside piece is fixed mod 9, which removes F₇ t = 6 slacks 1, 10, 19
+    (`DOORS.md` §10, PR 4005).
+  - Lemma MX3: a copy plus the circuit with P ⊄ S0 forces P ∩ S0 = X, an F₇ with efx off its centre, X saturated
+    and S0 − X tight (`DOORS.md` §14, PR 4029). This is structure, not a kill.
+- *Left* (each with what was tried and why it stopped):
+  - **The tight family (A)** at 9k + 2 ≥ 29 points, and the base cell (28,25,12). Worked on in parallel (`CASEA.md`).
+  - **F₇ blocker, single outside piece:** slack {3, 12} (t = 5) or {2, 11, 20} (t = 6; `DOORS.md` §6, §10). The same
+    restriction holds when the sparsity circuit contains P (`DOORS.md` §7). Tried without success: gadgets with up to
+    two extra points (§8), sub-webs of L (§10), point deletions with the exact τ drop (`conjb_doorlp_del.py`, 757-46 data: all
+    35 F₇ and 6 Q8 cases survive). Realisation tests R-1 to R-4 found no small web that carries the needed pairs (§11, data). The
+    hard-triple census (§15, data) explains why: hard triples live in one set of at most 10 points that is within
+    one edge of tight. That is an observation, not a proof.
+  - **Q8 blocker, single piece** carrying all 6 links, with slack 7 or 16. Same tools, same status.
+  - **Two-door links:** only a single outside piece through all six doors is left, 14 cases for F₇ and 6 for Q8
+    (`DOORS.md` §9, data, PR 3997).
+  - **The 11-point F₇+F₇ double core** (`DOORS.md` §13, §15). A bundled door accounting leaves survivors: sparse
+    at s = 4 once 14-point blocks are split off (the logged profile; s = 0 dies by hand), and s = 3 with a circuit. The
+    accounting cannot see the shape of the outside pieces, so the next step would be realisation on actual slack-1/2
+    pieces.
+  - **Copy + circuit with P ⊄ S0**, in the shape fixed by MX3 (`DOORS.md` §14). Lemma B0 (`DOORS.md` §16) kills
+    s = 0: the outside is all blocks, the circuit side sits in one block that is filled by the three X links, and no
+    link costs anything. Left: s ≥ 1, where the accounting still has a survivor at s = 1. Lemma BP (`DOORS.md` §17): unless a link
+    straddles a block and a non-block piece, there are no blocks at all.
+  - **The atom case** of `STRUCTURE.md` (29 or more points).
+  - Withdrawn on 2026-12-02: a script bug (an overwritten variable) had made the last two items look closed. The
+    in-house Auditor caught it before merge (`DOORS.md` §13).
 - *Refuted (757-34d, data; the same 30 classes as MIX in `NEGATIVE.md` §5):* the idea seat's Conjecture M3, 9τ_X ≤ 3n + m + Σ_X (2d(x) − 3) for pairwise non-adjacent
   X, where τ_X is the least size of a transversal avoiding X. It holds on all 118,969 members of Q up to 12 points.
   It fails at 17 points: a slack-2 member with three pairwise non-adjacent leaves (`m3_check.py`,
