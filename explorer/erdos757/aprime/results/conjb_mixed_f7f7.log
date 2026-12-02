@@ -1,64 +1,8 @@
-== args: L del1
-sub-webs: L
-deletions up to size 1
-INFEASIBLE
-
-real	0m14.633s
-user	0m14.751s
-sys	0m0.220s
-== args: L del1 noeq noF noFP noP noMT noX
-sub-webs: L
-deletions up to size 1
-INFEASIBLE
-
-real	0m37.828s
-user	0m37.745s
-sys	0m0.400s
-== args: L del1 relax
-sub-webs: L
-deletions up to size 1
-{'s': 0, 'm': {0: 0, 2: 0, 4: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0}, 'x': [(0, 7), (2, 8), (4, 9), (6, 10)], 'c(all)': 1}
-
-real	1m43.452s
-user	2m38.502s
-sys	0m2.937s
-== args: L
-sub-webs: L
-deletions up to size 0
-{'s': 2, 'm': {0: 1, 2: 1, 4: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1}, 'x': [], 'c(all)': 3}
-
-real	2m26.059s
-user	5m41.125s
-sys	0m3.660s
-== args: del2
-sub-webs: None
+== args: both del2
+sub-webs: both
 deletions up to size 2
-{'s': 0, 'm': {0: 0, 2: 1, 4: 1, 6: 1, 7: 0, 8: 1, 9: 4, 10: 1}, 'x': [(0, 7)], 'c(all)': 2}
-
-real	0m50.848s
-user	0m54.985s
-sys	0m0.203s
+{'s': 0, 'm': {0: 0, 2: 2, 4: 0, 6: 1, 7: 0, 8: 0, 9: 1, 10: 0}, 'x': [(0, 8), (0, 10), (4, 7), (4, 8), (4, 9), (6, 10)], 'c(all)': 3}
 == args: L del2 circ noV2
 sub-webs: L
 deletions up to size 2
-INFEASIBLE
-
-real	0m37.283s
-user	0m37.256s
-sys	0m0.259s
-== args: L del2 circ noV2 noeq noF noFP noP noMT noX
-sub-webs: L
-deletions up to size 2
-INFEASIBLE
-
-real	0m58.888s
-user	0m58.681s
-sys	0m0.393s
-== args: L del2 circ noV2 relax
-sub-webs: L
-deletions up to size 2
-{'s': 0, 'm': {0: 0, 2: 0, 4: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0}, 'x': [(0, 7), (2, 8), (4, 9), (6, 10)], 'c(all)': 1}
-
-real	2m18.893s
-user	3m29.442s
-sys	0m3.392s
+{'s': 3, 'm': {0: 1, 2: 2, 4: 1, 6: 1, 7: 1, 8: 3, 9: 1, 10: 3}, 'x': [(2, 7), (6, 9), (6, 10)], 'c(all)': 4}

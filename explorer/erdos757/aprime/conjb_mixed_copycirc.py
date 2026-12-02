@@ -79,8 +79,20 @@ def solve(fix_s=None, sub=None, xforced=True, dele=0):
             E2 = tuple(sorted(E + (d,)))
             m.Add(C[E2] >= C[E]); m.Add(C[E2] <= C[E] + one[E2] - one[E] + two[E2] - two[E])
         nonempty = m.NewBoolVar(""); m.Add(one[E] + two[E] >= 1).OnlyEnforceIf(nonempty); m.Add(one[E] + two[E] == 0).OnlyEnforceIf(nonempty.Not())
-        sv = s + 4 * one[E] + 7 * two[E] - 9 * C[E]
-        m.Add(sv >= 1).OnlyEnforceIf(nonempty)
+        # (V) in two forms. Leaf form: each link gets its own new door point(s); this web has one[E] + 2 two[E] new
+        # points, so T* applies to it only when that is at most 8 (it is then smaller than H+): slack >= 1.
+        # Real-door form: R + U(E) with the actual doors (at most 8 new points, inside L): slack >= 0, and the
+        # forced-door bounds below apply to it.
+        leaf = s + 4 * one[E] + 7 * two[E] - 9 * C[E]
+        smallleaf = m.NewBoolVar(""); m.Add(one[E] + 2 * two[E] <= 8).OnlyEnforceIf(smallleaf); m.Add(one[E] + 2 * two[E] >= 9).OnlyEnforceIf(smallleaf.Not())
+        m.Add(leaf >= 1).OnlyEnforceIf([nonempty, smallleaf])
+        hasl = {}
+        for d in DOORS:
+            nl_d = M[d] + sum(X[p] for p in CROSS if d in p and p[0] in E and p[1] in E) if d in E else 0
+            if d in E:
+                hb = m.NewBoolVar(""); m.Add(nl_d >= 1).OnlyEnforceIf(hb); m.Add(nl_d == 0).OnlyEnforceIf(hb.Not()); hasl[d] = hb
+        sv = s + 3 * sum(hasl.values()) + one[E] + two[E] - 9 * C[E]
+        m.Add(sv >= 0)
         # forced points of R + U(E): a door d of E carrying a link of U(E) lies in no minimum transversal iff
         # c(E - d) = c(E) (a cover through d costs tau(R) + 1 + c(U(E - d))). One point per door, however many links.
         fparts = []
@@ -119,7 +131,7 @@ def solve(fix_s=None, sub=None, xforced=True, dele=0):
     for D in Es:
         E = tuple(d for d in DOORS if d not in D)
         terms[D] = tau_with(NP, K, D) + C[E]
-    g = m.NewIntVar(0, 200, ""); m.AddMinEquality(g, list(terms.values()))
+    g = m.NewIntVar(0, 200, ""); m.AddMinEquality(g, list(terms.values())); gH = g
     for v in DOORS:
         gv = m.NewIntVar(0, 200, ""); m.AddMinEquality(gv, [terms[D] for D in Es if v in D])
         big = m.NewBoolVar(""); m.Add(deg[v] >= 4).OnlyEnforceIf(big); m.Add(deg[v] <= 3).OnlyEnforceIf(big.Not())
@@ -132,9 +144,9 @@ def solve(fix_s=None, sub=None, xforced=True, dele=0):
             for Ep in Es:
                 if not Ep and len(Gam) == 0: continue
                 nnew = len(set(Ep) | gp)
-                g = m.NewIntVar(0, 30, "")
-                m.AddMinEquality(g, [tg[D] + C[tuple(x for x in Ep if x not in D)] for D in subsets(Ep)])
-                m.Add(s + 3 * nnew + one[Ep] + two[Ep] + len(Gam) - 9 * g >= 0)
+                gs = m.NewIntVar(0, 30, "")   # own name: g is the H+ minimum, used by the deletions below
+                m.AddMinEquality(gs, [tg[D] + C[tuple(x for x in Ep if x not in D)] for D in subsets(Ep)])
+                m.Add(s + 3 * nnew + one[Ep] + two[Ep] + len(Gam) - 9 * gs >= 0)
     if xforced and 'noX' not in OFF:
         Lm = [e for e in K if e != EFX]
         tl = tau_table(Lm)
@@ -148,7 +160,7 @@ def solve(fix_s=None, sub=None, xforced=True, dele=0):
         # tau(H+ - U) - tau(R) = min over D <= DOORS - U of tau_{K - U}(D) + c(U(E)), E = DOORS - U - D (links meeting U
         # are gone, and U(E) are exactly the links with all doors in E). So j = g - g_U exactly, and
         # s(H+ - U) = -2 - 3|U| - e(U) + 9j >= 0, with >= 3 / 6 / 7 for 1 / 2 / 3 forced points of K - U.
-        gfull = g
+        gfull = gH
         for r in range(1, dele + 1):
             for U in itertools.combinations(range(NP), r):
                 if not set(U) & set(EFX): continue   # H+ - U must lie in L

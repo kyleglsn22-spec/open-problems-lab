@@ -15,28 +15,4 @@ Q8 copy degrees {0: 2, 1: 2, 2: 2, 3: 2, 4: 2, 5: 3, 6: 3, 7: 2} | edges with al
 == args: L del2
 sub-webs: L
 deletions up to size 2
-INFEASIBLE
-== args: L del2 noeq noF noFP noP noMT noX
-sub-webs: L
-deletions up to size 2
-INFEASIBLE
-== args: L del1
-sub-webs: L
-deletions up to size 1
-INFEASIBLE
-== args: L del2 relax
-sub-webs: L
-deletions up to size 2
-{'s': 0, 'm': {0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1}, 'x': [], 'c(all)': 2}
-== args: L
-sub-webs: L
-deletions up to size 0
-{'s': 0, 'm': {0: 1, 1: 1, 2: 1, 3: 1, 4: 2, 5: 1, 6: 1}, 'x': [], 'c(all)': 2}
-== args: del2
-sub-webs: None
-deletions up to size 2
-{'s': 0, 'm': {0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 2}, 'x': [], 'c(all)': 2}
-== args: L del2, MAXM=30
-sub-webs: L
-deletions up to size 2
-INFEASIBLE
+{'s': 0, 'm': {0: 0, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 3}, 'x': [], 'c(all)': 1}
