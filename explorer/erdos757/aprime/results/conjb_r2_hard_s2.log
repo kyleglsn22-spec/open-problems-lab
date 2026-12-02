@@ -1,0 +1,20 @@
+(8, 'max hard triples on 6 pairs = 6', 'two sharing two pairs') 2
+(10, 'max hard triples on 6 pairs = 2', 'never two sharing two') 8
+(10, 'max hard triples on 6 pairs = 2', 'two sharing two pairs') 1
+(10, 'max hard triples on 6 pairs = 3', 'never two sharing two') 1
+(10, 'max hard triples on 6 pairs = 3', 'two sharing two pairs') 9
+(10, 'max hard triples on 6 pairs = 4', 'never two sharing two') 1
+(10, 'max hard triples on 6 pairs = 4', 'two sharing two pairs') 29
+(10, 'max hard triples on 6 pairs = 5', 'two sharing two pairs') 6
+(10, 'max hard triples on 6 pairs = 6', 'two sharing two pairs') 13
+(10, 'max hard triples on 6 pairs = 7', 'two sharing two pairs') 3
+(15, 'max hard triples on 6 pairs = 2', 'never two sharing two') 14
+(15, 'max hard triples on 6 pairs = 2', 'two sharing two pairs') 12
+(15, 'max hard triples on 6 pairs = 3', 'two sharing two pairs') 4
+(17, 'max hard triples on 6 pairs = 0', 'never two sharing two') 1213
+(17, 'max hard triples on 6 pairs = 2', 'never two sharing two') 5435
+(17, 'max hard triples on 6 pairs = 2', 'two sharing two pairs') 436
+(17, 'max hard triples on 6 pairs = 3', 'never two sharing two') 4
+(17, 'max hard triples on 6 pairs = 3', 'two sharing two pairs') 152
+(17, 'max hard triples on 6 pairs = 4', 'two sharing two pairs') 4
+(run time 1 min 25 s)

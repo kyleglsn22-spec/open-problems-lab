@@ -33,6 +33,26 @@
    "nodes": 41870,
    "secs": 13070.6,
    "sub2": 4
+  },
+  {
+   "res": 198,
+   "sub": 0,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 186637,
+   "secs": 14975.9,
+   "ckpt": "34:16",
+   "sub2": 5
+  },
+  {
+   "res": 198,
+   "sub": 0,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 202182,
+   "secs": 22767.7,
+   "ckpt": "34:16",
+   "sub2": 6
   }
  ],
  "hits": [],

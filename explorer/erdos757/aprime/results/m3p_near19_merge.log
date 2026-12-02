@@ -1,0 +1,7 @@
+hosts: 135
+mode near ['0']: classes 135, violations 0
+minimal tight X by size: {1: 135}
+
+real	0m11.674s
+user	0m11.348s
+sys	0m0.093s

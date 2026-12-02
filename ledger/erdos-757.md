@@ -334,3 +334,95 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   τ ≤ 11 found, 12 = 4k not reached; at 20 points 224 pairwise non-isomorphic τ = 8 circuits, structurally diverse).
 
   Internal audit: pass (PR 3969; MX1 and MX2 rechecked, mixed rerun reproduced by an independent encoding, all anneal states rechecked: circuit, linear, F₇/Q8-free, stated τ, pairwise non-isomorphic).
+- 2026-12-01: Notes 757-34d (data and one refutation). (1) `aprime/DOORS.md` §8, LG+U (idea seat's suggestion):
+  gadgets with one or two extra new points, admitted only if no F₇/Q8 copy through them can exist for any R and any
+  choice of pairs (`conjb_doorlp_lgu.py`). Every single-piece survivor stays feasible at every slack. So the survivors
+  need the geometry of the pairs. (2) The idea seat's Conjecture M3 (9τ_X ≤ 3n + m + Σ_X (2d − 3)) is FALSE: a
+  17-point slack-2 member of Q with three pairwise non-adjacent leaves (`m3_check.py`). It holds on all 118,969
+  members up to 12 points. The leaf-weight-0 variant has no counterexample in the near-tight file up to 19 points or
+  in 135 leaf-merged hosts. M3 is the OUT form of MIX at w2 = 3, refuted on the same 30 classes in 757-25
+  (`NEGATIVE.md` §5); M3′ is recorded there as an open conjecture.
+
+  Internal audit: pass (PR 3989; LG+U survivor profiles rechecked with independent code, Γ counts and potential-copy
+  test matched; M3 violators confirmed and matched one-to-one with the MIX classes; two cosmetic nits, no effect).
+- 2026-12-01: Notes 757-35 (`aprime/GAD.md` §G10, finite check, a negative result). For the collinear-door stars
+  (S-b) at piece slack 5, no replacement gadget on the doors plus at most 10 new points (keeping the door edge and
+  the exact door profile) satisfies the value bound and the local Q conditions. Hand cases plus CP-SAT
+  (`conjb_sb_gadget.py`) and an exhaustive search over door-free parts up to isomorphism (`conjb_sb_replace.py`).
+  At 9 new points, 31 candidates have the right profile and value; all fail sparsity on a set holding all three
+  doors, by one edge. So a local exchange cannot remove (S-b); it needs the rest of L.
+
+  Internal audit: pass (PR 3991; hand cases and necessity of the local conditions checked; both scripts reread and
+  rerun; own brute force for P ≤ 5 agrees; fix applied: all small cases now also run exhaustively, since the (8, 3)
+  CP-SAT run is borderline at its time limit; nits on the edge cap and b = 0 applied).
+- 2026-12-01: Notes 757-36 (`aprime/GAD.md` §G11, a hand proof). **The collinear-door stars (S-b) are dead at piece
+  slack 5**, so at every slack (G9 did 4). The exact formula forces s(Z) = −1 on the hull circuit and
+  τ_Z(d_i, d_j) ≥ τ(Z) + 1 for each pair of doors. Then Y0 = Z − d1d2d3 has slack 7, and deleting the two other
+  edges at a pair of doors leaves a member of Q with slack −1, or else gives a too-small transversal through the
+  pair. This uses the hull side, as G10 said it must. Only (S-a) is left among the star cases.
+
+  Internal audit: pass (PR 3994; Step 1 rechecked against CONJB's exact formula and C0, Y0 ∈ Q via the unique
+  circuit, pair argument checked; nit applied: why W has c − 1 points, by Lemma CI).
+- 2026-12-01: Notes 757-37 (`aprime/GAD.md` §G12, a hand proof plus a data check; idea credit: the idea seat chose
+  (S-a) and suggested deleting door edges on the hull side). **The star family (S-a) is dead.** Lemma D2: if the
+  three doors of the hull circuit Z are not collinear, some pair has a_ij ≥ −8 (delete the two doors and their
+  edges, then apply (S1); when all three pairs share edges, the third door becomes isolated). A regime-(I) piece
+  needs a_ij ≤ −5 − s(R) for every pair, so s(R) ≤ 3, while (S-a) has s(R) = 4. Data: 5,740 circuits up to 11
+  points, no exception (`gad_d2_check.py`). With 757-33 and 757-36, no star case is left.
+
+  Internal audit: pass (PR 3995; D2 checked by hand and the data rerun; wording fix applied: the twelve circuits
+  with a pair at −10 have W_ij ≅ F₇ and lie outside the setting, so "every pair ≥ −8" is open, not refuted).
+- 2026-12-01: Notes 757-38 (`aprime/GAD.md` §G13, a hand proof; idea credit: the idea seat checked the profile and
+  gave the count). **The tight family (B3′) is dead.** For D'' = {d1, d3} both links are covered, so the exact formula
+  gives a_13 ≤ −10. Deleting d1, d3 and their k ≥ 3 edges from the hull circuit leaves a member of Q, so
+  a_13 ≥ s(W) + k − 12 ≥ −9. Of the tight families of Theorem I, only (A) is left.
+
+  Internal audit: pass (PR 3996; profile and direct count rechecked, W ∈ Q and the arithmetic checked; independent
+  data: in all 5,352 F₇/Q8-free circuits with three doors up to 11 points every door pair has a_ij ≥ −6; optional
+  nit applied).
+- 2026-12-01: Notes 757-39 (`aprime/DOORS.md` §9, data with proved constraints; idea credit: the idea seat chose
+  two-door links). The F₇/Q8 door accounting with two-door links {p, q, y} (`conjb_doorlp2.py`): pendant-edge
+  gadget at y (weight 7), Lemma BR(b) for one-link pieces, and a new Fact P constraint (a slack-0 piece has
+  c(U) = 0 for |U| ≤ 2). Of 1,159 F₇ and 1,865 Q8 placements with at least one two-door link, 14 and 6 survive, and
+  every survivor is a single piece through all six doors. Tripod/LG and the mixed case are not yet applied.
+
+  Internal audit: pass (PR 3997; all constraints checked by hand; counts and the 20 survivors reproduced by an
+  independent encoding; the boundary case n(R_V) + 1 = |L| checked to change nothing; nit applied).
+- 2026-12-01: Notes 757-40 (`aprime/GAD.md` §G14, a finite accounting check). **Case (B1) of Theorem I is dead**,
+  in all regimes and for every hull size. Hull constraints (C0, C1, the pair counts of G11–G13, Lemma D2) and piece constraints
+  ((c), (V), (FP), the tripod for collinear doors) leave no profile (`gad_b1_acct.py`, plain enumeration). New
+  Lemma OUT: in R_V, the pair of a link k outside V is forced when every cover through it costs more than c(V). It
+  kills the last non-collinear profile (s = 7, all pairs forced). At c = 14 (C1 relaxed to −4) one profile is
+  left, and it needs Z − d to be a block at every door; `gad_b1_c14.py` shows no such circuit exists over the ten
+  blocks. This replaces the 12-point data for regimes II–IV.
+
+  Internal audit: pass (PR 3999; hull and piece constraints checked against their sources, Lemma OUT proved,
+  independent enumeration matches all counts incl. c = 14; fix applied: tripod in Q argued for every pair shape).
+- 2026-12-01: Notes 757-41 (`aprime/DOORS.md` §10). **Lemma CG**: with a single outside piece and t links,
+  s(R) ≡ −2 − W(F) − t (mod 9), because every term of the exact formula is congruent to W(F) + s + t and the maximum
+  is exactly −2. This removes the F₇ t = 6 slacks 1, 10, 19, so what is left is F₇ t = 5 {3, 12}, F₇ t = 6 {2, 11, 20}
+  and Q8 {7, 16}. Data: sub-webs R + links + part of L[P] = F − efx (in Q by heredity), with X forced in L, kill nothing
+  beyond CG at any position of efx (`conjb_doorlp_sub.py`). Realisation test R-1 (data, necessary conditions only; `conjb_r1_realise.py`): no Q8-free
+  slack-1/2 class in the near-tight list (connected, slack 2 up to 17 points, slack 1 up to 19) carries six pairs
+  meeting the hull conditions for F₇ t = 6. Idea credit: the internal idea seat proposed sub-webs and R-1.
+
+  Internal audit: pass (PR 4005; CG proof checked, incl. the mixed case; sub-web and R-1 runs reproduced, R-1
+  independently re-implemented on all classes up to 12 points; fix applied: full sub-web log regenerated).
+- 2026-12-01: Notes 757-42 (`aprime/DOORS.md` §11, data only, necessary conditions). Realisation tests for every
+  smallest single-piece survivor: R-2 (hard triples of pairs get rarer as slack-2 webs grow: ≤ 4 among six pairs from
+  15 points on), R-3 (disconnected R: block + slack-2 / slack-1 class, two slack-1 classes, all ≤ 10-point
+  components: no hits), R-4 (all 118,969 classes up to 12 points: no web carries the pairs for F₇ t = 5 at s = 3 or Q8
+  at s = 7). Recorded as Conjecture HT and siblings. Idea credit: the internal idea seat proposed R-2 to R-4.
+
+  Internal audit: pass (PR 4013; R-2, R-3 and the R-1 refactor rerun exactly, R-4 rerun up to 11 points; all data or conjecture, labelled as such).
+- 2026-12-01: Notes 757-43 (`aprime/DOORS.md` §12). **Lemma K2: caveat (K2) of CONJB never fails.** If H⁺ − v were a
+  union of b blocks, sparsity of L lets each block take at most two edges at v, Hall plus Fact P cover all edges at v
+  with block minimum transversals, so τ(H⁺) = 6b and s(H⁺) > 0. Hence (Lemma XD) points of X have degree ≤ 3 in H⁺.
+  Mixed F₇/Q8 obstructions: of the 35 shapes of two copies through efx (`conjb_mixed_cores.py`), 31 put degree ≥ 4 on
+  an efx point and die by XD; of the four left, the two 10-point cores die by Lemma V at a degree-4 point lying in
+  every obstruction (no third copy fits, `conjb_mixed_four.py`); the 9-point Q8+Q8 core dies by door accounting with
+  the pair caps of Lemma V2 (`conjb_mixed_q8q8.py`). Left: the F₇+F₇ core on 11 points.
+
+  Internal audit: pass (PR 4027; K2 and XD checked line by line, the 114 labelled unions and 4 classes reproduced by an
+  independent enumeration, the degree-4 kill confirmed on all 96 labelled 10-point unions; the q8q8 forced count was
+  then tightened to one point per door, same result).

@@ -9,7 +9,7 @@ PR's audit. Idea credit: the idea seat suggested trying the tripod gadget (GAD.m
 - **F₇ blocker, t = 4 links: dead**, using the tripod. Theorem II had left t ≥ 4.
 - **F₇ blocker, t = 5 and t = 6:** every split into two or more outside pieces is dead. Only a single piece carrying
   all links remains. Its slack is 3 or 12 (t = 5), or one of 0–2, 8–11, 17–20 (t = 6).
-- Two-door links, and the mixed obstructions (failure of (K1)), are untouched, as before.
+- Two-door links: §9 (757-39). The mixed obstructions (failure of (K1)) are untouched, as before.
 - **Dependence on H⁺ sparse.** Only the tripod conclusions use it: F₇ with t = 4, and the F₇ split eliminations at
   t = 6. Q8 with t = 5 does not. CONJB's caveat (K1) on P does *not* imply that H⁺ is sparse. An F₇/Q8 copy together
   with the sparsity circuit, with P ⊆ S0, satisfies (K1). **Update (757-34c, §7):** that case gives the same
@@ -221,11 +221,247 @@ e_G[Z′] = |Z′| − 2 ≥ 1. The result is the same as in the sparse case:
 So the mixed case adds nothing new: it has the same survivors and the same slacks as §5 and §6. Logs:
 `results/conjb_doorlp_tripod_mixed.log` and `results/conjb_doorlp_lg_mixed.log`.
 
+## 8. Gadgets with extra points (LG+U), and what the survivors need (notes 757-34d; idea seat's suggestion)
+
+The constraints so far come from gadgets whose new points are all leaves. LG+U adds u extra new points U.
+- Γ is a linear, sparse 3-graph on the leaves of V together with U, and every point of U lies in a Γ-edge.
+- Gain: g = min over transversals X of Γ of |X| + c(V − (X ∩ leaves)).
+- The slack bound is s + 4|V| + 3u + e(Γ) − 9g ≥ 0, or ≥ 1 if a new point has degree 1.
+- Forced new points add the 3 / 6 / 7 bounds. The bound 7 is used only when R_V + Γ has fewer points than L = R + P,
+  that is when |V| + u ≤ 6; Lemmas 8, 9 and 14 need only T\*.
+- Sparsity of R_V + Γ follows from sparsity of Γ, as in §6 and MX2.
+
+**F₇/Q8 safety.** `potential_copy` admits Γ only if no copy of F₇ or Q8 through a new point can exist for *any* R
+and *any* choice of the pairs. In such a copy:
+- edges with three new points are Γ-edges;
+- an edge with one new point is that leaf's pendant edge, and its other two points form the leaf's pair;
+- edges with no new point are R-edges.
+- The only restrictions are that pairs of distinct leaves differ and that no R-edge contains a pair.
+
+This rejects every Γ that needs special pair geometry to be safe. That includes the single tripod (its exempt star),
+and F₇ itself or F₇ minus a line on six leaves plus one point of U. If the F₇-minus-a-line graphs were admitted, they would kill the
+F₇ t = 6 slacks 1, 10 and 19. So whether those slacks die depends on the geometry of the pairs.
+
+**Result** (`conjb_doorlp_lgu.py 1` and `2`, lazy constraints over every V ⊆ links; logs `results/conjb_doorlp_lgu_*.log`).
+Every survivor stays feasible at every slack, with u = 1 and with u = 2:
+- F₇ t = 5: {3, 12};
+- F₇ t = 6: {1, 2, 10, 11, 19, 20} (1, 10, 19 later die by the congruence of §10);
+- Q8: {7, 16}.
+
+So gadgets whose safety does not depend on the pairs, with up to two extra points, kill nothing more. Together with
+§6 (exempt triples are never needed), this says the survivors can only be attacked through the geometry of the pairs
+P_i inside R, meaning which coincidences and edges among the pairs exist. More gadgets of this kind will not do it.
+
 ## 5. What is left of the F₇/Q8 blockers (one-door links)
 
 - F₇: a single outside piece carrying all t = 5 or 6 links, with slack 3 or 12 (t = 5) or one of
   1, 2, 10, 11, 19, 20 (t = 6, after LG in §6).
 - Q8: a single piece carrying all six links, with s ∈ {7, 16}.
+- Gadgets with up to two extra points whose safety does not depend on the pairs kill nothing more (§8). What remains
+  needs the geometry of the pairs inside R.
 - These hold whether or not H⁺ is sparse. The case of an F₇/Q8 copy together with a sparsity circuit, P ⊆ S0, gives
   the same survivors and slacks (§7).
-- As before: two-door links, mixed obstructions, and (K1)/(K2) failures.
+- As before: mixed obstructions and (K1)/(K2) failures. Two-door links: §9 (only a single piece through all six
+  doors is left, as for one-door links).
+
+## 9. Two-door links (notes 757-39; idea seat's pick; data with proved constraints)
+
+Setting as in §1, but a link may now have two points in P: a two-door link {p, q, y} with y outside. Since H⁺[P] is
+the copy and H⁺ is linear, {p, q} is a pair of P that no copy edge covers. The centre of F₇ and the twins of Q8 still
+carry no link, and every other point of P carries at most one (Lemma V). A link is covered by D'' when one of its
+doors is in D''. For a piece, c(U) now asks for a transversal of R that meets the pair of every one-door link in U and
+contains the outside point y of every two-door link in U. The exact formula is unchanged.
+
+Constraints (`conjb_doorlp2.py`):
+- (c) as before.
+- (V) R_V = R plus a leaf edge on the pair of each one-door link in V, plus a pendant edge y z z′ at each two-door
+  link in V. Leaves and pendant edges lie in no F₇, Q8 or sparsity violation, |R_V| ≤ |R| + 6 < |L|, and
+  τ(R_V) = τ(R) + c(V) (swap a pendant point for y). So s + 4|V₁| + 7|V₂| − 9c(V) ≥ 1. A link i is forced in R_V when
+  c(V − i) = c(V); a forced two-door link gives two forced points z, z′ on one edge, so for f = 2 the bound 6 comes
+  from Lemma 14 (adjacent forced points give 7). The 3 / 6 / 7 bounds apply as before.
+- (P) as before for one-door links. For a two-door link, c({i}) ≥ 1 means y is forced in R, so s ≥ 3 (Lemma 8).
+- (BR) A one-link piece carrying a two-door link is a single point (Lemma BR(b)): s = 3 and c = 1.
+- (FP) s = 0 means R is a disjoint union of blocks. Any two points of a block lie in a common minimum transversal
+  (README, Fact P), and different blocks are independent, so c(U) = 0 for |U| ≤ 2. This one is new; without it,
+  18 more Q8 cases survive (9 of them with two pieces).
+
+**Result (data, all constraints proved).** Over every placement with at least one two-door link (1,159 cases for
+F₇, 1,865 for Q8, up to the partition into pieces), the survivors are 14 for F₇ and 6 for Q8
+(`results/conjb_doorlp2.log`). Every survivor is a single outside piece that uses all six doors. So two-door links
+add nothing new in kind: as with one-door links, only a single piece through every door is left. Not yet applied
+here: the tripod and LG gadgets (which need the two-door analogue of their Q-membership checks) and the mixed case.
+
+Boundary case (audit of PR 3997): the forced-point bounds need T\* up to n(R_V) + 1 points, which can equal |L| for
+F₇ with L = P + R and V through all six doors. Rerun with those bounds dropped in that case, the 14 F₇ survivors are
+the same, so the result does not depend on them.
+
+## 10. Sub-webs of L, the slack congruence, and a realisation test (notes 757-41; idea seat's suggestions)
+
+**Lemma CG (slack congruence).** For a single outside piece with t links,
+    s(R) ≡ −2 − W(F) − t (mod 9),
+with W(F) = 26 for F₇ and 30 for Q8.
+
+*Proof.* Every term of the exact formula is a(D'') + s + t − 9c(U) ≡ W(F) + s + t (mod 9), and the maximum
+equals s(H⁺) = −2. The solver of §4 only asked for "≤ −2" for every D''. ∎
+
+So F₇ with t = 5 has s ≡ 3, F₇ with t = 6 has s ≡ 2, and Q8 with t = 6 has s ≡ 7 (mod 9). This removes the F₇ t = 6
+slacks 1, 10 and 19. The other slacks of §6 already satisfy it. The two-door survivors of §9 satisfy it as well, so
+it pins their slack mod 9 but kills none of them.
+
+**Sub-webs of L (data, all constraints proved; `conjb_doorlp_sub.py`).** The copy F contains efx (otherwise L would
+contain F), and H⁺[P] = F, so L[P] = F − efx. For every set V of links and every subfamily Γ of the edges of F − efx,
+G(V, Γ) = R + (link edges of V) + Γ is a sub-web of L. It is in Q by heredity, with no gadget certificate needed, and
+(S1)/(S2) apply. With g = min over door sets D ⊆ V of τ_Γ(D) + c(V − D), where τ_Γ(D) is the least set of points of
+P covering Γ and containing D, we have s(G) = s + 3·n_new + |V| + |Γ| − 9g. Added constraints:
+- (G0) s(G) ≥ 0, and ≥ 1 if some door of V is in no Γ-edge.
+- (GF) For forced points of P in G, the 3 / 6 / 7 bounds, with 7 used only when G misses a point of P.
+- (X) each point of efx is forced in L (S4).
+- (EQ) some D'' attains −2.
+
+Every position of efx and every door set was tried, on top of tripod and LG, with one piece:
+- Nothing dies: F₇ 35 of 35 (efx, door set) cases survive, and Q8 6 of 6 (`results/conjb_doorlp_sub.log`, 9 min).
+- Per slack (`conjb_doorlp_sub_svals.py`, `results/conjb_doorlp_sub_svals.log`), exactly the F₇ t = 6 slacks 1, 10
+  and 19 die at every efx position. That is Lemma CG; the sub-web constraints add nothing beyond it.
+- A sanity check confirms the constraints are wired in: demanding a gap of 2 in (X) kills the case.
+
+**What is left of the F₇/Q8 one-door blockers:**
+- F₇ t = 5, s ∈ {3, 12};
+- F₇ t = 6, s ∈ {2, 11, 20};
+- Q8 t = 6, s ∈ {7, 16};
+
+always a single piece through every used door.
+
+**Realisation test R-1 (data, necessary conditions only; `conjb_r1_realise.py`).** For F₇ with t = 6 and s ≤ 2, the
+hull side alone says c(U) ≥ 1 for nine sets U: the complements of the door sets D with τ_F₇(D) = 3. These are the six
+"mixed" triples {x, y, z} with x ∈ {1, 2}, y ∈ {3, 4}, z ∈ {5, 6} (not 135 or 246), and the 4-sets 1234, 1256 and
+3456. In words, no minimum transversal of R meets all those pairs at once. (V) adds c({i}) = 0 for each i, and
+c({i, j}) = 0 when s = 1. Pairs are pairs of points of R not inside an R-edge, and distinct links have distinct pairs.
+The test was run on every Q8-free class of slack 1 or 2 in the near-tight list: 1,136 classes of slack 1 up to 19
+points, and 7,347 of slack 2 up to 17 points, all connected. **No class admits such a choice of six pairs**
+(`results/conjb_r1_realise.log`, 6 min). With the six triple conditions dropped, every class admits one, so the
+test itself is not vacuous. Caveats:
+- this is data on connected R only;
+- larger R is not covered;
+- a disconnected R with slack 2, such as a block plus a slack-2 web, is not covered.
+
+At s = 2 the obstruction is that small webs have few "hard" triples of pairs (three pairs that no minimum
+transversal meets together). For example, 1,213 of the 7,244 slack-2 classes on 17 points have none.
+
+## 11. Realisation tests for every smallest survivor (notes 757-42; idea seat's R-2 to R-4; data only)
+
+These are necessary-condition tests. The pairs P_i of the links must sit in a real web R in a way that satisfies the
+hull lower bounds 9c(U_D) ≥ a(D) + s + t + 2 together with the (V)/(P) upper bounds. None of them is a proof.
+
+**R-2, hard triples (`conjb_r2_hard.py`, `results/conjb_r2_hard_s2.log`).** At s = 2 the F₇ t = 6 profile needs six
+hard triples of pairs, in a fixed pattern. A triple is hard if no minimum transversal of R meets all three pairs. The
+table gives, for each Q8-free slack-2 class in the near-tight list, the largest number of hard triples among six
+distinct non-co-edged pairs with single costs 0.
+
+| points | max hard triples on six pairs (number of classes) |
+|---|---|
+| 8 | 6 (2) |
+| 10 | 2 (9), 3 (10), 4 (30), 5 (6), 6 (13), 7 (3) |
+| 15 | 2 (26), 3 (4) |
+| 17 | 0 (1,213), 2 (5,871), 3 (156), 4 (4) |
+
+So the small webs fail on the pattern and the 4-set conditions, and from 15 points on they fail on the count. Two
+hard triples sharing two pairs, which the pattern needs (145 and 146), do occur. A remark on hardness at s = 2: it can
+already start at pairs. With c({i}) = c({j}) = 0 and c({i, j}) = 1, neither leaf of R_{ij} is forced, so (V) allows
+it.
+
+**R-3, disconnected R (`conjb_r3_disconnected.py`, `results/conjb_r3_disconnected.log`).** Slack adds over
+components, so a disconnected R of slack ≤ 2 is blocks plus one slack-1 or slack-2 component, or blocks plus two
+slack-1 components. Pairs may lie inside or across components. No hits for:
+- a block plus a slack-2 class of ≤ 10 points (657 unions);
+- a block plus a slack-1 class of ≤ 10 points (45 unions);
+- two slack-1 classes of ≤ 10 points (15 unions).
+
+Not covered: a block plus two slack-1 classes (too slow), more than one block, and larger components.
+
+**R-4, the other smallest survivors (`conjb_r4_realise.py`, `results/conjb_r4_realise_12.log`).** The hull and
+(V)/(P) bounds are taken in general form, for every door set. The test checks c(U) ≤ j through transversals of size
+τ + j. It was run on all 118,969 connected Q8-free members of C up to 12 points (`make_classes_pkl.py 12`):
+- F₇ t = 5, s = 3, each of the six door sets: 4 classes, 0 hits;
+- F₇ t = 6, s = 2: 73 classes, 0 hits (agrees with R-1);
+- Q8 t = 6, s = 7: 132 classes, 0 hits. Here c(all) ≥ 3 is needed: a minimum transversal plus three points.
+
+With the lower bounds dropped, every slack-7 class up to 11 points admits a choice, so the test is not vacuous. The
+evidence for F₇ t = 5 and Q8 is thin, because classes of slack 3 or 7 are rare up to 12 points.
+
+**Conjecture HT (and siblings).** Take the smallest survivor profiles: F₇ t = 6 at s = 2, F₇ t = 5 at s = 3, and Q8
+at s = 7. Conjecture: no member R of Q with that slack carries pairs meeting the hull conditions. If true, each kills
+its profile, but not the slacks s + 9 and s + 18. R itself has |L| − |P| ≥ 21 points (|L| ≥ 29), beyond every file
+used here.
+
+## 12. (K2) never fails, and two obstructions leave four shapes (notes 757-43)
+
+Setting: CONJB (S1)–(S4), H⁺ = L + efx with s(H⁺) = −2 and X = {e, f, x}. Nothing here assumes (K1) or (K2).
+
+**Lemma K2.** For no point v is H⁺ − v a disjoint union of 14-point blocks. So caveat (K2) of CONJB holds everywhere.
+
+*Proof.* Suppose H⁺ − v is the disjoint union of b blocks B_1, …, B_b, and let d be the degree of v.
+- H⁺ has 14b + 1 points and 12b + d edges, so 9τ(H⁺) = 54b + 5 + d. Then τ(H⁺) ≥ 6b and τ(H⁺) ≤ 6b + 1 force
+  **d = 4** and τ(H⁺) = 6b + 1. Hence no choice of minimum transversals T_i of the blocks covers all edges at v.
+- Call an edge at v *inside* B_i when its two other points lie in B_i. Sparsity of L on B_i ∪ {v} allows at most 13
+  edges.
+  - If v ∉ X, efx lies in one block B_0. Then B_0 − efx has 11 L-edges, so B_0 takes at most two inside edges at v,
+    and every other block at most one.
+  - If v ∈ X, every block lies in L, so each takes at most one inside L-edge at v, plus efx itself when e and f share
+    a block.
+
+  Either way, every block receives at most **two** inside edges of H⁺.
+- Assign each edge at v to one block that contains one of its other points, with at most two edges per block. By
+  Hall's theorem this is possible: a set S of edges that meets only one block consists of inside edges, so |S| ≤ 2;
+  otherwise |S| ≤ d = 4 ≤ 2·(number of blocks met).
+- In each block pick, for each assigned edge, its point in that block, so at most two points. By Fact P (README.md,
+  checked on all ten 14-point sets by `block_pairs.py`) any two points of a block, co-edged or not, lie in a common
+  minimum transversal T_i.
+- The union of the T_i covers every edge at v, so τ(H⁺) = 6b. Contradiction. ∎
+
+**Lemma XD.** Each point of X has degree at most 3 in H⁺.
+
+*Proof.* H⁺ − x ⊆ L lies in Q for x ∈ X. Lemma V of CONJB gives deg(x) ≤ 4, and deg(x) ≤ 3 when H⁺ − x is not a
+union of blocks. That holds by Lemma K2. ∎
+
+**Two obstructions.** Every obstruction of H⁺ (an F₇ or Q8 copy, or the unique sparsity circuit) contains efx,
+because L is in Q. So (K1) fails at a point v of an obstruction O exactly when a second obstruction O′ ∌ v passes
+through efx. Take two distinct copies O1, O2 of F₇/Q8 through efx, and let K = O1 ∪ O2. Then K is linear, and
+K − efx ⊆ L is sparse, F₇-free and Q8-free.
+
+`conjb_mixed_cores.py` (`results/conjb_mixed_cores.log`, 45 s) enumerates every such K, mapping O2 onto O1 through
+efx with its other points old or new:
+- There are 35 shapes, counted by Weisfeiler–Lehman key together with the degrees of the efx points. They have 9 to
+  13 points.
+- In **31 of them some point of efx has K-degree 4 or 5**, which contradicts Lemma XD.
+- Four shapes are left, with every efx point of K-degree 3. These are F₇+F₇ on 10 and 11 points, F₇+Q8 on 10
+  points, and Q8+Q8 on 9 points (edge lists in the log; 114 labelled unions in all).
+- In each of the four, the efx points carry no edge outside K. Two of them (10 points with 9 edges, 9 points with
+  8 edges) contain the sparsity circuit of H⁺ as well.
+
+**The four cores** (`conjb_mixed_four.py`, `results/conjb_mixed_four.log`, 2 min):
+- **No third copy.** In none of the four can a third F₇/Q8 copy through efx with a new edge be added while keeping
+  Lemma XD and K − efx in C. So the F₇/Q8 obstructions of H⁺ are exactly the copies inside K.
+- **The two 10-point cores die.** F₇+F₇ (10 points) and F₇+Q8 (10 points) each contain a sparsity violation, which is
+  then the unique circuit of H⁺. Every obstruction of H⁺ (each copy in K, and the circuit, since every sparsity
+  violation contains the circuit) contains a point v of K-degree 4. Then H⁺ − v is in Q, and Lemma V with Lemma K2
+  gives deg(v) ≤ 3, a contradiction. The script checks this on every one of the 96 labelled 10-point unions, not
+  only on one representative per class: each has such a point.
+- **The 9-point Q8+Q8 core dies** (`conjb_mixed_q8q8.py`, `results/conjb_mixed_q8q8.log`, 4 s). K has 8 edges on 9
+  points, so it is the circuit of H⁺, and H⁺[V(K)] = K. Its three copies miss the doors 4, 8 and 2 respectively.
+  - The other six points lie in every obstruction, so Lemma V with K2 gives them degree ≤ 3. That equals their
+    K-degree, so they carry no outside edge.
+  - For two doors a, b, every obstruction contains a or b. So H⁺ − {a, b} is in Q.
+  - **Lemma V2** (the idea seat's form of Lemma V): s(H⁺ − U) = −2 − 3|U| − e(U) + 9j with j = τ(H⁺) − τ(H⁺ − U)
+    ≤ |U|. Applied to U = {a, b}, it gives deg a + deg b ≤ 10, or 11 if a and b share an edge.
+  - The outside is then one-door links at the doors (any number) and two-door links on the door pairs (at most one
+    each), within those caps: 461 configurations.
+  - The outside is treated as one possibly disconnected piece, with (c), (V) and its forced-point bounds, (P) and
+    (FP), and the exact formula with a(D) = 35 − 9τ_K(D) (8, 8, −1, −10 for 0, 1, 2, 3 doors).
+  - **No configuration survives**, even without the equality of Lemma CG. Relaxing the bound −2 to +6 lets 224
+    survive, so the test is not vacuous.
+- **One core is left:** F₇+F₇ on 11 points, with no sparsity violation inside K. Only the efx points lie in both
+  copies, so the four private points of each copy may carry links. These are coupled only by the pair caps of
+  Lemma V2 (when H⁺ is sparse), or by a three-point form when H⁺ also has a circuit.
+
+So the mixed F₇/Q8 case is down to this one core, plus a single copy together with the circuit when P ⊄ S0. Neither
+is done here.
