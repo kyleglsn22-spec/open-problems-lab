@@ -315,16 +315,17 @@ Moreover, either two of a, b, c share an edge of M′, or M′ + abc is not in Q
    forced), and s(M′ + abc) = 7 + 1 − 9 = −1. That web has n − 7 points, which contradicts minimality. ∎
 
 **Reading.**
-- The star leftover at s(H) = −1 is exactly **Conjecture B at equality**: a forced triple at slack 7 whose added edge
-  is blocked (or adjacent). It carries the 7-point gadget (triangle on a, b, c, pencil, g).
 - **Update (757-63, `ATOM3C.md` §4): Lemma E4's configuration does not exist.** T0 ∪ {x1, x2} is a transversal of M
-  through two x's, so Δ ≤ 1 and s(M′) ≤ −2, against T\*. Step 5 below wrongly allowed Δ = 2. The s(H) = −1 star case
+  through two x's, so Δ ≤ 1 and s(M′) ≤ −2, against T\*. Step 5 above wrongly allowed Δ = 2. The s(H) = −1 star case
   is closed without Conjecture B.
+- *(Superseded by the update.)* ~~The star leftover at s(H) = −1 is exactly Conjecture B at equality: a forced triple
+  at slack 7 whose added edge is blocked (or adjacent).~~
 - Conjecture B (`README.md`) is open in general. On data it holds up to 12 points. Its equality cases include the
-  7-point trees, twelve 9-point classes and a 27-point web (`ATOM3C.md` §5).
-- Proving Conjecture B as stated (s ≥ 7) would **not** close this case, which sits exactly at s = 7. What closes it is
-  an equality characterisation, for example "equality only for the 7-point trees", since here M′ has at least 22
-  points.
+  7-point trees, ten of the twelve 9-point slack-7 classes (the other two have every forced triple adjacent) and a
+  27-point web (`ATOM3C.md` §5).
+- *(Superseded by the update.)* ~~Proving Conjecture B as stated would not close this case; what closes it is an
+  equality characterisation, since here M′ has at least 22 points.~~ No such characterisation is needed, and the
+  27-point web shows "equality only on small webs" is false anyway.
 - The case s(B) = 5 (s(H) = 0) is not treated here.
 
 ## 9. EDGE3 star case at s(H) = 0: partial (757-55, hand argument)

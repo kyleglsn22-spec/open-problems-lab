@@ -149,6 +149,8 @@ of the `f3_hunt.py` run (`README.md`, data list). Data only, unaudited.
 
 **Consequence.** Statements like "a connected member of Q with three forced points at slack 7 has at most 21 points"
 are **false** (the 27-point witness). Earlier wording that the equality cases of Conjecture B are the 7-point trees
-was also wrong: the 9-point classes are equality cases. Residue (i) and the (2,1,1) case (§§1–2) therefore cannot be
+was also wrong: ten of the twelve 9-point classes are equality cases (the other two have every forced triple
+adjacent, so they fall outside Conjecture B's non-adjacent hypothesis, but all twelve are equality cases of F+ at
+k ≥ 3 and fit E4's "moreover"). Residue (i) and the (2,1,1) case (§§1–2) therefore cannot be
 closed by size. What they have beyond these webs is the x-edge structure: unmeetable **pairs** rather than forced
 points, the pairs' x-edges, and the atom's cut conditions. Those are the next things to use.
