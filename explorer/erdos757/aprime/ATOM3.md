@@ -198,7 +198,7 @@ below n, Fact P, Lemma 8 and Theorem 10.
 3-edge cut in a smallest T* atom leaves only the EDGE3 configuration.
 
 *Setting.* In (B1), e_K holds: g = k1k2k3 is an edge of K. So H contains the block B = g + R + pencil on 14 points,
-and K ≠ g. Put K′ = K − {k1, k2, k3} and d_i = deg_K(k_i) ≥ 1. Each edge of K at k_i other than g is
+and K ≠ g. Put K′ = K − {k1, k2, k3}, on all the remaining points: a point that the deletion isolates stays in K′ as a single-vertex component of slack 3, which is what makes the slack identities below exact. Put d_i = deg_K(k_i) ≥ 1. Each edge of K at k_i other than g is
 {k_i, u, v} with u, v ∈ K′ (linearity). Call these edges the *bundle* A_i, with a_i = d_i − 1 edges, and put
 e_att = Σ a_i. Every component of K contains some k_i, so K ≠ g gives e_att ≥ 1. The k_i are pairwise in no common
 minimum transversal of K (c_K = 1 on pairs).

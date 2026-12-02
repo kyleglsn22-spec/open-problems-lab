@@ -508,4 +508,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   of g's points bounds their degree sum by 4 (Fact P routing); the B/K′ cut formula forces each to have exactly one
   more edge; the three outer pairs are then forced in K′ at slack 6, against F3. So STAR3's leftover is EDGE3 alone.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 4154; all four steps checked by hand; K′ keeps isolated points, wording fixed).
