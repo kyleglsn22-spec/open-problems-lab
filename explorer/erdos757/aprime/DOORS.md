@@ -705,3 +705,40 @@ Consequence: §15 already showed that s = 0 dies (all C vanish). Lemma BP2 says 
 straddles, the outside of a sparse F₇+F₇ core is a union of non-block pieces (at most s of them). The circuit case
 of the core is not covered: there the count is λ(W) ≤ 2|W| + 1, and a block could receive three demands of a hard
 type.
+
+## 20. One outside piece must be large (notes 757-49)
+
+Idea seat (lever (b), on call 2026-12-02): count the links against the sparsity of K ∪ N. Here it is made exact
+and combined with the Henning–Yeo bound.
+
+Setting: the outside R is a single connected non-block piece N with n points, e edges and slack s ≥ 1, and t
+links (no blocks). Two cases:
+- **copy + circuit** (§14): P ∪ N spans 5 + e + t edges on 7 + n points, and every set of H⁺ has at most |S| − 1
+  edges, so **t ≤ n − e + 1**. Divisibility (§18) gives t ≡ 8 − s (mod 9), so t ≥ 7, 6, 5, 4 for s = 1, 2, 3, 4.
+- **sparse F₇+F₇ core** (§13): K ∪ N spans 9 + e + t edges on 11 + n points with at most |S| − 2, so **t ≤ n − e**.
+  Divisibility (s(H⁺) = −2) gives t + s ≡ 1 (mod 9), so t ≥ 9, 8, 7, 6 for s = 1, 2, 3, 4 (t = 0 is impossible: L is connected and K ≠ L).
+
+**Lemma SZ.** In these cases n ≥ (19k − 17s)/4, where k = t − 1 (copy + circuit) or k = t (sparse core).
+
+*Proof.* N is a connected member of Q. If n = 3 it is one edge, with n − e = 2 < k. Otherwise N has no isolated
+edge, and the Henning–Yeo Theorem 6 (`Lab/HenningYeo`, Lean) gives 17τ(N) ≤ 4n + 4e. With 9τ(N) = 3n + e − s this is
+17(3n + e − s) ≤ 36n + 36e, i.e. 15n − 17s ≤ 19e. The link count gives e ≤ n − k. So 15n − 17s ≤ 19n − 19k. ∎
+
+Smallest t:
+
+| case | s = 1 | s = 2 | s = 3 | s = 4 |
+|---|---|---|---|---|
+| copy + circuit (k = t − 1) | n ≥ 25 | n ≥ 16 | n ≥ 7 | no bound |
+| sparse F₇+F₇ core (k = t) | n ≥ 39 | n ≥ 30 | n ≥ 21 | n ≥ 12 |
+
+Larger t (adding 9) raises every bound by 19·9/4 ≈ 43 points.
+
+Consequences.
+- The realisation test of §18 (pieces up to 10 points, s = 1, 2) was **vacuous by this count**: no piece that small
+  can carry enough links. Its "no realisation" result is still correct, but it adds nothing beyond Lemma SZ.
+- With one piece and no blocks, the s = 1 and s = 2 cases need large pieces (at least 16 to 39 points). Pieces that
+  large are exactly what A′ is about, so Lemma SZ moves these cases into the same size range as the atom case.
+- With blocks, by Lemma BP/BP2 some link must straddle, and the count becomes t ≤ 2b + n − e + [copy + circuit],
+  with b the number of blocks. The idea seat also suggested sending straddlers to N as point demands. That bounds the
+  *cost* (as the `pieces` flag of §17 does), but it does not let the blocks be deleted: after deleting a block, a
+  straddler may still need a point inside it.
