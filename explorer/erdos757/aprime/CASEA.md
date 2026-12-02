@@ -193,13 +193,15 @@ meets a loner in at most one point (linearity), so it meets at most 2 loners, an
 at different points. Hall's condition for R1 at x fails only if (i) one edge at x meets no loner, or (ii) two edges
 meet only the same loner, both giving a_x ≤ 4, or (iii) all three edges meet at most 2 loners L1, L2 in total. So
 **a hub with a_x ≥ 5 satisfies R1 unless its loner neighbours lie on just two loners.** In case (iii) with a_x = 6,
-x together with L1 and L2 is 7 points spanning 5 edges (L1 and L2 are disjoint, and each hub edge meets each of them once). That is a tight set, which section 0
-allows, so this pattern is not excluded by sparsity alone. The sum of a_x over hubs is 6s − d.
+x together with L1 and L2 is 7 points spanning 5 edges (L1 and L2 are disjoint, and each hub edge meets each of them once).
+That is exactly the F₇ template (pencil at x with two transversals: 012, 034, 056, 135, 246), and Z is F₇-free, so
+**a hub with a_x = 6 always satisfies R1**; only a_x = 5 can meet pattern (iii). (Strengthening from the audit.) The sum of a_x over hubs is 6s − d.
 
 **The window (proved bounds, open case).** Call I *all-loner* if the Gallai–Edmonds set A is empty and every
 D-component is a loner. Then δ = s. If such an I is bad, parity gives s ≥ h − k + 1. With COUNT this gives
 h ≥ (6k + 2)/4, and s ≤ |R| = 9k + 1 − 3h gives h ≤ 2.5k. Averaging produces a hub with a_x ≥ 5 when
-6s − d > 4h. So R1 is forced (up to pattern (iii)) except in the **window**
+6s − d > 4h, and a hub with a_x = 6 (so R1, unconditionally) when 6s − d > 5h. So R1 is forced (up to pattern (iii)
+with a_x = 5) except in the **window**
 
     (6k + 2)/4 ≤ h ≤ 2.5k,   h − k + 1 ≤ s ≤ (4h + d)/6.
 
@@ -215,7 +217,7 @@ local optimality under swaps, or a structural fact about how the loner–hub inc
 | 29 (20 random) | 10,242 | 134 | 131 | 3 × (7, 5) | 2 | all 3 |
 | 38 (10 random) | 31,524 | 119 | 116 | 3 × (10, 7) | 2 | all 3 |
 
-Every bad all-loner I has val = k − 1 exactly, R1 applies at some hub in every one, and pattern (iii) never occurs.
+Every bad all-loner I has val = k − 1 exactly, R1 applies at some hub in every one, and pattern (iii) (with a_x = 5) never occurs.
 The window cases at 20 points need at least 2 doors on loners. **Caveat:** most bad maximal I are *not* all-loner
 (A non-empty or larger D-components), so this section covers a minority of the bad sets. Section 3.4's general
 exchange rule is still the main missing step.
