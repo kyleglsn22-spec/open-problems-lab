@@ -51,9 +51,20 @@
    "nodes": 364946,
    "secs": 1624.9,
    "sub2": 198
+  },
+  {
+   "res": 226,
+   "sub": 0,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 423125,
+   "secs": 2170.1,
+   "sub2": 199
   }
  ],
  "hits": [],
- "complete": false,
- "started_utc": "2026-12-02T07:01:12Z"
+ "complete": true,
+ "started_utc": "2026-12-02T07:01:12Z",
+ "finished_utc": "2026-12-02T09:08:04Z",
+ "total_nodes": 1438178
 }
