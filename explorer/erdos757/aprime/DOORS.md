@@ -621,7 +621,7 @@ with C = 0 imposed at s = 0, the s = 0 model is infeasible, as the hand proof sa
 feasible, now at s = 1 (all seven doors with one link each). So the copy + circuit case is **reduced to s ≥ 1**, and
 the next step there is the per-piece split of §15 (blocks plus one non-block piece N of slack s ≥ 1).
 
-## 17. Peeling off blocks (notes 757-47)
+## 17. Peeling off blocks (notes 757-46)
 
 Setting: §14 and §16 (one F₇ copy plus the circuit, P ∩ S0 = X). The outside R splits into 14-point blocks and
 non-block pieces, of total slack s ≥ 1 (Lemma B0). Call a link *straddling* if one of its outside points lies in a
