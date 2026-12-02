@@ -1,9 +1,10 @@
 """Swap the other side for a small gadget (ATOM3B.md §7; bookkeeping over T*, data for the gadgets).
 
 For a side statement (pattern, c, delta >= d) ==> s(X) >= v, let R' be a small web of Q (a connected class with at most
-NMAX points, a single point, or G0 = a point plus an edge) with three crossing parts of the complementary sizes. If
+NMAX points, or G0 = a point plus an edge; at least 3 points, see below) with three crossing parts of the complementary sizes. If
 X + R' (glued by the three crossing edges P_i u P'_i) is in Q and has fewer points than H, then T* gives
-s(X + R') >= 1 (a block X + R' would have |X| <= 11, where the census already gives s(X) >= v), and
+s(X + R') >= 1 (a block X + R' would have |X| = 14 - |R'| <= 11, where the census already gives s(X) >= v; this is why
+a single point is not used as R'), and
 s(X + R') = s(X) + s(R') + 3 - 9t with t = min_S c_X(S) + c_R'(S^c) >= the same min over the statement's c, so
 
     s(X) >= 9t - 2 - s(R')        whenever the other side of the cut has more than |R'| points.
@@ -99,7 +100,6 @@ def gadget_census(classes):
         em = [sum(1 << v for v in e) for e in E]; k = 0
         while not trans(n, em, k): k += 1
         items.append((n, [tuple(e) for e in E], k))
-    items.append((1, [], 0))               # a single point
     items.append((4, [(1, 2, 3)], 1))      # G0: the point 0 plus the edge 123 (each component must hold a crossing point)
     gad = collections.defaultdict(list)
     for n, E, k in items:

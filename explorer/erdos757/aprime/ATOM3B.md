@@ -280,17 +280,18 @@ Status: bookkeeping, **unaudited**. Input: the 69 statements of §6 (`results/at
   set T of the parts avoiding p costs c'(T) = c_X(T ∪ {p}) − 0 ≥ c(T ∪ {i}): a transversal of X − p plus p is one of X
   containing p, and back. Parts containing p are dropped (that loses nothing for soundness). Typical use: in X − p the
   other parts become forced, and Lemmas 9/14/F3 or a pendant apply there.
-- **T\* plus blocks.** A side with slack ≤ 0 is a block or made of blocks (T*, Lemma 8). Every block is in the census
+- **T\* plus blocks.** A side with slack ≤ 0 is a block or made of blocks (T* gives s ≥ nb). Every block is in the census
   with every choice of parts (atom3_census.py), and so are the disconnected sides made of blocks (§6). So whenever the
   census value of a statement is at least 1, the side has slack at least 1.
 
 Together they close 4 more statements: **21 of 69**.
 
 **SWAP: replace the other side by any small web** (`atom3b_swap.py`, log `results/atom3b_swap.log`). This generalises
-STAR and TRI (§5). Let R′ be a connected class with at most 9 points, a single point, or G0 (a point plus an edge),
+STAR and TRI (§5). Let R′ be a connected class with at most 9 points, or G0 (a point plus an edge), so R′ has at least 3 points,
 with three crossing parts of the complementary sizes. Glue X to R′ by the three crossing edges P_i ∪ P′_i. If
-X + R′ is in Q and has fewer points than H, T* gives s(X + R′) ≥ 1. (If X + R′ were a 14-point block, X would have at
-most 11 points; the census holds all such X and already gives s(X) ≥ v.) Since
+X + R′ is in Q and has fewer points than H, T* gives s(X + R′) ≥ 1. (If X + R′ were a 14-point block, X would have
+14 − |R′| ≤ 11 points; the census holds all such X and already gives s(X) ≥ v. This is why a single point is not
+allowed as R′ (Auditor).) Since
 s(X + R′) = s(X) + s(R′) + 3 − 9t and t = min_S c_X(S) + c_R′(S^c) only grows with c_X,
 
     s(X) ≥ 9t − 2 − s(R′)      whenever the other side of the cut has more than |R′| points.
