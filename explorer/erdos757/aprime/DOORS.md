@@ -566,10 +566,97 @@ Setting: the Q8-free slack-2 classes of the near-tight list, at 15 and 17 points
 
 **The 11-point core with blocks split off** (`conjb_mixed_f7f7.py ... blocks`, sparse case only; idea seat).
 - By (S1) every non-block piece has slack ≥ 1, so the outside is (14-point blocks) + a part N of slack s.
-- K is a tight set of H⁺, so a piece with k links has k ≤ |piece| − e[piece]. A block (14 points, 12 edges) therefore
-  takes at most 2 links, and by Fact P they cost nothing. So C counts only links to N, and s = 0 means N is empty.
+- K is a tight set of H⁺. So for any set W of b′ blocks, the links lying inside K ∪ W number at most
+  Σ(|B| − e[B]) = 2b′, where a link lies inside when all its outside points are in W. That includes one-door links
+  whose two outside points sit in two different blocks.
+- Links with every outside point in blocks therefore cost nothing. Assign each one to a block holding one of its
+  outside points, at most 2 per block; Hall's condition is exactly the count above (as in Lemma K2). Then Fact P
+  gives each block a minimum transversal through the assigned points.
+- So with N empty (s = 0), every C vanishes. For s ≥ 1 the model lets C count only links meeting N. That is
+  a relaxation, since a link with one outside point in a block and one in N is treated loosely; the Auditor notes a
+  per-piece model must handle such links explicitly.
 - Added bound, from deleting one representative point per link from N: 9c ≤ s + 6|A| − e(A), with e(A) ≥ |A|/3.
-- **Result** (`results/conjb_mixed_f7f7_blocks.log`): every s = 0 profile dies. By hand: with N empty all C vanish, and
+- **Result** (`results/conjb_mixed_f7f7_blocks.log`): every s = 0 profile dies. By hand: all C vanish, and
   D = ∅ gives a(∅) + t = 42 − 9τ(K) + t = 6 + t > −2, since τ(K) = 4. But the model stays feasible. The
   profile logged has s = 4. The core stays open. A per-piece model with realisation on actual slack-1/2 pieces would be
   the next step.
+
+## 16. Copy + circuit with no slack outside: Lemma B0 (notes 757-46)
+
+Setting: §14 (Lemma MX3). One F₇ copy F on P, efx = 135 = X, the circuit C₀ on S0 with P ∩ S0 = X, S1 = S0 − X,
+and the outside R (all points but P) has slack s. This section kills **s = 0**.
+
+**Lemma B0.** In the setting of §14, s ≥ 1.
+
+*Proof.* Suppose s = 0. By (S1) every non-block piece has slack ≥ 1, so R is a disjoint union of 14-point blocks
+(12 edges each, no edges between them).
+
+1. *S1 lies in one block B.* The three X links x a b (x ∈ X, a, b ∈ S1) use three different pairs of S1, since two
+   edges share at most one point, so |S1| ≥ 3. S1 is tight: e[S1] = |S1| − 2 (§14). L is sparse, so a part of S1 in
+   one block with k ≥ 2 points spans at most k − 2 edges, and a single point spans none. If S1 met two or more blocks,
+   e[S1] ≤ |S1| − 3. So S1 ⊆ B for one block B.
+2. *Counting links.* Every link is a one-door link (§14). For a set W of blocks, let λ(W) be the number of links with
+   both outside points in W. The set P ∪ W spans the 5 edges of F, 12|W| block edges and those λ(W) links. In H⁺ every
+   set has e ≤ |S| − 1, so λ(W) ≤ (7 + 14|W| − 1) − 5 − 12|W| = 2|W| + 1. Equality needs a set with e = |S| − 1, and
+   every such set contains S0: if e[T] = |T| − 1, then T contains efx (L is sparse), and supermodularity of e gives
+   e[T ∩ S0] − |T ∩ S0| ≥ −1, so T ∩ S0 is a violating set inside the circuit, hence T ∩ S0 = S0. So
+   λ(W) ≤ 2|W| + [B ∈ W].
+3. *Hall.* Give B capacity 3 and every other block capacity 2. Assign each link to a block holding one of its outside
+   points. For any set Λ of links, let W(Λ) be the blocks meeting their outside points; all of Λ lies inside
+   P ∪ W(Λ), so |Λ| ≤ λ(W(Λ)) ≤ capacity of W(Λ). By Hall's theorem (with capacities) the assignment exists.
+4. *The block B is full.* The three X links have both outside points in S1 ⊆ B, so they must go to B. That uses its
+   capacity, so B gets exactly those three links, each a *pair demand* (the transversal must meet {a, b}).
+   Every other block gets at most two demands, each a point or a pair.
+5. *Every demand is met at no cost.* `conjb_block_demands.py` (log `results/conjb_block_demands.log`) checks all ten
+   blocks: no set of two demands is hard (this is Fact P), and no set of three pair demands is hard (hard 3-sets
+   exist only of types point-point-point, pair-point-point and pair-pair-point). So each block has a minimum
+   transversal meeting its assigned demands, whatever the door set D, and C[E] = 0 for every E.
+6. Take D = ∅ in the exact formula of §14: a(∅) + s + t − 9C = (26 − 27) + 0 + t = t − 1 ≥ 2 > −2, since t ≥ 3
+   (the X links). This contradicts a(D) + s + t − 9C[complement of D] ≤ −2. ∎
+
+The proof uses the same list of ten blocks as Lemma K2 and Fact P (Ma–Tang plus Salavatov's nine types).
+
+**Check in the model** (`conjb_mixed_copycirc.py L del2 blocks0`, log `results/conjb_mixed_copycirc_blocks0.log`):
+with C = 0 imposed at s = 0, the s = 0 model is infeasible, as the hand proof says. With s free the model is still
+feasible, now at s = 1 (all seven doors with one link each). So the copy + circuit case is **reduced to s ≥ 1**, and
+the next step there is the per-piece split of §15 (blocks plus one non-block piece N of slack s ≥ 1).
+
+## 17. Peeling off blocks (notes 757-46)
+
+Setting: §14 and §16 (one F₇ copy plus the circuit, P ∩ S0 = X). The outside R splits into 14-point blocks and
+non-block pieces, of total slack s ≥ 1 (Lemma B0). Call a link *straddling* if one of its outside points lies in a
+block and another in a non-block piece.
+
+**Lemma BP.** If no link straddles, R has no blocks.
+
+*Proof.* Let 𝒲 be the set of blocks, b = |𝒲|, and let l_B be the number of links meeting a block. Write H⁻ = H⁺ − 𝒲
+and L⁻ = L − 𝒲 (all block points deleted).
+1. τ(H⁺) = τ(H⁻) + 6b. "≥": a transversal of H⁺ has at least 6 points in each block, and its other points cover H⁻.
+   "≤": take a minimum transversal T′ of H⁻. The edges it misses are block edges and links into blocks whose points
+   outside the blocks are not in T′. Every link meeting a block has all its outside points in blocks (nothing
+   straddles). Pre-assign the X links to B when S1 lies in a block B (their outside points are in S1). By the count of
+   §16 step 2, a set Λ of the other links with blocks W(Λ) satisfies |Λ| ≤ 2|W(Λ) − {B}|: if B ∈ W(Λ), then Λ and the
+   three X links lie inside P ∪ W(Λ), so |Λ| + 3 ≤ 2|W(Λ)| + 1. Hall then gives B only (some of) the X links, which
+   are pair demands, and every other block at most two demands. By `conjb_block_demands.py` each block has a minimum
+   transversal meeting its demands, so 6 points per block suffice.
+2. Slack. s(H⁻) = s(H⁺) − 3·14b − (12b + l_B) + 9·6b = −2 − l_B. Let δ = τ(H⁻) − τ(L⁻) ∈ {0, 1}. Then
+   s(L⁻) = s(H⁻) − 1 + 9δ = −3 − l_B + 9δ.
+3. L⁻ is a member of Q with fewer points than H. If δ = 0 its slack is negative, against (S1). So δ = 1: no minimum
+   transversal of L⁻ meets efx, i.e. e, f, x are three forced points of L⁻, and (S2) gives s(L⁻) ≥ 6. Hence
+   l_B = 0: no edge joins a block to the rest of L. L is connected (it is a connected member, (S3)), so b = 0. ∎
+
+Remarks.
+- Lemma BP gives a second proof of Lemma B0: at s = 0 everything outside is blocks, so nothing can straddle, and
+  R ≠ ∅ (it contains S1).
+- The same argument peels any block whose links can always be absorbed. In particular every block meeting a link
+  carries at least 3 links: if a block W carried one or two links, then for any minimum transversal of H⁺ − W the
+  missed links give W at most two demands, which Fact P meets with 6 points, so τ(H⁺) = τ(H⁺ − W) + 6. Steps 2–3
+  with the single block W then give s(L − W) = 6 − (links at W) < 6 with e, f, x forced, against (S2).
+- So at s ≥ 1, either R is made of non-block pieces only (at most s of them, slack ≥ 1 each), or some link straddles.
+
+**Data: per-piece bounds alone do not reach s ≥ 1** (`conjb_mixed_copycirc.py L del2 blocks0 pieces [s=N]`, log
+`results/conjb_mixed_copycirc_pieces.log`). The `pieces` flag charges block-only links nothing and bounds the rest
+by deleting one representative point per link from the non-block part N: 9c ≤ s + 6|A| − e_N(A), with
+e_N(A) ≥ |A|/3 when s ≤ 2. The model stays feasible at s = 1, 2 and 3 (for example s = 1, one link per door,
+c(all) = 1). These bounds do not see the shape of N. The next step is to use the shape of actual slack-1 and
+slack-2 pieces, or a deletion inside N that keeps the forced triple.
