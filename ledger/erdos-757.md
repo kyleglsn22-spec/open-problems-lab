@@ -451,5 +451,10 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   deletions with the exact τ drop added to the single-copy accounting kill none of the 35 F₇ and 6 Q8 cases
   (`conjb_doorlp_del.py`). `DOORS.md` §15: the free-block-links step now covers links that straddle two blocks (Hall
   with capacity 2, as in Lemma K2), following the Auditor's caveat.
+  `DOORS.md` §16, Lemma B0: in the copy + circuit case (§14) the outside has slack s ≥ 1. At s = 0 the outside is a
+  union of blocks, S1 sits in one block B, links inside P ∪ W number at most 2|W| + [B ∈ W], and Hall (capacity 3 at
+  B, 2 elsewhere) gives B exactly the three X pair demands; no block has a hard set of three pair demands
+  (`conjb_block_demands.py`), so every C is 0 and D = ∅ breaks the exact formula. Model check:
+  `results/conjb_mixed_copycirc_blocks0.log`.
 
   Internal audit: pending.

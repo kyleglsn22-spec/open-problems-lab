@@ -14,7 +14,7 @@ Constraints: as in conjb_mixed_f7f7.py ((c), (V), (F), (FP), (P), (MT), (X), (EQ
        with the exact drop j. With U = {x, d} these cap every door d at degree 8, so MAXM = 8 does not bind.
 No Lemma V2 is used (a pair meeting both obstructions would need a point of S1, which is outside the model).
 Ablations: noeq noF noFP noP noMT noX; relax replaces -2 by +6.
-usage: python3 conjb_mixed_copycirc.py [L] [delK] [no...] [relax]   |   python3 conjb_mixed_copycirc.py mx3
+usage: python3 conjb_mixed_copycirc.py [L] [delK] [s=N] [blocks0] [no...] [relax]   |   python3 conjb_mixed_copycirc.py mx3
 """
 import itertools, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -117,6 +117,12 @@ def solve(fix_s=None, sub=None, xforced=True, dele=0):
         if 'noP' not in OFF: m.Add(s >= 6).OnlyEnforceIf([single1, pos])
         single2 = m.NewBoolVar(""); m.Add(one[E] == 0).OnlyEnforceIf(single2); m.Add(two[E] == 1).OnlyEnforceIf(single2)
         if 'noP' not in OFF: m.Add(s >= 3).OnlyEnforceIf([single2, pos])
+    if 'blocks0' in sys.argv[1:]:
+        # Lemma B0 (DOORS.md section 16): at s = 0 the outside R is a union of 14-point blocks, S1 lies in one block B,
+        # the links inside P u W number at most 2|W| + [B in W], and Hall (capacity 3 at B, 2 elsewhere) gives B exactly
+        # the three X links (pair demands, never hard) and every other block at most two demands (Fact P). So C = 0.
+        zb = m.NewBoolVar(""); m.Add(s == 0).OnlyEnforceIf(zb); m.Add(s >= 1).OnlyEnforceIf(zb.Not())
+        for E in Es: m.Add(C[E] == 0).OnlyEnforceIf(zb)
     hits = []
     for D in Es:
         E = tuple(d for d in DOORS if d not in D)
@@ -222,4 +228,6 @@ if __name__ == "__main__":
     print("sub-webs:", sub, flush=True)
     dele = next((int(a[3:]) for a in sys.argv[1:] if a.startswith('del')), 0)
     print('deletions up to size', dele, flush=True)
-    print(solve(sub=sub, dele=dele), flush=True)
+    fs = next((int(a[2:]) for a in sys.argv[1:] if a.startswith('s=')), None)
+    print('fixed s:', fs, '| blocks0:', 'blocks0' in sys.argv[1:], flush=True)
+    print(solve(fix_s=fs, sub=sub, dele=dele), flush=True)

@@ -580,3 +580,43 @@ Setting: the Q8-free slack-2 classes of the near-tight list, at 15 and 17 points
   D = ∅ gives a(∅) + t = 42 − 9τ(K) + t = 6 + t > −2, since τ(K) = 4. But the model stays feasible. The
   profile logged has s = 4. The core stays open. A per-piece model with realisation on actual slack-1/2 pieces would be
   the next step.
+
+## 16. Copy + circuit with no slack outside: Lemma B0 (notes 757-47)
+
+Setting: §14 (Lemma MX3). One F₇ copy F on P, efx = 135 = X, the circuit C₀ on S0 with P ∩ S0 = X, S1 = S0 − X,
+and the outside R (all points but P) has slack s. This section kills **s = 0**.
+
+**Lemma B0.** In the setting of §14, s ≥ 1.
+
+*Proof.* Suppose s = 0. By (S1) every non-block piece has slack ≥ 1, so R is a disjoint union of 14-point blocks
+(12 edges each, no edges between them).
+
+1. *S1 lies in one block B.* The three X links x a b (x ∈ X, a, b ∈ S1) use three different pairs of S1, since two
+   edges share at most one point, so |S1| ≥ 3. S1 is tight: e[S1] = |S1| − 2 (§14). L is sparse, so a part of S1 in
+   one block with k ≥ 2 points spans at most k − 2 edges, and a single point spans none. If S1 met two or more blocks,
+   e[S1] ≤ |S1| − 3. So S1 ⊆ B for one block B.
+2. *Counting links.* Every link is a one-door link (§14). For a set W of blocks, let λ(W) be the number of links with
+   both outside points in W. The set P ∪ W spans the 5 edges of F, 12|W| block edges and those λ(W) links. In H⁺ every
+   set has e ≤ |S| − 1, so λ(W) ≤ (7 + 14|W| − 1) − 5 − 12|W| = 2|W| + 1. Equality needs a set with e = |S| − 1, and
+   every such set contains S0: if e[T] = |T| − 1, then T contains efx (L is sparse), and supermodularity of e gives
+   e[T ∩ S0] − |T ∩ S0| ≥ −1, so T ∩ S0 is a violating set inside the circuit, hence T ∩ S0 = S0. So
+   λ(W) ≤ 2|W| + [B ∈ W].
+3. *Hall.* Give B capacity 3 and every other block capacity 2. Assign each link to a block holding one of its outside
+   points. For any set Λ of links, let W(Λ) be the blocks meeting their outside points; all of Λ lies inside
+   P ∪ W(Λ), so |Λ| ≤ λ(W(Λ)) ≤ capacity of W(Λ). By Hall's theorem (with capacities) the assignment exists.
+4. *The block B is full.* The three X links have both outside points in S1 ⊆ B, so they must go to B. That uses its
+   capacity, so B gets exactly those three links, each a *pair demand* (the transversal must meet {a, b}).
+   Every other block gets at most two demands, each a point or a pair.
+5. *Every demand is met at no cost.* `conjb_block_demands.py` (log `results/conjb_block_demands.log`) checks all ten
+   blocks: no set of two demands is hard (this is Fact P), and no set of three pair demands is hard (hard 3-sets
+   exist only of types point-point-point, pair-point-point and pair-pair-point). So each block has a minimum
+   transversal meeting its assigned demands, whatever the door set D, and C[E] = 0 for every E.
+6. Take D = ∅ in the exact formula of §14: a(∅) + s + t − 9C = (26 − 27) + 0 + t = t − 1 ≥ 2 > −2, since t ≥ 3
+   (the X links). This contradicts a(D) + s + t − 9C[complement of D] ≤ −2. ∎
+
+The proof uses the same list of ten blocks as Lemma K2 and Fact P (Ma–Tang plus Salavatov's nine types).
+
+**Check in the model** (`conjb_mixed_copycirc.py L del2 blocks0`, log `results/conjb_mixed_copycirc_blocks0.log`):
+with C = 0 imposed at s = 0, the s = 0 model is infeasible, as the hand proof says. With s free the model is still
+feasible, now at s = 1 (all seven doors with one link each). So the copy + circuit case is **reduced to s ≥ 1**, and
+the next step there is the per-piece split of §15 (blocks plus one non-block piece N of slack s ≥ 1).
