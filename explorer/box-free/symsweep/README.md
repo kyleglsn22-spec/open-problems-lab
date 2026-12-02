@@ -43,11 +43,27 @@ types are the 17-cycle "rolling table" `(1,1,1)` and `(1,1,0)` (289 unknowns, al
 `n=17,q=17,shift=1,H=1` timed out at 750 s), a few strong p = 3, 5, 7 types, and weak involutions and the axis
 rotation and swaps (about 1,650 to 2,600 unknowns, barely smaller than the full problem).
 
-## n = 18 (partial, `sym18.jsonl`)
+## n = 18 (stopped after 375 of 580 classes, `sym18.jsonl`)
 
-Classes are done in increasing order of unknowns; see the log for the current counts. Open there, among others: the
-colour-swapping involutions with 9 transpositions on one axis, i.e. doubling along a single axis (BF-6 rules out
-doubling along all three axes, not one).
+Classes were run in increasing order of unknowns. Of the 375 run: **174 INCONSISTENT, 117 UNSAT, 84 TIMEOUT**, so
+291 types are ruled out. The sweep was stopped once every remaining class had at least 2,916 unknowns (half of the
+5,832 cells) and the last 23 in a row had timed out; the 205 classes not run (weak involutions, axis swaps) would
+only add timeouts at this cap.
+
+| type | INCONSISTENT | UNSAT | TIMEOUT |
+| --- | --- | --- | --- |
+| `A`, p = 2, no colour swap | | 34 | 17 |
+| `A`, p = 2, colour swap | 165 | | 51 |
+| `A`, p = 3 | | 55 | 11 |
+| `A`, p = 5 | | 14 | 1 |
+| `A`, p = 7 | | 7 | 1 |
+| `A`, p = 11, 13 | | 6 | |
+| `A`, p = 17 | | 1 | 2 |
+| `B` (axis rotation) | | | 1 |
+| `C`, colour swap | 9 | | |
+
+Open among the timeouts: the colour-swapping involutions with 9 transpositions on an axis (`A(2; 9, ·, ·; 1)`),
+i.e. doubling along one axis (BF-6 rules out doubling along all three axes, not one), and the 17-cycle types.
 
 ## Related: the rolling table at other sizes
 
