@@ -249,3 +249,62 @@ minimum transversal of K (c_K = 1 on pairs).
 - What is left for 3-edge cuts:
   - (i) the census assumption, i.e. the "high cost needs high slack" profile statements, plus disconnected sides;
   - (ii) EDGE3 itself.
+
+## 8. EDGE3 in an atom: why GAD is not available, and the star case at s(H) = −1 (757-54, hand argument, uses F3)
+
+Status: hand argument, **unaudited**. It uses F3, T* below n, Fact P, Lemmas 8, 11 and 12 and Theorem 10, plus n ≥ 29.
+
+**GAD does not transfer.**
+- In the EDGE3 setting, H = B + the edge g = k1k2k3 of three degree-2 points + the edges {k_i} ∪ P_i.
+- That is exactly the tripod web R⁺⁺ of `GAD.md` §G8, built on R = B. So G8's step "apply T* to R⁺⁺" would apply T* to
+  H itself. G8 cannot be used here, and the EDGE3 corollary stays conditional.
+- The non-star shapes (N = 5, 6) are among the profiles that §2 needs the census assumption for. The star (N = 4,
+  pairs through one point y) is the leftover of §§5–7.
+
+**Setting (the star leftover).** K = g, R = B, the pencil {k_i, y, x_i}, t = 1, and x1x2x3 is not an edge of B (else
+F₇). By STAR3, step 1, y is forced in B and s(B) = 5 + s(H) ∈ {4, 5}.
+
+**Lemma E4 (the case s(B) = 4, i.e. s(H) = −1).** Here H is the following, and nothing else:
+- a sub-web M′ = H − {x1, x2, x3, y, k1, k2, k3} with s(M′) = 7;
+- three points a, b, c forced in M′;
+- the edges x1x2a, x1x3b, x2x3c, the pencil, and g;
+- so y has degree 3 and each x_i has degree 3.
+
+Moreover, either two of a, b, c share an edge of M′, or M′ + abc is not in Q.
+
+*Proof.*
+1. **deg_B(y) ≤ 1.** y is forced, so τ(B − y) = τ(B). Then s(B − y) = 4 − 3 − deg_B(y) ≥ 0, with isolated points kept
+   as slack-3 components.
+2. **deg_B(y) = 1 is impossible.**
+   - Let the edge be {y, p, q}. Then B − y has slack 0, so it is a union of blocks with no isolated point. By
+     linearity p, q are not x's.
+   - Pick two x's and the pair {p, q} as items, at most two per block, and use Fact P. This gives a minimum
+     transversal of B − y, hence of B, through two x's. It meets two of the pairs {y, x_i}, which regime (I) forbids.
+   - Hall's condition fails for every choice of two x's only if x1, x2, x3, p, q all lie in one block X. Then H is
+     connected only if B − y = X, so n = 14 + 1 + 3 = 18 < 29.
+3. **deg_B(y) = 0.** Then M = B − y has slack 1. The x's are pairwise in no common minimum transversal of M, each lies
+   in one, and x1x2x3 is not an edge.
+   - **PAIR-E holds under F3.** Suppose a pair does not share an edge. Lemma 11 makes one of them a leaf, p with edge
+     pab. Lemma 12 then gives L = M − p of slack 6 with a, b, q forced in L. That is three forced points at slack 6,
+     which Lemma 8 (spread cost ≥ 8), Theorem 10 and F3 rule out.
+   - So the x's pairwise share edges. They are not on one edge, so linearity gives three edges x1x2a, x1x3b, x2x3c.
+4. **Degrees.**
+   - With d_i = deg_M(x_i) ≥ 2: deleting x_i and x_j drops τ by exactly 1 (as in §7, step 1), so
+     s(M − x_i − x_j) = 5 − d_i − d_j and d_i + d_j ≤ 5.
+   - Suppose a sum is 5. Then M − x_i − x_j is a union of blocks. The items are x_l and the d_j − 2 ≤ 1 pairs of x_j's
+     edges other than x_ix_j· and x_jx_l·. Fact P puts them in a minimum transversal T0, and {x_i} ∪ T0 is a minimum
+     transversal of M through x_i and x_l. That is a contradiction.
+   - So **d = (2, 2, 2)**.
+5. **Three out.** M′ = M − {x1, x2, x3} loses the three triangle edges, so s(M′) = 1 − 9 − 3 + 9Δ with Δ ∈ {1, 2}.
+   - Δ = 3 would give a minimum transversal through all three x's. Δ = 1 gives slack −2. So Δ = 2 and s(M′) = 7.
+   - If c lay in a minimum transversal T0 of M′, then T0 + x1 would cover M with τ(M) − 1 points. So c is forced, and
+     likewise a and b. They are distinct, by linearity.
+6. **The extra edge.** If a, b, c pairwise share no edge of M′ and M′ + abc ∈ Q, then τ rises by 1 (the triple is
+   forced), and s(M′ + abc) = 7 + 1 − 9 = −1. That web has n − 7 points, which contradicts minimality. ∎
+
+**Reading.**
+- The star leftover at s(H) = −1 is exactly **Conjecture B at equality**: a forced triple at slack 7 whose added edge
+  is blocked (or adjacent). It carries the 7-point gadget (triangle on a, b, c, pencil, g).
+- Conjecture B (`README.md`) is open in general. On data it holds up to 12 points, and its equality cases are the
+  7-point trees.
+- The case s(B) = 5 (s(H) = 0) is not treated here.
