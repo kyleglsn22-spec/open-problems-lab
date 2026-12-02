@@ -43,7 +43,8 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
   - **The 11-point F₇+F₇ double core** (`DOORS.md` §13, §15). A bundled door accounting leaves survivors: sparse
     at s = 4 once 14-point blocks are split off (the logged profile; s = 0 dies by hand), and s = 3 with a circuit. The
     accounting cannot see the shape of the outside pieces, so the next step would be realisation on actual slack-1/2
-    pieces.
+    pieces. Lemma BP2 (`DOORS.md` §19): in the sparse case, blocks peel off unless a link straddles a block and a
+    non-block piece.
   - **Copy + circuit with P ⊄ S0**, in the shape fixed by MX3 (`DOORS.md` §14). Lemma B0 (`DOORS.md` §16) kills
     s = 0: the outside is all blocks, the circuit side sits in one block that is filled by the three X links, and no
     link costs anything. Left: s ≥ 1, where the accounting still has a survivor at s = 1. Lemma BP (`DOORS.md` §17): unless a link
