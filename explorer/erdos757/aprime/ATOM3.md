@@ -45,7 +45,7 @@ realises**:
 |---|---|
 | none (slack ≥ 0 only) | all 9,934 |
 | slack ≥ 8 | 474 (456 at s(H) = 0, 16 at −1, 2 at −3) |
-| impossible | 160, all at s(H) = 0 |
+| impossible | 160, all at s(H) = 0 (−1 once the disconnected gadget G0 of §5 is counted) |
 
 Reading:
 - The 3-edge cut case is **equivalent to a family of statements "high cost on the crossing parts needs high slack"**:
@@ -73,3 +73,82 @@ Reading:
 A proof of the profile-slack statements behind the "impossible" row, plus an argument for the 160 profiles at
 s(H) = 0. These sit next to F3 in `CONJB.md` and `CASEB.md`. Atoms with a 3-edge cut are therefore not easier than the
 F3 leftovers, and an attack on atoms in general (4-edge-connected, n ≥ 29) cannot get round this either.
+
+## 5. The 160 leftover profiles are one shape, and it reduces to EDGE3 or a blown-up block (hand argument, 757-51)
+
+Status: hand argument, **unaudited**. It does not use the census. It handles one profile pair completely, namely the
+only pair left in the "impossible" row.
+
+**The shape.** All 160 survivors in the "impossible" row are a single profile pair (`results/atom3_star.log`), up to
+labelling and swapping the sides:
+- K meets the cut in three single points k1, k2, k3. Each one lies in some minimum transversal of K, but no two lie in
+  a common one: c_K = 0 on singles, 1 on pairs, and 1 or 2 on all three.
+- R meets the cut in three pairs through one hub y: {y, x1}, {y, x2}, {y, x3}. Each pair is met by some minimum
+  transversal of R, no minimum transversal meets two pairs, and one extra point meets all three: c_R = 0, 1, 1.
+- So the crossing edges are a pencil {k_i, y, x_i} at y, and t = 1.
+
+This is the configuration of Lemma EDGE3 (`EDGE3.md`), with each side thickened. EDGE3 has K = the single edge
+g = k1k2k3. Its other side is the gadget G0 = the point y plus the edge x1x2x3 (`CASEB.md` §9.3).
+
+**Gadget G0 corrects the census.** G0 has 4 points, τ = 1 and slack 4. Its profile is exactly c_R, and its δ is 3
+(4 points, 1 edge). The census lists only connected sides, so it missed G0 and reported slack 5 as the least for this
+profile. With G0 counted, the same 160 profiles survive at s(H) = −1, for (s(K), s(R)) = (1, 4)
+(`results/atom3_star.log`). This is the "disconnected sides" limit of §3 in action.
+
+**Lemma STAR3.** Let H be a smallest T* counterexample with a 3-edge cut of this profile pair. Then s(H) ≥ −1, and
+one of the following holds:
+- (E) H has an edge of three degree-2 points whose other three edges form a pencil. That is K = g, or R = G0, which
+  is the setting of Lemma EDGE3 with t = 1.
+- (B1) s(K) = 1, s(R) = 5, s(H) = 0, and H is a 14-point block with its edge g blown up. More precisely, H′ = g + R +
+  the pencil is a block whose all-degree-2 edge g has a pencil point. K ≠ g contains the edge k1k2k3, so |K| ≥ 18
+  (because n ≥ 29).
+- (B2) s(K) = 2, s(R) = 4, s(H) = 0, and H is the block S1 with its piece G0 (the point 0 and the edge
+  {195, 212, 229}) blown up into a slack-4 star piece R ≠ G0. Here |K| = 10 and |R| ≥ 19.
+
+*Proof.*
+
+1. **Bounds on the side slacks.** Two points of K that lie in a common block, or in different blocks, of a union of
+   blocks are co-optimal (Fact P, or independence). So K is not a union of blocks, and s(K) ≥ 1. The hub y lies in no
+   minimum transversal of R (it would meet all three pairs), so y is forced. FD (`CASEB.md` §1) gives
+   s(R) ≥ 3 + deg_R(y) + s(R − y). If s(R) = 3, then y is isolated in R and R − y is a union of blocks, so two of the
+   x_i are co-optimal, which is a contradiction. So s(R) ≥ 4. Now s(H) = s(K) + s(R) + 3 − 9 ≤ 0 leaves
+   (s(K), s(R)) ∈ {(1, 4), (1, 5), (2, 4)}. In particular s(H) ≥ −1.
+2. **The two swaps.** Swap R→G0 means: replace R by G0 on y, x1, x2, x3. Swap K→g means: replace K by g on
+   k1, k2, k3.
+   - R→G0 keeps c exactly, so t stays 1. It changes the slack by 4 − s(R).
+   - K→g gives c_g = (0, 0, 0, 1, 1, 1, 2) ≥ c_K pointwise, so t ≥ 1. And t ≤ c_g(∅) + c_R(all) = 1, so t stays 1.
+     It changes the slack by 1 − s(K).
+   - When the side is not already the gadget, both swaps lower the number of points: a 4-point R ≠ G0, or a 3-point
+     K ≠ g, has a different profile.
+3. **When each swap stays in Q.** Write e_K for "k1k2k3 is an edge of K" and e_R for "x1x2x3 is an edge of R". If
+   both held, H would contain F₇ (pencil at y, transversals k1k2k3 and x1x2x3). So at most one holds.
+   - *Linearity:* the pencil edges pairwise share only y, and each meets the new edge in one point.
+   - *Q8:* the new x_i (or k_i) have degree 2. Q8 edges each hold exactly one twin of degree 3, so as in `CASEB.md`
+     §9.3 no Q8 uses a gadget point or a pencil edge, and any Q8 lies in the unswapped side.
+   - *F₇:* F₇ has minimum degree 2, so a copy through a gadget point uses both of its edges. It therefore contains the
+     pencil and the new edge, and its fifth line is the opposite transversal. So R→G0 creates F₇ exactly when e_K
+     holds, and K→g exactly when e_R holds.
+   - *Sparsity:* for a set made of S_K inside K and U inside the gadget, the condition reduces to
+     (|S_K| − e[S_K]) + (|U| − e[U]) − (number of pencil edges inside) ≥ 2. The worst case uses all three pencil edges.
+     For R→G0 it needs δ_K ≥ 2, which always holds (K is sparse and S_K has at least 3 points). For K→g it needs
+     δ_R ≥ 3, which holds whenever δ_K = 2, because δ_K + δ_R ≥ 5. Under e_K, δ_K = 2.
+   - So R→G0 is legal iff not e_K, and K→g is legal iff not e_R and δ_R ≥ 3. In particular K→g is legal under e_K.
+4. **Minimality.** Swapped webs have fewer points. Slack < 0 contradicts minimality. Slack 0 forces a union of blocks.
+   The swapped web is connected (every component of a side contains a crossing point), so it is a single 14-point
+   block.
+5. **Case (1, 4), s(H) = −1.** Under not e_K, R→G0 gives slack −1 unless R = G0. Under e_K, K→g gives −1 unless K = g.
+   So K = g or R = G0, which is case (E).
+6. **Case (1, 5).** Under not e_K, R→G0 gives slack −1, a contradiction. So e_K holds and K→g is legal, giving slack 0.
+   Then either K = g (case E) or H′ = g + R is a 14-point block, which is case (B1).
+7. **Case (2, 4).** Under e_K, K→g is legal and gives slack −1 (K ≠ g, since s(g) = 1), a contradiction. So not e_K,
+   and R→G0 gives slack 0. Then either R = G0 (case E) or K + G0 is a block with a pencil point of degree 3. Among the
+   13 all-degree-2 edges of the ten blocks, only one has a degree-3 pencil point: S1, at point 0, with edge
+   {195, 212, 229} (`results/atom3_star.log`). That is case (B2). ∎
+
+**Reading.**
+- With the strongest census assumption, 3-edge cuts in atoms come down to three things:
+  - the EDGE3 configuration (`EDGE3.md`: its corollary, a T7 with s(H) ≥ −1, is conditional on GAD; `GAD.md` §G8 proves GAD in the CASEB hull setting, and whether it carries over here is not checked);
+  - the 14-point blocks with one degree-2 edge or one G0 blown up into a larger piece of equal slack and profile;
+  - the disconnected-side profiles that the census does not list.
+- The blown-up blocks are the "block-shaped gluing" seen in §2. A further lemma would be needed to show that a blown-up
+  block is never a T* counterexample.

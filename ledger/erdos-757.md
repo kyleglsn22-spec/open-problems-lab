@@ -491,3 +491,10 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   "high cost needs high slack" statements. Not a proof.
 
   Internal audit: pending.
+- 2026-12-02: Notes 757-51 (hand argument). `aprime/ATOM3.md` §5, Lemma STAR3: the 160 survivors above are a single
+  profile pair (the EDGE3 shape, a pencil across the cut). A disconnected gadget G0 (slack 4) that the census missed
+  moves them to s(H) = −1. Swapping either side for its gadget (G0 or a single edge) shows that a smallest T*
+  counterexample with this cut has s ≥ −1 and is either an EDGE3 configuration or a 14-point block with one piece blown
+  up. Checks in `atom3_star.py` (log `results/atom3_star.log`).
+
+  Internal audit: pending.

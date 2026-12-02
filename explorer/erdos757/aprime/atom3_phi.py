@@ -1,6 +1,6 @@
 """Survivors of atom3_profiles.py against the census: a side profile is assumed to need at least the least slack of a
 census class whose profile dominates it (c_G >= c, delta_G >= delta), and sparsity of H needs delta_K + delta_R >= 5.
-usage: python3 atom3_phi.py CENSUS.pkl UNSEEN"""
+usage: python3 atom3_phi.py CENSUS.pkl UNSEEN [g0]   (g0: also count the disconnected gadget G0 of ATOM3.md §5)"""
 import pickle, itertools, collections
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -10,6 +10,8 @@ UNSEEN = int(sys.argv[2])   # slack assumed for a profile no census class realis
 ORDER = [frozenset(c) for r in range(1,4) for c in itertools.combinations(range(3), r)]
 bypat = collections.defaultdict(list)
 for (sizes, pat, cvec, fl, dl), s in prof.items(): bypat[(sizes, pat)].append((cvec, s, dl))
+if len(sys.argv) > 3 and sys.argv[3] == 'g0':   # G0 = isolated hub y + edge x1x2x3: star profile, slack 4, delta 3
+    for _p in (((0, 1), (0, 2), (0, 3)), ((0, 1), (1, 2), (1, 3))): bypat[((2, 2, 2), _p)].append(((0, 0, 0, 1, 1, 1, 1), 4, 3))
 def patkey(parts):
     lab = {}; pat = []
     for P in parts: pat.append(tuple(lab.setdefault(v, len(lab)) for v in P))
@@ -55,3 +57,4 @@ for sizesK in itertools.product((1, 2), repeat=3):
                         ex.append((tuple(Kp), tuple(Rp), t, best))
 print(dict(stat))
 for e, v in collections.Counter(ex).most_common(12): print(v, e)
+print('distinct (K parts, R parts) shapes among survivors:', len(set((e[0], e[1]) for e in ex)))
