@@ -57,7 +57,6 @@ def _bound(key):
     return bound(st)
 
 DEG1 = frozenset()
-CODEL = 'codel' in sys.argv
 TRACE = {}
 
 def bound(st, depth=0):
@@ -79,24 +78,6 @@ def bound(st, depth=0):
             new = State({j: st.parts[j] for j in rest}, nc, st.leaf, st.net, False, frozenset())
             v = gain + (_bound(new.key()) if rest or new.leaf else base(new))
             if v > best: best = v; how = ('DEL', tuple(sorted(S)), D)
-    # CODEL: delete one point p of a part i with c(i) = 0 that lies in a minimum transversal (for a pair part, the bound
-    # is the least over its two points): tau(X - p) = tau(X) - 1, s(X) = s(X - p) - 6 + d(p), and for parts T avoiding p
-    # c'(T) = c(T u {p}) >= c(T u {i}) (a transversal of X - p plus p meets T and i, and back).
-    if CODEL:
-        for i in idx:
-            if cget(st, [i]) != 0: continue
-            vals = []
-            for p in st.parts[i]:
-                e = (1 if p in st.deg1 else 0) if st.top else 0
-                rest = [j for j in idx if j != i and p not in st.parts[j]]
-                nc = {}
-                for T in subsets(rest):
-                    v = cget(st, T | {i})
-                    if v > 0: nc[T] = v
-                new = State({j: st.parts[j] for j in rest}, nc, st.leaf, st.net, False, frozenset())
-                vals.append(-6 + e + (_bound(new.key()) if rest or new.leaf else base(new)))
-            v = min(vals)
-            if v > best: best = v; how = ('CODEL', i)
     # PEND on a pair part
     if st.net + 1 <= 1:
         for i in idx:
@@ -178,9 +159,6 @@ if __name__ == '__main__':
         cen = m.group(6); cmin = 99 if cen == 'none' else int(cen)
         for name, gb, g in gadget_bound(pattern, cvec, int(m.group(3)), cmin):
             if gb > b: b, how = gb, (name, 'if the other side has more than %d points' % g)
-        if CODEL and cmin >= 1 and b < 1:
-            # T*: a side with slack <= 0 is a block or made of blocks, and every block is in the census (all part choices)
-            b, how = 1, 'T* + blocks in census'
         tot += 1; ok = max(b, L) >= v; closed += ok
         rows.append((ok, line.strip(), b, how))
     for ok, line, b, how in rows:
