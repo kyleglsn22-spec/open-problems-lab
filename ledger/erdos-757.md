@@ -438,3 +438,10 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   Internal audit: pass (PR 4029 re-review; MX3 checked line by line and by an independent enumeration, the degree cap
   via {x, d} confirmed, the copycirc survivor reproduced; the first version's kill claims were withdrawn after the
   Auditor found the overwritten minimum).
+- 2026-12-02: Notes 757-45 (`aprime/DOORS.md` §15, data). Hard-triple census on the slack-2 classes (15, 17 points;
+  idea seat's HT-1/2/4, `conjb_ht_census.py`): shapes (prism 10,202, F₇-minus-a-line 3,832, other 1,404 at 17 points),
+  every hard triple lies in a set Y with e[Y] − |Y| ≥ −3 and |Y| ≤ 10, and hard triples sharing two pairs share that
+  set, so the idea seat's band argument is dead as stated. The 11-point F₇+F₇ core with 14-point blocks split off
+  (sparse case): s = 0 dies, s ≥ 1 survives; still open.
+
+  Internal audit: pending.

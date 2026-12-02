@@ -33,8 +33,10 @@ Constraints on the 256 values C[E] (each a valid relaxation):
        (links meeting U removed); plus the forced-point bounds for points of K - U. With K = 1 these are U = {1},
        {3}, {5}.
 circ: H+ may have a circuit (deletions must contain an X point; use with noV2 and L).
+blocks (sparse case only): R = 14-point blocks + non-block part N; block links are free (at most 2 per block, Fact P),
+  C counts N-links only, s = 0 empties N, and 9 C <= s + 6|A| - e(A) with e(A) >= |A|/3 (deleting representatives).
 Ablations: noeq noV2 noF noFP noP noMT noX drop one family each; relax replaces -2 by +6 (non-vacuity check).
-usage: python3 conjb_mixed_f7f7.py [L|P|both] [delK] [circ] [no...] [relax]
+usage: python3 conjb_mixed_f7f7.py [L|P|both] [delK] [circ] [blocks] [no...] [relax]
 """
 import itertools, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -49,6 +51,7 @@ CROSS = [(v, w) for v in P1 for w in P2]
 MAXM = int(os.environ.get("MAXM", 8))   # Lemma V2 caps every door at 6 links, so 8 does not bind
 SH = 6 if 'relax' in sys.argv[1:] else -2   # s(H+); 'relax' replaces -2 by +6 (non-vacuity check)
 OFF = set(a for a in sys.argv[1:] if a.startswith('no'))   # ablations: noV2 noF noFP noP noMT noX noeq
+BLOCKS = 'blocks' in sys.argv[1:]   # sparse case only
 NOEQ = 'noeq' in sys.argv[1:] or 'relax' in sys.argv[1:]
 
 
@@ -92,15 +95,33 @@ def solve(fix_s=None, sub=None, xforced=True, dele=0):
     Es = list(subsets(DOORS))
     one = {E: sum(M[d] for d in E) for E in Es}
     two = {E: sum(X[p] for p in CROSS if p[0] in E and p[1] in E) for E in Es}
+    # arg blocks (sparse case only; idea seat): R = (14-point blocks) + (non-block pieces N, each of slack >= 1, so
+    # s = slack of N). K is a tight set of H+, so a piece with k links has k <= |piece| - e[piece]: a block takes at
+    # most 2 links, and by Fact P any two points of a block lie in a common minimum transversal, so block links never
+    # cost anything. Hence C counts only the N-links (Mn, Xn), and s = 0 means N is empty.
+    if BLOCKS:
+        Mn = {d: m.NewIntVar(0, MAXM, "") for d in DOORS}; Xn = {p: m.NewBoolVar("") for p in CROSS}
+        for d in DOORS: m.Add(Mn[d] <= M[d])
+        for p in CROSS: m.Add(Xn[p] <= X[p])
+        onen = {E: sum(Mn[d] for d in E) for E in Es}
+        twon = {E: sum(Xn[p] for p in CROSS if p[0] in E and p[1] in E) for E in Es}
+        zz = m.NewBoolVar(""); m.Add(s == 0).OnlyEnforceIf(zz); m.Add(s >= 1).OnlyEnforceIf(zz.Not())
+        m.Add(onen[Es[-1]] + twon[Es[-1]] == 0).OnlyEnforceIf(zz)
+    else:
+        onen, twon = one, two
     C = {E: m.NewIntVar(0, 100, "") for E in Es}
     m.Add(C[()] == 0)
     t = sum(M.values()) + sum(X.values())
     for E in Es:
-        m.Add(C[E] <= one[E] + two[E])
+        m.Add(C[E] <= onen[E] + twon[E])
+        if BLOCKS:
+            # idea seat (deleting representatives A from N): 9 c_A <= s + 6|A| - e(A), e(A) >= |A|/3, |A| <= N-links
+            kn = onen[E] + twon[E]
+            m.Add(27 * C[E] <= 3 * s + 17 * kn)
         for d in DOORS:
             if d in E: continue
             E2 = tuple(sorted(E + (d,)))
-            m.Add(C[E2] >= C[E]); m.Add(C[E2] <= C[E] + one[E2] - one[E] + two[E2] - two[E])
+            m.Add(C[E2] >= C[E]); m.Add(C[E2] <= C[E] + onen[E2] - onen[E] + twon[E2] - twon[E])
         nonempty = m.NewBoolVar(""); m.Add(one[E] + two[E] >= 1).OnlyEnforceIf(nonempty); m.Add(one[E] + two[E] == 0).OnlyEnforceIf(nonempty.Not())
         # (V) in two forms. Leaf form: each link gets its own new door point(s); this web has one[E] + 2 two[E] new
         # points, so T* applies to it only when that is at most 8 (it is then smaller than H+): slack >= 1.

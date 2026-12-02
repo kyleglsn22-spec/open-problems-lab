@@ -1,0 +1,10 @@
+17-point classes with two hard triples sharing two pairs: 592
+(f(Y n Y'), f(Y u Y')) over adjacent pairs:
+  (-3, -3) 1648
+  (-2, -2) 76
+longest band segment per class (length, least f of the union of maximisers):
+  (2, -3) 408
+  (2, -2) 28
+  (3, -3) 136
+  (3, -2) 16
+  (4, -3) 4
