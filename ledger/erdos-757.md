@@ -482,4 +482,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   (copy + circuit, s = 1 / 2) and 39 / 30 / 21 / 12 (core, s = 1..4). This also shows the §18 test up to 10 points
   was vacuous (stated in §20).
 
-  Internal audit: pending.
+  Internal audit: pass (PR 4051; §20, README rewrite and ledger checked; two optional wording nits applied).

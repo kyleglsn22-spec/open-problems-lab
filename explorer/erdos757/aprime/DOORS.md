@@ -716,7 +716,7 @@ links (no blocks). Two cases:
 - **copy + circuit** (§14): P ∪ N spans 5 + e + t edges on 7 + n points, and every set of H⁺ has at most |S| − 1
   edges, so **t ≤ n − e + 1**. Divisibility (§18) gives t ≡ 8 − s (mod 9), so t ≥ 7, 6, 5, 4 for s = 1, 2, 3, 4.
 - **sparse F₇+F₇ core** (§13): K ∪ N spans 9 + e + t edges on 11 + n points with at most |S| − 2, so **t ≤ n − e**.
-  Divisibility (s(H⁺) = −2) gives t + s ≡ 1 (mod 9), so t ≥ 9, 8, 7, 6 for s = 1, 2, 3, 4.
+  Divisibility (s(H⁺) = −2) gives t + s ≡ 1 (mod 9), so t ≥ 9, 8, 7, 6 for s = 1, 2, 3, 4 (t = 0 is impossible: L is connected and K ≠ L).
 
 **Lemma SZ.** In these cases n ≥ (19k − 17s)/4, where k = t − 1 (copy + circuit) or k = t (sparse core).
 
