@@ -207,7 +207,8 @@ minimum transversal of K (c_K = 1 on pairs).
 1. **Two k's out.** k_i lies in a minimum transversal T of K, so T − k_i covers K − k_i − k_j, and
    τ(K − k_i − k_j) ≤ τ(K) − 1. It is not τ(K) − 2, because adding k_i and k_j to such a transversal would give a
    minimum transversal through both. So s(K − k_i − k_j) = 1 − 6 − (d_i + d_j − 1) + 9 = 5 − d_i − d_j. T* gives
-   d_i + d_j ≤ 5.
+   d_i + d_j ≤ 5. (Isolated points again stay as slack-3 components. Each one would lower this value by 3, which only
+   strengthens the bound, and in the equality case of step 2 it means there are none.)
 2. **The sum is not 5.** Suppose d_i + d_j = 5. Then M0 = K − k_i − k_j has slack 0, so it is a union of b blocks
    (an isolated point would have slack 3), and τ(K) = 6b + 1. Now look for a transversal {k_i} ∪ T0 with T0 a
    minimum transversal of M0 that contains k_l (the third point) and meets the pair of every edge of A_j:
