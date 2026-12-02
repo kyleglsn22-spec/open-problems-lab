@@ -509,3 +509,10 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   more edge; the three outer pairs are then forced in K′ at slack 6, against F3. So STAR3's leftover is EDGE3 alone.
 
   Internal audit: pass (PR 4154; all four steps checked by hand; K′ keeps isolated points, wording fixed).
+- 2026-12-02: Notes 757-54 (hand argument, uses F3). `aprime/ATOM3.md` §8. GAD's tripod proof (G8) does not transfer to
+  EDGE3 in an atom, because the tripod web is H itself. Lemma E4: in the star leftover with s(H) = −1, H is a slack-7 web
+  M′ with forced triple a, b, c, plus a 7-point gadget (triangle x1x2a, x1x3b, x2x3c, pencil, g). Either two of a, b, c
+  are adjacent, or M′ + abc ∉ Q: Conjecture B at equality. On the way: PAIR-E holds under F3 (Lemmas 11, 12). The case
+  s(H) = 0 is open.
+
+  Internal audit: pass (PR 4164; all five steps checked by hand; Reading now says an equality characterisation of Conjecture B is needed, not B itself; regime (I) defined).
