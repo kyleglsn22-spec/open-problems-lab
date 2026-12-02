@@ -47,7 +47,7 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
   - **Copy + circuit with P ⊄ S0** (`DOORS.md` §14, §16–§18, §20). Closed: s = 0 (Lemma B0). What is left, stated
     exactly: outside slack s ≥ 1. Either the outside is non-block pieces only (one piece needs at least 25 / 16 / 7
     points at s = 1 / 2 / 3, Lemma SZ), or some link straddles a block and a non-block piece (Lemma BP).
-  - For both items, door accounting with per-piece cost bounds (including blocks serving straddlers for free) still
+  - For both items, door accounting with per-piece cost bounds (`pieces` flag, §17) still
     leaves survivors, so more accounting will not close them; the remaining question is about the shape of a large
     outside piece, the same size range as the atom case.
   - **The atom case** of `STRUCTURE.md` (29 or more points).
