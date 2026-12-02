@@ -1,0 +1,4 @@
+S1 x 212 r0..r3 [0, 195, 229, 106] K: 9 pts 7 edges tau 3 slack 7 c_K (1, 1, 1, 1, 1, 1, 2)
+   all-degree-2 edges avoiding R0, with pencil point: [([408, 454, 500], [526])]
+S1 x 212 r0..r3 [0, 229, 195, 106] K: 9 pts 7 edges tau 3 slack 7 c_K (1, 1, 1, 1, 1, 1, 2)
+   all-degree-2 edges avoiding R0, with pencil point: [([408, 454, 500], [526])]
