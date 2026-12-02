@@ -14,12 +14,14 @@ Then the statements are grouped into families by the shape of the parts (up to p
 family is tested against F3 ("three forced points need slack 7"): a statement implies a case of F3 when its parts are
 three different single points, its c is at most the all-ones vector of three forced points, and v >= 7.
 
-usage: python3 atom3b_needs.py CENSUS.pkl [g0]"""
+usage: python3 atom3b_needs.py CENSUS.pkl [g0] [noperm]"""
 import pickle, itertools, collections, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from atom3_profiles import *
 
 prof, minn = pickle.load(open(sys.argv[1], 'rb'))
+PERM = 'noperm' not in sys.argv   # close the census under reorderings of the parts (ATOM3B.md §2); 'noperm' = old lookup
+if PERM: prof, minn = perm_close(prof, minn)
 G0 = len(sys.argv) > 2 and sys.argv[2] == 'g0'
 ORDER = [frozenset(c) for r in range(1, 4) for c in itertools.combinations(range(3), r)]
 FULL = frozenset(range(3))
