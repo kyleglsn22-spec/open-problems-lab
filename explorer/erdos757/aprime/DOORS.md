@@ -649,7 +649,9 @@ Remarks.
 - Lemma BP gives a second proof of Lemma B0: at s = 0 everything outside is blocks, so nothing can straddle, and
   R ≠ ∅ (it contains S1).
 - The same argument peels any block whose links can always be absorbed. In particular every block meeting a link
-  carries at least 3 links (two demands never block, Fact P).
+  carries at least 3 links: if a block W carried one or two links, then for any minimum transversal of H⁺ − W the
+  missed links give W at most two demands, which Fact P meets with 6 points, so τ(H⁺) = τ(H⁺ − W) + 6. Steps 2–3
+  with the single block W then give s(L − W) = 6 − (links at W) < 6 with e, f, x forced, against (S2).
 - So at s ≥ 1, either R is made of non-block pieces only (at most s of them, slack ≥ 1 each), or some link straddles.
 
 **Data: per-piece bounds alone do not reach s ≥ 1** (`conjb_mixed_copycirc.py L del2 blocks0 pieces [s=N]`, log

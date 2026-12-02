@@ -41,7 +41,7 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
   - **Two-door links:** only a single outside piece through all six doors is left, 14 cases for F₇ and 6 for Q8
     (`DOORS.md` §9, data, PR 3997).
   - **The 11-point F₇+F₇ double core** (`DOORS.md` §13, §15). A bundled door accounting leaves survivors: sparse
-    with s = 1 and s = 4 once 14-point blocks are split off (s = 0 dies by hand), and s = 3 with a circuit. The
+    at s = 4 once 14-point blocks are split off (the logged profile; s = 0 dies by hand), and s = 3 with a circuit. The
     accounting cannot see the shape of the outside pieces, so the next step would be realisation on actual slack-1/2
     pieces.
   - **Copy + circuit with P ⊄ S0**, in the shape fixed by MX3 (`DOORS.md` §14). Lemma B0 (`DOORS.md` §16) kills
