@@ -26,15 +26,6 @@ open _root_.Erdos757
 /-- The upstream `(4,5)` condition on a set of reals. -/
 def Is45 (A : Set ℝ) : Prop := ∀ B ⊆ A, B.ncard = 4 → 11 ≤ (B - B).ncard
 
-/-- Tries each disjunct of a goal `P₁ ∨ P₂ ∨ ... ∨ Pₖ` with `linarith`. -/
-syntax "solve_disj" : tactic
-macro_rules
-  | `(tactic| solve_disj) =>
-    `(tactic| first
-      | (apply Or.inl; linarith)
-      | (apply Or.inr; solve_disj)
-      | linarith)
-
 /-- Four distinct points of a `(4,5)`-set whose pairwise differences all lie in a list of at
 most ten numbers give a contradiction. -/
 lemma not45 {A : Set ℝ} (h : Is45 A) {a b c d : ℝ} (ha : a ∈ A) (hb : b ∈ A) (hc : c ∈ A)
@@ -78,7 +69,8 @@ lemma weakSidon {A : Set ℝ} (h : Is45 A) {a b c d : ℝ} (ha : a ∈ A) (hb : 
     [0, a - b, b - a, a - c, c - a, a - d, d - a, c - d, d - c] (by simp)
     (by intro x hx y hy; simp only [List.mem_cons, List.not_mem_nil, or_false] at hx hy ⊢
         rcases hx with rfl | rfl | rfl | rfl <;>
-          rcases hy with rfl | rfl | rfl | rfl <;> solve_disj)
+          rcases hy with rfl | rfl | rfl | rfl <;>
+      ((repeat (first | (apply Or.inl; linarith) | apply Or.inr)) <;> linarith))
 
 
 /- ## The A.P.-hypergraph of a finite set of reals -/
@@ -176,20 +168,23 @@ lemma two_aps {A : Set ℝ} (h : Is45 A) {p q r s : ℝ} (hpq : p < q) (hp : p �
         2 * (q - p), -(2 * (q - p))] (by simp) ?_
     intro x hx y hy
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hx hy ⊢
-    rcases hx with rfl | rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl | rfl <;> solve_disj
+    rcases hx with rfl | rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl | rfl <;>
+      ((repeat (first | (apply Or.inl; linarith) | apply Or.inr)) <;> linarith)
   · refine not45 h hp hq hr hs (by linarith) (by linarith) (by linarith) (by linarith)
       (by linarith) (by linarith)
       [0, (q - p) / 2, -((q - p) / 2), q - p, p - q, 3 * (q - p) / 2, -(3 * (q - p) / 2),
         2 * (q - p), -(2 * (q - p))] (by simp) ?_
     intro x hx y hy
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hx hy ⊢
-    rcases hx with rfl | rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl | rfl <;> solve_disj
+    rcases hx with rfl | rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl | rfl <;>
+      ((repeat (first | (apply Or.inl; linarith) | apply Or.inr)) <;> linarith)
   · refine not45 h hp hq hr hs (by linarith) (by linarith) (by linarith) (by linarith)
       (by linarith) (by linarith)
       [0, q - p, p - q, 2 * (q - p), -(2 * (q - p)), 3 * (q - p), -(3 * (q - p))] (by simp) ?_
     intro x hx y hy
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hx hy ⊢
-    rcases hx with rfl | rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl | rfl <;> solve_disj
+    rcases hx with rfl | rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl | rfl <;>
+      ((repeat (first | (apply Or.inl; linarith) | apply Or.inr)) <;> linarith)
 
 /-- Two progressions in `F` that share two points `p < q` are the same progression. -/
 lemma triple_unique {F : Finset ℝ} (h : Is45 (F : Set ℝ)) {x y z x' y' z' p q : ℝ}

@@ -1,5 +1,7 @@
 import Lab.FibWalk.Three.PatternsD
 import Lab.FibWalk.Three.PatternsU
+import Lab.FibWalk.Three.PatternsD2
+import Lab.FibWalk.Three.PatternsU2
 import Lab.FibWalk.Three.Table
 
 /-!

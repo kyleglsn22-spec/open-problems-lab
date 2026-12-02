@@ -144,5 +144,6 @@ import Lab.EsserTotaro.Main
 import Lab.A320043.Main
 import Lab.HittingTime.Main
 import Lab.BeginEnd.Main
+import Lab.Spec
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/
