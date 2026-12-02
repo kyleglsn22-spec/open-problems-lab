@@ -475,3 +475,11 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   proof as Lemma BP (§17), with the count λ(W) ≤ 2|W| of §15. The circuit case of the core is not covered.
 
   Internal audit: pass (PR 4048; sparsity count, Hall step and slack bookkeeping checked; no fixes).
+
+- 2026-12-02: Notes 757-49. `aprime/DOORS.md` §20, Lemma SZ (count from the idea seat, made exact): with one
+  connected outside piece N and no blocks, the link count against sparsity (t ≤ n − e + 1 for copy + circuit, t ≤ n − e
+  for the sparse F₇+F₇ core) plus Henning–Yeo Theorem 6 (17τ ≤ 4n + 4e) give n ≥ (19k − 17s)/4: at least 25 / 16 points
+  (copy + circuit, s = 1 / 2) and 39 / 30 / 21 / 12 (core, s = 1..4). This also shows the §18 test up to 10 points
+  was vacuous (stated in §20).
+
+  Internal audit: pending.

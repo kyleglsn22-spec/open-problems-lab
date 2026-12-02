@@ -44,10 +44,12 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
     at s = 4 once 14-point blocks are split off (the logged profile; s = 0 dies by hand), and s = 3 with a circuit. The
     accounting cannot see the shape of the outside pieces, so the next step would be realisation on actual slack-1/2
     pieces. Lemma BP2 (`DOORS.md` §19): in the sparse case, blocks peel off unless a link straddles a block and a
-    non-block piece.
+    non-block piece. Lemma SZ (`DOORS.md` §20): a single outside piece with no blocks needs at least 39 / 30 / 21 / 12
+    points at s = 1 / 2 / 3 / 4.
   - **Copy + circuit with P ⊄ S0**, in the shape fixed by MX3 (`DOORS.md` §14). Lemma B0 (`DOORS.md` §16) kills
     s = 0: the outside is all blocks, the circuit side sits in one block that is filled by the three X links, and no
-    link costs anything. Left: s ≥ 1, where the accounting still has a survivor at s = 1. Lemma BP (`DOORS.md` §17): unless a link
+    link costs anything. Left: s ≥ 1, where the accounting still has a survivor at s = 1. A single outside piece with no blocks needs at
+    least 25 points at s = 1 and 16 at s = 2 (Lemma SZ, `DOORS.md` §20). Lemma BP (`DOORS.md` §17): unless a link
     straddles a block and a non-block piece, there are no blocks at all.
   - **The atom case** of `STRUCTURE.md` (29 or more points).
   - Withdrawn on 2026-12-02: a script bug (an overwritten variable) had made the last two items look closed. The
