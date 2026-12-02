@@ -426,3 +426,11 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   Internal audit: pass (PR 4027; K2 and XD checked line by line, the 114 labelled unions and 4 classes reproduced by an
   independent enumeration, the degree-4 kill confirmed on all 96 labelled 10-point unions; the q8q8 forced count was
   then tightened to one point per door, same result).
+- 2026-12-02: Notes 757-44 (`aprime/DOORS.md` §13). **With H⁺ sparse, the 11-point F₇+F₇ core dies**, so every mixed
+  F₇/Q8 obstruction with H⁺ sparse is dead. Door accounting with links bundled per door (`conjb_mixed_f7f7.py`,
+  CP-SAT): the exact formula, (c), (V), the Lemma V2 pair caps, sub-webs R + links + Γ of L (idea seat), and deletion
+  of one X point with the exact τ drop are infeasible together; with −2 relaxed to +6 the model is feasible. Left in
+  the mixed case: this core when H⁺ also has a circuit, and copy + circuit with P ⊄ S0. Idea credit: the internal
+  idea seat proposed the sub-web families and the (MT) dichotomy.
+
+  Internal audit: pending.
