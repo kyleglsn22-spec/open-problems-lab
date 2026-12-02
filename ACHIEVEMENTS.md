@@ -777,8 +777,10 @@ Words we use:
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **2026-11-29, 11:45 AM ET.** By exhaustive computer search we showed that no cubic graph with at most 52
   vertices is a counterexample to Erdős problem #64 ($1000 prize): every such graph has a cycle of length 4, 8 or
-  16. Earlier searches had reached 34 vertices (published bound: 30). Internal audit: pass with notes (up to 50
-  vertices; 52 used the same audited code). This appears to be first. Proof: PR #318,
+  16. Correction (2026-12-02 review): the best published exhaustive cubic search reached 48 vertices
+  (Ducoffe–Dumitru, arXiv:2609.28594, Sep 2026), and an unpublished computation of Markström (quoted by Exoo) already
+  gives the same 52, so this is the first public, logged version of that bound rather than a new one. Internal
+  audit: pass with notes (up to 50 vertices; 52 used the same audited code). Proof: PR #318,
   [search and logs](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos64/README.md).
 - **KN-1732: Kourovka Notebook Problem 17.32 answered "no", checked in Lean** (2026-11-29, about 11:35 AM ET). The
   question asked whether a Cayley–Hamilton-style rule holds in free groups: if w, φ(w), …, φⁿ(w) generate the free group

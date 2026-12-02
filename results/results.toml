@@ -770,10 +770,10 @@ links = [["explorer/happy-edge", "explorer/happy-edge/README.md"]]
 kind = "ruled-out"
 date = "2026-11-29"
 title = "Erdős #64 ($1000): no cubic counterexample up to 52 vertices"
-line = "Every connected cubic graph with at most 52 vertices has a cycle of length 4, 8 or 16, so no cubic graph that small answers Erdős #64 negatively (earlier searches reached 34 vertices; Markström's published bound is 30)."
+line = "Every connected cubic graph with at most 52 vertices has a cycle of length 4, 8 or 16, so no cubic graph that small answers Erdős #64 negatively (the best published exhaustive cubic search reached 48 vertices, Ducoffe–Dumitru 2026; Markström's unpublished computation, quoted by Exoo, gives the same 52)."
 status = ["computer search", "audited with notes"]
 novelty = "new"
-note = "Exhaustive orderly generation with 4/8/16-cycle pruning, cross-checked against OEIS, nauty geng and an independent checker. The audit covered up to 50 vertices; 52 used the same code. Cubic graphs only."
+note = "Exhaustive orderly generation with 4/8/16-cycle pruning, cross-checked against OEIS, nauty geng and an independent checker. The audit covered up to 50 vertices; 52 used the same code. Cubic graphs only. New relative to the published record; it matches an unpublished bound. Review 2026-12-02: 54 and 58 are also complete, 56 and 60 to 64 are not (explorer/erdos64/review)."
 prs = [318]
 links = [["explorer/erdos64", "explorer/erdos64/README.md"], ["ledger", "ledger/erdos-64.md"]]
 
