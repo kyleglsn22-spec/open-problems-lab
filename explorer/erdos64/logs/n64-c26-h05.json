@@ -24,95 +24,92 @@
    ]
   }
  },
- "done": [],
+ "done": [
+  {
+   "res": 198,
+   "sub": 0,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 301119,
+   "secs": 58161.6,
+   "ckpt": "34:16",
+   "sub2": 20
+  }
+ ],
  "hits": [],
  "complete": false,
  "started_utc": "2026-12-01T11:28:05Z",
  "partial": {
-  "198/0/20|34:16": [
+  "198/0/21|34:16": [
    {
     "slice": 0,
     "accepted": 0,
     "hits": [],
-    "nodes": 15239,
-    "secs": 2052.1
+    "nodes": 26183,
+    "secs": 5843.7
    },
    {
     "slice": 1,
     "accepted": 0,
     "hits": [],
-    "nodes": 18602,
-    "secs": 3572.7
+    "nodes": 24793,
+    "secs": 5336.8
    },
    {
     "slice": 2,
     "accepted": 0,
     "hits": [],
-    "nodes": 18793,
-    "secs": 3969.8
+    "nodes": 16409,
+    "secs": 2678.4
    },
    {
     "slice": 3,
     "accepted": 0,
     "hits": [],
-    "nodes": 18197,
-    "secs": 3308.1
+    "nodes": 19027,
+    "secs": 3740.0
    },
    {
     "slice": 4,
     "accepted": 0,
     "hits": [],
-    "nodes": 19854,
-    "secs": 3945.6
+    "nodes": 15514,
+    "secs": 2677.3
    },
    {
     "slice": 5,
     "accepted": 0,
     "hits": [],
-    "nodes": 19817,
-    "secs": 4306.6
+    "nodes": 15693,
+    "secs": 2691.7
    },
    {
     "slice": 6,
     "accepted": 0,
     "hits": [],
-    "nodes": 18013,
-    "secs": 3343.9
+    "nodes": 16819,
+    "secs": 3165.1
    },
    {
     "slice": 7,
     "accepted": 0,
     "hits": [],
-    "nodes": 22822,
-    "secs": 5213.0
+    "nodes": 13801,
+    "secs": 1905.4
    },
    {
     "slice": 8,
     "accepted": 0,
     "hits": [],
-    "nodes": 16724,
-    "secs": 2741.3
+    "nodes": 13428,
+    "secs": 1736.5
    },
    {
     "slice": 9,
     "accepted": 0,
     "hits": [],
-    "nodes": 17126,
-    "secs": 3126.0
-   },
-   {
-    "slice": 10,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 18309,
-    "secs": 3240.6
-   },
-   {
-    "slice": 11,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 21697,
-    "secs": 4910.4
+    "nodes": 14677,
+    "secs": 1992.5
    }
   ]
  }
