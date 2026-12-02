@@ -360,3 +360,72 @@ d_i + 1 ≥ 2, so d_i ≥ 1.
 
 Like §8, these are Conjecture-B/F-type statements: forced structure at slack 5 to 8 on M′, which has at least 22
 points.
+
+## 10. EDGE3 star case at s(H) = 0, hub degree 1: the exact open statement (757-56, reformulation and data)
+
+Status: **no proof**. This records what the case is, with idea-seat input (on-call answer, unaudited) and two data
+checks. Setting: §9 with deg_B(y) = 1. Let ypq be the hub's edge in B, and M = B − y, which has slack 1 and
+τ(M) = τ(B). The minimum transversals of B are exactly those of M that meet {p, q} (call these *good*).
+
+**This is the block case.** In 11 of the 12 all-degree-2 edges of the blocks, the hub has degree 1 in B
+(`atom3_hub1.py`, `results/atom3_hub1.log`). There M has 10 points and τ(M) = 4, and e2 ∈ {1, 2, 3}. So no argument
+that only looks near the gadget can close this case. It needs n ≥ 29, or input of F3 type.
+
+**Facts** (idea seat; each a short argument):
+1. Cost of the gadget. Let T be a transversal of M, a the number of x's it holds, and b = [T meets {p, q}]. Covering
+   ypq, the pencil and g costs 2, or 1 when b = 1 and a ≥ 2. So the x's are exclusive among good transversals.
+2. Lemma EC on the edge ypq gives τ(H − ypq) = τ(M) + 1. Without ypq the gadget costs 1 as soon as a ≥ 2. So **some
+   minimum transversal of M contains two x's**, and it misses p and q.
+3. M is connected. Only four edges leave M, and a component needs at least 3 of them.
+4. PAIR-E holds in M under F3, as in §8 step 3. So any two of x1, x2, x3, p, q that share no edge of M lie in a common
+   minimum transversal of M.
+5. In B − x_i, the points y, x_j, x_l are forced, at slack 11 − d_i. So d_i ≤ 4, by Theorem 10 and F3.
+
+**The open statement (HT5).** Call a connected slack-1 member M of Q, with points x1, x2, x3, p, q, an HT5 web if:
+- p and q share no edge, and x1x2x3 is not an edge;
+- each x_i lies in a minimum transversal that meets {p, q};
+- no minimum transversal that meets {p, q} holds two x's.
+
+Then the hub-degree-1 case at s(H) = 0 is impossible in an atom **if every HT5 web has at most 24 points**
+(n = |M| + 4 ≥ 29). Only this direction is shown. A weaker target also suffices: HT5′, which is HT5 plus facts 2 and 5. Conjecturally, HT5 webs are exactly the 10-point block remnants. This is a "point hard triple"
+statement at slack 1: the six triples {x_i, x_j, r}, r ∈ {p, q}, never lie together in a minimum transversal.
+
+**Data** (`atom3_ht5.py`, `results/atom3_ht5.log`): among all 6,946 connected Q8-free classes up to 11 points, the
+only slack-1 classes with at least 5 points have 10 points. There are five of them, and four are HT5 webs. This is
+consistent with the conjecture but covers very little; a check on the near-tight slack-1 classes up to 28 points is
+the natural next test.
+
+## 11. HT5 webs beyond block remnants, but sparsity blocks every example (757-57, data and a sharper target)
+
+Status: **data plus a one-line count, no proof**. Setting as in §10.
+
+**Sparsity of the gadget (exact).** Put H = M + y + ypq + g + the pencil. For S ⊆ V(M) containing x1, x2, x3, p, q,
+the set S ∪ {y, k1, k2, k3} has |S| + 4 points and e_M(S) + 5 edges. For this set of |S| + 4 points, C needs
+e ≤ |S| + 2, so
+
+> H is sparse only if **no tight set of M** (a set S with e_M(S) = |S| − 2) contains all five of x1, x2, x3, p, q.
+
+Other sets cannot break sparsity: if S holds a of the x's and b = [p, q ∈ S], adding all four gadget points adds
+a + b + 1 edges, and e_M(S) + a + b + 1 > |S| + 2 needs a + b = 4; adding fewer gadget points adds fewer edges per
+point. Also, for an HT5 web the gadget always costs 2 (no good minimum transversal holds two x's), so
+τ(H) = τ(M) + 2 and s(H) = s(M) + 12 + 5 − 18 = 0. So the hub-degree-1 case needs an HT5 web M whose extension H is
+in Q (sparse, F₇-free, realisable, Q8-free) and is an atom; conversely, any such H on at least 29 points would be a
+slack-0 atom, a counterexample to the atom statement. The size bound in HT5 is one way to rule this out; sparsity is
+another.
+
+**Data** (`atom3_ht5_sparse.py`, `results/atom3_ht5_sparse.log`), over the slack-1 cells of the near-tight catalogue
+(`../tight/`; REAL, Q8-free, connected classes in (10,7,4), (12,10,5), (17,13,7), (19,16,8); the 34,831-class cell
+(21,19,9) was never scanned):
+- **§10's side remark is wrong; HT5 itself is not refuted.** HT5 webs exist at 12 points (79 classes,
+  170 configurations) and 19 points (16 classes, 32 configurations), not only as 10-point block remnants. These sizes
+  are below 25, so HT5's bound stands; what fails is the remark that HT5 webs are exactly the block remnants.
+- **Every one of the 202 configurations at 12 and 19 points has all five points inside a 12-point tight set**, so
+  the gadget breaks sparsity and H is not in C. The 12-point cases are trivial: a (12,10,5) class has e = n − 2, so
+  M itself is the tight set. The non-trivial evidence is the 16 classes at 19 points. The data stops at 19 points,
+  while HT5 and HT5″ concern |M| ≥ 25. (An unaudited side check, with no script in the repo, also found the first 101
+  12-point H's MONO-BAD; §11 does not need it.)
+- The 10-point webs (block remnants) have no such tight set, and there H is the 14-point block, which is allowed.
+
+**Sharper target (HT5″).** In a connected slack-1 member M of Q on at least 25 points, every HT5 configuration
+x1, x2, x3, p, q lies in a tight set. This, or HT5, or a realisability argument for H, closes the hub-degree-1 case.
+HT5″ is the statement the data supports; it says the five points always sit in a dense 12-point-type piece.
