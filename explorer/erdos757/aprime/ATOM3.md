@@ -360,3 +360,37 @@ d_i + 1 ≥ 2, so d_i ≥ 1.
 
 Like §8, these are Conjecture-B/F-type statements: forced structure at slack 5 to 8 on M′, which has at least 22
 points.
+
+## 10. EDGE3 star case at s(H) = 0, hub degree 1: the exact open statement (757-56, reformulation and data)
+
+Status: **no proof**. This records what the case is, with idea-seat input (on-call answer, unaudited) and two data
+checks. Setting: §9 with deg_B(y) = 1. Let ypq be the hub's edge in B, and M = B − y, which has slack 1 and
+τ(M) = τ(B). The minimum transversals of B are exactly those of M that meet {p, q} (call these *good*).
+
+**This is the block case.** In 11 of the 12 all-degree-2 edges of the blocks, the hub has degree 1 in B
+(`atom3_hub1.py`, `results/atom3_hub1.log`). There M has 10 points and τ(M) = 4, and e2 ∈ {1, 2, 3}. So no argument
+that only looks near the gadget can close this case. It needs n ≥ 29, or input of F3 type.
+
+**Facts** (idea seat; each a short argument):
+1. Cost of the gadget. Let T be a transversal of M, a the number of x's it holds, and b = [T meets {p, q}]. Covering
+   ypq, the pencil and g costs 2, or 1 when b = 1 and a ≥ 2. So the x's are exclusive among good transversals.
+2. Lemma EC on the edge ypq gives τ(H − ypq) = τ(M) + 1. Without ypq the gadget costs 1 as soon as a ≥ 2. So **some
+   minimum transversal of M contains two x's**, and it misses p and q.
+3. M is connected. Only four edges leave M, and a component needs at least 3 of them.
+4. PAIR-E holds in M under F3, as in §8 step 3. So any two of x1, x2, x3, p, q that share no edge of M lie in a common
+   minimum transversal of M.
+5. In B − x_i, the points y, x_j, x_l are forced, at slack 11 − d_i. So d_i ≤ 4, by Theorem 10 and F3.
+
+**The open statement (HT5).** Call a connected slack-1 member M of Q, with points x1, x2, x3, p, q, an HT5 web if:
+- p and q share no edge, and x1x2x3 is not an edge;
+- each x_i lies in a minimum transversal that meets {p, q};
+- no minimum transversal that meets {p, q} holds two x's.
+
+Then the hub-degree-1 case at s(H) = 0 is impossible in an atom exactly when **every HT5 web has at most 24 points**
+(n = |M| + 4 ≥ 29). Conjecturally, HT5 webs are exactly the 10-point block remnants. This is a "point hard triple"
+statement at slack 1: the six triples {x_i, x_j, r}, r ∈ {p, q}, never lie together in a minimum transversal.
+
+**Data** (`atom3_ht5.py`, `results/atom3_ht5.log`): among all 6,946 connected Q8-free classes up to 11 points, the
+only slack-1 classes with at least 5 points have 10 points. There are five of them, and four are HT5 webs. This is
+consistent with the conjecture but covers very little; a check on the near-tight slack-1 classes up to 28 points is
+the natural next test.
