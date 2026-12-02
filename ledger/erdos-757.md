@@ -530,3 +530,12 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   block remnants (`atom3_hub1.py`, `atom3_ht5.py`).
 
   Internal audit: pass as a reformulation (PR 4190; "equivalent" corrected to "suffices", HT5′ noted, usage check added).
+- 2026-12-02: Notes 757-57 (data and a sharper target, no proof). `aprime/ATOM3.md` §11: on the slack-1 cells of the
+  near-tight catalogue, HT5 webs exist at 12 and 19 points (not only 10-point block remnants), but in all 202 such
+  configurations the five points lie in a 12-point tight set, so adding the EDGE3 gadget breaks sparsity
+  (`atom3_ht5_sparse.py`). For an HT5 web the gadget always gives s(H) = 0, so the hub-degree-1 case needs an HT5 web
+  whose extension is in Q and is an atom, on ≥ 29 points. New target HT5″: on ≥ 25 points every HT5 configuration lies
+  in a tight set. Data stops at 19 points; the 12-point cases are trivially tight.
+
+  Internal audit: pass as data plus a sharper target (PR 4193; heading softened, MONO-BAD side check marked unaudited,
+  ledger matched to §11).
