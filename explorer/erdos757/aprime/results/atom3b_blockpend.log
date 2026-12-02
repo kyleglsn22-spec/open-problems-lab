@@ -33,5 +33,5 @@ S9 a = 546 P1 = (292, 537) P2 = (555, 682) tau 6, slack 8, a b c forced, c = (1,
 S9 a = 555 P1 = (292, 546) P2 = (537, 682) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
 S9 4 pieces
 total 24 pieces in Q (16 points, 14 edges, slack 8)
-survivor pairs: 9934 | pair-splits not killed by the census: {(1, -1): 160, (2, 0): 12} | splits needing both sides: 397
-needed side statements: 341 | after removing ones implied by a weaker-hypothesis statement: 67
+survivor pairs: 9934 | pair-splits not killed by the census: {(1, -1): 160, (2, 0): 24} | splits needing both sides: 601
+needed side statements: 341 | after removing ones implied by a weaker-hypothesis statement: 68

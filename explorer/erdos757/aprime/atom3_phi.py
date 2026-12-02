@@ -7,6 +7,11 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from atom3_profiles import *
 prof, minn = pickle.load(open(sys.argv[1], 'rb'))
+for _a in sys.argv:   # extra=FILE.pkl: also use these profiles (e.g. disconnected sides from atom3b_disc.py)
+    if _a.startswith('extra='):
+        _p, _m = pickle.load(open(_a[6:], 'rb'))
+        for _k, _v in _p.items():
+            if _v < prof.get(_k, 99): prof[_k] = _v; minn[_k] = _m.get(_k, 0)
 PERM = 'noperm' not in sys.argv   # close the census under reorderings of the parts (ATOM3B.md §2); 'noperm' = old lookup
 if PERM: prof, minn = perm_close(prof, minn)
 UNSEEN = int(sys.argv[2])   # slack assumed for a profile no census class realises (0 = no assumption)

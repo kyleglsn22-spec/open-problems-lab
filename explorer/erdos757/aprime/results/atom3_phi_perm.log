@@ -1,5 +1,5 @@
-# python3 atom3_phi.py atom3_census.pkl UNSEEN [g0]  (census from atom3_census.py 7 classes_12.pkl all11; lookup closed under reorderings of the parts, ATOM3B.md §2)
-== UNSEEN = 0 , census closed under reorderings of the parts
+# python3 atom3_phi.py atom3_census.pkl UNSEEN [g0]  (census from atom3_census.py 7 classes_12.pkl all11; lookup closed under reorderings of the parts and of the two points of a pair, ATOM3B.md §2)
+== UNSEEN = 0 , census closed under reorderings of the parts and of the points in a pair
 {'survivor': 9934, ('consistent, s(H) =', -1): 6100, ('consistent, s(H) =', 0): 3696, ('consistent, s(H) =', -3): 66, ('consistent, s(H) =', -2): 72}
 136 (((0,), (1,), (2,)), ((0, 1), (0, 2), (1, 3)), 2, -1)
 136 (((0,), (1,), (2,)), ((0, 1), (0, 2), (2, 3)), 2, -1)
@@ -14,7 +14,7 @@
 130 (((0,), (1,), (2,)), ((0, 1), (2, 3), (0, 4)), 2, -1)
 130 (((0,), (1,), (2,)), ((0, 1), (2, 3), (1, 4)), 2, -1)
 distinct (K parts, R parts) shapes among survivors: 266
-== UNSEEN = 0 (with G0), census closed under reorderings of the parts
+== UNSEEN = 0 (with G0), census closed under reorderings of the parts and of the points in a pair
 {'survivor': 9934, ('consistent, s(H) =', -1): 6100, ('consistent, s(H) =', 0): 3696, ('consistent, s(H) =', -3): 66, ('consistent, s(H) =', -2): 72}
 136 (((0,), (1,), (2,)), ((0, 1), (0, 2), (1, 3)), 2, -1)
 136 (((0,), (1,), (2,)), ((0, 1), (0, 2), (2, 3)), 2, -1)
@@ -29,7 +29,7 @@ distinct (K parts, R parts) shapes among survivors: 266
 130 (((0,), (1,), (2,)), ((0, 1), (2, 3), (0, 4)), 2, -1)
 130 (((0,), (1,), (2,)), ((0, 1), (2, 3), (1, 4)), 2, -1)
 distinct (K parts, R parts) shapes among survivors: 266
-== UNSEEN = 8 , census closed under reorderings of the parts
+== UNSEEN = 8 , census closed under reorderings of the parts and of the points in a pair
 {'survivor': 9934, ('consistent, s(H) =', 0): 868, ('consistent, s(H) =', -3): 2, ('consistent, s(H) =', -1): 36}
 40 (((0,), (1,), (2,)), ((0, 1), (0, 2), (0, 3)), 1, 0)
 40 (((0,), (1,), (2,)), ((0, 1), (1, 2), (1, 3)), 1, 0)
@@ -44,7 +44,7 @@ distinct (K parts, R parts) shapes among survivors: 266
 16 (((0,), (1,), (2, 3)), ((0, 1), (0, 2), (3,)), 2, 0)
 16 (((0,), (1,), (2, 3)), ((0, 1), (1, 2), (3,)), 2, 0)
 distinct (K parts, R parts) shapes among survivors: 102
-== UNSEEN = 8 (with G0), census closed under reorderings of the parts
+== UNSEEN = 8 (with G0), census closed under reorderings of the parts and of the points in a pair
 {'survivor': 9934, ('consistent, s(H) =', -1): 196, ('consistent, s(H) =', 0): 708, ('consistent, s(H) =', -3): 2}
 40 (((0,), (1,), (2,)), ((0, 1), (0, 2), (0, 3)), 1, -1)
 40 (((0,), (1,), (2,)), ((0, 1), (1, 2), (1, 3)), 1, -1)
@@ -59,29 +59,33 @@ distinct (K parts, R parts) shapes among survivors: 102
 16 (((0,), (1,), (2, 3)), ((0, 1), (0, 2), (3,)), 2, 0)
 16 (((0,), (1,), (2, 3)), ((0, 1), (1, 2), (3,)), 2, 0)
 distinct (K parts, R parts) shapes among survivors: 102
-== UNSEEN = 99 , census closed under reorderings of the parts
-{'survivor': 9934, ('consistent, s(H) =', 0): 172}
+== UNSEEN = 99 , census closed under reorderings of the parts and of the points in a pair
+{'survivor': 9934, ('consistent, s(H) =', 0): 184}
 40 (((0,), (1,), (2,)), ((0, 1), (0, 2), (0, 3)), 1, 0)
 40 (((0,), (1,), (2,)), ((0, 1), (1, 2), (1, 3)), 1, 0)
 40 (((0, 1), (0, 2), (0, 3)), ((0,), (1,), (2,)), 1, 0)
 40 (((0, 1), (1, 2), (1, 3)), ((0,), (1,), (2,)), 1, 0)
 2 (((0,), (1,), (2, 3)), ((0, 1), (0, 2), (3,)), 2, 0)
+2 (((0,), (1,), (2, 3)), ((0, 1), (1, 2), (3,)), 2, 0)
 2 (((0,), (1, 2), (3,)), ((0, 1), (2,), (0, 3)), 2, 0)
+2 (((0,), (1, 2), (3,)), ((0, 1), (2,), (1, 3)), 2, 0)
 2 (((0,), (1, 2), (1, 3)), ((0, 1), (2,), (3,)), 2, 0)
+2 (((0,), (1, 2), (2, 3)), ((0, 1), (2,), (3,)), 2, 0)
 2 (((0, 1), (2,), (3,)), ((0,), (1, 2), (1, 3)), 2, 0)
-2 (((0, 1), (2,), (0, 3)), ((0,), (1, 2), (3,)), 2, 0)
-2 (((0, 1), (0, 2), (3,)), ((0,), (1,), (2, 3)), 2, 0)
-distinct (K parts, R parts) shapes among survivors: 10
-== UNSEEN = 99 (with G0), census closed under reorderings of the parts
-{'survivor': 9934, ('consistent, s(H) =', -1): 160, ('consistent, s(H) =', 0): 12}
+2 (((0, 1), (2,), (3,)), ((0,), (1, 2), (2, 3)), 2, 0)
+distinct (K parts, R parts) shapes among survivors: 16
+== UNSEEN = 99 (with G0), census closed under reorderings of the parts and of the points in a pair
+{'survivor': 9934, ('consistent, s(H) =', -1): 160, ('consistent, s(H) =', 0): 24}
 40 (((0,), (1,), (2,)), ((0, 1), (0, 2), (0, 3)), 1, -1)
 40 (((0,), (1,), (2,)), ((0, 1), (1, 2), (1, 3)), 1, -1)
 40 (((0, 1), (0, 2), (0, 3)), ((0,), (1,), (2,)), 1, -1)
 40 (((0, 1), (1, 2), (1, 3)), ((0,), (1,), (2,)), 1, -1)
 2 (((0,), (1,), (2, 3)), ((0, 1), (0, 2), (3,)), 2, 0)
+2 (((0,), (1,), (2, 3)), ((0, 1), (1, 2), (3,)), 2, 0)
 2 (((0,), (1, 2), (3,)), ((0, 1), (2,), (0, 3)), 2, 0)
+2 (((0,), (1, 2), (3,)), ((0, 1), (2,), (1, 3)), 2, 0)
 2 (((0,), (1, 2), (1, 3)), ((0, 1), (2,), (3,)), 2, 0)
+2 (((0,), (1, 2), (2, 3)), ((0, 1), (2,), (3,)), 2, 0)
 2 (((0, 1), (2,), (3,)), ((0,), (1, 2), (1, 3)), 2, 0)
-2 (((0, 1), (2,), (0, 3)), ((0,), (1, 2), (3,)), 2, 0)
-2 (((0, 1), (0, 2), (3,)), ((0,), (1,), (2, 3)), 2, 0)
-distinct (K parts, R parts) shapes among survivors: 10
+2 (((0, 1), (2,), (3,)), ((0,), (1, 2), (2, 3)), 2, 0)
+distinct (K parts, R parts) shapes among survivors: 16

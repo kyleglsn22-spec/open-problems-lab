@@ -2,7 +2,7 @@
 
 Status: §§1–3 are **data and bookkeeping, not a proof**; §4 is a hand argument and §5 a search over hand lemmas, both unaudited. §1 turns the "unseen profiles are impossible" assumption of
 `ATOM3.md` §§2–7 into an explicit, finite list of side statements. §2 corrects a lookup error in `atom3_phi.py` that
-made the census look stronger than it is: with the error fixed, a **second survivor shape** (12 profile pairs at
+made the census look stronger than it is: with the error fixed, a **second survivor shape** (24 profile pairs at
 s(H) = 0) appears next to the STAR3 pencil. §3 records 16-point pieces that beat the 12-point census for one profile.
 
 Setting and notation as in `ATOM3.md` §§1–2: H a smallest T* counterexample, an atom (given F3), with a 3-edge cut
@@ -25,15 +25,15 @@ counts as a gap only when v exceeds the proven local bound L (`side_lower`, `blo
 one with a weaker hypothesis (same pattern, c and d pointwise smaller, v at least as large) are removed.
 
 **Result.**
-- **67 statements** (341 before removing implied ones) in **15 shape families**.
+- **68 statements** (341 before removing implied ones) in **15 shape families**.
 - **They ask for little.** Each asks for a finite slack v (1 to 15). The gap v − L over the proven bound is 1 for 24
-  statements, 2 for 33, 3 for 3 and 4 for 7. Only **6 of the 67** concern a profile that no census class realises; the
-  other 61 ask for at most the least slack the census actually sees (30 of them for exactly that value, so those are
+  statements, 2 for 34, 3 for 3 and 4 for 7. Only **6 of the 68** concern a profile that no census class realises; the
+  other 62 ask for at most the least slack the census actually sees (32 of them for exactly that value, so those are
   sharp on small pieces).
 - **No statement contains F3.** A statement implies a case of F3 only if its parts are three single points, its
-  hypothesis is no stronger than "three forced points" (c ≤ 1 everywhere) and v ≥ 7. None of the 67 does.
+  hypothesis is no stronger than "three forced points" (c ≤ 1 everywhere) and v ≥ 7. None of the 68 does.
 - **Two kinds of statement.**
-  - *Forced kind* (27 statements): every crossing part is forced in X (c = 1 on each part), and meeting several parts
+  - *Forced kind* (28 statements): every crossing part is forced in X (c = 1 on each part), and meeting several parts
     costs extra. They ask for more than F3 and Theorem 10 give (L = 6 to 13, v = 7 to 15). Example: three forced points,
     two of which cost 2 to meet together, need s ≥ 9 (proved: 7). Hardest: three disjoint forced pairs, any two costing 2
     together, need s ≥ 15 (proved: 11; the census has one at exactly 15). These have *stronger* hypotheses than F3
@@ -46,7 +46,7 @@ one with a weaker hypothesis (same pattern, c and d pointwise smaller, v at leas
 | dropped | pairs revived (of 9,934) |
 |---|---|
 | nothing | 0 |
-| all forced-kind statements | 3,014 |
+| all forced-kind statements | 3,074 |
 | all statements with any forced part | 6,638 |
 | everything (local bounds only) | 9,934 |
 | one shape family at a time | 0 to 768 each; one family (a point plus two pairs through it) is not needed |
@@ -63,13 +63,14 @@ one with a weaker hypothesis (same pattern, c and d pointwise smaller, v at leas
 ## 2. Correction: the census lookup missed every reordering of the parts
 
 `atom3_census.py` lists each unordered triple of parts once, in one fixed order (single points before pairs, then in
-label order). The survivors of `atom3_profiles.py` meet a side's parts in every order, because part i of K and part i
+label order), and each pair in vertex order, so a pair can carry the labels (1, 0). The survivors of `atom3_profiles.py` meet a side's parts in every order, because part i of K and part i
 of R form the crossing edge h_i. `atom3_phi.py` looked profiles up in exactly that order, so it found nothing for a
-reordered profile. In particular **no side with part sizes (2, 2, 1), (2, 1, 2), (2, 1, 1) or (1, 2, 1) was ever found**,
+reordered profile, or for a pair whose labels came out in the other order. In particular **no side with part sizes (2, 2, 1), (2, 1, 2), (2, 1, 1) or (1, 2, 1) was ever found**,
 and in the "impossible" row of `ATOM3.md` §2 every mixed-size profile pair was dismissed because one of its sides
 always has one of these size orders.
 
-`perm_close` in `atom3_profiles.py` now closes the census under the six reorderings (7,950 → 15,854 profile keys), and
+`perm_close` in `atom3_profiles.py` now closes the census under the six reorderings of the parts and
+the two orders of the points in each pair (7,950 → 15,971 profile keys), and
 `atom3_phi.py` and `atom3b_needs.py` use it by default (`noperm` gives the old lookup). Corrected table
 (`results/atom3_phi_perm.log`; the old one is `results/atom3_phi.log`):
 
@@ -77,9 +78,9 @@ always has one of these size orders.
 |---|---|---|---|
 | none (slack ≥ 0 only) | 9,934 | 9,934 | 9,934 |
 | slack ≥ 8 | 474 | 906 | 906 |
-| impossible | 160 | **172** (160 STAR3 + 12 new) | 172 (160 at −1, 12 at 0) |
+| impossible | 160 | **184** (160 STAR3 + 24 new) | 184 (160 at −1, 24 at 0) |
 
-**The new survivor shape (12 pairs, all one shape up to symmetry), at s(H) = 0, t = 2.**
+**The new survivor shape (24 pairs, all one shape up to symmetry and up to which label the shared point carries), at s(H) = 0, t = 2.**
 - K meets the cut in two single points k1, k2 and a pair {k3, k4}. All four points are forced in K, any one or two parts
   cost 1 to meet, all three cost 2: c_K = (1, 1, 1, 1, 1, 1, 2). s(K) = 7, the census minimum (9 points).
 - R meets the cut in pairs {r0, r1}, {r0, r2} and a point r3. All four are forced in R, c_R = (1, 1, 1, 1, 1, 1, 2),
@@ -117,7 +118,7 @@ does not rule it out. Any proof of the forced-kind statements has to handle "blo
 
 ## 4. The bowtie shape reduces to EDGE3 (Lemma BOW, hand argument)
 
-Status: hand argument, **unaudited**. Uses T* below n, FD (`CASEB.md` §1), Fact P, the atom's lack of leaves, and a
+Status: hand argument, **unaudited**. Uses T* below n, FD (`CASEB.md` §1), Fact P, F3, Theorem 10 and Lemma 8 (step 2), the atom's lack of leaves, and a
 finite check on the blocks (`atom3b_bowtie.py`, `results/atom3b_bowtie.log`). The reduction for R = R0 is due to the
 idea seat.
 
@@ -152,7 +153,7 @@ is the block S1 with its bowtie at the point 212 blown up into R.
    point is isolated and s(R) = 3|R| ≠ 8). On 5 points, s = 15 + m − 9τ = 8 forces τ = 1, m = 2; the fifth point x then
    lies on both edges, which split r0, …, r3 into two pairs. Neither {r0, r1} nor {r0, r2} lies in an edge of R (each
    lies in a crossing edge), so the edges are {x, r0, r3} and {x, r1, r2}: R = R0. Four or fewer points cannot give
-   slack 8 (4 points carry at most 2 edges).
+   slack 8 (4 points carry at most 1 edge).
 4. **R = R0 gives EDGE3** (idea seat). In H, x, r1 and r2 have degree 2 (x on the two bowtie edges, r_i on the bowtie
    edge and h_i), so g = {x, r1, r2} is an edge of three degree-2 points. Their other edges {x, r0, r3},
    {r1, r0, k1}, {r2, r0, k2} all pass through r0, a pencil at r0. This is the EDGE3 star configuration, and r0 has no
@@ -202,11 +203,22 @@ available for Lemmas 9 and 14):
   parts costs at least min(c(T), c(T ∪ P) − 1) there.
 - **PEND2** (Lemmas 9 and 14). Two forced single parts: co-edged gives s ≥ 7 (Lemma 14); otherwise the pendant edge
   pqz as in PEND, with the part "p or q".
+- **Gadget swaps STAR and TRI** (idea seat; top level only, new since the first audit). Replace the other side by a
+  small gadget G glued by the same three crossing edges. STAR (three distinct single points a_i, δ ≥ 3 so a1a2a3 is
+  not an edge): new points y, k1, k2, k3, edges k1k2k3 and {k_i, y, a_i} (GAD §G8's R⁺⁺). TRI (three disjoint pairs,
+  δ ≥ 3): new points k1, k2, k3, edges k1k2k3 and {k_i} ∪ P_i. In both, X + G is linear, sparse (this is where δ ≥ 3
+  is used), and F₇- and Q8-free (a copy through a gadget point contains the whole gadget, which needs the line a1a2a3,
+  or more points than F₇ or Q8 has). τ rises by Δ = min over sets J of parts met of c(J) + (cost of the rest of G), so
+  T* on X + G gives s(X) ≥ 9Δ − w(G) + 1, with w = 16 (STAR) or 13 (TRI). The +1 is dropped if X + G could be a 14-point
+  block, i.e. unless the census (complete up to 11 points) has no X of this profile at slack 9Δ − w. Valid when the
+  other side has more than 4 (STAR) or 3 (TRI) points; otherwise the other side is the gadget and H is the EDGE3 star
+  or tripod configuration itself.
 - **End bounds.** s ≥ 1 with a leaf (T*); forced points 1 → 3, 2 → 6 (Lemmas 9, 14), ≥ 3 → 7 (Theorem 10 and F3, with
   Lemma 8 for several components); representative deletion 9c(S) − 6|A| + e(A).
 
-**Result.** Of the 27 forced-kind statements of §1, **14 follow** (none of the 40 co-optimality statements does; they
-have no forced part to start from). Two examples, checked by hand:
+**Result.** Of the 28 forced-kind statements of §1, **15 follow** from DEL, PEND and PEND2. The gadget swaps add two
+co-optimality statements, both conditional on the other side's size: three pairwise non-co-optimal points with δ ≥ 3
+need s ≥ 3 (STAR), and three disjoint pairs, pairwise not met together, δ ≥ 3, need s ≥ 6 (TRI). So **17 of 68**. Two examples, checked by hand:
 - Three forced points a, b, c with c(ab) = 1, c(ac) = c(bc) = 2: delete c first (it is additive with both others);
   a and b stay forced in X − c, so s(X) ≥ 3 + d(c) + 6 ≥ 10 (idea seat: "delete the additive part first").
 - A forced point a and forced pairs P1, P2 with every two parts costing 2 and all three 3: delete a (+4), then the

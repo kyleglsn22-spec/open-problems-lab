@@ -129,7 +129,8 @@ if __name__ == "__main__":
 
 
 def perm_close(prof, minn=None):
-    """Close a census dict {(sizes, pattern, cvec, flags, delta): least slack} under the 6 orders of the three parts.
+    """Close a census dict {(sizes, pattern, cvec, flags, delta): least slack} under the 6 orders of the three parts
+    and the order of the two points inside each pair part.
     atom3_census.py lists each unordered triple of parts once, in one order (single points before pairs), but a cut
     may meet a side's parts in any order. Without this closure the lookup misses every reordering, for example every
     side whose parts have sizes (2, 2, 1) (ATOM3B.md §2)."""
@@ -137,8 +138,11 @@ def perm_close(prof, minn=None):
     out = dict(prof); outn = dict(minn) if minn is not None else None
     for (sizes, pat, cvec, fl, kap), s in prof.items():
         cmap = dict(zip(subs, cvec))
-        for pi in itertools.permutations(range(3)):
-            P2 = [pat[pi[i]] for i in range(3)]
+        for pi, flips in itertools.product(itertools.permutations(range(3)), itertools.product((0, 1), repeat=3)):
+            if any(f and len(pat[pi[i]]) == 1 for i, f in enumerate(flips)): continue
+            # new part i = old part pi[i], with its two points swapped when flips[i] (the census stores a pair in
+            # vertex order, so its labels can come out as (1, 0); the cut's patterns have sorted pairs)
+            P2 = [pat[pi[i]][::-1] if flips[i] else pat[pi[i]] for i in range(3)]
             lab = {}; npat = []
             for P in P2: npat.append(tuple(lab.setdefault(v, len(lab)) for v in P))
             ncv = tuple(cmap[tuple(sorted(pi[i] for i in S))] for S in subs)

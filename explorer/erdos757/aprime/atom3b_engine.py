@@ -109,6 +109,34 @@ def bound(st, depth=0):
     return best
 
 ORDER = [frozenset(c) for r in range(1, 4) for c in itertools.combinations(range(3), r)]
+
+def gadget_bound(pattern, cvec, d, census_min):
+    """Swap the other side for a small gadget G glued by the three crossing edges (idea seat: STAR = GAD §G8's R++, and
+    TRI). X + G is in Q under the stated conditions, smaller than H when the other side has more than g points, and
+    tau(X + G) = tau(X) + Delta with Delta = min over sets J of parts met by X of c(J) + cost of the rest of G.
+    T* gives s(X + G) >= 1 unless X + G is a 14-point block; then X has 14 - g <= 11 points, which the census rules out
+    when its least slack for this profile exceeds the value. Returns list of (name, bound, g)."""
+    c = {frozenset(): 0}; c.update({S: v for S, v in zip(ORDER, cvec)})
+    out = []
+    pts = [P for P in pattern]
+    def delta(costG):
+        return min(c[frozenset(J)] + costG(frozenset(J)) for r in range(4) for J in itertools.combinations(range(3), r))
+    # STAR: new y, k1, k2, k3; edges k1k2k3 and {k_i, y, a_i}; three distinct single points, abc not an edge (delta >= 3)
+    if all(len(P) == 1 for P in pts) and len(set(pts)) == 3 and d >= 3:
+        def costS(J):
+            if len(J) == 3: return 1
+            return min(2, 3 - len(J))      # with y: y + one k; without y: the k's of unmet a_i, at least one
+        D = delta(costS); w = 3 * 4 + 4
+        b = 9 * D - w
+        out.append(('STAR', b + (1 if census_min > b else 0), 4))
+    # TRI: new k1, k2, k3; edges k1k2k3 and {k_i} u P_i; three disjoint pairs; sparse iff delta >= 3
+    if all(len(P) == 2 for P in pts) and len(set(x for P in pts for x in P)) == 6 and d >= 3:
+        def costT(J): return max(3 - len(J), 1)
+        D = delta(costT); w = 3 * 3 + 4
+        b = 9 * D - w
+        out.append(('TRI', b + (1 if census_min > b else 0), 3))
+    return out
+
 def side_bound(pattern, cvec):
     """pattern: three tuples of point labels; cvec over ORDER."""
     global DEG1
@@ -128,6 +156,9 @@ if __name__ == '__main__':
         if not m: continue
         pattern = eval(m.group(1))[1]; cvec = eval(m.group(2)); v = int(m.group(4)); L = int(m.group(5))
         b, how = side_bound(pattern, cvec)
+        cen = m.group(6); cmin = 99 if cen == 'none' else int(cen)
+        for name, gb, g in gadget_bound(pattern, cvec, int(m.group(3)), cmin):
+            if gb > b: b, how = gb, (name, 'if the other side has more than %d points' % g)
         tot += 1; ok = max(b, L) >= v; closed += ok
         rows.append((ok, line.strip(), b, how))
     for ok, line, b, how in rows:
