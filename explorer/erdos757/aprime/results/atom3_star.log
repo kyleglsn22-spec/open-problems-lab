@@ -1,0 +1,23 @@
+G0: n=4 m=1 tau=1 slack=4 c=(0, 0, 0, 1, 1, 1, 1) delta=3
+g : n=3 m=1 tau=1 slack=1 c=(0, 0, 0, 1, 1, 1, 2) delta=2
+block MT edge [136, 596, 1056]: pencil point [0] of degree [4]; other all-degree-2 edges avoiding g and the pencil point: []
+block S1 edge [195, 212, 229]: pencil point [0] of degree [3]; other all-degree-2 edges avoiding g and the pencil point: [[408, 454, 500]]
+block S1 edge [408, 454, 500]: pencil point [526] of degree [4]; other all-degree-2 edges avoiding g and the pencil point: [[195, 212, 229]]
+block S2 edge [156, 556, 956]: pencil point [0] of degree [4]; other all-degree-2 edges avoiding g and the pencil point: [[277, 306, 335]]
+block S2 edge [277, 306, 335]: pencil point [292] of degree [4]; other all-degree-2 edges avoiding g and the pencil point: [[156, 556, 956]]
+block S3 edge [181, 184, 187]: pencil point [0] of degree [4]; other all-degree-2 edges avoiding g and the pencil point: [[526, 744, 962]]
+block S3 edge [526, 744, 962]: pencil point [656] of degree [4]; other all-degree-2 edges avoiding g and the pencil point: [[181, 184, 187]]
+block S4 edge [0, 634, 1268]: pencil point [1084] of degree [4]; other all-degree-2 edges avoiding g and the pencil point: [[774, 1336, 1898]]
+block S4 edge [774, 1336, 1898]: pencil point [1006] of degree [4]; other all-degree-2 edges avoiding g and the pencil point: [[0, 634, 1268]]
+block S5 edge [152, 536, 920]: pencil point [0] of degree [4]; other all-degree-2 edges avoiding g and the pencil point: []
+block S7 edge [0, 1004, 2008]: pencil point [2224] of degree [4]; other all-degree-2 edges avoiding g and the pencil point: [[1527, 1666, 1805]]
+block S7 edge [1527, 1666, 1805]: pencil point [1640] of degree [4]; other all-degree-2 edges avoiding g and the pencil point: [[0, 1004, 2008]]
+block S8 edge [499, 504, 509]: pencil point [468] of degree [4]; other all-degree-2 edges avoiding g and the pencil point: []
+all-degree-2 edges in blocks: 13
+== phi with G0, UNSEEN = 99
+{'survivor': 9934, ('consistent, s(H) =', -1): 160}
+40 (((0,), (1,), (2,)), ((0, 1), (0, 2), (0, 3)), 1, -1)
+40 (((0,), (1,), (2,)), ((0, 1), (1, 2), (1, 3)), 1, -1)
+40 (((0, 1), (0, 2), (0, 3)), ((0,), (1,), (2,)), 1, -1)
+40 (((0, 1), (1, 2), (1, 3)), ((0,), (1,), (2,)), 1, -1)
+distinct (K parts, R parts) shapes among survivors: 4

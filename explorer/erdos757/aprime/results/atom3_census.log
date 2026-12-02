@@ -1,0 +1,7 @@
+# command: python3 make_classes_pkl.py 12 (classes_12.pkl), then python3 atom3_census.py 7 classes_12.pkl all11 atom3_census.pkl
+7283 classes
+7950 profiles
+
+real	13m31.649s
+user	13m24.472s
+sys	0m0.065s
