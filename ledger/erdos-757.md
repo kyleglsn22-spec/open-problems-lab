@@ -502,4 +502,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   cases of STAR3, H keeps a second edge of three degree-2 points (EDGE3 again), except blow-ups of the single
   all-degree-2 edge of S5 (≅ MT) or S8. Check: `atom3_star.py` (log `results/atom3_star.log`).
 
-  Internal audit: pending.
+  Internal audit: pass (PR 4126; pencil clause added; block list re-derived independently).

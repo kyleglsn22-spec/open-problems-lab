@@ -176,7 +176,10 @@ S8 with g = {499, 504, 509}.
 - The block check lists, for each of the 13 all-degree-2 edges g with a pencil point y, the other all-degree-2 edges
   of the same block that avoid g and y.
   - Blocks S1, S2, S3, S4 and S7 have two such edges each, and each avoids the other edge and its pencil point. So any
-    blow-up of one leaves the other in H, still with three degree-2 points.
+    blow-up of one leaves the other in H, still with three degree-2 points. Its points keep exactly the same edges,
+    so the three other edges at it still form a pencil in H, which is the form EDGE3 needs. (The script also asks the
+    second edge to avoid the pencil point y. That is not needed, because y keeps its edges too, and it removes nothing
+    here.)
   - For (B2), the second edge of S1 is {408, 454, 500}, which avoids G0.
   - MT/S5 and S8 have only one all-degree-2 edge.
 ∎
