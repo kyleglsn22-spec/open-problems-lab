@@ -40,17 +40,16 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
   - **Q8 blocker, single piece** carrying all 6 links, with slack 7 or 16. Same tools, same status.
   - **Two-door links:** only a single outside piece through all six doors is left, 14 cases for F₇ and 6 for Q8
     (`DOORS.md` §9, data, PR 3997).
-  - **The 11-point F₇+F₇ double core** (`DOORS.md` §13, §15). A bundled door accounting leaves survivors: sparse
-    at s = 4 once 14-point blocks are split off (the logged profile; s = 0 dies by hand), and s = 3 with a circuit. The
-    accounting cannot see the shape of the outside pieces, so the next step would be realisation on actual slack-1/2
-    pieces. Lemma BP2 (`DOORS.md` §19): in the sparse case, blocks peel off unless a link straddles a block and a
-    non-block piece. Lemma SZ (`DOORS.md` §20): a single outside piece with no blocks needs at least 39 / 30 / 21 / 12
-    points at s = 1 / 2 / 3 / 4.
-  - **Copy + circuit with P ⊄ S0**, in the shape fixed by MX3 (`DOORS.md` §14). Lemma B0 (`DOORS.md` §16) kills
-    s = 0: the outside is all blocks, the circuit side sits in one block that is filled by the three X links, and no
-    link costs anything. Left: s ≥ 1, where the accounting still has a survivor at s = 1. A single outside piece with no blocks needs at
-    least 25 points at s = 1 and 16 at s = 2 (Lemma SZ, `DOORS.md` §20). Lemma BP (`DOORS.md` §17): unless a link
-    straddles a block and a non-block piece, there are no blocks at all.
+  - **The 11-point F₇+F₇ double core** (`DOORS.md` §13, §15, §19, §20). Closed: s = 0 (sparse). What is left, stated
+    exactly: sparse with outside slack s ∈ {1, 2, 3, 4} (t = 9, 8, 7, 6 links), and s = 3 with a circuit. In the
+    sparse case either the outside is one or more non-block pieces with no blocks (one piece needs at least
+    39 / 30 / 21 / 12 points, Lemma SZ), or some link straddles a block and a non-block piece (Lemma BP2).
+  - **Copy + circuit with P ⊄ S0** (`DOORS.md` §14, §16–§18, §20). Closed: s = 0 (Lemma B0). What is left, stated
+    exactly: outside slack s ≥ 1. Either the outside is non-block pieces only (one piece needs at least 25 / 16 / 7
+    points at s = 1 / 2 / 3, Lemma SZ), or some link straddles a block and a non-block piece (Lemma BP).
+  - For both items, door accounting with per-piece cost bounds (including blocks serving straddlers for free) still
+    leaves survivors, so more accounting will not close them; the remaining question is about the shape of a large
+    outside piece, the same size range as the atom case.
   - **The atom case** of `STRUCTURE.md` (29 or more points).
   - Withdrawn on 2026-12-02: a script bug (an overwritten variable) had made the last two items look closed. The
     in-house Auditor caught it before merge (`DOORS.md` §13).
