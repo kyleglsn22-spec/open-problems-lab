@@ -523,3 +523,10 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   x's (forced structures at slack 5 to 8).
 
   Internal audit: pass (PR 4181; wording nits applied: split y-pair is still a 1-edge cut, Δ = 0 excluded).
+- 2026-12-02: Notes 757-56 (reformulation and data, no proof). `aprime/ATOM3.md` §10: in the EDGE3 star case at
+  s(H) = 0 with hub degree 1, this is exactly the block case (11 of 12 block edges). It suffices that HT5 holds: every
+  connected slack-1 web with points x1, x2, x3, p, q of the stated kind has at most 24 points. Facts from the idea seat
+  (EC on ypq, M connected, PAIR-E in M under F3) are included. Data: up to 11 points the only such webs are 10-point
+  block remnants (`atom3_hub1.py`, `atom3_ht5.py`).
+
+  Internal audit: pass as a reformulation (PR 4190; "equivalent" corrected to "suffices", HT5′ noted, usage check added).
