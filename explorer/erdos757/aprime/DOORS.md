@@ -676,3 +676,32 @@ smallest t: t = 7 at s = 1 and t = 6 at s = 2.
 - Not covered: pieces with 11 or more points (the search took about 80 s per door pattern at 10 points; 12 points
   did not finish in 2 h), larger t (16 at s = 1, 15 at s = 2), several pieces, and straddling links. This is
   evidence only.
+
+## 19. Peeling off blocks in the sparse F₇+F₇ core (notes 757-48)
+
+Setting: §13 and §15, the 11-point core K = two F₇ copies sharing efx = 135, **sparse case** (H⁺ has no sparsity
+circuit, so e[S] ≤ |S| − 2 for every S of H⁺). The outside R splits into 14-point blocks and non-block pieces.
+Links are one-door links (at a door of P1 or P2) or two-door links {v, w, y} (v ∈ P1, w ∈ P2, y outside); X carries
+no outside edge (Lemma XD). A link *straddles* if it has outside points in a block and in a non-block piece.
+
+**Lemma BP2.** In the sparse F₇+F₇ core, if no link straddles, R has no blocks. Every block meeting a link carries at
+least 3 links in any case.
+
+*Proof.* This is Lemma BP (§17) with a simpler count. For a set W of blocks, K ∪ W spans 9 + 12|W| + λ(W) edges on
+11 + 14|W| points, where λ(W) counts the links (of either kind) with every outside point in W; sparsity gives
+λ(W) ≤ 2|W| (§15). Delete all blocks, H⁻ = H⁺ − 𝒲, L⁻ = L − 𝒲.
+1. τ(H⁺) = τ(H⁻) + 6b. "≥" as in §17. "≤": for a minimum transversal T′ of H⁻, the missed links have all outside
+   points in blocks (nothing straddles), Hall with capacity 2 holds by the count, and each block gets at most two
+   demands (a point for a two-door link or for a one-door link split over two blocks, otherwise a point or a pair),
+   which Fact P meets with 6 points.
+2. s(H⁻) = −2 − l_B and s(L⁻) = −3 − l_B + 9δ with δ = τ(H⁻) − τ(L⁻) ∈ {0, 1}, exactly as in §17: the change
+   in slack uses only the deleted blocks and links, −42b − (12b + l_B) + 9·6b.
+3. δ = 0 contradicts (S1). δ = 1 makes e, f, x forced in L⁻, so s(L⁻) ≥ 6 by (S2), hence l_B = 0, and L is connected
+   (S3), so b = 0.
+For a single block W with one or two links, step 1 holds for W alone (at most two demands, Fact P), and steps 2–3
+give s(L − W) = 6 − (links at W) < 6 with e, f, x forced, against (S2). ∎
+
+Consequence: §15 already showed that s = 0 dies (all C vanish). Lemma BP2 says more: at s ≥ 1, unless some link
+straddles, the outside of a sparse F₇+F₇ core is a union of non-block pieces (at most s of them). The circuit case
+of the core is not covered: there the count is λ(W) ≤ 2|W| + 1, and a block could receive three demands of a hard
+type.
