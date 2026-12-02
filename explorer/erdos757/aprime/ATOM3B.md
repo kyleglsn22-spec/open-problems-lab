@@ -1,6 +1,6 @@
 # The census assumption for 3-edge cuts: which statements it really uses (notes 757-58, data)
 
-Status: **data and bookkeeping, not a proof.** §1 turns the "unseen profiles are impossible" assumption of
+Status: §§1–3 are **data and bookkeeping, not a proof**; §4 is a hand argument, unaudited. §1 turns the "unseen profiles are impossible" assumption of
 `ATOM3.md` §§2–7 into an explicit, finite list of side statements. §2 corrects a lookup error in `atom3_phi.py` that
 made the census look stronger than it is: with the error fixed, a **second survivor shape** (12 profile pairs at
 s(H) = 0) appears next to the STAR3 pencil. §3 records 16-point pieces that beat the 12-point census for one profile.
@@ -89,13 +89,12 @@ always has one of these size orders.
 - The smallest R is the *bowtie* R0: a point x with edges {x, r0, r3} and {x, r1, r2} (τ = 1, the only minimum
   transversal is {x}). Gluing the smallest K and R gives 14 points at slack 0, so this is again block-shaped gluing,
   like the STAR3 pencil.
-- A STAR3-style swap argument (replace R by R0, or K by its 9-point realisation; t and the slack are kept, the point
-  count drops) should reduce it to "R is the bowtie" or "a 14-point block with the bowtie blown up". That argument is
-  **not done**: §§5–7 of `ATOM3.md` do not cover this shape.
+- §4 (Lemma BOW) reduces this shape to EDGE3.
 
 **What stays true.** STAR3, STAR3+ and BLOW (`ATOM3.md` §§5–7) are hand arguments about the pencil shape and do not
 use the census; they are unaffected. What changes is the claim around them: under the strongest census assumption a
-3-edge cut in a smallest T* atom leaves EDGE3 **and the bowtie shape above**, not EDGE3 alone.
+3-edge cut in a smallest T* atom leaves EDGE3 and the bowtie shape above. §4 then reduces the bowtie shape to EDGE3,
+so (if §4 passes audit) the conclusion "only EDGE3 is left" holds again, now with the corrected lookup.
 
 ## 3. Pieces beyond 12 points can beat the census: a block plus two pendant edges
 
@@ -115,6 +114,75 @@ The lesson is the one the census assumption is about: blocks with small attachme
 slack for some profiles than anything in the census. These pieces are exactly the exceptional case (i) of the deletion
 argument for the forced kind (idea seat): b and c non-adjacent leaves with X − b − c a block, and the finite block check
 does not rule it out. Any proof of the forced-kind statements has to handle "block plus pendant edges" explicitly.
+
+## 4. The bowtie shape reduces to EDGE3 (Lemma BOW, hand argument)
+
+Status: hand argument, **unaudited**. Uses T* below n, FD (`CASEB.md` §1), Fact P, the atom's lack of leaves, and a
+finite check on the blocks (`atom3b_bowtie.py`, `results/atom3b_bowtie.log`). The reduction for R = R0 is due to the
+idea seat.
+
+**Setting.** H is a smallest T* counterexample, an atom, with a 3-edge cut K ⊔ R of the bowtie shape of §2: crossing
+edges h1 = {k1, r0, r1}, h2 = {k2, r0, r2}, h3 = {k3, k4, r3}; k1, …, k4 forced in K with
+c_K = (1, 1, 1, 1, 1, 1, 2); r0, …, r3 forced in R with c_R = (1, 1, 1, 1, 1, 1, 2) on the parts {r0, r1}, {r0, r2},
+{r3}. So t = 2 and s(H) = s(K) + s(R) − 15.
+
+**Lemma BOW.** In this setting s(R) ≥ 8, s(K) = 7, s(R) = 8 and s(H) = 0, and H contains the EDGE3 configuration (an
+edge of three degree-2 points whose three other edges form a pencil). More precisely, either R is the bowtie R0, or H
+is the block S1 with its bowtie at the point 212 blown up into R.
+
+*Proof.*
+1. **s(R) ≥ 8.** In H every point has degree ≥ 2 (no leaf), and r3 lies on one crossing edge, so d_R(r3) ≥ 1.
+   - r3 is forced, so FD gives s(R) ≥ 3 + d_R(r3) + s(R − r3), with τ(R − r3) = τ(R).
+   - r0 is forced in R − r3: a minimum transversal T′ of R − r3 through r0 gives the transversal T′ + r3 of R, of size
+     τ(R) + 1, meeting all three parts. That contradicts c_R(all) = 2. So FD again gives
+     s(R − r3) ≥ 3 + d′(r0) + s(R − r3 − r0), with d′ the degree in R − r3, and T* below n gives
+     s(R − r3 − r0) ≥ nb(R − r3 − r0).
+   - Together s(R) ≥ 6 + d_R(r3) + d′(r0) + nb(R − r3 − r0). If s(R) ≤ 7, then d_R(r3) = 1, d′(r0) = 0 and
+     R − r3 − r0 is a union of blocks (no isolated points, which are non-block components). d′(r0) = 0 means every edge
+     of R at r0 contains r3, so by linearity r0 has at most the one edge of r3.
+   - Let {r3, u, w} be r3's edge (possibly u = r0). r1 lies in R − r3 − r0, so in a block. By Fact P (two points of one
+     block, or one point in each of two blocks) there are minimum transversals of the blocks whose union contains r1 and
+     a point of {u, w} other than r0. (u = r1 or w = r1 is impossible when u = r0: then h1 ⊇ {r0, r1} would share two
+     points with r3's edge. Otherwise it only helps.) The union covers R − r3 − r0 and r3's edge, hence all of R, and has
+     τ(R − r3 − r0) ≤ τ(R) points. So it is a minimum transversal of R through r1, against r1 being forced.
+   - Hence s(R) ≥ 8.
+2. **Side slacks.** K has at least three forced points, so s(K) ≥ 7 (F3 and Theorem 10 for a connected K; Lemma 8's
+   spread bounds otherwise; this is `side_lower`). s(H) ≤ 0 gives s(K) + s(R) ≤ 15, so s(K) = 7, s(R) = 8, s(H) = 0.
+3. **R has at least 5 points, with equality only for R0.** R contains the four forced points and τ(R) ≥ 1 (else every
+   point is isolated and s(R) = 3|R| ≠ 8). On 5 points, s = 15 + m − 9τ = 8 forces τ = 1, m = 2; the fifth point x then
+   lies on both edges, which split r0, …, r3 into two pairs. Neither {r0, r1} nor {r0, r2} lies in an edge of R (each
+   lies in a crossing edge), so the edges are {x, r0, r3} and {x, r1, r2}: R = R0. Four or fewer points cannot give
+   slack 8 (4 points carry at most 2 edges).
+4. **R = R0 gives EDGE3** (idea seat). In H, x, r1 and r2 have degree 2 (x on the two bowtie edges, r_i on the bowtie
+   edge and h_i), so g = {x, r1, r2} is an edge of three degree-2 points. Their other edges {x, r0, r3},
+   {r1, r0, k1}, {r2, r0, k2} all pass through r0, a pencil at r0. This is the EDGE3 star configuration, and r0 has no
+   further edge, so in B = H − {x, r1, r2} the hub r0 is isolated (`ATOM3.md` §9(b), hub degree 0).
+5. **R ≠ R0: swap R → R0.** Put H′ = K + R0 + the same crossing edges.
+   - c_{R0} = (1, 1, 1, 1, 1, 1, 2) = c_R, so t is unchanged and s(H′) = s(K) + 8 − 15 = 0. By step 3, H′ has fewer
+     points than H.
+   - *H′ is in Q.* Linearity: each crossing edge meets R0 in its part, and no part lies in an edge of R0.
+     Sparsity: for S = S_K ∪ U with U ⊆ R0 and j crossing edges inside S, the condition is
+     (|S_K| − e[S_K]) + (|U| − e[U]) − j ≥ 2, and only j ≥ 1 needs checking. Each crossing edge has a pair on one side
+     and a point on the other, and a side's term is ≥ 2 when it holds a pair (sparsity of K; for R0 by inspection), ≥ 1
+     otherwise; this settles j = 1. A U holding the R0-points of two or three crossing edges contains {r0, r1, r2},
+     {r0, r1, r3} or {r0, r2, r3}, and every such U ⊆ R0 has |U| − e[U] ≥ 3; with |S_K| − e[S_K] ≥ 2 this settles j = 2, 3.
+     F₇ and Q8: both have minimum degree 2. A copy through r1 uses both its edges, so contains x; likewise for r2 and r3
+     (r3's edges are {x, r0, r3} and h3); a copy through r0 uses two of {x, r0, r3}, h1, h2, so contains x, r1 or r2,
+     hence x. So a copy meeting R0 contains x and both its edges, hence r0, …, r3, and then (r1, r2, r3 having degree 2)
+     h1, h2, h3: at least 9 points, more than F₇ (7) or Q8 (8) has. So every copy lies in K, and K ∈ Q.
+   - By minimality, H′ (connected, since every component of K holds a crossing point) has slack ≥ 1 unless it is a
+     block. So H′ is a 14-point block and |K| = 9.
+6. **The block.** H′ is a block containing a bowtie {x, r0, r3}, {x, r1, r2} with x, r1, r2, r3 of degree 2, r0 of
+   degree 3 and r0's other edges through r1 and r2. Over the ten 14-point sets (`atom3b_bowtie.py`), the only such
+   bowtie is in S1, at x = 212, r0 = 0, {r1, r2} = {195, 229}, r3 = 106 (the remnant K has 9 points, 7 edges, τ = 3,
+   slack 7 and the right profile c_K). So H is S1 with this bowtie blown up into R, |R| = n − 9 ≥ 20.
+7. **A second EDGE3 edge.** S1's edge {408, 454, 500} avoids the bowtie, has three degree-2 points, and its three other
+   edges meet at 526, also outside the bowtie. All these edges lie in K or are crossing edges, so they are edges of H
+   and the points keep their degrees. So H contains this EDGE3 configuration (as in STAR3+, `ATOM3.md` §6). ∎
+
+**Reading.** Together with §2, every 3-edge cut in a smallest T* atom, under the census assumption (unseen profiles
+impossible, lookup corrected), produces an EDGE3 configuration. The census assumption itself (§1) and EDGE3 remain
+open.
 
 **Limits.** As in `ATOM3.md` §3: connected census classes only (G0 added by hand), nothing above 12 points apart from
 §3, and "dominates" compares c and δ only. A proof may split the work between the two sides of a pair differently
