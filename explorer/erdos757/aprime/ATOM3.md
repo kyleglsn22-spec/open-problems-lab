@@ -311,3 +311,50 @@ Moreover, either two of a, b, c share an edge of M′, or M′ + abc is not in Q
   an equality characterisation, for example "equality only for the 7-point trees", since here M′ has at least 22
   points.
 - The case s(B) = 5 (s(H) = 0) is not treated here.
+
+## 9. EDGE3 star case at s(H) = 0: partial (757-55, hand argument)
+
+Status: hand argument, **unaudited**. Uses T* below n, Fact P, Lemmas 9 and 14, and n ≥ 29 with the atom's lack of
+1-edge cuts. Setting as in §8, now with s(B) = 5, so s(H) = 0. y is forced in B, so s(B − y) = 2 − deg_B(y) ≥ 0, and
+deg_B(y) ∈ {0, 1, 2}. Isolated points are kept as slack-3 components throughout.
+
+**(a) deg_B(y) = 2 is impossible.**
+- B − y has slack 0, so it is a union of blocks with no isolated point.
+- Look for a minimum transversal of B − y through two x's that meets both y-pairs; it would be a minimum transversal
+  of B meeting two pairs {y, x_i}. The items are two x's and the two y-pairs. By sparsity, a block plus y (15 points,
+  at most 13 edges) holds at most one whole y-pair.
+- Choosing the two x's freely, Hall's condition fails only if x1, x2, x3 and one y-pair all lie in one block X.
+- Any other block would then hang on the other y-edge alone, which is a 1-edge cut. So B − y = X and
+  n = 14 + 1 + 3 = 18 < 29.
+
+**(b) deg_B(y) = 0: the x's span at most one edge.**
+
+Here M = B − y has slack 2. Its minimum transversals are those of B, so the x's are pairwise in no common one and each
+lies in one. Write d_i = deg_M(x_i) and e2 for the number of pairs of x's that share an edge. In H each x has degree
+d_i + 1 ≥ 2, so d_i ≥ 1.
+- **Key step.** τ(M − x_i) = τ(M) − 1, and the other two x's are forced in M − x_i: a minimum transversal of M − x_i
+  through x_j, plus x_i, would be a minimum transversal of M through both. Also s(M − x_i) = 8 − d_i.
+  - If the other two x's share no edge, Lemma 9 gives 8 − d_i ≥ 6, so d_i ≤ 2.
+  - If they share one, Lemma 14 gives 8 − d_i ≥ 7, so d_i ≤ 1.
+- **e2 = 3** (triangle). Each d_i ≤ 1, but each x lies on two triangle edges. Contradiction.
+- **e2 = 2** (edges x1x2a, x1x3b). The key step gives d2 = d3 = 1 and d1 = 2. Put M′ = M − {x1, x2, x3}.
+  - x1 covers every edge at the x's, so τ(M) ≤ τ(M′) + 1. Then s(M′) = 2 − 9 − 2 + 9 = 0, so M′ is a union of blocks.
+  - Fact P gives a minimum transversal of M′ through a and b. It covers M with τ(M) − 1 points. Contradiction.
+- **e2 = 1** (edge x1x2a). The key step gives d3 = 1 (edge x3cc′) and d1, d2 ≤ 2. Write Δ = τ(M) − τ(M′) ≤ 2.
+  - Δ = 1 forces d = (1, 1, 1) and s(M′) = 0. Then Fact P (a and c) covers M with τ(M) − 1 points. Contradiction.
+  - So Δ = 2. If d2 = 1, then T0 ∪ {x1, x3}, with T0 any minimum transversal of M′, is a minimum transversal of M
+    through two x's. So d2 = 2, and likewise d1 = 2.
+  - No minimum transversal of M′ meets the pair {u_i, v_i} of x_i's other edge (i = 1, 2). Those four points are
+    forced in M′, at least three of them distinct, and s(M′) = 12 − 5 = 7.
+- **e2 = 0.** The key step gives every d_i ≤ 2. Here Δ = 1 would give slack 2 − Σd < 0, so Δ = 2 and
+  s(M′) = 11 − Σd ∈ {5, 6, 7, 8}.
+  - For each l, no minimum transversal of M′ meets every pair of x_l's edges, else T0 ∪ {x_i, x_j} would work.
+    When d_l = 1, that pair is forced in M′.
+
+**Left open at s(H) = 0.**
+- deg_B(y) = 1.
+- deg_B(y) = 0 with e2 = 1: M′ at slack 7 with four forced points in two edge-free pairs.
+- deg_B(y) = 0 with e2 = 0: M′ at slack 11 − Σd, with each x's bundle of pairs unmeetable by a minimum transversal.
+
+Like §8, these are Conjecture-B/F-type statements: forced structure at slack 5 to 8 on M′, which has at least 22
+points.

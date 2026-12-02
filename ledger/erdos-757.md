@@ -516,3 +516,10 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   s(H) = 0 is open.
 
   Internal audit: pass (PR 4164; all five steps checked by hand; Reading now says an equality characterisation of Conjecture B is needed, not B itself; regime (I) defined).
+- 2026-12-02: Notes 757-55 (hand argument). `aprime/ATOM3.md` §9: EDGE3 star case at s(H) = 0. With hub degree 2 it is
+  impossible (Fact P routing, else a 1-edge cut or n = 18). With hub degree 0, the key step (the other two x's are
+  forced in M − x_i, then Lemmas 9 and 14) gives d_i ≤ 2, or ≤ 1 when the other two share an edge. That kills a
+  triangle or two edges among the x's. What is left is hub degree 1, and hub degree 0 with at most one edge among the
+  x's (forced structures at slack 5 to 8).
+
+  Internal audit: pending.
