@@ -36,5 +36,58 @@
  ],
  "hits": [],
  "complete": false,
- "started_utc": "2026-11-30T11:24:59Z"
+ "started_utc": "2026-11-30T11:24:59Z",
+ "partial": {
+  "201/71/None|26:16": [
+   {
+    "slice": 0,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 55659,
+    "secs": 26.9
+   },
+   {
+    "slice": 1,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 11123,
+    "secs": 3.2
+   },
+   {
+    "slice": 2,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 6646,
+    "secs": 1.4
+   },
+   {
+    "slice": 3,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 7357,
+    "secs": 1.9
+   },
+   {
+    "slice": 4,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 15024,
+    "secs": 8.5
+   },
+   {
+    "slice": 5,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 7810,
+    "secs": 2.1
+   },
+   {
+    "slice": 6,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 5530,
+    "secs": 0.9
+   }
+  ]
+ }
 }

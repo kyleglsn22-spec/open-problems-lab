@@ -188,3 +188,209 @@ S8 with g = {499, 504, 509}.
 - an EDGE3 configuration somewhere in H (`EDGE3.md`, not closed);
 - H = S5 or S8 with its single all-degree-2 edge blown up into a slack-1 piece K. Here |R| = 11 is fixed, K contains
   the edge k1k2k3, and |K| ≥ 18.
+
+## 7. Blown-up blocks are dead (757-53, hand argument, uses F3)
+
+Status: hand argument, **unaudited**. It uses F3 (`STRUCTURE.md`), which the whole atom case assumes, together with T*
+below n, Fact P, Lemma 8 and Theorem 10.
+
+**Lemma BLOW.** Case (B1) of Lemma STAR3 cannot occur, for any block. So, under the strongest census assumption, a
+3-edge cut in a smallest T* atom leaves only the EDGE3 configuration.
+
+*Setting.* In (B1), e_K holds: g = k1k2k3 is an edge of K. So H contains the block B = g + R + pencil on 14 points,
+and K ≠ g. Put K′ = K − {k1, k2, k3}, on all the remaining points: a point that the deletion isolates stays in K′ as a single-vertex component of slack 3, which is what makes the slack identities below exact. Put d_i = deg_K(k_i) ≥ 1. Each edge of K at k_i other than g is
+{k_i, u, v} with u, v ∈ K′ (linearity). Call these edges the *bundle* A_i, with a_i = d_i − 1 edges, and put
+e_att = Σ a_i. Every component of K contains some k_i, so K ≠ g gives e_att ≥ 1. The k_i are pairwise in no common
+minimum transversal of K (c_K = 1 on pairs).
+
+*Proof.*
+1. **Two k's out.** k_i lies in a minimum transversal T of K, so T − k_i covers K − k_i − k_j, and
+   τ(K − k_i − k_j) ≤ τ(K) − 1. It is not τ(K) − 2, because adding k_i and k_j to such a transversal would give a
+   minimum transversal through both. So s(K − k_i − k_j) = 1 − 6 − (d_i + d_j − 1) + 9 = 5 − d_i − d_j. T* gives
+   d_i + d_j ≤ 5. (Isolated points again stay as slack-3 components. Each one would lower this value by 3, which only
+   strengthens the bound, and in the equality case of step 2 it means there are none.)
+2. **The sum is not 5.** Suppose d_i + d_j = 5. Then M0 = K − k_i − k_j has slack 0, so it is a union of b blocks
+   (an isolated point would have slack 3), and τ(K) = 6b + 1. Now look for a transversal {k_i} ∪ T0 with T0 a
+   minimum transversal of M0 that contains k_l (the third point) and meets the pair of every edge of A_j:
+   - The items to place are k_l and the d_j − 1 ≤ 3 pairs. Each item goes to a block that contains it, at most two
+     items per block.
+   - Sparsity of K on a block plus k_j (15 points, at most 13 edges) allows at most one pair inside a single block.
+     So the most any one block is forced to take is k_l plus one pair, which is 2.
+   - With at most 4 items in total, Hall's condition holds for every set of blocks.
+   - Fact P then gives each block a minimum transversal through its assigned points.
+
+   The union covers K: g and A_i through k_i, A_j through the pairs, and M0. It has 6b + 1 = τ(K) points and
+   contains k_i and k_l, which contradicts c_K = 1 on pairs. So d_i + d_j ≤ 4 for every pair.
+3. **Three k's out.** τ(K′) = τ(K) − Δ with Δ ∈ {1, 2, 3}. Δ = 3 would give a minimum transversal through all three
+   k's. So s(K′) = 1 − 9 − (Σ d_i − 2) + 9Δ = 9Δ − 6 − Σ d_i. Since K′ has e_att = Σ d_i − 3 fewer edges than K
+   apart from g, this reads s(K′) + e_att = 9(Δ − 1). As e_att ≥ 1, Δ = 2 and **s(K′) + e_att = 9**.
+4. **The cut between B and K′.** Write ρ(I) for the least extra cost, over τ(K′), of a transversal of K′ that meets
+   the pair of every edge in the bundles A_i, i ∈ I.
+   - A transversal of H restricts to one of B and one of K′. A bundle edge is covered through its k_i or inside K′.
+   - By Fact P, any two of the k's lie in a common minimum transversal of B. Let β = c_B(all three).
+   - So τ(H) = τ(K′) + 6 + min(β, min_i ρ({i})), and s(H) = s(K′) + e_att − 9 min(β, min_i ρ({i})).
+   - Then s(H) ≤ 0 forces ρ({i}) ≥ 1 for each i, so every bundle is non-empty and d_i ≥ 2. With step 2 this gives
+     **d = (2, 2, 2)**: each A_i is a single edge {k_i, u_i, v_i}, e_att = 3 and s(K′) = 6.
+5. **Too many forced points.** ρ({i}) ≥ 1 with a single edge means no minimum transversal of K′ meets {u_i, v_i}, so
+   u_i and v_i are forced in K′. The three pairs are different (two equal pairs would break linearity), so K′ has at
+   least three forced points, at slack 6.
+   - By Lemma 8, forced points spread over two or more components cost at least 3 + 5 = 8 > 6. So they sit in one
+     component M with s(M) ≤ 6.
+   - Theorem 10 then gives s(M) = 6, and F3 allows at most two forced points there. This is a contradiction. ∎
+
+**Data.**
+- Gluing every connected slack-1 class up to 11 points into S1, S5 and S8 in place of g (`glue_test`, not committed)
+  finds no piece K ≠ g whose edge has three pairwise non-co-optimal points. So the lemma is not tested on data, and it
+  rests on the hand argument alone.
+
+**Reading.**
+- Combined with STAR3 and STAR3+: under the strongest census assumption (unseen profiles impossible), every 3-edge cut
+  in a smallest T* atom produces the EDGE3 configuration, i.e. an edge of three degree-2 points with a pencil.
+- What is left for 3-edge cuts:
+  - (i) the census assumption, i.e. the "high cost needs high slack" profile statements, plus disconnected sides;
+  - (ii) EDGE3 itself.
+
+## 8. EDGE3 in an atom: why GAD is not available, and the star case at s(H) = −1 (757-54, hand argument, uses F3)
+
+Status: hand argument, **unaudited**. It uses F3, T* below n, Fact P, Lemmas 8, 11 and 12 and Theorem 10, plus n ≥ 29.
+
+**GAD does not transfer.**
+- In the EDGE3 setting, H = B + the edge g = k1k2k3 of three degree-2 points + the edges {k_i} ∪ P_i.
+- That is exactly the tripod web R⁺⁺ of `GAD.md` §G8, built on R = B. So G8's step "apply T* to R⁺⁺" would apply T* to
+  H itself. G8 cannot be used here, and the EDGE3 corollary stays conditional.
+- The non-star shapes (N = 5, 6) are among the profiles that §2 needs the census assumption for. The star (N = 4,
+  pairs through one point y) is the leftover of §§5–7.
+
+**Setting (the star leftover).** K = g, R = B, the pencil {k_i, y, x_i}, t = 1, and x1x2x3 is not an edge of B (else
+F₇). By STAR3, step 1, y is forced in B and s(B) = 5 + s(H) ∈ {4, 5}.
+
+**Lemma E4 (the case s(B) = 4, i.e. s(H) = −1).** Here H is the following, and nothing else:
+- a sub-web M′ = H − {x1, x2, x3, y, k1, k2, k3} with s(M′) = 7;
+- three points a, b, c forced in M′;
+- the edges x1x2a, x1x3b, x2x3c, the pencil, and g;
+- so y has degree 3 and each x_i has degree 3.
+
+Moreover, either two of a, b, c share an edge of M′, or M′ + abc is not in Q.
+
+*Proof.*
+1. **deg_B(y) ≤ 1.** y is forced, so τ(B − y) = τ(B). Then s(B − y) = 4 − 3 − deg_B(y) ≥ 0, with isolated points kept
+   as slack-3 components.
+2. **deg_B(y) = 1 is impossible.**
+   - Let the edge be {y, p, q}. Then B − y has slack 0, so it is a union of blocks with no isolated point. By
+     linearity p, q are not x's.
+   - Pick two x's and the pair {p, q} as items, at most two per block, and use Fact P. This gives a minimum
+     transversal of B − y, hence of B, through two x's. It meets two of the pairs {y, x_i}, which the star profile forbids (c_R = 1 on pairs: no minimum transversal of B meets two pairs, the "regime (I)" condition of `CASEB.md` §8.3).
+   - Hall's condition fails for every choice of two x's only if x1, x2, x3, p, q all lie in one block X. Then H is
+     connected only if B − y = X, so n = 14 + 1 + 3 = 18 < 29.
+3. **deg_B(y) = 0.** Then M = B − y has slack 1. The x's are pairwise in no common minimum transversal of M, each lies
+   in one, and x1x2x3 is not an edge.
+   - **PAIR-E holds under F3.** Suppose a pair does not share an edge. Lemma 11 makes one of them a leaf, p with edge
+     pab. Lemma 12 then gives L = M − p of slack 6 with a, b, q forced in L. That is three forced points at slack 6,
+     which Lemma 8 (spread cost ≥ 8), Theorem 10 and F3 rule out.
+   - So the x's pairwise share edges. They are not on one edge, so linearity gives three edges x1x2a, x1x3b, x2x3c.
+4. **Degrees.**
+   - With d_i = deg_M(x_i) ≥ 2: deleting x_i and x_j drops τ by exactly 1 (as in §7, step 1), so
+     s(M − x_i − x_j) = 5 − d_i − d_j and d_i + d_j ≤ 5.
+   - Suppose a sum is 5. Then M − x_i − x_j is a union of blocks. The items are x_l and the d_j − 2 ≤ 1 pairs of x_j's
+     edges other than x_ix_j· and x_jx_l·. Fact P puts them in a minimum transversal T0, and {x_i} ∪ T0 is a minimum
+     transversal of M through x_i and x_l. That is a contradiction.
+   - So **d = (2, 2, 2)**.
+5. **Three out.** M′ = M − {x1, x2, x3} loses the three triangle edges, so s(M′) = 1 − 9 − 3 + 9Δ with Δ ∈ {1, 2}.
+   - Δ = 3 would give a minimum transversal through all three x's. Δ = 1 gives slack −2. So Δ = 2 and s(M′) = 7.
+   - If c lay in a minimum transversal T0 of M′, then T0 + x1 would cover M with τ(M) − 1 points. So c is forced, and
+     likewise a and b. They are distinct, by linearity.
+6. **The extra edge.** If a, b, c pairwise share no edge of M′ and M′ + abc ∈ Q, then τ rises by 1 (the triple is
+   forced), and s(M′ + abc) = 7 + 1 − 9 = −1. That web has n − 7 points, which contradicts minimality. ∎
+
+**Reading.**
+- The star leftover at s(H) = −1 is exactly **Conjecture B at equality**: a forced triple at slack 7 whose added edge
+  is blocked (or adjacent). It carries the 7-point gadget (triangle on a, b, c, pencil, g).
+- Conjecture B (`README.md`) is open in general. On data it holds up to 12 points, and its equality cases are the
+  7-point trees.
+- Proving Conjecture B as stated (s ≥ 7) would **not** close this case, which sits exactly at s = 7. What closes it is
+  an equality characterisation, for example "equality only for the 7-point trees", since here M′ has at least 22
+  points.
+- The case s(B) = 5 (s(H) = 0) is not treated here.
+
+## 9. EDGE3 star case at s(H) = 0: partial (757-55, hand argument)
+
+Status: hand argument, **unaudited**. Uses T* below n, Fact P, Lemmas 9 and 14, and n ≥ 29 with the atom's lack of
+1-edge cuts. Setting as in §8, now with s(B) = 5, so s(H) = 0. y is forced in B, so s(B − y) = 2 − deg_B(y) ≥ 0, and
+deg_B(y) ∈ {0, 1, 2}. Isolated points are kept as slack-3 components throughout.
+
+**(a) deg_B(y) = 2 is impossible.**
+- B − y has slack 0, so it is a union of blocks with no isolated point.
+- Look for a minimum transversal of B − y through two x's that meets both y-pairs; it would be a minimum transversal
+  of B meeting two pairs {y, x_i}. The items are two x's and the two y-pairs. By sparsity, a block plus y (15 points,
+  at most 13 edges) holds at most one whole y-pair.
+- Choosing the two x's freely, Hall's condition fails only if x1, x2, x3 and one y-pair all lie in one block X.
+- Any other block would then hang on the other y-edge alone (also when that edge's pair is split between X and another
+  block), which is a 1-edge cut. So B − y = X and
+  n = 14 + 1 + 3 = 18 < 29.
+
+**(b) deg_B(y) = 0: the x's span at most one edge.**
+
+Here M = B − y has slack 2. Its minimum transversals are those of B, so the x's are pairwise in no common one and each
+lies in one. Write d_i = deg_M(x_i) and e2 for the number of pairs of x's that share an edge. In H each x has degree
+d_i + 1 ≥ 2, so d_i ≥ 1.
+- **Key step.** τ(M − x_i) = τ(M) − 1, and the other two x's are forced in M − x_i: a minimum transversal of M − x_i
+  through x_j, plus x_i, would be a minimum transversal of M through both. Also s(M − x_i) = 8 − d_i.
+  - If the other two x's share no edge, Lemma 9 gives 8 − d_i ≥ 6, so d_i ≤ 2.
+  - If they share one, Lemma 14 gives 8 − d_i ≥ 7, so d_i ≤ 1.
+- **e2 = 3** (triangle). Each d_i ≤ 1, but each x lies on two triangle edges. Contradiction.
+- **e2 = 2** (edges x1x2a, x1x3b). The key step gives d2 = d3 = 1 and d1 = 2. Put M′ = M − {x1, x2, x3}.
+  - x1 covers every edge at the x's, so τ(M) ≤ τ(M′) + 1. Δ = 0 would give slack −9, so Δ = 1, s(M′) = 2 − 9 − 2 + 9 = 0,
+    and M′ is a union of blocks.
+  - Fact P gives a minimum transversal of M′ through a and b. It covers M with τ(M) − 1 points. Contradiction.
+- **e2 = 1** (edge x1x2a). The key step gives d3 = 1 (edge x3cc′) and d1, d2 ≤ 2. Write Δ = τ(M) − τ(M′) ≤ 2.
+  - Δ = 1 forces d = (1, 1, 1) and s(M′) = 0. Then Fact P (a and c) covers M with τ(M) − 1 points. Contradiction.
+  - So Δ = 2. If d2 = 1, then T0 ∪ {x1, x3}, with T0 any minimum transversal of M′, is a minimum transversal of M
+    through two x's. So d2 = 2, and likewise d1 = 2.
+  - No minimum transversal of M′ meets the pair {u_i, v_i} of x_i's other edge (i = 1, 2). Those four points are
+    forced in M′, at least three of them distinct, and s(M′) = 12 − 5 = 7.
+- **e2 = 0.** The key step gives every d_i ≤ 2. Here Δ = 1 would give slack 2 − Σd < 0, so Δ = 2 and
+  s(M′) = 11 − Σd ∈ {5, 6, 7, 8}.
+  - For each l, no minimum transversal of M′ meets every pair of x_l's edges, else T0 ∪ {x_i, x_j} would work.
+    When d_l = 1, that pair is forced in M′.
+
+**Left open at s(H) = 0.**
+- deg_B(y) = 1.
+- deg_B(y) = 0 with e2 = 1: M′ at slack 7 with four forced points in two edge-free pairs.
+- deg_B(y) = 0 with e2 = 0: M′ at slack 11 − Σd, with each x's bundle of pairs unmeetable by a minimum transversal.
+
+Like §8, these are Conjecture-B/F-type statements: forced structure at slack 5 to 8 on M′, which has at least 22
+points.
+
+## 10. EDGE3 star case at s(H) = 0, hub degree 1: the exact open statement (757-56, reformulation and data)
+
+Status: **no proof**. This records what the case is, with idea-seat input (on-call answer, unaudited) and two data
+checks. Setting: §9 with deg_B(y) = 1. Let ypq be the hub's edge in B, and M = B − y, which has slack 1 and
+τ(M) = τ(B). The minimum transversals of B are exactly those of M that meet {p, q} (call these *good*).
+
+**This is the block case.** In 11 of the 12 all-degree-2 edges of the blocks, the hub has degree 1 in B
+(`atom3_hub1.py`, `results/atom3_hub1.log`). There M has 10 points and τ(M) = 4, and e2 ∈ {1, 2, 3}. So no argument
+that only looks near the gadget can close this case. It needs n ≥ 29, or input of F3 type.
+
+**Facts** (idea seat; each a short argument):
+1. Cost of the gadget. Let T be a transversal of M, a the number of x's it holds, and b = [T meets {p, q}]. Covering
+   ypq, the pencil and g costs 2, or 1 when b = 1 and a ≥ 2. So the x's are exclusive among good transversals.
+2. Lemma EC on the edge ypq gives τ(H − ypq) = τ(M) + 1. Without ypq the gadget costs 1 as soon as a ≥ 2. So **some
+   minimum transversal of M contains two x's**, and it misses p and q.
+3. M is connected. Only four edges leave M, and a component needs at least 3 of them.
+4. PAIR-E holds in M under F3, as in §8 step 3. So any two of x1, x2, x3, p, q that share no edge of M lie in a common
+   minimum transversal of M.
+5. In B − x_i, the points y, x_j, x_l are forced, at slack 11 − d_i. So d_i ≤ 4, by Theorem 10 and F3.
+
+**The open statement (HT5).** Call a connected slack-1 member M of Q, with points x1, x2, x3, p, q, an HT5 web if:
+- p and q share no edge, and x1x2x3 is not an edge;
+- each x_i lies in a minimum transversal that meets {p, q};
+- no minimum transversal that meets {p, q} holds two x's.
+
+Then the hub-degree-1 case at s(H) = 0 is impossible in an atom **if every HT5 web has at most 24 points**
+(n = |M| + 4 ≥ 29). Only this direction is shown. A weaker target also suffices: HT5′, which is HT5 plus facts 2 and 5. Conjecturally, HT5 webs are exactly the 10-point block remnants. This is a "point hard triple"
+statement at slack 1: the six triples {x_i, x_j, r}, r ∈ {p, q}, never lie together in a minimum transversal.
+
+**Data** (`atom3_ht5.py`, `results/atom3_ht5.log`): among all 6,946 connected Q8-free classes up to 11 points, the
+only slack-1 classes with at least 5 points have 10 points. There are five of them, and four are HT5 webs. This is
+consistent with the conjecture but covers very little; a check on the near-tight slack-1 classes up to 28 points is
+the natural next test.

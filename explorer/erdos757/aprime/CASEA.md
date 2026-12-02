@@ -168,8 +168,69 @@ Fix I optimal for (val, |I|) and let D, A, C be the Gallai–Edmonds decompositi
   non-empty, many optima non-maximal) say the rule cannot be a single local picture; it has to be a counting
   (discharging) argument over all D-components at once.
 
+### 3.5 Step-3 pieces: rule R1, Lemma COUNT, parity, and the window left open (notes 757-HC2)
+
+Hand proofs below; data labelled as data. Setting: Z as in section 0, I a set of pairwise non-adjacent degree-3 points
+("hubs"), h = |I|, R = edges avoiding I, G = intersection graph of R. A *loner* is an isolated vertex of G: an
+R-edge e such that every other edge at each point of e contains a hub. For a non-hub point p let t(p) be the number
+of edges at p that contain a hub. Since no edge contains two hubs, the sum of t(p) over non-hubs is 6h.
+
+**Parity (proved).** The star transversal has size |I| + |R| − ν, an integer, and equals (m − val)/2. So
+val ≡ m = 9k + 1 ≡ k + 1 (mod 2), and val ≤ k already forces val ≤ k − 1.
+
+**Rule R1 (proved).** Remove a hub x. Its three edges join R, pairwise adjacent in G, so with I′ = I − x,
+δ(I′) = δ(I) + 3 − 2(ν′ − ν) and val(I′) = val(I) − 4 + 2(ν′ − ν), with ν′ − ν ≤ 3. If the three edges at x have
+distinct representatives among the loners they meet, a maximum matching of G (which misses every loner) extends by
+three pairs. So ν′ = ν + 3 and val rises by 2. If ν′ = ν + 2, val is unchanged and |I| drops (not an improvement).
+
+**Lemma COUNT (proved).** Let I be maximal and let s be the number of loners. Then 3s ≤ 7h − n + 3.
+*Proof.* Two loners share no point (they would be adjacent in G), so they cover 3s points. A loner point p has
+t(p) = deg(p) − 1, which is 2, or 1 at a door. Maximality gives t ≥ 1 at every degree-3 non-hub. Let d be the number
+of doors on loners. Summing t: 6h ≥ (6s − d) + (n − h − 3s − (3 − d)) = 3s + n − h − 3. ∎
+
+**Where R1 can fail (proved).** Let a_x be the number of the six neighbours of hub x that lie on loners. A hub edge
+meets a loner in at most one point (linearity), so it meets at most 2 loners, and two edges at x meet the same loner
+at different points. Hall's condition for R1 at x fails only if (i) one edge at x meets no loner, or (ii) two edges
+meet only the same loner, both giving a_x ≤ 4, or (iii) all three edges meet at most 2 loners L1, L2 in total. So
+**a hub with a_x ≥ 5 satisfies R1 unless its loner neighbours lie on just two loners.** In case (iii) with a_x = 6,
+x together with L1 and L2 is 7 points spanning 5 edges (L1 and L2 are disjoint, and each hub edge meets each of them once).
+That is exactly the F₇ template (pencil at x with two transversals: 012, 034, 056, 135, 246), and Z is F₇-free, so
+**a hub with a_x = 6 always satisfies R1**; only a_x = 5 can meet pattern (iii). (Strengthening from the audit.) The sum of a_x over hubs is 6s − d.
+
+**The window (proved bounds, open case).** Call I *all-loner* if the Gallai–Edmonds set A is empty and every
+D-component is a loner. Then δ = s. If such an I is bad, parity gives s ≥ h − k + 1. With COUNT this gives
+h ≥ (6k + 2)/4, and s ≤ |R| = 9k + 1 − 3h gives h ≤ 2.5k. Averaging produces a hub with a_x ≥ 5 when
+6s − d > 4h, and a hub with a_x = 6 (so R1, unconditionally) when 6s − d > 5h. So R1 is forced (up to pattern (iii)
+with a_x = 5) except in the **window**
+
+    (6k + 2)/4 ≤ h ≤ 2.5k,   h − k + 1 ≤ s ≤ (4h + d)/6.
+
+Counting with t-profiles cannot close the window. The bound t ≤ 3 gives nothing beyond h ≤ 2.5k, and sparsity on
+I ∪ (loner points) ∪ (the other points of loner-meeting hub edges) gives only a bound weaker than the trivial ones. Closing it needs
+local optimality under swaps, or a structural fact about how the loner–hub incidences can spread.
+
+**Data** (`casea_window.py`, random maximal I; logs `results/casea/casea_window_{20,29,38}.log`):
+
+| n | distinct maximal I | bad | bad, not all-loner | all-loner (h, s) | in window | R1 applies at some hub |
+|---|---|---|---|---|---|---|
+| 20 (224 extremal) | 15,052 | 796 | 670 | 121 × (5, 4), 5 × (4, 3) | 5 | all 126 |
+| 29 (20 random) | 10,242 | 134 | 131 | 3 × (7, 5) | 2 | all 3 |
+| 38 (10 random) | 31,524 | 119 | 116 | 3 × (10, 7) | 2 | all 3 |
+
+Every bad all-loner I has val = k − 1 exactly, R1 applies at some hub in every one, and pattern (iii) (with a_x = 5) never occurs.
+The window cases at 20 points need at least 2 doors on loners. **Caveat:** most bad maximal I are *not* all-loner
+(A non-empty or larger D-components), so this section covers a minority of the bad sets. Section 3.4's general
+exchange rule is still the main missing step.
+
+**Size of the search space (data, Knuth estimator, `casea_knuth.py`).** Random probes of a generation tree that
+produces each labelled near-cubic linear circuit exactly once (`results/casea/casea_knuth_{20,29}.log`, 20,000
+probes) estimate about 3 × 10¹² unlabelled F₇/Q8-free near-cubic circuits at 20 points and about 10²⁴ at 29 points
+(two seeds: 5.9 and 8.8 × 10²³). These are estimates with heavy-tailed error, but they show that listing circuits at
+29 points is out of reach whatever the chunking. Issue #4020 needs structure, not enumeration.
+
 ## Files
 
 - `casea_loc.py` (exhaustive LOC(r, a) check, `--selftest`), `casea_gen.py` (random circuits),
   `casea_loc_anneal.py` (adversarial search).
-- `results/casea/`: the circuit files used and `casea_loc.log`.
+- `casea_window.py` (section 3.5 data; asserts PARITY and COUNT on every sampled I), `casea_knuth.py` (size estimate).
+- `results/casea/`: the circuit files used, `casea_loc.log`, `casea_window_*.log`, `casea_knuth_*.log`.

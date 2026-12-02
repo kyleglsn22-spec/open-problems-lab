@@ -30,7 +30,7 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
   - Lemma MX3: a copy plus the circuit with P ⊄ S0 forces P ∩ S0 = X, an F₇ with efx off its centre, X saturated
     and S0 − X tight (`DOORS.md` §14, PR 4029). This is structure, not a kill.
 - *Left* (each with what was tried and why it stopped):
-  - **The tight family (A)** at 9k + 2 ≥ 29 points, and the base cell (28,25,12). Worked on in parallel (`CASEA.md`).
+  - **The tight family (A)** at 9k + 2 ≥ 29 points, and the base cell (28,25,12). Worked on in parallel (`CASEA.md`: LOC conjecture; §3.5 proves rule R1, Lemma COUNT and parity, leaving one window of hub counts open).
   - **F₇ blocker, single outside piece:** slack {3, 12} (t = 5) or {2, 11, 20} (t = 6; `DOORS.md` §6, §10). The same
     restriction holds when the sparsity circuit contains P (`DOORS.md` §7). Tried without success: gadgets with up to
     two extra points (§8), sub-webs of L (§10), point deletions with the exact τ drop (`conjb_doorlp_del.py`, 757-46 data: all
@@ -54,7 +54,10 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
     to "high cost needs high slack" statements of F3 type, which small pieces support but nothing proves. Under the
     strongest of these, the one profile pair left is the EDGE3 shape, and Lemma STAR3 (757-51, `ATOM3.md` §5, unaudited)
     reduces it to an EDGE3 configuration or a 14-point block with one piece blown up. STAR3+ (757-52, §6) sends every
-    blow-up except those of S5 and S8 back to EDGE3.
+    blow-up except those of S5 and S8 back to EDGE3, and Lemma BLOW (757-53, §7, uses F3, unaudited) kills (B1) for
+    every block. So this leftover is EDGE3 alone. §8 (757-54, unaudited) shows GAD's tripod proof does not transfer
+    (the tripod web is H itself). It reduces the star case at s(H) = −1 to Conjecture B at equality, with s(H) = 0 partly done in §9 (757-55, audited): the hub of degree 2 dies, and degree 0 leaves only e2 ≤ 1. Hub degree 1 is the block case; §10 (757-56) reduces it
+    to HT5 (slack-1 webs with a K3 × pair of point hard triples have at most 24 points).
   - Withdrawn on 2026-12-02: a script bug (an overwritten variable) had made the last two items look closed. The
     in-house Auditor caught it before merge (`DOORS.md` §13).
 - *Refuted (757-34d, data; the same 30 classes as MIX in `NEGATIVE.md` §5):* the idea seat's Conjecture M3, 9τ_X ≤ 3n + m + Σ_X (2d(x) − 3) for pairwise non-adjacent

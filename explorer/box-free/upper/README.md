@@ -94,3 +94,34 @@ k = 20 (need 85 to matter).
 triples needs `≤ 568`, i.e. every triple at least 8 short. That needs the structure of 20 × 20 C4-free
 configurations with 90–95 ones, which are not covered by the embedding theorem above. Off-the-shelf SAT does not
 reach this; a custom search built on `PG(2,4)` or a new counting idea would be needed.
+
+## Update 2026-12-02: one-day probe of the cap-19 route (negative, no claim)
+
+Goal: decide whether `S₃(20) ≤ 568` (equivalently `N ≤ 84` constant cells on any box-free 20 × 20 × 3 stack) is
+within reach. Verdict: **not with the tools we have**; neither direction moves even at the small analogue k = 12.
+
+**Two cases (reduction R1, unaudited).** `S₃ ≥ 570` means the six slot deficits `96 − |slot|` sum to at most 6, so
+either (I) some slot has 96 ones and is therefore `PG(2,4)` minus a flag (unique), or (II) all six slots have exactly
+95 ones. The literature classifies only the 96 case (Damásdi–Héger–Szőnyi); nothing is published on 90–95-one
+C4-free 20 × 20 matrices. J. Tan, "An attack on Zarankiewicz's problem through SAT solving" (arXiv 2203.02283), lists
+all *maximal* matrices up to about z = 100, and his partition method is the natural tool for a 95-list. Two more
+observations (unaudited): the colour-1 slots form a sunflower (pairwise intersections all equal the all-1 cells), and
+the same holds for colour 0; per-row bookkeeping forces the constant cells to spread almost evenly over rows and
+columns if all slot degrees are at most 5.
+
+**Runs (all inconclusive).**
+- `tri_pg_min.py T` (Case I: `tri_pg.py` plus "every other slot ≥ MINSLOT"): k = 20, T = 85, CaDiCaL and
+  MapleChrono, 1 h each: no answer. Analogue k = 12 (`Q=3 MINSLOT=41`, T = 61): 1 h, no answer; split on the third
+  slice's values at 8 cells of the fixed slot, every one of the first cubes exhausts 200k conflicts.
+  At k = 6 (`Q=2`) it gives T = 28 SAT, 29 UNSAT instantly (matches `trilex.py`).
+- `tri_all95.py 20 95` (Case II, all six slots exactly 95): 1 h, no answer. At k = 6 the analogue (all 15) is SAT.
+- Lower bounds at k = 12 (trivial maximum N = 63; the analogue of "8 short" is 59): annealing (`sa3.c` with k = 12)
+  reaches 47; the sunflower construction `sunflower.py` (colour-1 slots = G, sG, s²G for a 3-cycle s on three
+  concurrent lines; colour-0 side by SAT) reaches **N = 51**, and T ≥ 54 times out at 5 min. At k = 20 the same
+  construction's colour-0 side does not solve in 10 min.
+
+**What it would take.** (1) A classification of C4-free 20 × 20 matrices with 90–95 ones (Tan-style), or at least of
+the 95-one ones for Case II; (2) a custom search for Case I that uses the 1152-element flag stabiliser. Even then the
+route may simply be false: at k = 6 the best triple is only 2 constant cells short of trivial (N = 28 of 30), and
+k = 20 needs 4 short (84 of 88). The k = 12 truth (between 51 and 63; 59 is the threshold analogue) would be the
+decisive calibration point.
