@@ -1,6 +1,6 @@
 # The census assumption for 3-edge cuts: which statements it really uses (notes 757-58, data)
 
-Status: §§1–3 are **data and bookkeeping, not a proof**; §4 is a hand argument, unaudited. §1 turns the "unseen profiles are impossible" assumption of
+Status: §§1–3 are **data and bookkeeping, not a proof**; §4 is a hand argument and §5 a search over hand lemmas, both unaudited. §1 turns the "unseen profiles are impossible" assumption of
 `ATOM3.md` §§2–7 into an explicit, finite list of side statements. §2 corrects a lookup error in `atom3_phi.py` that
 made the census look stronger than it is: with the error fixed, a **second survivor shape** (12 profile pairs at
 s(H) = 0) appears next to the STAR3 pencil. §3 records 16-point pieces that beat the 12-point census for one profile.
@@ -183,6 +183,44 @@ is the block S1 with its bowtie at the point 212 blown up into R.
 **Reading.** Together with §2, every 3-edge cut in a smallest T* atom, under the census assumption (unseen profiles
 impossible, lookup corrected), produces an EDGE3 configuration. The census assumption itself (§1) and EDGE3 remain
 open.
+
+## 5. Forced kind: what the deletion and pendant lemmas already prove (757-58, bookkeeping over hand lemmas)
+
+Status: bookkeeping, **unaudited**. Each step is an existing lemma; the script only searches for chains of them.
+
+`atom3b_engine.py` (log `results/atom3b_engine.log`) takes a side profile (parts, lower bounds c on the costs) and
+looks for a chain of the following steps, each sound for a side X of a smallest T* counterexample (X has at most n − 3
+points, since the other side holds an edge; every intermediate web stays below n − 1 points, so T* up to n(Y) + 1 is
+available for Lemmas 9 and 14):
+- **DEL(S)** (FD |S| times; idea seat's rule). If c(S) ≥ |S| and D holds one point of each part of S, all distinct,
+  then a transversal containing D costs exactly τ + |D|, so τ(X − D) = τ(X) and s(X) = s(X − D) + 3|D| + e(D), with e(D)
+  the number of edges at D. In X − D a set T of the other parts costs at least c(S ∪ T) − |S| (a transversal of X − D
+  plus D is one of X). At the start e(D) ≥ ⌈|D|/3⌉ (each crossing point on one crossing edge has degree ≥ 1 in X,
+  because H has no leaf); later e(D) ≥ 0.
+- **PEND(P)** (Lemma 9's construction). P a pair part with c(P) ≥ 1, so both points are forced; they share no edge
+  (they lie in a crossing edge). X + {z} ∪ P is in Q, has τ + 1, slack s − 5 and a leaf z, and a set T of the other
+  parts costs at least min(c(T), c(T ∪ P) − 1) there.
+- **PEND2** (Lemmas 9 and 14). Two forced single parts: co-edged gives s ≥ 7 (Lemma 14); otherwise the pendant edge
+  pqz as in PEND, with the part "p or q".
+- **End bounds.** s ≥ 1 with a leaf (T*); forced points 1 → 3, 2 → 6 (Lemmas 9, 14), ≥ 3 → 7 (Theorem 10 and F3, with
+  Lemma 8 for several components); representative deletion 9c(S) − 6|A| + e(A).
+
+**Result.** Of the 27 forced-kind statements of §1, **14 follow** (none of the 40 co-optimality statements does; they
+have no forced part to start from). Two examples, checked by hand:
+- Three forced points a, b, c with c(ab) = 1, c(ac) = c(bc) = 2: delete c first (it is additive with both others);
+  a and b stay forced in X − c, so s(X) ≥ 3 + d(c) + 6 ≥ 10 (idea seat: "delete the additive part first").
+- A forced point a and forced pairs P1, P2 with every two parts costing 2 and all three 3: delete a (+4), then the
+  pairs cost 1, 1 and 2 together; a pendant on P1 (+5) leaves P2 forced (+6): s ≥ 15.
+
+**Still open in the forced kind (13).**
+- *Three disjoint forced pairs (or a point and two pairs) whose pairs cost 2 but all three only 2*: need 14 or 15,
+  the chain gives 12. The idea seat's tripod gadget X + k1k2k3 + {k_i} ∪ P_i (τ + 3, slack s − 14) gives 15 whenever it
+  is in Q and smaller than H; it fails sparsity exactly when the six pair points lie in one tight set of X (δ_X = 2), and
+  X + gadget cannot be a block (it would make |X| = 11, and the census has no 11-point X of this profile below slack 15).
+  Not yet written as a proof.
+- *No additive part*: all one- and two-part costs 1, all three cost 2 (or one costly pair only), at δ ≥ 3 or 4, needing
+  8 or 9 against 7 proved. Deletion of any part frees another. These are equality-type statements next to F3.
+- *(point, point, their pair)*, all forced with all costs 1, δ ≥ 3: needs 7 against 6.
 
 **Limits.** As in `ATOM3.md` §3: connected census classes only (G0 added by hand), nothing above 12 points apart from
 §3, and "dominates" compares c and δ only. A proof may split the work between the two sides of a pair differently
