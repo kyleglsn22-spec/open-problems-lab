@@ -207,10 +207,13 @@ available for Lemmas 9 and 14):
   small gadget G glued by the same three crossing edges. STAR (three distinct single points a_i, δ ≥ 3 so a1a2a3 is
   not an edge): new points y, k1, k2, k3, edges k1k2k3 and {k_i, y, a_i} (GAD §G8's R⁺⁺). TRI (three disjoint pairs,
   δ ≥ 3): new points k1, k2, k3, edges k1k2k3 and {k_i} ∪ P_i. In both, X + G is linear, sparse (this is where δ ≥ 3
-  is used), and F₇- and Q8-free (a copy through a gadget point contains the whole gadget, which needs the line a1a2a3,
-  or more points than F₇ or Q8 has). τ rises by Δ = min over sets J of parts met of c(J) + (cost of the rest of G), so
-  T* on X + G gives s(X) ≥ 9Δ − w(G) + 1, with w = 16 (STAR) or 13 (TRI). The +1 is dropped if X + G could be a 14-point
-  block, i.e. unless the census (complete up to 11 points) has no X of this profile at slack 9Δ − w. Valid when the
+  is used), and F₇- and Q8-free. F₇: a copy through a gadget point contains the whole gadget, so for STAR it is the
+  pencil plus k1k2k3 plus the line a1a2a3 (excluded by δ ≥ 3), and for TRI it needs 9 points. Q8: every Q8 edge holds a
+  twin of degree 3, and the edge k1k2k3 has none (k1, k2, k3 have degree 2), so no copy uses the gadget (audit wording). τ rises by Δ = min over sets J of parts met of c(J) + (cost of the rest of G), so
+  T* on X + G gives s(X) ≥ 9Δ − w(G) + 1, with w = 16 (STAR) or 13 (TRI). The +1 needs X + G not to be a 14-point block. A direct
+  check over the ten 14-point sets (Auditor): the only STAR gadget in a block is in S1 (y = 0, g = {195, 212, 229}),
+  whose 10-point remnant has δ = 2, so it fails δ ≥ 3; no block contains a TRI gadget. (The engine's census test for
+  this is weaker, since the census has connected classes only.) Valid when the
   other side has more than 4 (STAR) or 3 (TRI) points; otherwise the other side is the gadget and H is the EDGE3 star
   or tripod configuration itself.
 - **End bounds.** s ≥ 1 with a leaf (T*); forced points 1 → 3, 2 → 6 (Lemmas 9, 14), ≥ 3 → 7 (Theorem 10 and F3, with
@@ -234,6 +237,34 @@ need s ≥ 3 (STAR), and three disjoint pairs, pairwise not met together, δ ≥
   8 or 9 against 7 proved. Deletion of any part frees another. These are equality-type statements next to F3.
 - *(point, point, their pair)*, all forced with all costs 1, δ ≥ 3: needs 7 against 6.
 
-**Limits.** As in `ATOM3.md` §3: connected census classes only (G0 added by hand), nothing above 12 points apart from
+## 6. Disconnected sides (757-59, data)
+
+Status: data, **unaudited**.
+
+A side of a 3-edge cut may be disconnected; every component holds a crossing point, because H is connected. The census
+lists connected classes only, and G0 (an isolated point plus an edge, `ATOM3.md` §5) was added by hand.
+`atom3b_disc.py` (log `results/atom3b_disc.log`) builds every disconnected side from census components:
+- an *item* of a component is a part inside it, or one point of a pair part that is split between two components;
+- a component's profile on 1, 2 or 3 items comes from the connected classes (all up to 11 points, 12 points up to
+  slack 7, the ten 14-point sets, and the isolated point); 3 items use the main census closed as in §2;
+- slack and δ add over components, and the cost of meeting a set of parts is the least, over the choice of a witness
+  point for each split pair, of the sum of the component costs. Only Pareto-minimal component profiles are combined,
+  which loses nothing for the dominance lookup.
+
+It gives 2,106 disconnected side profiles and reproduces G0 (slack 4, δ 3). With them added (`extra=` option of
+`atom3_phi.py` and `atom3b_needs.py`):
+- **The "impossible" row is unchanged**: 184 survivors, the STAR3 pencil (160) and the bowtie (24). So disconnected
+  sides from small components add no new survivor shape, and G0 was the only one that mattered there.
+- The "slack ≥ 8" row grows from 906 to 1,302.
+- The statement list becomes 69 (from 68). The slack each statement asks for is unchanged, but disconnected sides lower
+  several census values to exactly the value asked for (for example three forced points with one cheap pair:
+  census 10 → 9 = v). So more statements are now sharp. Two statements about unrealised profiles become realised, and some statements
+  split into a δ ≥ 4 or 5 variant that no census class realises (8 unrealised in all, was 6).
+  Dropping the forced kind revives 3,470 survivor pairs (was 3,074); the engine of §5 still closes 17.
+
+**Limits.** Components come from the same census (up to 12 points), so a disconnected side with a large component is
+covered only as far as the connected census is.
+
+**Limits.** As in `ATOM3.md` §3: connected census classes only in §§1–5 (G0 added by hand; §6 adds disconnected sides), nothing above 12 points apart from
 §3, and "dominates" compares c and δ only. A proof may split the work between the two sides of a pair differently
 (pairs marked `opt` in the log can be killed from either side).
