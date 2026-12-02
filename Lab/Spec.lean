@@ -127,6 +127,16 @@ theorem doubling {k : Nat} (hk : 0 < k) (f : Fin k → Fin k → Fin k → Bool)
   double_boxFree hk f hf
 
 open OpenProblemsLab.BoxFree.NoAffine10 in
+/-- The affine-box-free notion used below (`NoAffine10` writes xor as `^^`; it is the same
+condition as `AffineOn` above), unfolded. -/
+example {k : ℕ} (f : Fin k → Fin k → Fin k → Bool) :
+    AffineBoxFree f ↔ ∀ x₁ x₂ y₁ y₂ z₁ z₂ : Fin k, x₁ ≠ x₂ → y₁ ≠ y₂ → z₁ ≠ z₂ →
+      ¬ ∃ a b c d : Bool, ∀ i j l : Bool,
+        f (if i then x₂ else x₁) (if j then y₂ else y₁) (if l then z₂ else z₁) =
+          (a ^^ (b && i) ^^ (c && j) ^^ (d && l)) :=
+  Iff.rfl
+
+open OpenProblemsLab.BoxFree.NoAffine10 in
 /-- No colouring of `[k]³` with `k ≥ 10` is affine on no box. -/
 theorem no_affineBoxFree_ge_10 {k : ℕ} (hk : 10 ≤ k) :
     ¬ ∃ f : Fin k → Fin k → Fin k → Bool, AffineBoxFree f :=
