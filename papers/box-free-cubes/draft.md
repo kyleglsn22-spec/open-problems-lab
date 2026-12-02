@@ -1,6 +1,6 @@
-# Box-free 2-colourings of the cube: a 16-cube, why doubling stops there, and what a 17-cube would need
+# A box-free 16-cube and the limits of doubling
 
-**Draft, parts 1–4 of 6.** Author: Christopher Gilson (with AI assistance, see Acknowledgements).
+**Draft, all six parts.** Author: Christopher Gilson (with AI assistance, see Acknowledgements).
 Status: no outside expert has reviewed this yet. Every computational claim links to a script and a log in this
 repository. Statements marked *proved* have a written proof that passed our in-house audit. Statements marked
 *computer-verified* rest on SAT-solver verdicts or Lean kernel checks, as stated. Statements marked *pending*
@@ -240,13 +240,83 @@ certificates (DRAT) would make this airtight and is planned.
 
 ---
 
-## 5. Evidence against a 17-cube (placeholder)
+## 5. What a 17-cube would need, and the searches that found none
 
-*To be written:* the pairs-and-singles scale at 17 (how many pairs a 17-cube can have), the symmetry-ceiling table
-toward "any 17-cube has no non-trivial symmetry", the freedom-decline curve, and the outcome of the direct 17/18
-symmetric searches.
+Nothing in this section is a proof that no 17-cube exists. It records what we know about where a 17-cube could
+hide, and the searches and routes that came up empty, so that the next attempt does not repeat them.
 
-## 6. Conclusion (placeholder)
+### 5.1 It cannot contain a doubled 16-cube
+
+By §4.2 (computer-verified), no 17-cube contains a doubled 16-cube. So every 16-cube inside a 17-cube is one of the
+genuinely non-doubled kind (§3.3), and those are themselves rare and stiff in our samples.
+
+### 5.2 It has almost no room for symmetry (computer-verified, with a time cap)
+
+A symmetry of a colouring is a permutation of each axis, possibly combined with swapping axes and with swapping the
+two colours, that maps the colouring to itself. Any non-trivial symmetry has a power of prime order, so it suffices
+to rule out symmetries of prime order. We listed every conjugacy type of prime-order symmetry for side 17, added
+"this map is a symmetry" to the box-free constraints, and asked a SAT solver (`explorer/box-free/symsweep/`,
+PRs 4045, 4046). Of the 440 types, 174 are *inconsistent* (a colour-swapping symmetry would have to fix a cell)
+and 233 were *unsatisfiable* within a 300-second cap. **The other 33 types are unresolved**, including the 17-cycle
+acting diagonally (the "rolling table" below), so "every 17-cube is asymmetric" remains a goal, not a theorem.
+At side 18 the sweep ruled out 291 of the 375 types it ran and stopped where every remaining type leaves at least
+2,916 unknown cells.
+
+### 5.3 The rolling table
+
+The 11-cube of [J] has the form `c(x,y,z) = M[(x − z) mod 11][(y − z) mod 11]` for an `11 × 11` table `M`. This
+ansatz is satisfiable instantly for every side from 3 to 11; at 12 there was no answer within 5 minutes, and at 13
+and 15 none within 2 hours (twice each; `symsweep/README.md`). Sides 14 and 16 were not tried. At 17 we split the search by fixing the first row of `M` to one representative of each orbit under the
+affine maps `b ↦ ub + s` of `Z/17` and colour swap (261 orbits, checked independently by Burnside counting) and ran
+each piece for one hour on helper seats (`explorer/box-free/rolltable/`, PR 4057, logs `logs/rt17-*.jsonl`). At the
+time of writing, 248 of the 261 pieces have finished, and every one reached the cap without an answer. **No rolling-table 17-cube was
+found, and none was ruled out.**
+
+### 5.4 Routes that cannot work as stated
+
+- *Geometry (pending: no script or log in the repository yet).* In our samples, C4-free `17 × 17` patterns embedded
+  in `PG(2,4)` only at 72 to 74 ones, while a 17-cube needs an average slot size of only 68. If that holds, the plane
+  structure sits too far above what a 17-cube requires to constrain it.
+- *Small stacks of slices.* The counting bound of §1.3 can be strengthened by asking how well three slices can do
+  at once. At side 18 a box-free `18 × 18 × 3` stack has 72 constant cells, more than the 66 such an argument would
+  need to exclude (witness and independent checker: `explorer/box-free/upper/stack18/`). At side 17 the counting
+  bound has more slack still: a 17-cube needs average slot size 68, which is 92% of `z(17) = 74`, while our 16-cubes
+  already average about 89% of `z(16) = 67` (largest slot 96%). So small stacks are unlikely to exclude 17.
+- *A freedom curve.* We measured how many random pre-filled cells a cube of each side tolerates before it can no
+  longer be completed (half the trials succeed at about `4n²` cells for sides 7 to 9; side 10 had solver timeouts;
+  `explorer/box-free/freedom/prefill.py`, log `prefill.txt`). The curve declines smoothly, with no visible cliff, so it
+  cannot distinguish 16 from 17.
+
+### 5.5 The top rung: excluding 20
+
+The counting bound has only 1.3% slack at 20. A cap of 19 would follow from `S₃(20) ≤ 568`: every box-free
+`20 × 20 × 3` stack has at most 84 cells constant across its three slices (the trivial bound is 88). A stack with
+more than 84 constant cells would need either one slot equal to `PG(2,4)` minus a flag, or all six slots with exactly
+95 ones (since `S₃ = 400 + 2N` is even, `N ≥ 85` leaves a total deficit of at most 6; audited). Nothing is published about
+C4-free `20 × 20` matrices with 90 to 95 ones; Tan's SAT method [T] is the natural tool to list them. Off-the-shelf
+solvers do not settle either case in an hour, nor the analogous question at side 12, where our best construction
+reaches 51 of a trivial 63 (`explorer/box-free/upper/README.md`, PR 4155). The route may simply be false: at side 6
+the best triple falls only 2 short of the trivial bound, and side 20 needs it to fall 4 short.
+
+## 6. Conclusion
+
+The largest box-free cube has side between 16 and 20. Our contribution is the lower bound of 16, an explanation of
+why the construction behind it stops at 16, and a map of where a 17-cube could still hide.
+
+- **16 exists** (BF-5, Lean-checked): double an affine-box-free 8-cube.
+- **Doubling cannot go further** (BF-6, proved): no affine-box-free block is larger than 8.
+- **Doubled 16-cubes are dead ends** (§4.2, computer-verified): none gains a slice on two axes, so no 17-cube
+  contains one.
+- **A 17-cube**, if it exists, contains only non-doubled 16-cubes and has almost no symmetry (§5.2).
+
+Alm has conjectured that a box-free `2n`-cube forces an affine-box-free `n`-cube. This holds for every `2n ≤ 16`,
+and by BF-6 it is equivalent to "no 18-cube exists", which would lower the ceiling from 20 to 17. A weaker
+reading, that every box-free `2n`-cube arises by doubling, is false at 16: the non-doubled 16-cubes of §3.3 have no
+pair of complementary slices on two of their axes.
+
+Our working guess is that 16 is the answer, perhaps 17. The most useful next steps are (1) a proof of Alm's
+conjecture, (2) a classification of near-extremal C4-free `20 × 20` matrices as a first step toward excluding 20,
+and (3) settling the 33 unresolved symmetry types at side 17.
 
 ---
 
@@ -267,4 +337,6 @@ problem and for correspondence. The box-free 11-cube of [J] predates our work an
   proof.
 - [Z] Zarankiewicz numbers `z(n)`: standard tables (Guy; Afzaly–McKay). The extremal `20 × 20` configurations are
   classified in Damásdi, Héger and Szőnyi, "The Zarankiewicz problem, cages, and geometries".
-- Barba's determinant bound for `±1` matrices (to be cited precisely).
+- [B] G. Barba, "Intorno al teorema di Hadamard sui determinanti a valore massimo", Giornale di Matematiche di
+  Battaglini 71 (1933), 70–86. *(To be checked against the original.)*
+- [T] J. Tan, "An attack on Zarankiewicz's problem through SAT solving", arXiv:2203.02283.
