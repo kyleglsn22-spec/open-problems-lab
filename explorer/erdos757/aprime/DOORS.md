@@ -465,3 +465,76 @@ efx with its other points old or new:
 
 So the mixed F₇/Q8 case is down to this one core, plus a single copy together with the circuit when P ⊄ S0. Neither
 is done here.
+
+## 13. The 11-point F₇+F₇ core: door accounting leaves survivors (notes 757-44, data)
+
+Setting: §12, with K = {012, 034, 056, 135, 178, 246, 379, 5 7 10, 8 9 10} and efx = 135, so two F₇ copies with
+centres 0 and 7 share only efx. By §12 the F₇/Q8 obstructions of H⁺ are exactly these two copies. H⁺ may also have
+its sparsity circuit, which contains efx; both cases are tested.
+
+**Where links can go.**
+- The points 1, 3, 5 of X have K-degree 3, so by Lemma XD they carry no outside edge.
+- Every pair inside P1 = {0, 2, 4, 6} or inside P2 = {7, 8, 9, 10} is covered by a K-edge. So H⁺ has no edge on V(K)
+  besides K, and an outside edge meeting K is either a *one-door link* (one private point d and two outside points;
+  any number per door) or a *two-door link* {v, w, y} with v ∈ P1, w ∈ P2 (at most one per cross pair).
+- **Degree caps.** If H⁺ is sparse, Lemma V2 applies to every cross pair: deg v + deg w ≤ 10, or 11 with a shared
+  two-door link. In either case, the deletion U = {x, d} with x ∈ X leaves a sub-web of L, which is in Q. Then j ≤ 2
+  gives deg d ≤ 8, so each door carries at most 6 one-door links.
+
+**Accounting** (`conjb_mixed_f7f7.py`, CP-SAT, links bundled per door). The outside is one possibly disconnected piece
+R of slack s ≥ 0, and C[E] is the extra cost of covering the links whose doors all lie in E. Then
+τ(H⁺) = τ(R) + min over door sets D of τ_K(D) + C[complement of D]. That gives the exact formula
+a(D) + s + t − 9C ≤ −2 with a(D) = 42 − 9τ_K(D), and the equality (EQ). On top of it the model uses:
+- monotonicity and unit steps of C;
+- (V) in two forms. The real-door form, R + (links of E), has slack ≥ 0 and carries the forced-door bounds 3 / 6 / 7.
+  The leaf form has slack ≥ 1, used only when it adds at most 8 points, so that it is smaller than H⁺. (The Auditor
+  pointed out that with several links per door the leaf web can be larger than H⁺.)
+- (FP), (P), (MT), and X forced in L;
+- sub-webs R + (links of E′) + Γ for Γ ⊆ K − efx. In the sparse case it also uses the Γ that keep efx but miss a
+  private edge of each copy;
+- deletions of at most two points of K with the exact τ drop. In the sparse case these are all U meeting both copies;
+  in the circuit case, only U containing a point of X.
+
+**Result** (`results/conjb_mixed_f7f7.log`): **both models are feasible**, so this core is **not** excluded.
+- An earlier version of the script reported "infeasible". That came from a bug: the H⁺ minimum used by the
+  deletions was overwritten by a sub-web variable. The in-house Auditor caught it, and the claim was withdrawn
+  before merge.
+- A surviving profile is in the log.
+
+**Still open in the mixed case:** this core, and a single copy together with the circuit when P ⊄ S0 (§14).
+
+## 14. A single copy plus the circuit with P ⊄ S0: Lemma MX3 (notes 757-44)
+
+Setting: CONJB, H⁺ = L + efx. The case of two copies is §12–§13 (the 11-point core is open). Here H⁺ has exactly one copy, F on P, together
+with the sparsity circuit C₀ on S0, and P ⊄ S0. Both contain efx. Every S has e[S] ≤ |S| − 1, the edges inside S0
+are exactly C₀ (|S0| − 1 edges), and every point of S0 has circuit-degree ≥ 2 (else deleting it leaves a smaller
+violation). The copy has |P| − 2 edges.
+
+**Lemma MX3.** P ∩ S0 = X, H⁺ has no edge inside P ∪ S0 besides F and C₀, F is an F₇ with efx a line avoiding its
+centre, and each point of X has H⁺-degree exactly 3: its two F-edges (one is efx) and one circuit edge into
+S1 = S0 − X.
+
+*Proof.* Let I = P ∩ S0 ⊇ X, and let e_I be the number of F-edges inside I. The F-edges inside S0 are circuit edges,
+so P ∪ S0 spans at least (|P| − 2) + (|S0| − 1) − e_I edges. That is at most |P ∪ S0| − 1 = |P| + |S0| − |I| − 1,
+so e_I ≥ |I| − 2. For every copy and every position of efx, the only I with X ⊆ I ⊊ P and e_I ≥ |I| − 2 is I = X
+(`conjb_mixed_copycirc.py mx3`). With e_X = 1 = |X| − 2 the count is tight, so there is no further edge in P ∪ S0.
+Each x ∈ X has degree ≤ 3 by Lemma XD, and at least (copy-degree) + (circuit-degree) − 1 ≥ (copy-degree) + 1, since
+efx is counted in both. So every point of efx has copy-degree 2. Every Q8 edge contains a twin of copy-degree 3, and
+every F₇ line through the centre contains the centre (copy-degree 3). So F is an F₇ and efx is 135 or 246, which
+are symmetric. Then each x ∈ X has degree exactly 3 and circuit-degree exactly 2. ∎
+
+**Links.** With F = {012, 034, 056, 135, 246} and efx = 135:
+- Each x ∈ X carries exactly one outside edge, its circuit edge, whose other two points lie in S1. It is a one-door
+  link at x. It cannot contain a point of P − X, because P ∩ S0 = X.
+- Every pair inside {0, 2, 4, 6} is covered by an F-edge, and X is saturated. So the doors 0, 2, 4, 6 carry only
+  one-door links, at most 6 each by the deletion {x, d} as in §13.
+- The outside R (everything except F, with S1 in it) is one possibly disconnected piece in L.
+
+**Accounting** (`conjb_mixed_copycirc.py`, the model of §13 with K = F, all seven points as doors, and X fixed at one
+link each): the exact formula a(D) + s + t − 9C ≤ −2 with a(D) = 26 − 9τ_F(D), plus sub-webs of L and deletions
+through an X point. No Lemma V2 is available here, because a pair meeting both obstructions needs a point of S1.
+**The model is feasible** (`results/conjb_mixed_copycirc.log`), so this case is **not** excluded either.
+
+What §14 does give is the structure: in this case the copy is an F₇ with efx off its centre, it meets the circuit
+exactly in X, and X is saturated. The circuit side S1 is tight: S0 spans efx, the three X links and e[S1] edges, so e[S1] = |S1| − 2. The
+three X links are its only connection to X.

@@ -1,0 +1,8 @@
+== args: both del2
+sub-webs: both
+deletions up to size 2
+{'s': 0, 'm': {0: 0, 2: 2, 4: 0, 6: 1, 7: 0, 8: 0, 9: 1, 10: 0}, 'x': [(0, 8), (0, 10), (4, 7), (4, 8), (4, 9), (6, 10)], 'c(all)': 3}
+== args: L del2 circ noV2
+sub-webs: L
+deletions up to size 2
+{'s': 3, 'm': {0: 1, 2: 2, 4: 1, 6: 1, 7: 1, 8: 3, 9: 1, 10: 3}, 'x': [(2, 7), (6, 9), (6, 10)], 'c(all)': 4}

@@ -426,3 +426,15 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   Internal audit: pass (PR 4027; K2 and XD checked line by line, the 114 labelled unions and 4 classes reproduced by an
   independent enumeration, the degree-4 kill confirmed on all 96 labelled 10-point unions; the q8q8 forced count was
   then tightened to one point per door, same result).
+- 2026-12-02: Notes 757-44 (`aprime/DOORS.md` §13–§14). **Lemma MX3:** if H⁺ has one F₇/Q8 copy on P and its
+  sparsity circuit on S0 with P ⊄ S0, then P ∩ S0 = X, the copy is an F₇ with efx off its centre, X is saturated
+  (degree 3: two copy edges and one circuit edge), and S0 − X is tight. Data: door accounting with links bundled per
+  door (`conjb_mixed_f7f7.py`, `conjb_mixed_copycirc.py`; exact formula, (V) in real-door and small leaf form, sub-webs
+  of L, point deletions with the exact τ drop) leaves survivors for the 11-point F₇+F₇ core (sparse and circuit
+  cases) and for copy + circuit with P ⊄ S0. Both cases stay open. An earlier "infeasible" came from a script bug
+  (a variable overwritten); the in-house Auditor caught it and the claim was withdrawn before merge. Idea credit: the
+  internal idea seat proposed the sub-web families and the (MT) dichotomy.
+
+  Internal audit: pass (PR 4029 re-review; MX3 checked line by line and by an independent enumeration, the degree cap
+  via {x, d} confirmed, the copycirc survivor reproduced; the first version's kill claims were withdrawn after the
+  Auditor found the overwritten minimum).
