@@ -461,4 +461,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   with e, f, x forced, and (S2) forces that number to 0). Data: the per-piece cost bounds alone leave survivors at
   s = 1, 2, 3 (`results/conjb_mixed_copycirc_pieces.log`).
 
-  Internal audit: pending.
+  Internal audit: pass (PR 4034; §15 Hall fix, Lemma B0 and Lemma BP checked, runs reproduced; two wording fixes applied).
