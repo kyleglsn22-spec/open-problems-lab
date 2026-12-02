@@ -188,3 +188,63 @@ S8 with g = {499, 504, 509}.
 - an EDGE3 configuration somewhere in H (`EDGE3.md`, not closed);
 - H = S5 or S8 with its single all-degree-2 edge blown up into a slack-1 piece K. Here |R| = 11 is fixed, K contains
   the edge k1k2k3, and |K| ≥ 18.
+
+## 7. Blown-up blocks are dead (757-53, hand argument, uses F3)
+
+Status: hand argument, **unaudited**. It uses F3 (`STRUCTURE.md`), which the whole atom case assumes, together with T*
+below n, Fact P, Lemma 8 and Theorem 10.
+
+**Lemma BLOW.** Case (B1) of Lemma STAR3 cannot occur, for any block. So, under the strongest census assumption, a
+3-edge cut in a smallest T* atom leaves only the EDGE3 configuration.
+
+*Setting.* In (B1), e_K holds: g = k1k2k3 is an edge of K. So H contains the block B = g + R + pencil on 14 points,
+and K ≠ g. Put K′ = K − {k1, k2, k3} and d_i = deg_K(k_i) ≥ 1. Each edge of K at k_i other than g is
+{k_i, u, v} with u, v ∈ K′ (linearity). Call these edges the *bundle* A_i, with a_i = d_i − 1 edges, and put
+e_att = Σ a_i. Every component of K contains some k_i, so K ≠ g gives e_att ≥ 1. The k_i are pairwise in no common
+minimum transversal of K (c_K = 1 on pairs).
+
+*Proof.*
+1. **Two k's out.** k_i lies in a minimum transversal T of K, so T − k_i covers K − k_i − k_j, and
+   τ(K − k_i − k_j) ≤ τ(K) − 1. It is not τ(K) − 2, because adding k_i and k_j to such a transversal would give a
+   minimum transversal through both. So s(K − k_i − k_j) = 1 − 6 − (d_i + d_j − 1) + 9 = 5 − d_i − d_j. T* gives
+   d_i + d_j ≤ 5.
+2. **The sum is not 5.** Suppose d_i + d_j = 5. Then M0 = K − k_i − k_j has slack 0, so it is a union of b blocks
+   (an isolated point would have slack 3), and τ(K) = 6b + 1. Now look for a transversal {k_i} ∪ T0 with T0 a
+   minimum transversal of M0 that contains k_l (the third point) and meets the pair of every edge of A_j:
+   - The items to place are k_l and the d_j − 1 ≤ 3 pairs. Each item goes to a block that contains it, at most two
+     items per block.
+   - Sparsity of K on a block plus k_j (15 points, at most 13 edges) allows at most one pair inside a single block.
+     So the most any one block is forced to take is k_l plus one pair, which is 2.
+   - With at most 4 items in total, Hall's condition holds for every set of blocks.
+   - Fact P then gives each block a minimum transversal through its assigned points.
+
+   The union covers K: g and A_i through k_i, A_j through the pairs, and M0. It has 6b + 1 = τ(K) points and
+   contains k_i and k_l, which contradicts c_K = 1 on pairs. So d_i + d_j ≤ 4 for every pair.
+3. **Three k's out.** τ(K′) = τ(K) − Δ with Δ ∈ {1, 2, 3}. Δ = 3 would give a minimum transversal through all three
+   k's. So s(K′) = 1 − 9 − (Σ d_i − 2) + 9Δ = 9Δ − 6 − Σ d_i. Since K′ has e_att = Σ d_i − 3 fewer edges than K
+   apart from g, this reads s(K′) + e_att = 9(Δ − 1). As e_att ≥ 1, Δ = 2 and **s(K′) + e_att = 9**.
+4. **The cut between B and K′.** Write ρ(I) for the least extra cost, over τ(K′), of a transversal of K′ that meets
+   the pair of every edge in the bundles A_i, i ∈ I.
+   - A transversal of H restricts to one of B and one of K′. A bundle edge is covered through its k_i or inside K′.
+   - By Fact P, any two of the k's lie in a common minimum transversal of B. Let β = c_B(all three).
+   - So τ(H) = τ(K′) + 6 + min(β, min_i ρ({i})), and s(H) = s(K′) + e_att − 9 min(β, min_i ρ({i})).
+   - Then s(H) ≤ 0 forces ρ({i}) ≥ 1 for each i, so every bundle is non-empty and d_i ≥ 2. With step 2 this gives
+     **d = (2, 2, 2)**: each A_i is a single edge {k_i, u_i, v_i}, e_att = 3 and s(K′) = 6.
+5. **Too many forced points.** ρ({i}) ≥ 1 with a single edge means no minimum transversal of K′ meets {u_i, v_i}, so
+   u_i and v_i are forced in K′. The three pairs are different (two equal pairs would break linearity), so K′ has at
+   least three forced points, at slack 6.
+   - By Lemma 8, forced points spread over two or more components cost at least 3 + 5 = 8 > 6. So they sit in one
+     component M with s(M) ≤ 6.
+   - Theorem 10 then gives s(M) = 6, and F3 allows at most two forced points there. This is a contradiction. ∎
+
+**Data.**
+- Gluing every connected slack-1 class up to 11 points into S1, S5 and S8 in place of g (`glue_test`, not committed)
+  finds no piece K ≠ g whose edge has three pairwise non-co-optimal points. So the lemma is not tested on data, and it
+  rests on the hand argument alone.
+
+**Reading.**
+- Combined with STAR3 and STAR3+: under the strongest census assumption (unseen profiles impossible), every 3-edge cut
+  in a smallest T* atom produces the EDGE3 configuration, i.e. an edge of three degree-2 points with a pencil.
+- What is left for 3-edge cuts:
+  - (i) the census assumption, i.e. the "high cost needs high slack" profile statements, plus disconnected sides;
+  - (ii) EDGE3 itself.

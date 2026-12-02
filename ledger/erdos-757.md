@@ -503,3 +503,9 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   all-degree-2 edge of S5 (≅ MT) or S8. Check: `atom3_star.py` (log `results/atom3_star.log`).
 
   Internal audit: pass (PR 4126; pencil clause added; block list re-derived independently).
+- 2026-12-02: Notes 757-53 (hand argument, uses F3). `aprime/ATOM3.md` §7, Lemma BLOW: case (B1) of STAR3 (a block
+  with its all-degree-2 edge g blown up into a slack-1 piece K ≠ g) is impossible for every block. Steps: deleting two
+  of g's points bounds their degree sum by 4 (Fact P routing); the B/K′ cut formula forces each to have exactly one
+  more edge; the three outer pairs are then forced in K′ at slack 6, against F3. So STAR3's leftover is EDGE3 alone.
+
+  Internal audit: pending.
