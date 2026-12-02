@@ -660,3 +660,19 @@ by deleting one representative point per link from the non-block part N: 9c ≤ 
 e_N(A) ≥ |A|/3 when s ≤ 2. The model stays feasible at s = 1, 2 and 3 (for example s = 1, one link per door,
 c(all) = 1). These bounds do not see the shape of N. The next step is to use the shape of actual slack-1 and
 slack-2 pieces, or a deletion inside N that keeps the forced triple.
+
+## 18. Copy + circuit at s = 1, 2 with one outside piece: realisation test (notes 757-47, data)
+
+Setting: §14, with the outside a single connected non-block piece N of slack s (by Lemma BP this is the case with
+no straddling link and one piece). Every link d a b then has a, b ∈ N, so it is a pair demand on N.
+`conjb_copycirc_realise.py` uses only exact facts: the H⁺ formula min_D τ_F(D) + c(E) = (28 + s + t)/9, the L
+formula min_D τ_{F−efx}(D) + c(E) = (19 + s + t)/9 (s(L) = 6), the condition that 1, 3, 5 are forced in L, the leaf
+form of (V), linearity (distinct pairs), and X saturated (one link at each of 1, 3, 5). Divisibility fixes the
+smallest t: t = 7 at s = 1 and t = 6 at s = 2.
+- **Bounds alone** (any piece): at s = 1, t = 7, 22 of the 35 ways to place the 4 extra links on doors 0, 2, 4, 6
+  are impossible. At s = 2, t = 6, 3 of 20 are.
+- **On actual pieces** (`results/conjb_copycirc_realise_10.log`): no realisation on any connected Q8-free slack-1
+  class (6 classes) or slack-2 class (73 classes) with at most 10 points.
+- Not covered: pieces with 11 or more points (the search took about 80 s per door pattern at 10 points; 12 points
+  did not finish in 2 h), larger t (16 at s = 1, 15 at s = 2), several pieces, and straddling links. This is
+  evidence only.

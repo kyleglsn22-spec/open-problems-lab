@@ -462,3 +462,10 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   s = 1, 2, 3 (`results/conjb_mixed_copycirc_pieces.log`).
 
   Internal audit: pass (PR 4034; §15 Hall fix, Lemma B0 and Lemma BP checked, runs reproduced; two wording fixes applied).
+
+- 2026-12-02: Notes 757-47 (data). `aprime/DOORS.md` §18: realisation test for the copy + circuit case with one
+  outside piece (`conjb_copycirc_realise.py`, log `results/conjb_copycirc_realise_10.log`). Exact formulas for H⁺ and
+  L, forced 1, 3, 5, (V) and linearity rule out 22 of 35 door patterns at s = 1 (t = 7) and 3 of 20 at s = 2 (t = 6)
+  for any piece; no realisation on connected slack-1 (6) or slack-2 (73) classes up to 10 points. Evidence only.
+
+  Internal audit: pass (PR 4040; logs reproduced, bounds-only counts checked independently; L-formula wording fixed).
