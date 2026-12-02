@@ -1,0 +1,5 @@
+n 29 k 3 file circ29_rand_s12.txt samples 2000 seed 4
+9658 ('all', 'sparse', True, 'GCOUNT ineq', True)
+3 ('all', 'sparse', False, 'GCOUNT ineq', True)
+128 ('bad', 'sparse', True, 'gen-R1 hub', True, 'removal improves', True, 'swap improves', True)
+2 ('bad', 'sparse', True, 'gen-R1 hub', True, 'removal improves', True, 'swap improves', False)
