@@ -1,4 +1,4 @@
-# Box-free 2-colourings of the cube: a 16-cube, why doubling stops there, and what a 17-cube would need
+# A box-free 16-cube and the limits of doubling
 
 **Draft, all six parts.** Author: Christopher Gilson (with AI assistance, see Acknowledgements).
 Status: no outside expert has reviewed this yet. Every computational claim links to a script and a log in this
