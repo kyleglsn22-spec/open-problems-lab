@@ -1,14 +1,14 @@
-# command: python3 atom3_ht5_sparse.py ../tight/results/near_tight_classes.log.gz  (slack-1 cells of the near-tight catalogue: (10,7,4), (12,10,5), (17,13,7), (19,16,8))
+# command: python3 atom3_ht5_sparse.py ../tight/results/near_tight_classes.log.gz  (slack-1 cells of the near-tight catalogue: (10,7,4), (12,10,5), (17,13,7), (19,16,8); all Q8-free classes)
 (10, 'HT5 configurations, smallest tight set containing all five', 0) 21
-(10, 'REAL Q8-free classes', 'with HT5') 4
-(10, 'skipped (not REAL or contains Q8)') 1
-(12, 'HT5 configurations, smallest tight set containing all five', 12) 170
-(12, 'REAL Q8-free classes', 'with HT5') 79
-(12, 'REAL Q8-free classes', 'without') 116
-(12, 'skipped (not REAL or contains Q8)') 26
-(17, 'REAL Q8-free classes', 'without') 10
+(10, 'Q8-free classes', 'with HT5') 4
+(10, 'Q8-free classes', 'without') 1
+(12, 'HT5 configurations, smallest tight set containing all five', 12) 187
+(12, 'Q8-free classes', 'with HT5') 87
+(12, 'Q8-free classes', 'without') 132
+(12, 'skipped (contains Q8)') 2
+(17, 'Q8-free classes', 'without') 10
 (19, 'HT5 configurations, smallest tight set containing all five', 12) 32
-(19, 'REAL Q8-free classes', 'with HT5') 16
-(19, 'REAL Q8-free classes', 'without') 762
-(19, 'skipped (not REAL or contains Q8)') 178
+(19, 'Q8-free classes', 'with HT5') 16
+(19, 'Q8-free classes', 'without') 886
+(19, 'skipped (contains Q8)') 54
 gadget-sparse examples (size 0 above): [(10, [(0, 1, 2), (1, 7, 9), (2, 6, 9), (3, 4, 5), (3, 8, 9), (4, 7, 8), (5, 6, 8)], (0, 2, 6), (1, 5)), (10, [(0, 1, 2), (1, 7, 9), (2, 6, 9), (3, 4, 5), (3, 8, 9), (4, 7, 8), (5, 6, 8)], (0, 2, 6), (1, 8)), (10, [(0, 1, 2), (1, 7, 9), (2, 6, 9), (3, 4, 5), (3, 8, 9), (4, 7, 8), (5, 6, 8)], (0, 1, 7), (2, 4)), (10, [(0, 1, 2), (1, 7, 9), (2, 6, 9), (3, 4, 5), (3, 8, 9), (4, 7, 8), (5, 6, 8)], (0, 1, 7), (2, 8)), (10, [(0, 1, 2), (1, 7, 9), (2, 8, 9), (3, 5, 9), (3, 6, 8), (4, 5, 7), (4, 6, 9)], (1, 4, 5), (0, 7))]

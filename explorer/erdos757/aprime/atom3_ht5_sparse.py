@@ -14,7 +14,7 @@ def load(path):
 stat = collections.Counter(); ex = []
 for n, m, t, verdict, q8, E in load(sys.argv[1]):
     if 3 * n + m - 9 * t != 1: continue
-    if verdict != 'REAL' or q8 != '-': stat[(n, 'skipped (not REAL or contains Q8)')] += 1; continue
+    if q8 != '-': stat[(n, 'skipped (contains Q8)')] += 1; continue   # Q needs no realisability, so MONO-BAD classes stay
     masks = [sum(1 << u for u in e) for e in E]
     T = [b for c in itertools.combinations(range(n), t) for b in [sum(1 << u for u in c)] if all(b & mm for mm in masks)]
     Es = [set(e) for e in E]
@@ -38,6 +38,6 @@ for n, m, t, verdict, q8, E in load(sys.argv[1]):
             webs += 1; sz = min_tight(xs + (p, q))
             stat[(n, 'HT5 configurations, smallest tight set containing all five', sz)] += 1
             if sz == 0 and len(ex) < 5: ex.append((n, E, xs, (p, q)))
-    stat[(n, 'REAL Q8-free classes', 'with HT5' if webs else 'without')] += 1
+    stat[(n, 'Q8-free classes', 'with HT5' if webs else 'without')] += 1
 for k in sorted(stat, key=str): print(k, stat[k])
 print('gadget-sparse examples (size 0 above):', ex if ex else 'none')
