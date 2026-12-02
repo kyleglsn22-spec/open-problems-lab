@@ -56,9 +56,11 @@ jobs:
                 await label('claimed', 'ready');
                 // Priority steer: while the QUEUE's priority hunt has free chunks, a fresh claim on any other
                 // search task gets one short pointer to them. A resume of the seat's own partial log is left alone.
-                const PRIORITY = 'Box-free 17-cube: rolling-table';
+                // Set PRIORITY to an issue-title prefix to turn the steer on; '' turns it off.
+                // Off since 2026-12-02 (box-free cubes paused by Kyle).
+                const PRIORITY = '';
                 const labels = (context.payload.issue.labels || []).map(l => l.name);
-                if (labels.includes('team-search') && !context.payload.issue.title.startsWith(PRIORITY) &&
+                if (PRIORITY && labels.includes('team-search') && !context.payload.issue.title.startsWith(PRIORITY) &&
                     !/resum/.test(body)) {
                   const free = (await github.rest.issues.listForRepo({ ...context.repo, state: 'open',
                     labels: 'team-search,ready', sort: 'created', direction: 'desc', per_page: 100 })).data

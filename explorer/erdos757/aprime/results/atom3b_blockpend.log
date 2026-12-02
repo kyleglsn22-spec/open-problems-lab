@@ -1,0 +1,37 @@
+# python3 atom3b_blockpend.py atom3_census.pkl atom3_census_bp.pkl, then python3 atom3b_needs.py atom3_census_bp.pkl g0 | head -2
+S1 0 pieces
+S2 a = 156 P1 = (312, 956) P2 = (478, 556) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S2 a = 277 P1 = (262, 335) P2 = (306, 378) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S2 a = 335 P1 = (262, 306) P2 = (277, 378) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S2 a = 956 P1 = (156, 478) P2 = (312, 556) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S2 4 pieces
+S3 a = 181 P1 = (184, 374) P2 = (187, 362) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S3 a = 187 P1 = (181, 374) P2 = (184, 362) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S3 a = 526 P1 = (396, 744) P2 = (700, 962) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S3 a = 744 P1 = (396, 962) P2 = (526, 700) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S3 4 pieces
+S4 0 pieces
+S5 a = 152 P1 = (304, 920) P2 = (460, 536) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S5 a = 269 P1 = (256, 323) P2 = (296, 364) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S5 a = 323 P1 = (256, 296) P2 = (269, 364) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S5 a = 920 P1 = (152, 460) P2 = (304, 536) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S5 4 pieces
+S6 a = 175 P1 = (88, 177) P2 = (176, 350) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S6 a = 176 P1 = (88, 175) P2 = (177, 350) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S6 a = 547 P1 = (198, 346) P2 = (510, 748) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S6 a = 748 P1 = (198, 547) P2 = (346, 510) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S6 4 pieces
+S7 0 pieces
+S8 a = 384 P1 = (192, 434) P2 = (334, 868) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S8 a = 434 P1 = (192, 334) P2 = (384, 868) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S8 a = 504 P1 = (432, 509) P2 = (499, 550) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S8 a = 509 P1 = (432, 499) P2 = (504, 550) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S8 4 pieces
+S9 a = 164 P1 = (169, 512) P2 = (328, 338) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S9 a = 338 P1 = (164, 169) P2 = (328, 512) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S9 a = 546 P1 = (292, 537) P2 = (555, 682) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S9 a = 555 P1 = (292, 546) P2 = (537, 682) tau 6, slack 8, a b c forced, c = (1, 1, 1, 1, 1, 2, 2)
+S9 4 pieces
+total 24 pieces in Q (16 points, 14 edges, slack 8)
+survivor pairs: 9934 | pair-splits not killed by the census: {(1, -1): 160, (2, 0): 24} | splits needing both sides: 601
+needed side statements: 341 | after removing ones implied by a weaker-hypothesis statement: 68
