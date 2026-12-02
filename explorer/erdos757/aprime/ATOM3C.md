@@ -1,7 +1,7 @@
 # ATOM3C: the EDGE3 hub-degree-0 residues (notes 757-62)
 
 Owner: hard-core thread (handed over by the A′ proof thread on 2026-12-02). Setting and notation from `ATOM3.md` §9(b)
-and §12. All statements here are **hand arguments, unaudited** until this file's audit. Q = the Q8-free members of C
+and §12. §§1–3 (757-62) passed the in-house audit (PR 4207); §§4–5 (757-63) are **unaudited**. Q = the Q8-free members of C
 (no realisability filter). They use T\* below n, F3, Lemmas 8, 9 and 14 and Theorem 10 (`README.md`), and the atom's
 lack of leaves and of 1- and 2-edge cuts.
 
@@ -111,7 +111,44 @@ lie on two x-edges, so it need not be a leaf of H. Where the bound is 8 the isol
 | (ii) d = (2,2,1) | one component at s = 6 plus blocks | Lemma 9 equality |
 | (ii) d = (2,2,2) | s = 5 | open |
 
-Two of the five cases are now the same equality statement as `ATOM3.md` §8 (E4). A characterisation of the equality
-cases of F+ (k ≥ 3) and of Lemma 9 on at least 22 points would close those, and the s(H) = −1 star case of §8 along
-with them. Data (`ATOM3.md` §12): there is no e2 = 0 triple up to 17 points, and the only e2 = 1 triple extends to
+Two of the five cases are F+ (k ≥ 3) equality statements. §4 below shows that the s(H) = −1 star case of §8 needs no
+such statement (it is vacuous), and §5 shows that "equality only on small webs" is false, so these residues need the
+x-edge structure, not size. Data (`ATOM3.md` §12): there is no e2 = 0 triple up to 17 points, and the only e2 = 1 triple extends to
 block S1.
+
+## 4. Lemma E4 of `ATOM3.md` §8 is vacuous: the star case at s(H) = −1 cannot occur (757-63, hand argument)
+
+**Lemma C4.** In the setting of `ATOM3.md` §8 with s(B) = 4, the configuration of Lemma E4 does not exist.
+
+*Proof.* Steps 1–4 of E4's proof give deg_B(y) = 0, M = B − y with s(M) = 1, x's pairwise in no common minimum
+transversal of M, the triangle edges x1x2a, x1x3b, x2x3c, and d = (2, 2, 2). So the edges of M are those of
+M′ = M − {x1, x2, x3} plus the three triangle edges, and nothing else.
+- Let T0 be any minimum transversal of M′. Then T0 ∪ {x1, x2} covers all three triangle edges, so it is a transversal
+  of M with τ(M′) + 2 points through two x's.
+- Two x's lie in no common minimum transversal of M, so τ(M) < τ(M′) + 2, i.e. Δ = τ(M) − τ(M′) ≤ 1.
+- Then s(M′) = s(M) − 9 − 3 + 9Δ ≤ 1 − 12 + 9 = −2. M′ is in Q (a sub-web of H) and has n − 7 points, so T\* gives
+  s(M′) ≥ 0. Contradiction. ∎
+
+The slip in E4 was step 5, which allowed Δ = 2. Step 4's own remark that deleting two x's drops τ by exactly 1 already
+says Δ = 1. **So the s(H) = −1 star leftover of §§5–8 is closed, conditional only on what steps 1–4 of E4 use** (F3,
+T\* below n, Fact P, Lemmas 8, 11, 12, Theorem 10). It no longer needs Conjecture B at equality.
+
+## 5. Slack 7 with three forced points is not confined to small webs (757-63, data)
+
+`atom3c_eq7.py` lists every connected member L of Q with s(L) = 7 and k ≥ 3 forced points, by full enumeration
+(`forced_vertices.py`'s generator) up to 11 points (log `results/atom3c_eq7_11.log`), and adds the 27-point witness
+of the `f3_hunt.py` run (`README.md`, data list). Data only, unaudited.
+- **Up to 11 points: 14 classes,** 2 on 7 points (the two 7-point trees) and 12 on 9 points (7 edges each, the
+  sparsity maximum n − 2, τ = 3). No class on 8, 10 or 11 points; that is forced by arithmetic, since 3n + m ≡ 7
+  (mod 9) with (n − 1)/2 ≤ m ≤ n − 2 has no solution there. The next possible sizes are 12 (m = 7), 14, 15 and 16.
+- **The 27-point witness** has m = 25, τ = 11, s = 7 and forced points 1, 24, 26.
+- **Every one of them passes every local test we have.** Each forced triple is blocked (two of its points share an
+  edge, or L + abc ∉ Q), so it meets Conjecture B's hypothesis and E4's "moreover" clause. For each triple the full
+  7-point triangle gadget of `ATOM3.md` §8 can be attached keeping the result in Q. And every two forced points lie in
+  a transversal with τ(L) + 1 points (the conclusion of Lemma C3).
+
+**Consequence.** Statements like "a connected member of Q with three forced points at slack 7 has at most 21 points"
+are **false** (the 27-point witness). Earlier wording that the equality cases of Conjecture B are the 7-point trees
+was also wrong: the 9-point classes are equality cases. Residue (i) and the (2,1,1) case (§§1–2) therefore cannot be
+closed by size. What they have beyond these webs is the x-edge structure: unmeetable **pairs** rather than forced
+points, the pairs' x-edges, and the atom's cut conditions. Those are the next things to use.
