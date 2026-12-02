@@ -11,7 +11,7 @@ so that no box `{x₁,x₂} × {y₁,y₂} × {z₁,z₂}` is monochromatic, and
 of `[16]³`; in their notation, `m(n) = 0` for every `n ≤ 16`. The construction doubles an `8 × 8 × 8` array that is
 affine on no box, and we prove that no such array exists beyond side 8, so doubling cannot go further; the same
 argument shows that no box-free cube larger than 16 is doubled even on two axes. We also show,
-by an exhaustive computer check, that a box-free 17-cube cannot contain a doubled 16-cube, and we record which
+by an exhaustive computer check (SAT verdicts, no certificates yet), that a box-free 17-cube cannot contain a doubled 16-cube, and we record which
 symmetries and search routes a 17-cube is now known to avoid.
 
 ---
@@ -43,8 +43,8 @@ A box-free 11-cube was then posted publicly with a Lean proof [J]. It is diagona
 Problem 1, refutes the conjecture, and gives `N ≥ 11`. **That 11-cube is not ours.** We later found an 11-cube
 with extra symmetry (9 bits) independently (§2.1), after [J] was public.
 
-Write `m(n)` for the least number of monochromatic boxes in a 2-colouring of `[n]³`, as in [AM]. Their Problem 2
-records `m(n)` as unknown from `n = 12` on. Our 16-cube shows **`m(n) = 0` for every `n ≤ 16`**, which settles the
+Write `m(n)` for the least number of monochromatic boxes in a 2-colouring of `[n]³`, as in [AM]. [AM] note (under their
+Problem 2) that `m(12), m(13), …` are unknown. Our 16-cube shows **`m(n) = 0` for every `n ≤ 16`**, which settles the
 values `m(12), …, m(16)`.
 
 ### 1.3 Why the ceiling is 20
@@ -150,7 +150,7 @@ also a closed formula. Identify `[8]` with the field `F₈ = F₂[t]/(t³ + t + 
 is affine on no box (checked over all boxes). Doubling it gives a **box-free 16-cube**, checked by brute force and
 in Lean, and restricting gives a 15-cube. So **`16 ≤ N ≤ 20`**. The same rule in two dimensions doubles a `2 × 2` array
 with an odd number of 1s (which is affine on no rectangle) into a `4 × 4` grid with no monochromatic rectangle, the
-true maximum in the plane; no `3 × 3` array is affine on no rectangle, so in two dimensions doubling also stops
+true maximum in the plane [FGGP]; no `3 × 3` array is affine on no rectangle, so in two dimensions doubling also stops
 exactly at the answer.
 
 The 16-cube is perfectly balanced: every line has exactly 8 red points, so its slot-matrix total is the minimum
@@ -317,7 +317,8 @@ found, and none was ruled out.**
   already average about 89% of `z(16) = 67` (largest slot 96%). So small stacks are unlikely to exclude 17.
 - *Growing a 17 × 17 × m box from a 16-cube.* Keeping a `16 × 16 × m` piece of one of our three 16-cubes and adding
   one new row and one new column succeeds for `m = 7` on 8 of the 9 (cube, axis) choices (`m = 6` on the last), and
-  failed for `m = 8` in each of 30 random choices of the 8 levels for every cube and axis. A plain solver with no seed finds nothing even for `m = 7` within 15 minutes, so
+  failed for `m = 8` in each of 30 random choices of the 8 levels on all 8 (cube, axis) choices that reached `m = 7`
+  (`m = 8` was not tried on the ninth). A plain solver with no seed finds nothing even for `m = 7` within 15 minutes, so
   the longest `17 × 17 × m` box we know has `m = 7`.
 - *A freedom curve.* We measured how many random pre-filled cells a cube of each side tolerates before it can no
   longer be completed (half the trials succeed at about `4n²` cells for sides 7 to 9; side 10 had solver timeouts). The curve declines smoothly, with no visible cliff, so it
@@ -392,10 +393,10 @@ problem and for correspondence. The box-free 11-cube of [J] predates our work an
 
 - [AM] J. F. Alm and A. Miller, "Constructive and computational methods for extremal and near-extremal box
   colorings", arXiv:2611.19635 (14 November 2026).
-- [CFP] J. Cooper, S. Fenner and S. Purewal, "Monochromatic boxes in colored grids", SIAM J. Discrete Math. 25
-  (2011). *(Details to be checked.)*
+- [CFP] J. Cooper, S. Fenner and S. Purewal, "Monochromatic boxes in colored grids", SIAM J. Discrete Math. 25(3)
+  (2011), 1054–1068.
 - [FGGP] S. Fenner, W. Gasarch, C. Glover and S. Purewal, "Rectangle free coloring of grids", arXiv:1005.3750
-  (2010). *(Details to be checked.)*
+  (2010).
 - [J] GitHub user Jac0xb, `alm-miller-box-free-colorings-lean` (28 November 2026): a box-free 11-cube with a Lean
   proof.
 - [Z] Zarankiewicz numbers: `z(16), …, z(20) = 67, 74, 81, 88, 96` as recomputed in [T] (R. K. Guy's earlier table

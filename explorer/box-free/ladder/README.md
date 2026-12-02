@@ -5,7 +5,8 @@
 - `seeded2.py CUBE 30`: keep a 16 × 16 × m piece (m random levels, any axis) of a known 16-cube and ask for one new
   row and one new column. `seeded.log`: for `cube16.txt` (doubled), `extend/cube16_nondoubled.txt` and
   `extend/ext_12_0_4-4-4.txt`, m = 7 is reached on 8 of the 9 (cube, axis) choices (for `ext_12_0_4-4-4.txt` axis 0 only m = 6
-  within the 30 tries), and no try succeeds at m = 8 (30 random level choices each; not exhaustive).
+  within the 30 tries), and no try succeeds at m = 8 on any of the 8 choices that reached m = 7 (30 random level choices each; not exhaustive;
+  m = 8 was not tried for `ext_12_0_4-4-4.txt` axis 0, since the script stops at the first failing m).
 - `box17x17x7.txt`: a box-free 17 × 17 × 7 colouring (from `witness7.py`, seed `cube16_nondoubled.txt`, levels
   2, 4, 6, 9, 11, 13, 15); 0 monochromatic boxes by brute force.
 
