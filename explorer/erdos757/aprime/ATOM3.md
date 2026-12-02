@@ -386,8 +386,8 @@ that only looks near the gadget can close this case. It needs n ≥ 29, or input
 - each x_i lies in a minimum transversal that meets {p, q};
 - no minimum transversal that meets {p, q} holds two x's.
 
-Then the hub-degree-1 case at s(H) = 0 is impossible in an atom exactly when **every HT5 web has at most 24 points**
-(n = |M| + 4 ≥ 29). Conjecturally, HT5 webs are exactly the 10-point block remnants. This is a "point hard triple"
+Then the hub-degree-1 case at s(H) = 0 is impossible in an atom **if every HT5 web has at most 24 points**
+(n = |M| + 4 ≥ 29). Only this direction is shown. A weaker target also suffices: HT5′, which is HT5 plus facts 2 and 5. Conjecturally, HT5 webs are exactly the 10-point block remnants. This is a "point hard triple"
 statement at slack 1: the six triples {x_i, x_j, r}, r ∈ {p, q}, never lie together in a minimum transversal.
 
 **Data** (`atom3_ht5.py`, `results/atom3_ht5.log`): among all 6,946 connected Q8-free classes up to 11 points, the

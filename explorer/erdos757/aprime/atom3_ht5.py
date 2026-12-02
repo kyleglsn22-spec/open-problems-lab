@@ -1,6 +1,7 @@
 """ATOM3.md section 10: connected slack-1 classes carrying the hub-degree-1 profile on five points x1, x2, x3, p, q.
 usage: python3 atom3_ht5.py CLASSES.pkl"""
 import pickle, itertools, collections, sys
+if len(sys.argv) < 2: sys.exit(__doc__)
 cls=pickle.load(open(sys.argv[1],'rb'))   # connected Q8-free classes, e.g. from make_classes_pkl.py 11
 def mts(n,E):
     for k in range(n+1):
