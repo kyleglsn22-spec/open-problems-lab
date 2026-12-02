@@ -14,7 +14,7 @@ Constraints: as in conjb_mixed_f7f7.py ((c), (V), (F), (FP), (P), (MT), (X), (EQ
        with the exact drop j. With U = {x, d} these cap every door d at degree 8, so MAXM = 8 does not bind.
 No Lemma V2 is used (a pair meeting both obstructions would need a point of S1, which is outside the model).
 Ablations: noeq noF noFP noP noMT noX; relax replaces -2 by +6.
-usage: python3 conjb_mixed_copycirc.py [L] [delK] [s=N] [blocks0] [no...] [relax]   |   python3 conjb_mixed_copycirc.py mx3
+usage: python3 conjb_mixed_copycirc.py [L] [delK] [s=N] [blocks0] [pieces] [no...] [relax]   |   python3 conjb_mixed_copycirc.py mx3
 """
 import itertools, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -123,6 +123,22 @@ def solve(fix_s=None, sub=None, xforced=True, dele=0):
         # the three X links (pair demands, never hard) and every other block at most two demands (Fact P). So C = 0.
         zb = m.NewBoolVar(""); m.Add(s == 0).OnlyEnforceIf(zb); m.Add(s >= 1).OnlyEnforceIf(zb.Not())
         for E in Es: m.Add(C[E] == 0).OnlyEnforceIf(zb)
+    if 'pieces' in sys.argv[1:]:
+        # Outside split (DOORS.md section 17): R = 14-point blocks + one part N of slack s. A link is block-only when
+        # all its outside points lie in blocks; those cost 0 (step 2-5 of Lemma B0 with N added: the count
+        # lambda(W) <= 2|W| + [B in W] is unchanged). The other links (N-links, Mn[d] at door d) get one representative
+        # point in N each; forcing the set A of representatives costs c <= tau(N - A) + |A| - tau(N), and N - A is a
+        # sub-web of L, so 9c <= s + 6|A| - e_N(A). For s <= 2, N has no isolated point, so e_N(A) >= |A|/3.
+        Mn = {d: m.NewIntVar(0, MAXM, "") for d in DOORS}
+        for d in DOORS: m.Add(Mn[d] <= M[d])
+        zb = m.NewBoolVar(""); m.Add(s == 0).OnlyEnforceIf(zb); m.Add(s >= 1).OnlyEnforceIf(zb.Not())
+        sm = m.NewBoolVar(""); m.Add(s <= 2).OnlyEnforceIf(sm); m.Add(s >= 3).OnlyEnforceIf(sm.Not())
+        for E in Es:
+            kn = sum(Mn[d] for d in E)
+            m.Add(C[E] <= kn)
+            m.Add(9 * C[E] <= s + 6 * kn)
+            m.Add(27 * C[E] <= 3 * s + 17 * kn).OnlyEnforceIf(sm)
+        m.Add(sum(Mn.values()) == 0).OnlyEnforceIf(zb)
     hits = []
     for D in Es:
         E = tuple(d for d in DOORS if d not in D)

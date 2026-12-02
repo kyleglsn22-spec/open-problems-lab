@@ -46,7 +46,8 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
     pieces.
   - **Copy + circuit with P ⊄ S0**, in the shape fixed by MX3 (`DOORS.md` §14). Lemma B0 (`DOORS.md` §16) kills
     s = 0: the outside is all blocks, the circuit side sits in one block that is filled by the three X links, and no
-    link costs anything. Left: s ≥ 1, where the accounting still has a survivor at s = 1.
+    link costs anything. Left: s ≥ 1, where the accounting still has a survivor at s = 1. Lemma BP (`DOORS.md` §17): unless a link
+    straddles a block and a non-block piece, there are no blocks at all.
   - **The atom case** of `STRUCTURE.md` (29 or more points).
   - Withdrawn on 2026-12-02: a script bug (an overwritten variable) had made the last two items look closed. The
     in-house Auditor caught it before merge (`DOORS.md` §13).

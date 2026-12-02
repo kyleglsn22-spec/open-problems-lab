@@ -456,5 +456,9 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   B, 2 elsewhere) gives B exactly the three X pair demands; no block has a hard set of three pair demands
   (`conjb_block_demands.py`), so every C is 0 and D = ∅ breaks the exact formula. Model check:
   `results/conjb_mixed_copycirc_blocks0.log`.
+  `DOORS.md` §17, Lemma BP: in the same case, if no link joins a block to a non-block piece, the outside has no
+  blocks (delete all blocks: τ drops by exactly 6 per block, so L minus the blocks has slack 6 − (links to blocks)
+  with e, f, x forced, and (S2) forces that number to 0). Data: the per-piece cost bounds alone leave survivors at
+  s = 1, 2, 3 (`results/conjb_mixed_copycirc_pieces.log`).
 
   Internal audit: pending.
