@@ -538,3 +538,38 @@ through an X point. No Lemma V2 is available here, because a pair meeting both o
 What §14 does give is the structure: in this case the copy is an F₇ with efx off its centre, it meets the circuit
 exactly in X, and X is saturated. The circuit side S1 is tight: S0 spans efx, the three X links and e[S1] edges, so e[S1] = |S1| − 2. The
 three X links are its only connection to X.
+
+## 15. Hard triples, and the 11-point core split into blocks (notes 757-45, data)
+
+**Hard-triple census** (idea seat's HT-1, HT-2, HT-4; `conjb_ht_census.py`, logs `results/conjb_ht_census_*.log`).
+Setting: the Q8-free slack-2 classes of the near-tight list, at 15 and 17 points.
+- A *pair* is two points not inside an edge that meet some minimum transversal. A triple of distinct pairs is *hard*
+  when no minimum transversal meets all three. S is the set of the six (or fewer) points involved.
+- **Shapes** (`shapes`). At 17 points there are 15,438 hard triples:
+  - "prism" B: two disjoint edges, and every pair meets both of them. 10,202 triples.
+  - "F₇ minus a line" A: an edge meeting each pair, plus a centre outside S whose lines join each point of that edge
+    to a non-partner. 3,832 triples.
+  - other triples with an edge meeting all three pairs: 1,320.
+  - no such edge: 36.
+  - |S| < 6: 48.
+
+  At 15 points the counts are 90 / 32 / 32. No hard triple contains two pairs without a common minimum transversal.
+- **Dense sets** (`dense`). Write f(Y) = e[Y] − |Y|; sparsity says f ≤ −2. Every hard triple lies in a set Y with
+  **f(Y) ≥ −3 and |Y| ≤ 10**. For A and B this is usually S plus one point carrying 4 edges, i.e. (7, 4).
+- **Band test** (`band`). Two hard triples sharing two pairs always lie in one common dense set: f(Y ∩ Y′) = f(Y ∪ Y′),
+  equal to −3 (1,648 cases) or −2 (76). So do the longest chains found (length up to 4).
+  - The idea seat's "band" argument needed the intersections at ≤ −4 and the unions to grow, so it is **dead as
+    stated**.
+  - What remains is an observation, not a lemma: runs of hard triples share one set of at most 10 points with f ≥ −3.
+    The F₇ t = 6 pattern needs six hard triples on six pairs, which is 12 points if the pairs are disjoint. Up to 17
+    points the data never shows more than four hard triples on six pairs (R-2).
+
+**The 11-point core with blocks split off** (`conjb_mixed_f7f7.py ... blocks`, sparse case only; idea seat).
+- By (S1) every non-block piece has slack ≥ 1, so the outside is (14-point blocks) + a part N of slack s.
+- K is a tight set of H⁺, so a piece with k links has k ≤ |piece| − e[piece]. A block (14 points, 12 edges) therefore
+  takes at most 2 links, and by Fact P they cost nothing. So C counts only links to N, and s = 0 means N is empty.
+- Added bound, from deleting one representative point per link from N: 9c ≤ s + 6|A| − e(A), with e(A) ≥ |A|/3.
+- **Result** (`results/conjb_mixed_f7f7_blocks.log`): every s = 0 profile dies. By hand: with N empty all C vanish, and
+  D = ∅ gives a(∅) + t = 42 − 9τ(K) + t = 6 + t > −2, since τ(K) = 4. But the model stays feasible. The
+  profile logged has s = 4. The core stays open. A per-piece model with realisation on actual slack-1/2 pieces would be
+  the next step.
