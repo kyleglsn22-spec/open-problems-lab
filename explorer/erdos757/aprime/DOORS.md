@@ -566,10 +566,17 @@ Setting: the Q8-free slack-2 classes of the near-tight list, at 15 and 17 points
 
 **The 11-point core with blocks split off** (`conjb_mixed_f7f7.py ... blocks`, sparse case only; idea seat).
 - By (S1) every non-block piece has slack ≥ 1, so the outside is (14-point blocks) + a part N of slack s.
-- K is a tight set of H⁺, so a piece with k links has k ≤ |piece| − e[piece]. A block (14 points, 12 edges) therefore
-  takes at most 2 links, and by Fact P they cost nothing. So C counts only links to N, and s = 0 means N is empty.
+- K is a tight set of H⁺. So for any set W of b′ blocks, the links lying inside K ∪ W number at most
+  Σ(|B| − e[B]) = 2b′, where a link lies inside when all its outside points are in W. That includes one-door links
+  whose two outside points sit in two different blocks.
+- Links with every outside point in blocks therefore cost nothing. Assign each one to a block holding one of its
+  outside points, at most 2 per block; Hall's condition is exactly the count above (as in Lemma K2). Then Fact P
+  gives each block a minimum transversal through the assigned points.
+- So with N empty (s = 0), every C vanishes. For s ≥ 1 the model lets C count only links meeting N. That is
+  a relaxation, since a link with one outside point in a block and one in N is treated loosely; the Auditor notes a
+  per-piece model must handle such links explicitly.
 - Added bound, from deleting one representative point per link from N: 9c ≤ s + 6|A| − e(A), with e(A) ≥ |A|/3.
-- **Result** (`results/conjb_mixed_f7f7_blocks.log`): every s = 0 profile dies. By hand: with N empty all C vanish, and
+- **Result** (`results/conjb_mixed_f7f7_blocks.log`): every s = 0 profile dies. By hand: all C vanish, and
   D = ∅ gives a(∅) + t = 42 − 9τ(K) + t = 6 + t > −2, since τ(K) = 4. But the model stays feasible. The
   profile logged has s = 4. The core stays open. A per-piece model with realisation on actual slack-1/2 pieces would be
   the next step.

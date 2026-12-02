@@ -446,3 +446,10 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
 
   Internal audit: pass (PR 4033; all three census logs reproduced, an independent count agrees, s = 0 and the s = 4
   survivor confirmed).
+- 2026-12-02: Notes 757-46. `aprime/README.md` open-items list consolidated: one place that says what of the F3
+  attack is closed (with PRs) and what is left, each open item with what was tried and why it stopped. Data: point
+  deletions with the exact τ drop added to the single-copy accounting kill none of the 35 F₇ and 6 Q8 cases
+  (`conjb_doorlp_del.py`). `DOORS.md` §15: the free-block-links step now covers links that straddle two blocks (Hall
+  with capacity 2, as in Lemma K2), following the Auditor's caveat.
+
+  Internal audit: pending.
