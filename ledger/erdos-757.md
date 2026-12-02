@@ -474,4 +474,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   block to a non-block piece, the outside has no blocks; and every block meeting a link carries at least 3 links. Same
   proof as Lemma BP (§17), with the count λ(W) ≤ 2|W| of §15. The circuit case of the core is not covered.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 4048; sparsity count, Hall step and slack bookkeeping checked; no fixes).
