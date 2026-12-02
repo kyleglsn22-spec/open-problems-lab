@@ -34,8 +34,9 @@ forced points (those of P1 ∪ P2 ∪ P3).
 1. P1 ≠ P2 gives at least three distinct forced points.
 2. **All forced points lie in one component.** By Lemma 8, a component with one forced vertex v has slack
    ≥ 3 + d(v) + nb ≥ 4, unless it is the single vertex v. A component with two or more forced vertices has slack ≥ 5.
-   The forced points are points of x-edges. An isolated point of M′ on an x-edge would be a leaf of H, and H is
-   leafless. So splitting the forced points over two components costs ≥ 4 + 5 > 7 = s(M′).
+   An isolated point of M′ is forced and its component has slack 3. (It need not be a leaf of H: a point can lie on
+   two x-edges, which linearity allows.) With at least three forced points, any split over two or more components
+   costs at least min(3 + 5, 3 + 3 + 3, 4 + 5) = 8 > 7 = s(M′).
 3. Let M′₀ be that component. It is connected, in Q, smaller than H, and has ≥ 3 forced points. Theorem 10 gives
    s(M′₀) ≥ 6, and F3 excludes 6, so s(M′₀) = 7. Every other component therefore has slack 0, so it is a block.
 4. **No other component.** Let X be another component (a block). Its points are not forced, so X contains no point of
@@ -48,7 +49,7 @@ forced points (those of P1 ∪ P2 ∪ P3).
 - N ∈ Q. It is linear because the pairs lie in no edge of M′ and are distinct. It is sparse because each new point
   brings one edge. It has no F₇ or Q8 copy through a point of degree 1.
 - N has n − 5 < n points, and its component containing z_i is not a block (z_i is a leaf). So T\* gives s(N) ≥ 1.
-- s(N) = 7 + 6 + 2 − 9(τ(N) − τ(M′)), so τ(N) = τ(M′) + 1.
+- s(N) = 7 + 8 − 9(τ(N) − τ(M′)) (two new points and two new edges add 8), so τ(N) = τ(M′) + 1.
 - A transversal T of N with τ(M′) + 1 points avoids both z's. If it contained both, T minus them would cover M′ with
   τ(M′) − 1 points. If it contained only z_i, then T − z_i would be a minimum transversal of M′ meeting P_j.
 - So T ⊆ V(M′), and T meets P_i and P_j. ∎
@@ -66,9 +67,16 @@ unmeetable. If d_l = 2, with pairs Q_l1 and Q_l2, no minimum transversal of M′
 distinct pairs (linearity), and no pair lies in an edge of M′. Write d sorted decreasingly.
 
 The component argument of Lemma C2 applies whenever there are at least three distinct forced points: by Lemma 8,
-splitting them costs ≥ 4 + 5 = 9, since no forced point is isolated (H is leafless).
+splitting them costs at least min(3 + 5, 3 + 3 + 3, 4 + 5) = 8. An isolated point of M′ is forced with slack 3; it can
+lie on two x-edges, so it need not be a leaf of H. Where the bound is 8 the isolated case is handled separately below.
 
 - **d = (1, 1, 1), s(M′) = 8.** Three unmeetable pairs give ≥ 3 distinct forced points, all in one component M′₀.
+  - **No forced point is isolated.** Suppose p is isolated in M′. Every x-edge pair is forced, so p lies on two x-edges,
+    say with Q1 = {p, q1} and Q2 = {p, q2}, and q1 ≠ q2 by linearity. The rest R of M′ has slack ≤ 8 − 3 = 5 and
+    contains q1 and q2. If q1 and q2 lie in different components of R, the cost is ≥ 3 + 3 = 6 > 5. If Q3 = {q1, q2},
+    then q1 and q2 are forced and not co-edged in one component, and Lemma 9 gives ≥ 6 > 5. Otherwise Q3 brings a
+    third forced point of R (it cannot contain p together with q1 or q2, by linearity), and Theorem 10 or splitting
+    gives ≥ 6 > 5. So no point is isolated, and the forced points all lie in one component M′₀.
   - Theorem 10 and F3 give s(M′₀) ≥ 7, so every other component has slack ≤ 1 and contains no forced point.
   - Such a component meets no x-edge, because every x-edge's pair is forced and so lies in M′₀. Then H would be
     disconnected. So **M′ is connected at slack 8 with three unmeetable pairs**.
@@ -79,8 +87,14 @@ splitting them costs ≥ 4 + 5 = 9, since no forced point is isolated (H is leaf
   s(M′₀) = 7 and the other components are blocks with no forced point.
   - Such a block can meet only x1's two edges, which would be a ≤ 2-edge cut.
   - So **M′ is connected at the F+ bound** (slack 7, ≥ 3 forced points): the same statement as residue (i).
-- **d = (2, 2, 1), s(M′) = 6.** Q3 is unmeetable. Its two points are forced, lie in one component (else the cost is
-  ≥ 4 + 4 = 8), and are not co-edged.
+- **d = (2, 2, 1), s(M′) = 6.** Q3 is unmeetable. Its two points c and c′ are forced and not co-edged.
+  - **They are not both isolated.** If they were, the rest of M′ has slack 6 − 3 − 3 = 0, so it is a union of blocks.
+    In a union of blocks every point lies in a minimum transversal, and by Fact P (and independence across blocks)
+    any two points lie in a common one. So a pair meets a minimum transversal of M′ iff it contains a block point, and
+    two such pairs are met together. Hence for each of x1 and x2 one of its two pairs has no block point, so that pair
+    is {c, c′} = Q3. That contradicts the distinctness of the pairs (linearity).
+  - They lie in one component: one isolated plus one elsewhere costs ≥ 3 + 4 = 7 > 6, and two non-isolated
+    components cost ≥ 4 + 4 = 8.
   - Lemma 9 on that component gives slack ≥ 6, so it has slack exactly 6 and the other components are blocks.
   - **This is Lemma 9 at equality.** Lemma 9 is sharp on small webs, so this case needs extra input: the x1/x2
     bundles, or the cut structure, since the blocks can meet up to four x-edges.
