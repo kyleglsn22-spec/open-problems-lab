@@ -1,6 +1,6 @@
 # Doubling on two axes: no cube of side 18 or more
 
-Status: **paper proof, not yet audited** (written during the independent review of `papers/box-free-cubes/draft.md`,
+Status: **paper proof, internal audit PASS** (review on PR 4208; written during the independent review of `papers/box-free-cubes/draft.md`,
 2026-12-02). Small solver probes at the end are experiments, no claim.
 
 `counting.md` (BF-6) shows that a cube doubled on all three axes has side at most 16. This note asks the same
@@ -58,7 +58,8 @@ in `counting.md`, and the determinant argument there ("k = 9 is impossible") app
 after sign changes of rows the ±1 matrix `M'` of the level satisfies `M'M'ᵀ = 8I + J`, so `det(M')² = 2²⁴·17`, not a
 square. Contradiction. ∎
 
-**Corollary 3.** No box-free cube of side `n ≥ 18` is doubled on two axes.
+**Corollary 3.** No box-free cube of side `n ≥ 18` is doubled on two axes. Since a doubled side is even, a box-free
+cube doubled on two axes has side at most 16.
 
 *Proof.* A side-`n` cube doubled on two axes has `n = 2k` with `k ≥ 9`. Restrict the block to 9 residues on each
 doubled axis and to any 18 levels (`n ≥ 18`). The restriction is a block for `[18] × [18] × [18]`, and by Lemma A
@@ -74,8 +75,8 @@ BF-6 is the special case of a cube doubled on all three axes.
   (arXiv 2611.19635, Lemma 4.1). So one-axis doubling adds nothing to their bound, and stays open up to 20.
 - **What is left open.** Theorem 2 allows a box-free `18 × 18 × 17` doubled on two axes (`36·9 = 324 ≤ 340`). Such a
   brick would contain a box-free 17-cube. The block has `9·9·17 = 1,377` unknowns.
-- **Alm's conjecture.** Corollary 3 proves "a box-free 2n-cube forces an affine-box-free n-block" for cubes doubled
-  on two axes (there are none with `2n ≥ 18`).
+- **Alm's conjecture** ("a box-free 2n-cube forces an affine-box-free n-block"). By Corollary 3 there is no
+  two-axis-doubled box-free cube with `2n ≥ 18`, so two-axis doubling cannot produce a counterexample in that range.
 
 ## Probes (experiments, CaDiCaL 1.5.3 via PySAT, `two_axis.py k m cap [shift]`)
 
