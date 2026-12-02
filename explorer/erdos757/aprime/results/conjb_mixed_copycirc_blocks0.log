@@ -1,0 +1,18 @@
+== L del2 blocks0 s=0
+sub-webs: L
+deletions up to size 2
+fixed s: 0 | blocks0: True
+INFEASIBLE
+
+real	0m0.572s
+user	0m0.863s
+sys	0m0.048s
+== L del2 blocks0 (s free)
+sub-webs: L
+deletions up to size 2
+fixed s: None | blocks0: True
+{'s': 1, 'm': {0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1}, 'x': [], 'c(all)': 1}
+
+real	0m5.020s
+user	0m5.676s
+sys	0m0.113s

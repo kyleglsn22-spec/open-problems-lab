@@ -426,3 +426,60 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   Internal audit: pass (PR 4027; K2 and XD checked line by line, the 114 labelled unions and 4 classes reproduced by an
   independent enumeration, the degree-4 kill confirmed on all 96 labelled 10-point unions; the q8q8 forced count was
   then tightened to one point per door, same result).
+- 2026-12-02: Notes 757-44 (`aprime/DOORS.md` §13–§14). **Lemma MX3:** if H⁺ has one F₇/Q8 copy on P and its
+  sparsity circuit on S0 with P ⊄ S0, then P ∩ S0 = X, the copy is an F₇ with efx off its centre, X is saturated
+  (degree 3: two copy edges and one circuit edge), and S0 − X is tight. Data: door accounting with links bundled per
+  door (`conjb_mixed_f7f7.py`, `conjb_mixed_copycirc.py`; exact formula, (V) in real-door and small leaf form, sub-webs
+  of L, point deletions with the exact τ drop) leaves survivors for the 11-point F₇+F₇ core (sparse and circuit
+  cases) and for copy + circuit with P ⊄ S0. Both cases stay open. An earlier "infeasible" came from a script bug
+  (a variable overwritten); the in-house Auditor caught it and the claim was withdrawn before merge. Idea credit: the
+  internal idea seat proposed the sub-web families and the (MT) dichotomy.
+
+  Internal audit: pass (PR 4029 re-review; MX3 checked line by line and by an independent enumeration, the degree cap
+  via {x, d} confirmed, the copycirc survivor reproduced; the first version's kill claims were withdrawn after the
+  Auditor found the overwritten minimum).
+- 2026-12-02: Notes 757-45 (`aprime/DOORS.md` §15, data). Hard-triple census on the slack-2 classes (15, 17 points;
+  idea seat's HT-1/2/4, `conjb_ht_census.py`): shapes (prism 10,202, F₇-minus-a-line 3,832, other 1,404 at 17 points),
+  every hard triple lies in a set Y with e[Y] − |Y| ≥ −3 and |Y| ≤ 10, and hard triples sharing two pairs share that
+  set, so the idea seat's band argument is dead as stated. The 11-point F₇+F₇ core with 14-point blocks split off
+  (sparse case): s = 0 dies, s ≥ 1 survives; still open.
+
+  Internal audit: pass (PR 4033; all three census logs reproduced, an independent count agrees, s = 0 and the s = 4
+  survivor confirmed).
+- 2026-12-02: Notes 757-46. `aprime/README.md` open-items list consolidated: one place that says what of the F3
+  attack is closed (with PRs) and what is left, each open item with what was tried and why it stopped. Data: point
+  deletions with the exact τ drop added to the single-copy accounting kill none of the 35 F₇ and 6 Q8 cases
+  (`conjb_doorlp_del.py`). `DOORS.md` §15: the free-block-links step now covers links that straddle two blocks (Hall
+  with capacity 2, as in Lemma K2), following the Auditor's caveat.
+  `DOORS.md` §16, Lemma B0: in the copy + circuit case (§14) the outside has slack s ≥ 1. At s = 0 the outside is a
+  union of blocks, S1 sits in one block B, links inside P ∪ W number at most 2|W| + [B ∈ W], and Hall (capacity 3 at
+  B, 2 elsewhere) gives B exactly the three X pair demands; no block has a hard set of three pair demands
+  (`conjb_block_demands.py`), so every C is 0 and D = ∅ breaks the exact formula. Model check:
+  `results/conjb_mixed_copycirc_blocks0.log`.
+  `DOORS.md` §17, Lemma BP: in the same case, if no link joins a block to a non-block piece, the outside has no
+  blocks (delete all blocks: τ drops by exactly 6 per block, so L minus the blocks has slack 6 − (links to blocks)
+  with e, f, x forced, and (S2) forces that number to 0). Data: the per-piece cost bounds alone leave survivors at
+  s = 1, 2, 3 (`results/conjb_mixed_copycirc_pieces.log`).
+
+  Internal audit: pass (PR 4034; §15 Hall fix, Lemma B0 and Lemma BP checked, runs reproduced; two wording fixes applied).
+
+- 2026-12-02: Notes 757-47 (data). `aprime/DOORS.md` §18: realisation test for the copy + circuit case with one
+  outside piece (`conjb_copycirc_realise.py`, log `results/conjb_copycirc_realise_10.log`). Exact formulas for H⁺ and
+  L, forced 1, 3, 5, (V) and linearity rule out 22 of 35 door patterns at s = 1 (t = 7) and 3 of 20 at s = 2 (t = 6)
+  for any piece; no realisation on connected slack-1 (6) or slack-2 (73) classes up to 10 points. Evidence only.
+
+  Internal audit: pass (PR 4040; logs reproduced, bounds-only counts checked independently; L-formula wording fixed).
+
+- 2026-12-02: Notes 757-48. `aprime/DOORS.md` §19, Lemma BP2: in the sparse 11-point F₇+F₇ core, if no link joins a
+  block to a non-block piece, the outside has no blocks; and every block meeting a link carries at least 3 links. Same
+  proof as Lemma BP (§17), with the count λ(W) ≤ 2|W| of §15. The circuit case of the core is not covered.
+
+  Internal audit: pass (PR 4048; sparsity count, Hall step and slack bookkeeping checked; no fixes).
+
+- 2026-12-02: Notes 757-49. `aprime/DOORS.md` §20, Lemma SZ (count from the idea seat, made exact): with one
+  connected outside piece N and no blocks, the link count against sparsity (t ≤ n − e + 1 for copy + circuit, t ≤ n − e
+  for the sparse F₇+F₇ core) plus Henning–Yeo Theorem 6 (17τ ≤ 4n + 4e) give n ≥ (19k − 17s)/4: at least 25 / 16 points
+  (copy + circuit, s = 1 / 2) and 39 / 30 / 21 / 12 (core, s = 1..4). This also shows the §18 test up to 10 points
+  was vacuous (stated in §20).
+
+  Internal audit: pass (PR 4051; §20, README rewrite and ledger checked; two optional wording nits applied).

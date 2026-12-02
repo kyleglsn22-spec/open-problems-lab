@@ -1,0 +1,64 @@
+# python3 conjb_copycirc_realise.py CLASSES.pkl s=1 nmax=10   (classes: make_classes_pkl.py 12)
+s = 1: 6 connected classes of slack 1 with at most 10 points
+t = 7 (t = 28 + s + t must be divisible by 9)
+doors (0, 0, 0, 0, 1, 3, 5) : bounds contradict, no search needed
+doors (0, 0, 0, 1, 2, 3, 5) : bounds contradict, no search needed
+doors (0, 0, 0, 1, 3, 4, 5) : bounds contradict, no search needed
+doors (0, 0, 0, 1, 3, 5, 6) : bounds contradict, no search needed
+doors (0, 0, 1, 2, 2, 3, 5) : bounds contradict, no search needed
+doors (0, 0, 1, 2, 3, 4, 5) : 0 classes with a realisation
+doors (0, 0, 1, 2, 3, 5, 6) : 0 classes with a realisation
+doors (0, 0, 1, 3, 4, 4, 5) : bounds contradict, no search needed
+doors (0, 0, 1, 3, 4, 5, 6) : 0 classes with a realisation
+doors (0, 0, 1, 3, 5, 6, 6) : bounds contradict, no search needed
+doors (0, 1, 2, 2, 2, 3, 5) : bounds contradict, no search needed
+doors (0, 1, 2, 2, 3, 4, 5) : 0 classes with a realisation
+doors (0, 1, 2, 2, 3, 5, 6) : 0 classes with a realisation
+doors (0, 1, 2, 3, 4, 4, 5) : 0 classes with a realisation
+doors (0, 1, 2, 3, 4, 5, 6) : 0 classes with a realisation
+doors (0, 1, 2, 3, 5, 6, 6) : 0 classes with a realisation
+doors (0, 1, 3, 4, 4, 4, 5) : bounds contradict, no search needed
+doors (0, 1, 3, 4, 4, 5, 6) : 0 classes with a realisation
+doors (0, 1, 3, 4, 5, 6, 6) : 0 classes with a realisation
+doors (0, 1, 3, 5, 6, 6, 6) : bounds contradict, no search needed
+doors (1, 2, 2, 2, 2, 3, 5) : bounds contradict, no search needed
+doors (1, 2, 2, 2, 3, 4, 5) : bounds contradict, no search needed
+doors (1, 2, 2, 2, 3, 5, 6) : bounds contradict, no search needed
+doors (1, 2, 2, 3, 4, 4, 5) : bounds contradict, no search needed
+doors (1, 2, 2, 3, 4, 5, 6) : 0 classes with a realisation
+doors (1, 2, 2, 3, 5, 6, 6) : bounds contradict, no search needed
+doors (1, 2, 3, 4, 4, 4, 5) : bounds contradict, no search needed
+doors (1, 2, 3, 4, 4, 5, 6) : 0 classes with a realisation
+doors (1, 2, 3, 4, 5, 6, 6) : 0 classes with a realisation
+doors (1, 2, 3, 5, 6, 6, 6) : bounds contradict, no search needed
+doors (1, 3, 4, 4, 4, 4, 5) : bounds contradict, no search needed
+doors (1, 3, 4, 4, 4, 5, 6) : bounds contradict, no search needed
+doors (1, 3, 4, 4, 5, 6, 6) : bounds contradict, no search needed
+doors (1, 3, 4, 5, 6, 6, 6) : bounds contradict, no search needed
+doors (1, 3, 5, 6, 6, 6, 6) : bounds contradict, no search needed
+total hits: 0
+
+# python3 conjb_copycirc_realise.py CLASSES.pkl s=2 nmax=10
+s = 2: 73 connected classes of slack 2 with at most 10 points
+t = 6 (t = 28 + s + t must be divisible by 9)
+doors (0, 0, 0, 1, 3, 5) : 0 classes with a realisation
+doors (0, 0, 1, 2, 3, 5) : 0 classes with a realisation
+doors (0, 0, 1, 3, 4, 5) : 0 classes with a realisation
+doors (0, 0, 1, 3, 5, 6) : 0 classes with a realisation
+doors (0, 1, 2, 2, 3, 5) : 0 classes with a realisation
+doors (0, 1, 2, 3, 4, 5) : 0 classes with a realisation
+doors (0, 1, 2, 3, 5, 6) : 0 classes with a realisation
+doors (0, 1, 3, 4, 4, 5) : 0 classes with a realisation
+doors (0, 1, 3, 4, 5, 6) : 0 classes with a realisation
+doors (0, 1, 3, 5, 6, 6) : 0 classes with a realisation
+doors (1, 2, 2, 2, 3, 5) : bounds contradict, no search needed
+doors (1, 2, 2, 3, 4, 5) : 0 classes with a realisation
+doors (1, 2, 2, 3, 5, 6) : 0 classes with a realisation
+doors (1, 2, 3, 4, 4, 5) : 0 classes with a realisation
+doors (1, 2, 3, 4, 5, 6) : 0 classes with a realisation
+doors (1, 2, 3, 5, 6, 6) : 0 classes with a realisation
+doors (1, 3, 4, 4, 4, 5) : bounds contradict, no search needed
+doors (1, 3, 4, 4, 5, 6) : 0 classes with a realisation
+doors (1, 3, 4, 5, 6, 6) : 0 classes with a realisation
+doors (1, 3, 5, 6, 6, 6) : bounds contradict, no search needed
+total hits: 0
