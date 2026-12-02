@@ -1,0 +1,8 @@
+# command: python3 atom3_res9.py ../tight/results/near_tight_classes.log.gz  (slack-2 cells of the near-tight catalogue: (8,5,3), (10,8,4), (15,11,6), (17,14,7))
+(10, 'distinct classes', 'with a triple') 1
+(10, 'distinct classes', 'without') 63
+(10, 'triples with e2', 1, 'degrees', (1, 2, 2)) 1
+(15, 'distinct classes', 'without') 30
+(17, 'distinct classes', 'without') 6639
+(8, 'distinct classes', 'without') 2
+triples: [(10, ((0, 6, 7), (1, 2, 3), (1, 8, 9), (2, 7, 9), (3, 6, 9), (4, 5, 9), (4, 7, 8), (5, 6, 8)), (0, 4, 5))]

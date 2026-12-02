@@ -441,3 +441,21 @@ another.
 **Sharper target (HT5″).** In a connected slack-1 member M of Q on at least 25 points, every HT5 configuration
 x1, x2, x3, p, q lies in a tight set. This, or HT5, or a realisability argument for H, closes the hub-degree-1 case.
 HT5″ is the statement the data supports; it says the five points always sit in a dense 12-point-type piece.
+
+## 12. Data on the §9(b) residues (757-59, data only)
+
+Status: **data, no proof**. Setting: §9(b), the EDGE3 star at s(H) = 0 with hub degree 0. Here M = B − y has slack 2
+and three points x1, x2, x3 that pairwise lie in no common minimum transversal, each lie in one, and do not form an
+edge. The open residues are e2 = 1 with d = (2, 2, 1) and e2 = 0.
+
+**Data** (`atom3_res9.py`, `results/atom3_res9.log`): every such triple in the slack-2 cells of the near-tight
+catalogue (REAL, Q8-free, connected classes in (8,5,3), (10,8,4), (15,11,6), (17,14,7); 6,735 distinct classes). The
+search does not impose the degree or e2 conditions, so it is broader than the residues.
+- There is exactly **one** such triple, in one 10-point class, with e2 = 1 and degrees (1, 2, 2), the shape of the
+  e2 = 1 residue. Adding the gadget (hub, pencil, g) gives 14 points, 12 edges and τ = 6, so slack 0: a block. This is
+  the block example again (n = 14 < 29).
+- None at 15 or 17 points (30 and 6,639 classes), and **no e2 = 0 triple at all**.
+
+**Limits.** The catalogue lists connected classes only, while M may be disconnected (up to three components, one per
+pencil edge). The data stops at 17 points, and the residues concern M on at least 25 points. It supports the guess
+that both residues are block-only, but proves nothing for large M.

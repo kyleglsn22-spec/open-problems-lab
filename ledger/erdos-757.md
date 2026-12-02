@@ -539,3 +539,9 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
 
   Internal audit: pass as data plus a sharper target (PR 4193; heading softened, MONO-BAD side check marked unaudited,
   ledger matched to §11).
+- 2026-12-02: Notes 757-59 (data only). `aprime/ATOM3.md` §12: over the slack-2 cells of the near-tight catalogue
+  (6,735 connected classes up to 17 points), the §9(b) residue triples (pairwise in no common minimum transversal,
+  each in one, not an edge) occur exactly once: a 10-point class with e2 = 1, degrees (1, 2, 2), whose gadget extension
+  is a 14-point block. No e2 = 0 triple. Connected classes only; data stops at 17 points (`atom3_res9.py`).
+
+  Internal audit: pending.
