@@ -581,7 +581,7 @@ Setting: the Q8-free slack-2 classes of the near-tight list, at 15 and 17 points
   profile logged has s = 4. The core stays open. A per-piece model with realisation on actual slack-1/2 pieces would be
   the next step.
 
-## 16. Copy + circuit with no slack outside: Lemma B0 (notes 757-47)
+## 16. Copy + circuit with no slack outside: Lemma B0 (notes 757-46)
 
 Setting: §14 (Lemma MX3). One F₇ copy F on P, efx = 135 = X, the circuit C₀ on S0 with P ∩ S0 = X, S1 = S0 − X,
 and the outside R (all points but P) has slack s. This section kills **s = 0**.
