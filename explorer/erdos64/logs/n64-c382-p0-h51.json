@@ -42,9 +42,29 @@
    "nodes": 585057,
    "secs": 3381.6,
    "sub2": 205
+  },
+  {
+   "res": 226,
+   "sub": 0,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 461483,
+   "secs": 3031.1,
+   "sub2": 206
+  },
+  {
+   "res": 226,
+   "sub": 0,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 415642,
+   "secs": 2315.1,
+   "sub2": 207
   }
  ],
  "hits": [],
- "complete": false,
- "started_utc": "2026-12-02T05:30:25Z"
+ "complete": true,
+ "started_utc": "2026-12-02T05:30:25Z",
+ "finished_utc": "2026-12-02T10:01:00Z",
+ "total_nodes": 1925506
 }
