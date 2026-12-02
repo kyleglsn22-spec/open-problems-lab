@@ -56,7 +56,7 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
     reduces it to an EDGE3 configuration or a 14-point block with one piece blown up. STAR3+ (757-52, §6) sends every
     blow-up except those of S5 and S8 back to EDGE3, and Lemma BLOW (757-53, §7, uses F3, unaudited) kills (B1) for
     every block. So this leftover is EDGE3 alone. §8 (757-54, unaudited) shows GAD's tripod proof does not transfer
-    (the tripod web is H itself). It reduces the star case at s(H) = −1 to Conjecture B at equality, with s(H) = 0 still open.
+    (the tripod web is H itself). It reduces the star case at s(H) = −1 to Conjecture B at equality, with s(H) = 0 partly done in §9 (757-55, unaudited): the hub of degree 2 dies, and degree 0 leaves only e2 ≤ 1.
   - Withdrawn on 2026-12-02: a script bug (an overwritten variable) had made the last two items look closed. The
     in-house Auditor caught it before merge (`DOORS.md` §13).
 - *Refuted (757-34d, data; the same 30 classes as MIX in `NEGATIVE.md` §5):* the idea seat's Conjecture M3, 9τ_X ≤ 3n + m + Σ_X (2d(x) − 3) for pairwise non-adjacent
