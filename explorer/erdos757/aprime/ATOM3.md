@@ -395,12 +395,13 @@ only slack-1 classes with at least 5 points have 10 points. There are five of th
 consistent with the conjecture but covers very little; a check on the near-tight slack-1 classes up to 28 points is
 the natural next test.
 
-## 11. HT5 on bigger data: false as stated, but sparsity blocks every example (757-57, data and a sharper target)
+## 11. HT5 webs beyond block remnants, but sparsity blocks every example (757-57, data and a sharper target)
 
 Status: **data plus a one-line count, no proof**. Setting as in §10.
 
 **Sparsity of the gadget (exact).** Put H = M + y + ypq + g + the pencil. For S ⊆ V(M) containing x1, x2, x3, p, q,
-the set S ∪ {y, k1, k2, k3} has |S| + 4 points and e_M(S) + 5 edges. Class C needs e ≤ |S| + 2, so
+the set S ∪ {y, k1, k2, k3} has |S| + 4 points and e_M(S) + 5 edges. For this set of |S| + 4 points, C needs
+e ≤ |S| + 2, so
 
 > H is sparse only if **no tight set of M** (a set S with e_M(S) = |S| − 2) contains all five of x1, x2, x3, p, q.
 
@@ -415,12 +416,14 @@ another.
 **Data** (`atom3_ht5_sparse.py`, `results/atom3_ht5_sparse.log`), over the slack-1 cells of the near-tight catalogue
 (`../tight/`; REAL, Q8-free, connected classes in (10,7,4), (12,10,5), (17,13,7), (19,16,8); the 34,831-class cell
 (21,19,9) was never scanned):
-- **HT5 as stated is false in its conjectured form.** HT5 webs exist at 12 points (79 classes, 170 configurations)
-  and 19 points (16 classes, 32 configurations), not only as 10-point block remnants. These sizes are still below 25,
-  so HT5's bound is not refuted, but the picture "only block remnants" is wrong.
+- **§10's side remark is wrong; HT5 itself is not refuted.** HT5 webs exist at 12 points (79 classes,
+  170 configurations) and 19 points (16 classes, 32 configurations), not only as 10-point block remnants. These sizes
+  are below 25, so HT5's bound stands; what fails is the remark that HT5 webs are exactly the block remnants.
 - **Every one of the 202 configurations at 12 and 19 points has all five points inside a 12-point tight set**, so
-  the gadget breaks sparsity and H is not in C. (Direct check on the 12-point cases: every H tested so far, 101 of
-  them, is also MONO-BAD, as it must be.)
+  the gadget breaks sparsity and H is not in C. The 12-point cases are trivial: a (12,10,5) class has e = n − 2, so
+  M itself is the tight set. The non-trivial evidence is the 16 classes at 19 points. The data stops at 19 points,
+  while HT5 and HT5″ concern |M| ≥ 25. (An unaudited side check, with no script in the repo, also found the first 101
+  12-point H's MONO-BAD; §11 does not need it.)
 - The 10-point webs (block remnants) have no such tight set, and there H is the 14-point block, which is allowed.
 
 **Sharper target (HT5″).** In a connected slack-1 member M of Q on at least 25 points, every HT5 configuration
