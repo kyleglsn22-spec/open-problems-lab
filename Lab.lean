@@ -9,6 +9,7 @@ import Lab.Erdos757.EightN
 import Lab.Erdos757.ExactValues
 import Lab.Erdos757.ConjectureA
 import Lab.Erdos757.MinCounterexample
+import Lab.Erdos757.EdgeDrop
 import Lab.HenningYeo.Basic
 import Lab.HenningYeo.Theorem7
 import Lab.HenningYeo.Framework
