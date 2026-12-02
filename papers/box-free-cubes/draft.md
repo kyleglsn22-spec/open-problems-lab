@@ -9,7 +9,8 @@ Statements marked *computer-verified* rest on SAT-solver verdicts or Lean kernel
 **Abstract.** Alm and Miller asked for the largest `n` such that the points of `[n]³` can be coloured with two colours
 so that no box `{x₁,x₂} × {y₁,y₂} × {z₁,z₂}` is monochromatic, and proved `n ≤ 20`. We construct such a colouring
 of `[16]³`; in their notation, `m(n) = 0` for every `n ≤ 16`. The construction doubles an `8 × 8 × 8` array that is
-affine on no box, and we prove that no such array exists beyond side 8, so doubling cannot go further. We also show,
+affine on no box, and we prove that no such array exists beyond side 8, so doubling cannot go further; the same
+argument shows that no box-free cube larger than 16 is doubled even on two axes. We also show,
 by an exhaustive computer check, that a box-free 17-cube cannot contain a doubled 16-cube, and we record which
 symmetries and search routes a 17-cube is now known to avoid.
 
@@ -251,6 +252,29 @@ second solver would make the result airtight.
 
 With the reduction: **no doubled 16-cube can gain a slice on two axes, so no 17-cube contains a doubled 16-cube.**
 
+### 4.3 Doubling on two axes (proved)
+
+The proof of §4.1 also handles colourings doubled on only two axes. Call a colouring of `[2k] × [2k] × [m]`
+**doubled on x and y** if shifting by `k` along x flips every colour, and likewise along y, with no condition on z;
+equivalently `c(x,y,z) = g(x mod k, y mod k, z) + [x ≥ k] + [y ≥ k]` for a block `g : [k] × [k] × [m] → {0,1}`.
+
+**Lemma.** Such a `c` is box-free if and only if no `2 × 2` window `W` of `[k]²` shows the same even-weight pattern
+on two different levels of `g`. (The patterns `γ + a_i + b_j` that make a doubled box monochromatic are exactly the
+8 even ones on a `2 × 2` window.)
+
+**Theorem 4.3.** If such a colouring is box-free, then `C(k,2)·(m − 8) ≤ m·⌊k²/4⌋`. Moreover, for `k = 9` this forces
+`m ≤ 17`.
+
+*Proof.* Each window is even on at most 8 levels, so there are at least `(m − 8)·C(k,2)²` pairs (level, window) with
+the level odd on the window, while one level is odd on at most `C(k,2)·⌊k²/4⌋` windows (as in §4.1). At `k = 9` the
+inequality reads `16m ≤ 288`; equality at `m = 18` forces every two rows of every level to differ in 4 or 5 places,
+and the determinant argument of §4.1 applies to a single level. ∎
+
+**Corollary.** No box-free cube of side `n ≥ 18` is doubled on two axes; since a doubled side is even, a box-free
+cube doubled on two axes has side at most 16. (§4.1 is the three-axis case.) Doubling on a single axis gives exactly
+the layer bound of [AM] (their Lemma 4.1), so it adds nothing below 20. Theorem 4.3 does not exclude a box-free
+`18 × 18 × 17` brick doubled on two axes, which would contain a 17-cube; we have not searched for one.
+
 ---
 
 ## 5. What a 17-cube would need, and the searches that found none
@@ -316,7 +340,8 @@ The largest box-free cube has side between 16 and 20. Our contribution is the lo
 why the construction behind it stops at 16, and a map of where a 17-cube could still hide.
 
 - **16 exists** (Lean-checked): double an affine-box-free 8-cube. So `m(n) = 0` for all `n ≤ 16`.
-- **Doubling cannot go further** (proved): no affine-box-free block is larger than 8.
+- **Doubling cannot go further** (proved): no affine-box-free block is larger than 8, and no box-free cube larger
+  than 16 is doubled even on two of its axes (§4.3).
 - **Doubled 16-cubes are dead ends** (§4.2, computer-verified): none gains a slice on two axes, so no 17-cube
   contains one.
 - **A 17-cube**, if it exists, contains only non-doubled 16-cubes and has almost no symmetry (§5.2).
@@ -344,6 +369,7 @@ All files are in the public repository `kyleglsn22-spec/open-problems-lab`.
 | Slot percentages (§2.4) | `explorer/box-free/extend/balance.py` |
 | Pairs and singles, growing cores (§3) | `explorer/box-free/extend/` (`pairs_singles.py`, `README.md`) |
 | §4.1 full proof | `explorer/box-free/doubling/counting.md` |
+| §4.3 full proof | `explorer/box-free/doubling/two-axis.md` |
 | §4.2 reduction and check | `explorer/box-free/extend/c4chunk.py`, logs `explorer/box-free/logs/c4-chunk-*.jsonl` |
 | Symmetry sweep (§5.2) | `explorer/box-free/symsweep/` |
 | Rolling table (§5.3) | `explorer/box-free/rolltable/`, logs `explorer/box-free/logs/rt17-*.jsonl` |
