@@ -2660,3 +2660,11 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 | 2026-12-02 | 757-50/51 | PR 4056 | ATOM3: 3-edge cut profiles (data) + Lemma STAR3 (hand) | PASS (cut formula 3,000 random gluings; local bounds on 2.9M triples; full census/phi rebuild matches; STAR3 by hand + own block check; wording: 'equivalent', stale s(H)=0 line, X-degree assumption to Limits) |
 | 2026-12-02 | BF-6 Lean | PR 4050 | NoAffine10.lean: counting bound, no affine-box-free k ≥ 10 | PASS (defs match counting.md; floor form = issue; axioms standard, no sorry) |
 | 2026-12-02 | 757-52 | PR 4126 | Lemma STAR3+ (ATOM3 §6): blown-up blocks keep a 2nd EDGE3 edge except S5/S8 | PASS (degree + pencil preservation by hand; own block scan matches log; MT ≅ S5 confirmed) |
+| 2026-12-02 | box-free rolltable queue | PR 4128 | QUEUE.md: rt17 chunks first for every search seat this week | PASS (ranges #4058–#4097, #4099–#4124 correct; matches README) |
+| 2026-12-02 | claims bot | PR 4129 | claims.yml: steer fresh non-hunt claims to free rt17 chunks | PASS (no self-trigger; resume test on lower-cased body; labels live-checked; nit: single page of 100) |
+| 2026-12-02 | #64 logs: 2 issue logs | PR 4098 | PASS | names/params/coverage/complete/no hits; rerun c382 p0 h39 unit = 484,120 nodes identical |
+| 2026-12-02 | #64 logs: 4 issue logs | PR 4052 | PASS | names/params/coverage/complete/no hits; rerun c382 p0 h35 unit = 290,961 nodes identical |
+| 2026-12-02 | #64 logs: 4 complete + 3 partial (RocketSloth) | PR 4053 | PASS | complete logs full checks; partials subset/no hits, Refs keep issues open; rerun h48 unit = 293,520 identical |
+| 2026-12-02 | #64 partial logs: c26 h23/h24/h25/h29 | PR 4054 | PASS | params/subset/no hits/partial section; no Closes; rerun skipped (units > cap) |
+| 2026-12-02 | #64 partial logs: c26 h02/h10/h13/h14 | PR 4055 | PASS | params/subset/no hits/partial section; main units kept; no Closes; rerun skipped |
+| 2026-12-02 | #64 logs c306 + n62 c115; LV4 tri08+mut s2 (RocketSloth) | PR 4047 | PASS | #64 full checks, rerun c115 unit 60,877 identical; LV4 additions-only, order 12 search-level (uncertified) |
