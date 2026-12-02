@@ -1,0 +1,156 @@
+# ATOM3C: the EDGE3 hub-degree-0 residues (notes 757-62)
+
+Owner: hard-core thread (handed over by the A′ proof thread on 2026-12-02). Setting and notation from `ATOM3.md` §9(b)
+and §12. §§1–3 (757-62) passed the in-house audit (PR 4207); §§4–5 (757-63) are **unaudited**. Q = the Q8-free members of C
+(no realisability filter). They use T\* below n, F3, Lemmas 8, 9 and 14 and Theorem 10 (`README.md`), and the atom's
+lack of leaves and of 1- and 2-edge cuts.
+
+## 0. Setting
+
+H is a smallest T\* counterexample, an atom, n ≥ 29, s(H) = 0. g = k1k2k3 is an edge of three degree-2 points, the
+pencil edges are {k_i, y, x_i}, and deg_B(y) = 0 where B = H − {k1, k2, k3}. Put M = B − y (slack 2). The x's
+pairwise lie in no common minimum transversal of M, each lies in one, and x1x2x3 is not an edge.
+d_i = deg_M(x_i) ≥ 1, e2 = the number of x-pairs sharing an edge (e2 ≤ 1, `ATOM3.md` §9(b)),
+M′ = M − {x1, x2, x3}, Δ = τ(M) − τ(M′). The edges of H not in M′ are g, the pencil, and the M-edges at the x's.
+
+Call a pair of points P of M′ *unmeetable* if no minimum transversal of M′ meets P. Both its points are then forced.
+
+## 1. Residue (i), e2 = 1: a third unmeetable pair, and M′ is connected (757-62)
+
+From `ATOM3.md` §9(b): the edges at the x's in M are x1x2a, x1u1v1, x2u2v2 and x3cc′. Here Δ = 2 and s(M′) = 7, and
+P1 = {u1, v1} and P2 = {u2, v2} are unmeetable.
+
+**Lemma C1.** P3 = {c, c′} is also unmeetable. The three pairs are distinct, and no pair lies in an edge of M′.
+*Proof.* Suppose a minimum transversal T0 of M′ meets P3. Then T0 ∪ {x1, x2} covers M:
+- x1x2a, x1u1v1 and x2u2v2 are covered by x1 or x2;
+- x3cc′ is covered by T0.
+
+It has τ(M′) + 2 = τ(M) points and contains x1 and x2, against the hypothesis on the x's. Each pair lies in an edge at
+an x, so linearity makes the pairs distinct and keeps them out of every edge of M′. ∎
+
+**Lemma C2 (M′ is connected and sits at the F+ bound).** M′ is connected, s(M′) = 7, and M′ has at least three
+forced points (those of P1 ∪ P2 ∪ P3).
+*Proof.*
+1. P1 ≠ P2 gives at least three distinct forced points.
+2. **All forced points lie in one component.** By Lemma 8, a component with one forced vertex v has slack
+   ≥ 3 + d(v) + nb ≥ 4, unless it is the single vertex v. A component with two or more forced vertices has slack ≥ 5.
+   An isolated point of M′ is forced and its component has slack 3. (It need not be a leaf of H: a point can lie on
+   two x-edges, which linearity allows.) With at least three forced points, any split over two or more components
+   costs at least min(3 + 5, 3 + 3 + 3, 4 + 5) = 8 > 7 = s(M′).
+3. Let M′₀ be that component. It is connected, in Q, smaller than H, and has ≥ 3 forced points. Theorem 10 gives
+   s(M′₀) ≥ 6, and F3 excludes 6, so s(M′₀) = 7. Every other component therefore has slack 0, so it is a block.
+4. **No other component.** Let X be another component (a block). Its points are not forced, so X contains no point of
+   P1, P2 or P3. The only H-edges outside M′ that can meet X are the x-edges, and of those only x1x2a (through a) can
+   meet X. So X is joined to the rest of H by at most one edge, which is a 1-edge cut (or H is disconnected). ∎
+
+**Lemma C3 (two pendants).** For any two of the three pairs, say P_i and P_j, some transversal of M′ with
+τ(M′) + 1 points meets both.
+*Proof.* Put N = M′ + P_i z_i + P_j z_j with new points z_i, z_j.
+- N ∈ Q. It is linear because the pairs lie in no edge of M′ and are distinct. It is sparse because each new point
+  brings one edge. It has no F₇ or Q8 copy through a point of degree 1.
+- N has n − 5 < n points, and its component containing z_i is not a block (z_i is a leaf). So T\* gives s(N) ≥ 1.
+- s(N) = 7 + 8 − 9(τ(N) − τ(M′)) (two new points and two new edges add 8), so τ(N) = τ(M′) + 1.
+- A transversal T of N with τ(M′) + 1 points avoids both z's. If it contained both, T minus them would cover M′ with
+  τ(M′) − 1 points. If it contained only z_i, then T − z_i would be a minimum transversal of M′ meeting P_j.
+- So T ⊆ V(M′), and T meets P_i and P_j. ∎
+
+**Reading.** Residue (i) is exactly an **equality case of F+ at k ≥ 3**: a connected member of Q at slack 7 with
+three unmeetable, pairwise distinct, non-co-edged pairs, where any two pairs can be met by one extra point. This is
+the same open statement as Lemma E4 of `ATOM3.md` §8 (Conjecture B at equality, slack 7), now with pairs in place of
+single forced points. What closes both is an equality characterisation of F+ (k ≥ 3), for example "slack 7 with three
+forced points only on at most 21 points". The known equality examples are the 7-point trees.
+
+## 2. Residue (ii), e2 = 0: reduction by the degree vector (757-62)
+
+From `ATOM3.md` §9(b): every d_l ≤ 2, Δ = 2 and s(M′) = 11 − Σd. If d_l = 1, the pair Q_l of x_l's edge is
+unmeetable. If d_l = 2, with pairs Q_l1 and Q_l2, no minimum transversal of M′ meets both. Distinct x-edges give
+distinct pairs (linearity), and no pair lies in an edge of M′. Write d sorted decreasingly.
+
+The component argument of Lemma C2 applies whenever there are at least three distinct forced points: by Lemma 8,
+splitting them costs at least min(3 + 5, 3 + 3 + 3, 4 + 5) = 8. An isolated point of M′ is forced with slack 3; it can
+lie on two x-edges, so it need not be a leaf of H. Where the bound is 8 the isolated case is handled separately below.
+
+- **d = (1, 1, 1), s(M′) = 8.** Three unmeetable pairs give ≥ 3 distinct forced points, all in one component M′₀.
+  - **No forced point is isolated.** Suppose p is isolated in M′. Every x-edge pair is forced, so p lies on two x-edges,
+    say with Q1 = {p, q1} and Q2 = {p, q2}, and q1 ≠ q2 by linearity. The rest R of M′ has slack ≤ 8 − 3 = 5 and
+    contains q1 and q2. If q1 and q2 lie in different components of R, the cost is ≥ 3 + 3 = 6 > 5. If Q3 = {q1, q2},
+    then q1 and q2 are forced and not co-edged in one component, and Lemma 9 gives ≥ 6 > 5. Otherwise Q3 brings a
+    third forced point of R (it cannot contain p together with q1 or q2, by linearity), and Theorem 10 or splitting
+    gives ≥ 6 > 5. So no point is isolated, and the forced points all lie in one component M′₀.
+  - Theorem 10 and F3 give s(M′₀) ≥ 7, so every other component has slack ≤ 1 and contains no forced point.
+  - Such a component meets no x-edge, because every x-edge's pair is forced and so lies in M′₀. Then H would be
+    disconnected. So **M′ is connected at slack 8 with three unmeetable pairs**.
+  - The two-pendant argument of Lemma C3 gives s(N) = 8 + 8 − 9(τ(N) − τ(M′)) ≥ 1. So again any two pairs are met
+    by some transversal with τ(M′) + 1 points.
+  - Here M itself is M′ plus three pendant edges (each x is a leaf of M).
+- **d = (2, 1, 1), s(M′) = 7.** Q2 and Q3 are unmeetable, giving ≥ 3 distinct forced points. As in Lemma C2,
+  s(M′₀) = 7 and the other components are blocks with no forced point.
+  - Such a block can meet only x1's two edges, which would be a ≤ 2-edge cut.
+  - So **M′ is connected at the F+ bound** (slack 7, ≥ 3 forced points): the same statement as residue (i).
+- **d = (2, 2, 1), s(M′) = 6.** Q3 is unmeetable. Its two points c and c′ are forced and not co-edged.
+  - **They are not both isolated.** If they were, the rest of M′ has slack 6 − 3 − 3 = 0, so it is a union of blocks.
+    In a union of blocks every point lies in a minimum transversal, and by Fact P (and independence across blocks)
+    any two points lie in a common one. So a pair meets a minimum transversal of M′ iff it contains a block point, and
+    two such pairs are met together. Hence for each of x1 and x2 one of its two pairs has no block point, so that pair
+    is {c, c′} = Q3. That contradicts the distinctness of the pairs (linearity).
+  - They lie in one component: one isolated plus one elsewhere costs ≥ 3 + 4 = 7 > 6, and two non-isolated
+    components cost ≥ 4 + 4 = 8.
+  - Lemma 9 on that component gives slack ≥ 6, so it has slack exactly 6 and the other components are blocks.
+  - **This is Lemma 9 at equality.** Lemma 9 is sharp on small webs, so this case needs extra input: the x1/x2
+    bundles, or the cut structure, since the blocks can meet up to four x-edges.
+- **d = (2, 2, 2), s(M′) = 5.** No unmeetable pair is known. Each x has two pairs that no minimum transversal meets
+  together. Not reduced here.
+
+## 3. Where the residues stand
+
+| residue | M′ | reduces to |
+|---|---|---|
+| (i) e2 = 1, d = (2,2,1) | connected, s = 7, 3 unmeetable pairs | F+ (k ≥ 3) equality |
+| (ii) d = (2,1,1) | connected, s = 7, 2 unmeetable pairs | F+ (k ≥ 3) equality |
+| (ii) d = (1,1,1) | connected, s = 8, 3 unmeetable pairs | open (one above the F+ bound) |
+| (ii) d = (2,2,1) | one component at s = 6 plus blocks | Lemma 9 equality |
+| (ii) d = (2,2,2) | s = 5 | open |
+
+Two of the five cases are F+ (k ≥ 3) equality statements. §4 below shows that the s(H) = −1 star case of §8 needs no
+such statement (it is vacuous), and §5 shows that "equality only on small webs" is false, so these residues need the
+x-edge structure, not size. Data (`ATOM3.md` §12): there is no e2 = 0 triple up to 17 points, and the only e2 = 1 triple extends to
+block S1.
+
+## 4. Lemma E4 of `ATOM3.md` §8 is vacuous: the star case at s(H) = −1 cannot occur (757-63, hand argument)
+
+**Lemma C4.** In the setting of `ATOM3.md` §8 with s(B) = 4, the configuration of Lemma E4 does not exist.
+
+*Proof.* Steps 1–4 of E4's proof give deg_B(y) = 0, M = B − y with s(M) = 1, x's pairwise in no common minimum
+transversal of M, the triangle edges x1x2a, x1x3b, x2x3c, and d = (2, 2, 2). So the edges of M are those of
+M′ = M − {x1, x2, x3} plus the three triangle edges, and nothing else.
+- Let T0 be any minimum transversal of M′. Then T0 ∪ {x1, x2} covers all three triangle edges, so it is a transversal
+  of M with τ(M′) + 2 points through two x's.
+- Two x's lie in no common minimum transversal of M, so τ(M) < τ(M′) + 2, i.e. Δ = τ(M) − τ(M′) ≤ 1.
+- Then s(M′) = s(M) − 9 − 3 + 9Δ ≤ 1 − 12 + 9 = −2. M′ is in Q (a sub-web of H) and has n − 7 points, so T\* gives
+  s(M′) ≥ 0. Contradiction. ∎
+
+The slip in E4 was step 5, which allowed Δ = 2. Step 4's own remark that deleting two x's drops τ by exactly 1 already
+says Δ = 1. **So the s(H) = −1 star leftover of §§5–8 is closed, conditional only on what steps 1–4 of E4 use** (F3,
+T\* below n, Fact P, Lemmas 8, 11, 12, Theorem 10). It no longer needs Conjecture B at equality.
+
+## 5. Slack 7 with three forced points is not confined to small webs (757-63, data)
+
+`atom3c_eq7.py` lists every connected member L of Q with s(L) = 7 and k ≥ 3 forced points, by full enumeration
+(`forced_vertices.py`'s generator) up to 11 points (log `results/atom3c_eq7_11.log`), and adds the 27-point witness
+of the `f3_hunt.py` run (`README.md`, data list). Data only, unaudited.
+- **Up to 11 points: 14 classes,** 2 on 7 points (the two 7-point trees) and 12 on 9 points (7 edges each, the
+  sparsity maximum n − 2, τ = 3). No class on 8, 10 or 11 points; that is forced by arithmetic, since 3n + m ≡ 7
+  (mod 9) with (n − 1)/2 ≤ m ≤ n − 2 has no solution there. The next possible sizes are 12 (m = 7), 14, 15 and 16.
+- **The 27-point witness** has m = 25, τ = 11, s = 7 and forced points 1, 24, 26.
+- **Every one of them passes every local test we have.** Each forced triple is blocked (two of its points share an
+  edge, or L + abc ∉ Q), so it meets Conjecture B's hypothesis and E4's "moreover" clause. For each triple the full
+  7-point triangle gadget of `ATOM3.md` §8 can be attached keeping the result in Q. And every two forced points lie in
+  a transversal with τ(L) + 1 points (the conclusion of Lemma C3).
+
+**Consequence.** Statements like "a connected member of Q with three forced points at slack 7 has at most 21 points"
+are **false** (the 27-point witness). Earlier wording that the equality cases of Conjecture B are the 7-point trees
+was also wrong: ten of the twelve 9-point classes are equality cases (the other two have every forced triple
+adjacent, so they fall outside Conjecture B's non-adjacent hypothesis, but all twelve are equality cases of F+ at
+k ≥ 3 and fit E4's "moreover"). Residue (i) and the (2,1,1) case (§§1–2) therefore cannot be
+closed by size. What they have beyond these webs is the x-edge structure: unmeetable **pairs** rather than forced
+points, the pairs' x-edges, and the atom's cut conditions. Those are the next things to use.

@@ -523,3 +523,26 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   x's (forced structures at slack 5 to 8).
 
   Internal audit: pass (PR 4181; wording nits applied: split y-pair is still a 1-edge cut, Δ = 0 excluded).
+- 2026-12-02: Notes 757-56 (reformulation and data, no proof). `aprime/ATOM3.md` §10: in the EDGE3 star case at
+  s(H) = 0 with hub degree 1, this is exactly the block case (11 of 12 block edges). It suffices that HT5 holds: every
+  connected slack-1 web with points x1, x2, x3, p, q of the stated kind has at most 24 points. Facts from the idea seat
+  (EC on ypq, M connected, PAIR-E in M under F3) are included. Data: up to 11 points the only such webs are 10-point
+  block remnants (`atom3_hub1.py`, `atom3_ht5.py`).
+
+  Internal audit: pass as a reformulation (PR 4190; "equivalent" corrected to "suffices", HT5′ noted, usage check added).
+- 2026-12-02: Notes 757-57 (data and a sharper target, no proof). `aprime/ATOM3.md` §11: on the slack-1 cells of the
+  near-tight catalogue, HT5 webs exist at 12 and 19 points (not only 10-point block remnants), but in all 219 such
+  configurations the five points lie in a 12-point tight set, so adding the EDGE3 gadget breaks sparsity
+  (`atom3_ht5_sparse.py`). For an HT5 web the gadget always gives s(H) = 0, so the hub-degree-1 case needs an HT5 web
+  whose extension is in Q and is an atom, on ≥ 29 points. New target HT5″: on ≥ 25 points every HT5 configuration lies
+  in a tight set. Data stops at 19 points; the 12-point cases are trivially tight.
+
+  Internal audit: pass as data plus a sharper target (PR 4193; heading softened, MONO-BAD side check marked unaudited,
+  ledger matched to §11). Revised in 757-60: counts now include Q8-free MONO-BAD classes
+  (12 points: 87 classes, 187 configurations; conclusion unchanged).
+- 2026-12-02: Notes 757-60 (data only). `aprime/ATOM3.md` §12: over the slack-2 cells of the near-tight catalogue
+  (7,346 Q8-free connected classes up to 17 points, realisable or not), the §9(b) residue triples (pairwise in no common minimum transversal,
+  each in one, not an edge) occur exactly once: a 10-point class with e2 = 1, degrees (1, 2, 2), whose gadget extension
+  is a 14-point block (isomorphic to S1). No e2 = 0 triple. Connected classes only; data stops at 17 points (`atom3_res9.py`). Also widens 757-57's data to all Q8-free classes.
+
+  Internal audit: pass as data (PR 4202; REAL filter dropped in both scripts, renumbered from 757-59).
