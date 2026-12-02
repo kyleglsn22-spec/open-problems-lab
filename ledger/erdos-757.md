@@ -444,4 +444,5 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   set, so the idea seat's band argument is dead as stated. The 11-point F₇+F₇ core with 14-point blocks split off
   (sparse case): s = 0 dies, s ≥ 1 survives; still open.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 4033; all three census logs reproduced, an independent count agrees, s = 0 and the s = 4
+  survivor confirmed).
