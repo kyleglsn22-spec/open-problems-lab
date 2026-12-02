@@ -728,7 +728,7 @@ Smallest t:
 
 | case | s = 1 | s = 2 | s = 3 | s = 4 |
 |---|---|---|---|---|
-| copy + circuit (k = t − 1) | n ≥ 25 | n ≥ 16 | n ≥ 8 | n ≥ 1 (no bound) |
+| copy + circuit (k = t − 1) | n ≥ 25 | n ≥ 16 | n ≥ 7 | no bound |
 | sparse F₇+F₇ core (k = t) | n ≥ 39 | n ≥ 30 | n ≥ 21 | n ≥ 12 |
 
 Larger t (adding 9) raises every bound by 19·9/4 ≈ 43 points.
