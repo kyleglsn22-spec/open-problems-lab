@@ -1,0 +1,440 @@
+{"n": 17, "class": ["A", 2, [0, 0, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [1, 0, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [1, 1, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [1, 1, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [2, 0, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [2, 1, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [2, 1, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [2, 2, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [2, 2, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [2, 2, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [3, 0, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [3, 1, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [3, 1, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [3, 2, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [3, 2, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [3, 2, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [3, 3, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [3, 3, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [3, 3, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [3, 3, 3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [4, 0, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [4, 1, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [4, 1, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [4, 2, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [4, 2, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [4, 2, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [4, 3, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [4, 3, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [4, 3, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [4, 3, 3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [4, 4, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [4, 4, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [4, 4, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [4, 4, 3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [4, 4, 4], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [5, 0, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [5, 1, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [5, 1, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [5, 2, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [5, 2, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [5, 2, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [5, 3, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [5, 3, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [5, 3, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [5, 3, 3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [5, 4, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [5, 4, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [5, 4, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [5, 4, 3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [5, 4, 4], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [5, 5, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [5, 5, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [5, 5, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [5, 5, 3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [5, 5, 4], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [5, 5, 5], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 0, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 1, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 1, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 2, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 2, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 2, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 3, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 3, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 3, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 3, 3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 4, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 4, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 4, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 4, 3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 4, 4], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 5, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 5, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 5, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 5, 3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 5, 4], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 5, 5], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 6, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 6, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 6, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 6, 3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 6, 4], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 6, 5], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [6, 6, 6], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 0, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 1, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 1, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 2, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 2, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 2, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 3, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 3, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 3, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 3, 3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 4, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 4, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 4, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 4, 3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 4, 4], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 5, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 5, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 5, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 5, 3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 5, 4], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 5, 5], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 6, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 6, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 6, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 6, 3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 6, 4], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 6, 5], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 6, 6], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 7, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 7, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 7, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 7, 3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 7, 4], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 7, 5], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 7, 6], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [7, 7, 7], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 0, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 1, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 1, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 2, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 2, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 2, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 3, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 3, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 3, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 3, 3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 4, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 4, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 4, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 4, 3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 4, 4], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 5, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 5, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 5, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 5, 3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 5, 4], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 5, 5], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 6, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 6, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 6, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 6, 3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 6, 4], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 6, 5], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 6, 6], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 7, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 7, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 7, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 7, 3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 7, 4], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 7, 5], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 7, 6], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 7, 7], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 8, 0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 8, 1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 8, 2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 8, 3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 8, 4], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 8, 5], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 8, 6], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 8, 7], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 2, [8, 8, 8], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["C", 2, [0], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["C", 2, [1], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["C", 2, [2], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["C", 2, [3], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["C", 2, [4], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["C", 2, [5], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["C", 2, [6], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["C", 2, [7], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["C", 2, [8], 1], "result": "INCONSISTENT"}
+{"n": 17, "class": ["A", 17, [1, 0, 0], 0], "result": "UNSAT", "vars": 289, "secs": 5.0}
+{"n": 17, "class": ["A", 17, [1, 1, 0], 0], "result": "TIMEOUT", "vars": 289, "secs": 300}
+{"n": 17, "class": ["A", 17, [1, 1, 1], 0], "result": "TIMEOUT", "vars": 289, "secs": 300}
+{"n": 17, "class": ["A", 13, [1, 1, 1], 0], "result": "UNSAT", "vars": 437, "secs": 116.0}
+{"n": 17, "class": ["A", 13, [1, 1, 0], 0], "result": "UNSAT", "vars": 629, "secs": 7.2}
+{"n": 17, "class": ["A", 11, [1, 1, 1], 0], "result": "UNSAT", "vars": 643, "secs": 11.6}
+{"n": 17, "class": ["A", 7, [2, 2, 2], 0], "result": "TIMEOUT", "vars": 725, "secs": 300}
+{"n": 17, "class": ["A", 7, [2, 2, 1], 0], "result": "UNSAT", "vars": 779, "secs": 8.6}
+{"n": 17, "class": ["A", 7, [2, 2, 0], 0], "result": "UNSAT", "vars": 833, "secs": 9.0}
+{"n": 17, "class": ["A", 7, [2, 1, 1], 0], "result": "UNSAT", "vars": 959, "secs": 9.0}
+{"n": 17, "class": ["A", 5, [3, 3, 3], 0], "result": "TIMEOUT", "vars": 989, "secs": 300}
+{"n": 17, "class": ["A", 11, [1, 1, 0], 0], "result": "UNSAT", "vars": 1003, "secs": 7.3}
+{"n": 17, "class": ["A", 5, [3, 3, 2], 0], "result": "TIMEOUT", "vars": 1005, "secs": 300}
+{"n": 17, "class": ["A", 5, [3, 3, 1], 0], "result": "UNSAT", "vars": 1021, "secs": 58.9}
+{"n": 17, "class": ["A", 5, [3, 3, 0], 0], "result": "UNSAT", "vars": 1037, "secs": 30.3}
+{"n": 17, "class": ["A", 5, [3, 2, 2], 0], "result": "UNSAT", "vars": 1061, "secs": 8.6}
+{"n": 17, "class": ["A", 5, [3, 2, 1], 0], "result": "UNSAT", "vars": 1117, "secs": 8.5}
+{"n": 17, "class": ["A", 7, [2, 1, 0], 0], "result": "UNSAT", "vars": 1139, "secs": 6.9}
+{"n": 17, "class": ["A", 5, [3, 2, 0], 0], "result": "UNSAT", "vars": 1173, "secs": 7.4}
+{"n": 17, "class": ["A", 5, [3, 1, 1], 0], "result": "UNSAT", "vars": 1213, "secs": 8.0}
+{"n": 17, "class": ["A", 5, [2, 2, 2], 0], "result": "UNSAT", "vars": 1257, "secs": 7.8}
+{"n": 17, "class": ["A", 5, [3, 1, 0], 0], "result": "UNSAT", "vars": 1309, "secs": 7.6}
+{"n": 17, "class": ["A", 5, [3, 0, 0], 0], "result": "UNSAT", "vars": 1445, "secs": 6.2}
+{"n": 17, "class": ["A", 7, [2, 0, 0], 0], "result": "UNSAT", "vars": 1445, "secs": 6.0}
+{"n": 17, "class": ["A", 13, [1, 0, 0], 0], "result": "UNSAT", "vars": 1445, "secs": 5.4}
+{"n": 17, "class": ["A", 5, [2, 2, 1], 0], "result": "UNSAT", "vars": 1453, "secs": 8.3}
+{"n": 17, "class": ["A", 7, [1, 1, 1], 0], "result": "UNSAT", "vars": 1559, "secs": 7.4}
+{"n": 17, "class": ["A", 3, [5, 5, 5], 0], "result": "TIMEOUT", "vars": 1643, "secs": 300}
+{"n": 17, "class": ["A", 5, [2, 2, 0], 0], "result": "UNSAT", "vars": 1649, "secs": 8.3}
+{"n": 17, "class": ["B", 3, [], 0], "result": "TIMEOUT", "vars": 1649, "secs": 300}
+{"n": 17, "class": ["A", 3, [5, 5, 4], 0], "result": "TIMEOUT", "vars": 1651, "secs": 300}
+{"n": 17, "class": ["A", 3, [5, 5, 3], 0], "result": "TIMEOUT", "vars": 1659, "secs": 300}
+{"n": 17, "class": ["A", 3, [5, 5, 2], 0], "result": "TIMEOUT", "vars": 1667, "secs": 300}
+{"n": 17, "class": ["A", 3, [5, 4, 4], 0], "result": "UNSAT", "vars": 1671, "secs": 11.6}
+{"n": 17, "class": ["A", 3, [5, 5, 1], 0], "result": "TIMEOUT", "vars": 1675, "secs": 300}
+{"n": 17, "class": ["A", 3, [5, 5, 0], 0], "result": "UNSAT", "vars": 1683, "secs": 148.7}
+{"n": 17, "class": ["A", 3, [5, 4, 3], 0], "result": "UNSAT", "vars": 1691, "secs": 10.6}
+{"n": 17, "class": ["A", 3, [5, 4, 2], 0], "result": "UNSAT", "vars": 1711, "secs": 11.2}
+{"n": 17, "class": ["A", 3, [4, 4, 4], 0], "result": "UNSAT", "vars": 1721, "secs": 11.6}
+{"n": 17, "class": ["A", 3, [5, 3, 3], 0], "result": "UNSAT", "vars": 1723, "secs": 10.8}
+{"n": 17, "class": ["A", 3, [5, 4, 1], 0], "result": "UNSAT", "vars": 1731, "secs": 10.9}
+{"n": 17, "class": ["A", 3, [5, 4, 0], 0], "result": "UNSAT", "vars": 1751, "secs": 10.4}
+{"n": 17, "class": ["A", 3, [5, 3, 2], 0], "result": "UNSAT", "vars": 1755, "secs": 11.0}
+{"n": 17, "class": ["A", 3, [4, 4, 3], 0], "result": "UNSAT", "vars": 1771, "secs": 11.0}
+{"n": 17, "class": ["A", 3, [5, 3, 1], 0], "result": "UNSAT", "vars": 1787, "secs": 11.0}
+{"n": 17, "class": ["A", 5, [2, 1, 1], 0], "result": "UNSAT", "vars": 1789, "secs": 8.4}
+{"n": 17, "class": ["A", 3, [5, 2, 2], 0], "result": "UNSAT", "vars": 1799, "secs": 11.0}
+{"n": 17, "class": ["A", 3, [5, 3, 0], 0], "result": "UNSAT", "vars": 1819, "secs": 10.7}
+{"n": 17, "class": ["A", 3, [4, 4, 2], 0], "result": "UNSAT", "vars": 1821, "secs": 10.9}
+{"n": 17, "class": ["A", 3, [5, 2, 1], 0], "result": "UNSAT", "vars": 1843, "secs": 9.8}
+{"n": 17, "class": ["A", 3, [4, 3, 3], 0], "result": "UNSAT", "vars": 1851, "secs": 10.8}
+{"n": 17, "class": ["A", 3, [4, 4, 1], 0], "result": "UNSAT", "vars": 1871, "secs": 10.3}
+{"n": 17, "class": ["A", 3, [5, 2, 0], 0], "result": "UNSAT", "vars": 1887, "secs": 9.5}
+{"n": 17, "class": ["A", 3, [5, 1, 1], 0], "result": "UNSAT", "vars": 1899, "secs": 9.8}
+{"n": 17, "class": ["A", 3, [4, 4, 0], 0], "result": "UNSAT", "vars": 1921, "secs": 10.8}
+{"n": 17, "class": ["A", 3, [4, 3, 2], 0], "result": "UNSAT", "vars": 1931, "secs": 10.6}
+{"n": 17, "class": ["A", 3, [5, 1, 0], 0], "result": "UNSAT", "vars": 1955, "secs": 9.4}
+{"n": 17, "class": ["A", 3, [3, 3, 3], 0], "result": "UNSAT", "vars": 1979, "secs": 10.4}
+{"n": 17, "class": ["A", 3, [4, 3, 1], 0], "result": "UNSAT", "vars": 2011, "secs": 9.5}
+{"n": 17, "class": ["A", 3, [5, 0, 0], 0], "result": "UNSAT", "vars": 2023, "secs": 8.0}
+{"n": 17, "class": ["A", 11, [1, 0, 0], 0], "result": "UNSAT", "vars": 2023, "secs": 7.6}
+{"n": 17, "class": ["A", 3, [4, 2, 2], 0], "result": "UNSAT", "vars": 2041, "secs": 10.7}
+{"n": 17, "class": ["A", 3, [4, 3, 0], 0], "result": "UNSAT", "vars": 2091, "secs": 10.6}
+{"n": 17, "class": ["A", 3, [3, 3, 2], 0], "result": "UNSAT", "vars": 2107, "secs": 10.9}
+{"n": 17, "class": ["A", 5, [2, 1, 0], 0], "result": "UNSAT", "vars": 2125, "secs": 9.1}
+{"n": 17, "class": ["A", 3, [4, 2, 1], 0], "result": "UNSAT", "vars": 2151, "secs": 10.1}
+{"n": 17, "class": ["A", 7, [1, 1, 0], 0], "result": "UNSAT", "vars": 2159, "secs": 19.0}
+{"n": 17, "class": ["A", 3, [3, 3, 1], 0], "result": "UNSAT", "vars": 2235, "secs": 10.6}
+{"n": 17, "class": ["A", 3, [4, 2, 0], 0], "result": "UNSAT", "vars": 2261, "secs": 10.4}
+{"n": 17, "class": ["A", 3, [3, 2, 2], 0], "result": "UNSAT", "vars": 2283, "secs": 11.2}
+{"n": 17, "class": ["A", 3, [4, 1, 1], 0], "result": "UNSAT", "vars": 2291, "secs": 10.2}
+{"n": 17, "class": ["A", 3, [3, 3, 0], 0], "result": "UNSAT", "vars": 2363, "secs": 10.4}
+{"n": 17, "class": ["A", 5, [1, 1, 1], 0], "result": "UNSAT", "vars": 2365, "secs": 9.6}
+{"n": 17, "class": ["A", 3, [4, 1, 0], 0], "result": "UNSAT", "vars": 2431, "secs": 10.2}
+{"n": 17, "class": ["A", 2, [8, 8, 8], 0], "result": "TIMEOUT", "vars": 2457, "secs": 300}
+{"n": 17, "class": ["A", 2, [8, 8, 7], 0], "result": "TIMEOUT", "vars": 2458, "secs": 300}
+{"n": 17, "class": ["A", 2, [8, 8, 6], 0], "result": "TIMEOUT", "vars": 2459, "secs": 300}
+{"n": 17, "class": ["A", 3, [3, 2, 1], 0], "result": "UNSAT", "vars": 2459, "secs": 10.2}
+{"n": 17, "class": ["A", 2, [8, 8, 5], 0], "result": "TIMEOUT", "vars": 2460, "secs": 300}
+{"n": 17, "class": ["A", 2, [8, 7, 7], 0], "result": "TIMEOUT", "vars": 2461, "secs": 300}
+{"n": 17, "class": ["A", 2, [8, 8, 4], 0], "result": "TIMEOUT", "vars": 2461, "secs": 300}
+{"n": 17, "class": ["A", 2, [8, 8, 3], 0], "result": "TIMEOUT", "vars": 2462, "secs": 300}
+{"n": 17, "class": ["A", 2, [8, 8, 2], 0], "result": "TIMEOUT", "vars": 2463, "secs": 300}
+{"n": 17, "class": ["A", 2, [8, 7, 6], 0], "result": "TIMEOUT", "vars": 2464, "secs": 300}
+{"n": 17, "class": ["A", 2, [8, 8, 1], 0], "result": "TIMEOUT", "vars": 2464, "secs": 300}
+{"n": 17, "class": ["A", 2, [8, 8, 0], 0], "result": "TIMEOUT", "vars": 2465, "secs": 300}
+{"n": 17, "class": ["C", 2, [8], 0], "result": "TIMEOUT", "vars": 2465, "secs": 300}
+{"n": 17, "class": ["A", 2, [8, 7, 5], 0], "result": "UNSAT", "vars": 2467, "secs": 14.3}
+{"n": 17, "class": ["A", 2, [8, 6, 6], 0], "result": "UNSAT", "vars": 2469, "secs": 14.5}
+{"n": 17, "class": ["A", 2, [7, 7, 7], 0], "result": "TIMEOUT", "vars": 2470, "secs": 300}
+{"n": 17, "class": ["A", 2, [8, 7, 4], 0], "result": "UNSAT", "vars": 2470, "secs": 16.0}
+{"n": 17, "class": ["A", 2, [8, 7, 3], 0], "result": "UNSAT", "vars": 2473, "secs": 14.4}
+{"n": 17, "class": ["A", 2, [8, 6, 5], 0], "result": "UNSAT", "vars": 2474, "secs": 14.7}
+{"n": 17, "class": ["A", 2, [8, 7, 2], 0], "result": "UNSAT", "vars": 2476, "secs": 14.5}
+{"n": 17, "class": ["A", 2, [7, 7, 6], 0], "result": "TIMEOUT", "vars": 2479, "secs": 300}
+{"n": 17, "class": ["A", 2, [8, 6, 4], 0], "result": "UNSAT", "vars": 2479, "secs": 14.2}
+{"n": 17, "class": ["A", 2, [8, 7, 1], 0], "result": "UNSAT", "vars": 2479, "secs": 13.6}
+{"n": 17, "class": ["A", 2, [8, 5, 5], 0], "result": "UNSAT", "vars": 2481, "secs": 14.4}
+{"n": 17, "class": ["A", 2, [8, 7, 0], 0], "result": "UNSAT", "vars": 2482, "secs": 14.5}
+{"n": 17, "class": ["C", 2, [7], 0], "result": "TIMEOUT", "vars": 2482, "secs": 300}
+{"n": 17, "class": ["A", 2, [8, 6, 3], 0], "result": "UNSAT", "vars": 2484, "secs": 14.7}
+{"n": 17, "class": ["A", 2, [7, 7, 5], 0], "result": "UNSAT", "vars": 2488, "secs": 14.4}
+{"n": 17, "class": ["A", 2, [8, 5, 4], 0], "result": "UNSAT", "vars": 2488, "secs": 14.6}
+{"n": 17, "class": ["A", 2, [8, 6, 2], 0], "result": "UNSAT", "vars": 2489, "secs": 14.1}
+{"n": 17, "class": ["A", 2, [7, 6, 6], 0], "result": "UNSAT", "vars": 2494, "secs": 15.6}
+{"n": 17, "class": ["A", 2, [8, 6, 1], 0], "result": "UNSAT", "vars": 2494, "secs": 14.1}
+{"n": 17, "class": ["A", 2, [8, 5, 3], 0], "result": "UNSAT", "vars": 2495, "secs": 14.6}
+{"n": 17, "class": ["A", 2, [7, 7, 4], 0], "result": "UNSAT", "vars": 2497, "secs": 14.4}
+{"n": 17, "class": ["A", 2, [8, 4, 4], 0], "result": "UNSAT", "vars": 2497, "secs": 14.0}
+{"n": 17, "class": ["A", 2, [8, 6, 0], 0], "result": "UNSAT", "vars": 2499, "secs": 13.7}
+{"n": 17, "class": ["C", 2, [6], 0], "result": "TIMEOUT", "vars": 2499, "secs": 300}
+{"n": 17, "class": ["A", 2, [8, 5, 2], 0], "result": "UNSAT", "vars": 2502, "secs": 14.5}
+{"n": 17, "class": ["A", 2, [7, 7, 3], 0], "result": "UNSAT", "vars": 2506, "secs": 14.4}
+{"n": 17, "class": ["A", 2, [8, 4, 3], 0], "result": "UNSAT", "vars": 2506, "secs": 14.0}
+{"n": 17, "class": ["A", 2, [7, 6, 5], 0], "result": "UNSAT", "vars": 2509, "secs": 14.7}
+{"n": 17, "class": ["A", 2, [8, 5, 1], 0], "result": "UNSAT", "vars": 2509, "secs": 13.8}
+{"n": 17, "class": ["A", 2, [7, 7, 2], 0], "result": "UNSAT", "vars": 2515, "secs": 14.1}
+{"n": 17, "class": ["A", 2, [8, 4, 2], 0], "result": "UNSAT", "vars": 2515, "secs": 13.8}
+{"n": 17, "class": ["A", 2, [8, 5, 0], 0], "result": "UNSAT", "vars": 2516, "secs": 13.8}
+{"n": 17, "class": ["C", 2, [5], 0], "result": "TIMEOUT", "vars": 2516, "secs": 300}
+{"n": 17, "class": ["A", 2, [8, 3, 3], 0], "result": "UNSAT", "vars": 2517, "secs": 13.6}
+{"n": 17, "class": ["A", 2, [6, 6, 6], 0], "result": "UNSAT", "vars": 2519, "secs": 15.4}
+{"n": 17, "class": ["A", 2, [7, 6, 4], 0], "result": "UNSAT", "vars": 2524, "secs": 13.9}
+{"n": 17, "class": ["A", 2, [7, 7, 1], 0], "result": "UNSAT", "vars": 2524, "secs": 14.4}
+{"n": 17, "class": ["A", 2, [8, 4, 1], 0], "result": "UNSAT", "vars": 2524, "secs": 13.9}
+{"n": 17, "class": ["A", 3, [2, 2, 2], 0], "result": "UNSAT", "vars": 2525, "secs": 12.0}
+{"n": 17, "class": ["A", 2, [8, 3, 2], 0], "result": "UNSAT", "vars": 2528, "secs": 13.2}
+{"n": 17, "class": ["A", 2, [7, 5, 5], 0], "result": "UNSAT", "vars": 2530, "secs": 14.0}
+{"n": 17, "class": ["A", 2, [7, 7, 0], 0], "result": "UNSAT", "vars": 2533, "secs": 14.1}
+{"n": 17, "class": ["A", 2, [8, 4, 0], 0], "result": "UNSAT", "vars": 2533, "secs": 13.6}
+{"n": 17, "class": ["C", 2, [4], 0], "result": "TIMEOUT", "vars": 2533, "secs": 300}
+{"n": 17, "class": ["A", 2, [7, 6, 3], 0], "result": "UNSAT", "vars": 2539, "secs": 14.3}
+{"n": 17, "class": ["A", 2, [8, 3, 1], 0], "result": "UNSAT", "vars": 2539, "secs": 13.5}
+{"n": 17, "class": ["A", 2, [8, 2, 2], 0], "result": "UNSAT", "vars": 2541, "secs": 13.0}
+{"n": 17, "class": ["A", 2, [6, 6, 5], 0], "result": "UNSAT", "vars": 2544, "secs": 14.4}
+{"n": 17, "class": ["A", 2, [8, 3, 0], 0], "result": "UNSAT", "vars": 2550, "secs": 13.0}
+{"n": 17, "class": ["C", 2, [3], 0], "result": "TIMEOUT", "vars": 2550, "secs": 300}
+{"n": 17, "class": ["A", 2, [7, 5, 4], 0], "result": "UNSAT", "vars": 2551, "secs": 14.3}
+{"n": 17, "class": ["A", 2, [7, 6, 2], 0], "result": "UNSAT", "vars": 2554, "secs": 13.6}
+{"n": 17, "class": ["A", 2, [8, 2, 1], 0], "result": "UNSAT", "vars": 2554, "secs": 13.1}
+{"n": 17, "class": ["A", 2, [8, 2, 0], 0], "result": "UNSAT", "vars": 2567, "secs": 12.4}
+{"n": 17, "class": ["C", 2, [2], 0], "result": "TIMEOUT", "vars": 2567, "secs": 300}
+{"n": 17, "class": ["A", 2, [6, 6, 4], 0], "result": "UNSAT", "vars": 2569, "secs": 14.3}
+{"n": 17, "class": ["A", 2, [7, 6, 1], 0], "result": "UNSAT", "vars": 2569, "secs": 14.0}
+{"n": 17, "class": ["A", 2, [8, 1, 1], 0], "result": "UNSAT", "vars": 2569, "secs": 11.9}
+{"n": 17, "class": ["A", 2, [7, 5, 3], 0], "result": "UNSAT", "vars": 2572, "secs": 13.5}
+{"n": 17, "class": ["A", 2, [7, 4, 4], 0], "result": "UNSAT", "vars": 2578, "secs": 13.7}
+{"n": 17, "class": ["A", 2, [6, 5, 5], 0], "result": "UNSAT", "vars": 2579, "secs": 13.8}
+{"n": 17, "class": ["A", 2, [7, 6, 0], 0], "result": "UNSAT", "vars": 2584, "secs": 13.7}
+{"n": 17, "class": ["A", 2, [8, 1, 0], 0], "result": "UNSAT", "vars": 2584, "secs": 11.5}
+{"n": 17, "class": ["C", 2, [1], 0], "result": "TIMEOUT", "vars": 2584, "secs": 300}
+{"n": 17, "class": ["A", 2, [7, 5, 2], 0], "result": "UNSAT", "vars": 2593, "secs": 14.1}
+{"n": 17, "class": ["A", 2, [6, 6, 3], 0], "result": "UNSAT", "vars": 2594, "secs": 13.9}
+{"n": 17, "class": ["A", 2, [8, 0, 0], 0], "result": "UNSAT", "vars": 2601, "secs": 10.9}
+{"n": 17, "class": ["A", 3, [4, 0, 0], 0], "result": "UNSAT", "vars": 2601, "secs": 10.7}
+{"n": 17, "class": ["A", 5, [2, 0, 0], 0], "result": "UNSAT", "vars": 2601, "secs": 10.5}
+{"n": 17, "class": ["C", 2, [0], 0], "result": "TIMEOUT", "vars": 2601, "secs": 300}
+{"n": 17, "class": ["A", 2, [7, 4, 3], 0], "result": "UNSAT", "vars": 2605, "secs": 13.9}
+{"n": 17, "class": ["A", 2, [6, 5, 4], 0], "result": "UNSAT", "vars": 2614, "secs": 13.3}
+{"n": 17, "class": ["A", 2, [7, 5, 1], 0], "result": "UNSAT", "vars": 2614, "secs": 13.3}
+{"n": 17, "class": ["A", 2, [6, 6, 2], 0], "result": "UNSAT", "vars": 2619, "secs": 13.5}
+{"n": 17, "class": ["A", 2, [5, 5, 5], 0], "result": "UNSAT", "vars": 2628, "secs": 13.6}
+{"n": 17, "class": ["A", 2, [7, 4, 2], 0], "result": "UNSAT", "vars": 2632, "secs": 13.5}
+{"n": 17, "class": ["A", 2, [7, 5, 0], 0], "result": "UNSAT", "vars": 2635, "secs": 13.3}
+{"n": 17, "class": ["A", 3, [3, 2, 0], 0], "result": "UNSAT", "vars": 2635, "secs": 12.3}
+{"n": 17, "class": ["A", 2, [7, 3, 3], 0], "result": "UNSAT", "vars": 2638, "secs": 13.7}
+{"n": 17, "class": ["A", 2, [6, 6, 1], 0], "result": "UNSAT", "vars": 2644, "secs": 13.6}
+{"n": 17, "class": ["A", 2, [6, 5, 3], 0], "result": "UNSAT", "vars": 2649, "secs": 13.7}
+{"n": 17, "class": ["A", 2, [6, 4, 4], 0], "result": "UNSAT", "vars": 2659, "secs": 13.7}
+{"n": 17, "class": ["A", 2, [7, 4, 1], 0], "result": "UNSAT", "vars": 2659, "secs": 13.6}
+{"n": 17, "class": ["A", 2, [6, 6, 0], 0], "result": "UNSAT", "vars": 2669, "secs": 13.6}
+{"n": 17, "class": ["A", 2, [7, 3, 2], 0], "result": "UNSAT", "vars": 2671, "secs": 13.8}
+{"n": 17, "class": ["A", 2, [5, 5, 4], 0], "result": "UNSAT", "vars": 2677, "secs": 13.8}
+{"n": 17, "class": ["A", 3, [3, 1, 1], 0], "result": "UNSAT", "vars": 2683, "secs": 11.5}
+{"n": 17, "class": ["A", 2, [6, 5, 2], 0], "result": "UNSAT", "vars": 2684, "secs": 13.6}
+{"n": 17, "class": ["A", 2, [7, 4, 0], 0], "result": "UNSAT", "vars": 2686, "secs": 14.1}
+{"n": 17, "class": ["A", 2, [6, 4, 3], 0], "result": "UNSAT", "vars": 2704, "secs": 13.7}
+{"n": 17, "class": ["A", 2, [7, 3, 1], 0], "result": "UNSAT", "vars": 2704, "secs": 13.2}
+{"n": 17, "class": ["A", 2, [7, 2, 2], 0], "result": "UNSAT", "vars": 2710, "secs": 13.0}
+{"n": 17, "class": ["A", 2, [6, 5, 1], 0], "result": "UNSAT", "vars": 2719, "secs": 13.5}
+{"n": 17, "class": ["A", 2, [5, 5, 3], 0], "result": "UNSAT", "vars": 2726, "secs": 13.8}
+{"n": 17, "class": ["A", 2, [7, 3, 0], 0], "result": "UNSAT", "vars": 2737, "secs": 13.3}
+{"n": 17, "class": ["A", 2, [5, 4, 4], 0], "result": "UNSAT", "vars": 2740, "secs": 14.2}
+{"n": 17, "class": ["A", 2, [6, 4, 2], 0], "result": "UNSAT", "vars": 2749, "secs": 13.3}
+{"n": 17, "class": ["A", 2, [7, 2, 1], 0], "result": "UNSAT", "vars": 2749, "secs": 12.9}
+{"n": 17, "class": ["A", 2, [6, 5, 0], 0], "result": "UNSAT", "vars": 2754, "secs": 13.6}
+{"n": 17, "class": ["A", 2, [6, 3, 3], 0], "result": "UNSAT", "vars": 2759, "secs": 13.3}
+{"n": 17, "class": ["A", 3, [2, 2, 1], 0], "result": "UNSAT", "vars": 2767, "secs": 12.0}
+{"n": 17, "class": ["A", 2, [5, 5, 2], 0], "result": "UNSAT", "vars": 2775, "secs": 13.5}
+{"n": 17, "class": ["A", 2, [7, 2, 0], 0], "result": "UNSAT", "vars": 2788, "secs": 12.7}
+{"n": 17, "class": ["A", 2, [6, 4, 1], 0], "result": "UNSAT", "vars": 2794, "secs": 14.8}
+{"n": 17, "class": ["A", 2, [7, 1, 1], 0], "result": "UNSAT", "vars": 2794, "secs": 13.1}
+{"n": 17, "class": ["A", 2, [5, 4, 3], 0], "result": "UNSAT", "vars": 2803, "secs": 13.8}
+{"n": 17, "class": ["A", 2, [6, 3, 2], 0], "result": "UNSAT", "vars": 2814, "secs": 13.4}
+{"n": 17, "class": ["A", 2, [4, 4, 4], 0], "result": "UNSAT", "vars": 2821, "secs": 13.7}
+{"n": 17, "class": ["A", 2, [5, 5, 1], 0], "result": "UNSAT", "vars": 2824, "secs": 14.0}
+{"n": 17, "class": ["A", 2, [6, 4, 0], 0], "result": "UNSAT", "vars": 2839, "secs": 13.2}
+{"n": 17, "class": ["A", 2, [7, 1, 0], 0], "result": "UNSAT", "vars": 2839, "secs": 11.7}
+{"n": 17, "class": ["A", 2, [5, 4, 2], 0], "result": "UNSAT", "vars": 2866, "secs": 13.6}
+{"n": 17, "class": ["A", 2, [6, 3, 1], 0], "result": "UNSAT", "vars": 2869, "secs": 13.1}
+{"n": 17, "class": ["A", 2, [5, 5, 0], 0], "result": "UNSAT", "vars": 2873, "secs": 13.4}
+{"n": 17, "class": ["A", 2, [6, 2, 2], 0], "result": "UNSAT", "vars": 2879, "secs": 13.2}
+{"n": 17, "class": ["A", 2, [5, 3, 3], 0], "result": "UNSAT", "vars": 2880, "secs": 13.5}
+{"n": 17, "class": ["A", 2, [7, 0, 0], 0], "result": "UNSAT", "vars": 2890, "secs": 11.5}
+{"n": 17, "class": ["A", 2, [4, 4, 3], 0], "result": "UNSAT", "vars": 2902, "secs": 13.8}
+{"n": 17, "class": ["A", 3, [3, 1, 0], 0], "result": "UNSAT", "vars": 2907, "secs": 11.9}
+{"n": 17, "class": ["A", 2, [6, 3, 0], 0], "result": "UNSAT", "vars": 2924, "secs": 13.0}
+{"n": 17, "class": ["A", 2, [5, 4, 1], 0], "result": "UNSAT", "vars": 2929, "secs": 14.2}
+{"n": 17, "class": ["A", 5, [1, 1, 0], 0], "result": "UNSAT", "vars": 2941, "secs": 11.9}
+{"n": 17, "class": ["A", 2, [6, 2, 1], 0], "result": "UNSAT", "vars": 2944, "secs": 12.7}
+{"n": 17, "class": ["A", 2, [5, 3, 2], 0], "result": "UNSAT", "vars": 2957, "secs": 13.4}
+{"n": 17, "class": ["A", 2, [4, 4, 2], 0], "result": "UNSAT", "vars": 2983, "secs": 13.9}
+{"n": 17, "class": ["A", 2, [5, 4, 0], 0], "result": "UNSAT", "vars": 2992, "secs": 13.2}
+{"n": 17, "class": ["A", 2, [4, 3, 3], 0], "result": "UNSAT", "vars": 3001, "secs": 13.4}
+{"n": 17, "class": ["A", 2, [6, 2, 0], 0], "result": "UNSAT", "vars": 3009, "secs": 12.7}
+{"n": 17, "class": ["A", 3, [2, 2, 0], 0], "result": "UNSAT", "vars": 3009, "secs": 12.6}
+{"n": 17, "class": ["A", 2, [6, 1, 1], 0], "result": "UNSAT", "vars": 3019, "secs": 13.3}
+{"n": 17, "class": ["A", 2, [5, 3, 1], 0], "result": "UNSAT", "vars": 3034, "secs": 13.2}
+{"n": 17, "class": ["A", 2, [5, 2, 2], 0], "result": "UNSAT", "vars": 3048, "secs": 13.3}
+{"n": 17, "class": ["A", 2, [4, 4, 1], 0], "result": "UNSAT", "vars": 3064, "secs": 13.3}
+{"n": 17, "class": ["A", 3, [2, 1, 1], 0], "result": "UNSAT", "vars": 3075, "secs": 12.8}
+{"n": 17, "class": ["A", 2, [6, 1, 0], 0], "result": "UNSAT", "vars": 3094, "secs": 12.9}
+{"n": 17, "class": ["A", 2, [4, 3, 2], 0], "result": "UNSAT", "vars": 3100, "secs": 14.6}
+{"n": 17, "class": ["A", 2, [5, 3, 0], 0], "result": "UNSAT", "vars": 3111, "secs": 13.9}
+{"n": 17, "class": ["A", 2, [3, 3, 3], 0], "result": "UNSAT", "vars": 3122, "secs": 13.8}
+{"n": 17, "class": ["A", 2, [5, 2, 1], 0], "result": "UNSAT", "vars": 3139, "secs": 13.5}
+{"n": 17, "class": ["A", 2, [4, 4, 0], 0], "result": "UNSAT", "vars": 3145, "secs": 14.2}
+{"n": 17, "class": ["A", 2, [6, 0, 0], 0], "result": "UNSAT", "vars": 3179, "secs": 12.9}
+{"n": 17, "class": ["A", 3, [3, 0, 0], 0], "result": "UNSAT", "vars": 3179, "secs": 12.5}
+{"n": 17, "class": ["A", 7, [1, 0, 0], 0], "result": "UNSAT", "vars": 3179, "secs": 12.5}
+{"n": 17, "class": ["A", 2, [4, 3, 1], 0], "result": "UNSAT", "vars": 3199, "secs": 14.3}
+{"n": 17, "class": ["A", 2, [4, 2, 2], 0], "result": "UNSAT", "vars": 3217, "secs": 14.5}
+{"n": 17, "class": ["A", 2, [5, 2, 0], 0], "result": "UNSAT", "vars": 3230, "secs": 13.8}
+{"n": 17, "class": ["A", 2, [3, 3, 2], 0], "result": "UNSAT", "vars": 3243, "secs": 15.3}
+{"n": 17, "class": ["A", 2, [5, 1, 1], 0], "result": "UNSAT", "vars": 3244, "secs": 14.5}
+{"n": 17, "class": ["A", 2, [4, 3, 0], 0], "result": "UNSAT", "vars": 3298, "secs": 15.1}
+{"n": 17, "class": ["A", 2, [4, 2, 1], 0], "result": "UNSAT", "vars": 3334, "secs": 15.3}
+{"n": 17, "class": ["A", 2, [5, 1, 0], 0], "result": "UNSAT", "vars": 3349, "secs": 14.9}
+{"n": 17, "class": ["A", 2, [3, 3, 1], 0], "result": "UNSAT", "vars": 3364, "secs": 15.4}
+{"n": 17, "class": ["A", 3, [2, 1, 0], 0], "result": "UNSAT", "vars": 3383, "secs": 14.1}
+{"n": 17, "class": ["A", 2, [3, 2, 2], 0], "result": "UNSAT", "vars": 3386, "secs": 15.7}
+{"n": 17, "class": ["A", 2, [4, 2, 0], 0], "result": "UNSAT", "vars": 3451, "secs": 15.1}
+{"n": 17, "class": ["A", 3, [1, 1, 1], 0], "result": "UNSAT", "vars": 3467, "secs": 15.2}
+{"n": 17, "class": ["A", 2, [5, 0, 0], 0], "result": "UNSAT", "vars": 3468, "secs": 14.7}
+{"n": 17, "class": ["A", 2, [4, 1, 1], 0], "result": "UNSAT", "vars": 3469, "secs": 14.5}
+{"n": 17, "class": ["A", 2, [3, 3, 0], 0], "result": "UNSAT", "vars": 3485, "secs": 15.0}
+{"n": 17, "class": ["A", 2, [3, 2, 1], 0], "result": "UNSAT", "vars": 3529, "secs": 15.3}
+{"n": 17, "class": ["A", 2, [2, 2, 2], 0], "result": "UNSAT", "vars": 3555, "secs": 15.4}
+{"n": 17, "class": ["A", 2, [4, 1, 0], 0], "result": "UNSAT", "vars": 3604, "secs": 15.4}
+{"n": 17, "class": ["A", 2, [3, 2, 0], 0], "result": "UNSAT", "vars": 3672, "secs": 15.5}
+{"n": 17, "class": ["A", 2, [3, 1, 1], 0], "result": "UNSAT", "vars": 3694, "secs": 15.6}
+{"n": 17, "class": ["A", 2, [2, 2, 1], 0], "result": "UNSAT", "vars": 3724, "secs": 16.0}
+{"n": 17, "class": ["A", 2, [4, 0, 0], 0], "result": "UNSAT", "vars": 3757, "secs": 16.8}
+{"n": 17, "class": ["A", 3, [2, 0, 0], 0], "result": "UNSAT", "vars": 3757, "secs": 15.9}
+{"n": 17, "class": ["A", 5, [1, 0, 0], 0], "result": "UNSAT", "vars": 3757, "secs": 15.7}
+{"n": 17, "class": ["A", 2, [3, 1, 0], 0], "result": "UNSAT", "vars": 3859, "secs": 16.5}
+{"n": 17, "class": ["A", 3, [1, 1, 0], 0], "result": "UNSAT", "vars": 3859, "secs": 16.7}
+{"n": 17, "class": ["A", 2, [2, 2, 0], 0], "result": "UNSAT", "vars": 3893, "secs": 17.1}
+{"n": 17, "class": ["A", 2, [2, 1, 1], 0], "result": "UNSAT", "vars": 3919, "secs": 18.1}
+{"n": 17, "class": ["A", 2, [3, 0, 0], 0], "result": "UNSAT", "vars": 4046, "secs": 17.4}
+{"n": 17, "class": ["A", 2, [2, 1, 0], 0], "result": "UNSAT", "vars": 4114, "secs": 18.3}
+{"n": 17, "class": ["A", 2, [1, 1, 1], 0], "result": "UNSAT", "vars": 4144, "secs": 17.8}
+{"n": 17, "class": ["A", 2, [2, 0, 0], 0], "result": "UNSAT", "vars": 4335, "secs": 20.0}
+{"n": 17, "class": ["A", 3, [1, 0, 0], 0], "result": "UNSAT", "vars": 4335, "secs": 19.2}
+{"n": 17, "class": ["A", 2, [1, 1, 0], 0], "result": "UNSAT", "vars": 4369, "secs": 18.6}
+{"n": 17, "class": ["A", 2, [1, 0, 0], 0], "result": "UNSAT", "vars": 4624, "secs": 20.9}
