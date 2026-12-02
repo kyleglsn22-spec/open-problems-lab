@@ -515,4 +515,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   are adjacent, or M′ + abc ∉ Q: Conjecture B at equality. On the way: PAIR-E holds under F3 (Lemmas 11, 12). The case
   s(H) = 0 is open.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 4164; all five steps checked by hand; Reading now says an equality characterisation of Conjecture B is needed, not B itself; regime (I) defined).

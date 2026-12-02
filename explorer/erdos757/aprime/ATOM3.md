@@ -279,7 +279,7 @@ Moreover, either two of a, b, c share an edge of M′, or M′ + abc is not in Q
    - Let the edge be {y, p, q}. Then B − y has slack 0, so it is a union of blocks with no isolated point. By
      linearity p, q are not x's.
    - Pick two x's and the pair {p, q} as items, at most two per block, and use Fact P. This gives a minimum
-     transversal of B − y, hence of B, through two x's. It meets two of the pairs {y, x_i}, which regime (I) forbids.
+     transversal of B − y, hence of B, through two x's. It meets two of the pairs {y, x_i}, which the star profile forbids (c_R = 1 on pairs: no minimum transversal of B meets two pairs, the "regime (I)" condition of `CASEB.md` §8.3).
    - Hall's condition fails for every choice of two x's only if x1, x2, x3, p, q all lie in one block X. Then H is
      connected only if B − y = X, so n = 14 + 1 + 3 = 18 < 29.
 3. **deg_B(y) = 0.** Then M = B − y has slack 1. The x's are pairwise in no common minimum transversal of M, each lies
@@ -307,4 +307,7 @@ Moreover, either two of a, b, c share an edge of M′, or M′ + abc is not in Q
   is blocked (or adjacent). It carries the 7-point gadget (triangle on a, b, c, pencil, g).
 - Conjecture B (`README.md`) is open in general. On data it holds up to 12 points, and its equality cases are the
   7-point trees.
+- Proving Conjecture B as stated (s ≥ 7) would **not** close this case, which sits exactly at s = 7. What closes it is
+  an equality characterisation, for example "equality only for the 7-point trees", since here M′ has at least 22
+  points.
 - The case s(B) = 5 (s(H) = 0) is not treated here.
