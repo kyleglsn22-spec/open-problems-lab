@@ -1,0 +1,5 @@
+n 38 k 4 file circ38_rand_s31.txt samples 4000 seed 4
+22462 ('all', 'sparse', True, 'GCOUNT ineq', True)
+7 ('all', 'sparse', False, 'GCOUNT ineq', True)
+90 ('bad', 'sparse', True, 'gen-R1 hub', True, 'removal improves', True, 'swap improves', True)
+3 ('bad', 'sparse', True, 'gen-R1 hub', True, 'removal improves', True, 'swap improves', False)

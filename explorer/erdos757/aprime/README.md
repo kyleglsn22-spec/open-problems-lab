@@ -30,7 +30,7 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
   - Lemma MX3: a copy plus the circuit with P ⊄ S0 forces P ∩ S0 = X, an F₇ with efx off its centre, X saturated
     and S0 − X tight (`DOORS.md` §14, PR 4029). This is structure, not a kill.
 - *Left* (each with what was tried and why it stopped):
-  - **The tight family (A)** at 9k + 2 ≥ 29 points, and the base cell (28,25,12). Worked on in parallel (`CASEA.md`: LOC conjecture; §3.5 proves rule R1, Lemma COUNT and parity, leaving one window of hub counts open).
+  - **The tight family (A)** at 9k + 2 ≥ 29 points, and the base cell (28,25,12). Worked on in parallel (`CASEA.md`: LOC conjecture; §3.5 proves rule R1, Lemma COUNT and parity, leaving one window of hub counts open; §3.6 extends COUNT to all shapes (GCOUNT) and gives generalised R1 and an exact swap criterion).
   - **F₇ blocker, single outside piece:** slack {3, 12} (t = 5) or {2, 11, 20} (t = 6; `DOORS.md` §6, §10). The same
     restriction holds when the sparsity circuit contains P (`DOORS.md` §7). Tried without success: gadgets with up to
     two extra points (§8), sub-webs of L (§10), point deletions with the exact τ drop (`conjb_doorlp_del.py`, 757-46 data: all

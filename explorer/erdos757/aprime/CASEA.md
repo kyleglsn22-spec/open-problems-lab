@@ -228,9 +228,60 @@ probes) estimate about 3 × 10¹² unlabelled F₇/Q8-free near-cubic circuits a
 (two seeds: 5.9 and 8.8 × 10²³). These are estimates with heavy-tailed error, but they show that listing circuits at
 29 points is out of reach whatever the chunking. Issue #4020 needs structure, not enumeration.
 
+### 3.6 All Gallai–Edmonds shapes: Lemma GCOUNT, generalised R1, the swap criterion (notes 757-HC3)
+
+Hand proofs, unaudited until this section's audit; data labelled as data. Notation of §3.4 and §3.5. I is maximal,
+G has D-components K (odd, factor-critical), c of them, and δ = c − |A|. For a component K let P_K be its points and
+cyc_K = 2|K| + 1 − |P_K| (the cycle rank of its point–edge incidence graph). Call K *sparse* if cyc_K ≤ (|K| − 1)/2.
+Single edges and tree-like components are sparse.
+
+**Lemma GCOUNT (proved).** 7h − n + 3 ≥ Σ_K (|K| + 2 − 2 cyc_K) − 3|A|. In particular, if every D-component is
+sparse, then 3δ ≤ 7h − n + 3.
+*Proof.* Distinct D-components share no point (they would be adjacent in G). An R-edge at a point of P_K is
+adjacent to K, so it lies in K or in A (Gallai–Edmonds: no D–C adjacency). Let a_K be the number of incidences
+between A-edges and points of P_K. Since each A-edge has 3 points, Σ a_K ≤ 3|A|. At p ∈ P_K, t(p) = deg(p) minus
+the K-edges at p minus the A-edges at p, so the hub slots on P_K total 3|P_K| − d_K − 3|K| − a_K, where d_K counts
+doors in P_K. Every other non-hub point has t ≥ 1 except doors (maximality). Summing to 6h gives the inequality,
+using 2|P_K| − 3|K| = |K| + 2 − 2 cyc_K. If cyc_K ≤ (|K| − 1)/2, each term is at least 3. ∎
+So the window of §3.5 ((6k + 2)/4 ≤ h ≤ 2.5k for a bad I) holds for **every** shape with sparse components, not only
+all-loner shapes.
+
+**Generalised R1 (proved sufficient condition).** Suppose hub x's three edges are adjacent to three distinct
+D-components K1, K2, K3, and A can be matched into the other components (Hall's condition in the bipartite graph
+between A and the components other than K1, K2, K3). Then some maximum matching of G leaves each Ki unsaturated, and
+its exposed vertex can be chosen adjacent to x's i-th edge (Ki is factor-critical). Removing x then gives
+ν′ = ν + 3, so val rises by 2 (§3.5, rule R1).
+
+**Swap criterion (proved).** Let I be maximal and swap a hub x for a non-hub y whose only hub neighbour is x
+(maximality forces this). Let f be their common edge, g1, g2 the other edges at y (in R), and e1, e2 the other
+edges at x. Then |I| is unchanged, R′ = R − g1 − g2 + e1 + e2 and val′ − val = 2(ν′ − ν). With H = G − g1 − g2,
+and using ν(H + v) = ν(H) + 1 iff v has a neighbour in D(H), the swap improves iff either ν(H) = ν, or ν(H) = ν − 1
+and in some order e1 has a neighbour in D(H) and e2 has a neighbour in D(H + e1).
+
+**Data** (`casea_gr1.py`; logs `results/casea/casea_gr1_{20,29,38}.log`; random maximal I):
+
+| n | maximal I | bad, sparse | of which a generalised-R1 hub exists | bad, not sparse | of these fixed only by a swap |
+|---|---|---|---|---|---|
+| 20 (224 extremal) | 12,655 | 678 | all 678 | 19 | 10 |
+| 29 (20 random) | 9,661 | 130 | all 130 | 0 | 0 |
+| 38 (10 random) | 22,469 | 93 | all 93 | 0 | 0 |
+
+GCOUNT's inequality holds on every sampled I with sparse components (the script asserts it). It fails only on 10
+maximal I at 20 points with a dense component, which is where the proof predicts a deficit. **Reading (evidence,
+not proof):** in the bad sets, dropping one hub is the move that matters. Swaps are needed only when a
+D-component is dense.
+
+**What is still open.** Averaging cannot force a generalised-R1 hub in the window. Let a_x be the number of x's
+neighbours on component points. The hand bounds are Σ a_x ≥ 6δ + 3|A| − 3 (from sparse components) and
+Σ a_x ≥ 9h − 3n + 3Σ|P_K| (from t ≤ 3). Each of them gives Σ a_x > 4h only outside the window. So a proof needs a
+structural step, for example showing that a hub whose edges all meet components but fails Hall forces an F₇ or a
+too-dense set. That step is the same kind of statement as the a_x = 6 case of §3.5, where the trap was the F₇
+template.
+
 ## Files
 
 - `casea_loc.py` (exhaustive LOC(r, a) check, `--selftest`), `casea_gen.py` (random circuits),
   `casea_loc_anneal.py` (adversarial search).
+- `casea_gr1.py` (section 3.6 data; asserts GCOUNT on sparse shapes).
 - `casea_window.py` (section 3.5 data; asserts PARITY and COUNT on every sampled I), `casea_knuth.py` (size estimate).
 - `results/casea/`: the circuit files used, `casea_loc.log`, `casea_window_*.log`, `casea_knuth_*.log`.
