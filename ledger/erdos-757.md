@@ -483,3 +483,11 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   was vacuous (stated in §20).
 
   Internal audit: pass (PR 4051; §20, README rewrite and ledger checked; two optional wording nits applied).
+
+- 2026-12-02: Notes 757-50 (data). `aprime/ATOM3.md`: a CUT2-style profile analysis of 3-edge cuts in a smallest T*
+  counterexample (`atom3_profiles.py`, `atom3_census.py`, `atom3_phi.py`; logs `results/atom3_*.log`). 9,934 profiles
+  survive the local lemmas. A census of profiles realised by small sides (7,283 classes) leaves 474 survivors if
+  unrealised profiles need slack ≥ 8, and 160 (all at s(H) = 0) if they are impossible. So 3-edge cuts reduce to F3-type
+  "high cost needs high slack" statements. Not a proof.
+
+  Internal audit: pending.
