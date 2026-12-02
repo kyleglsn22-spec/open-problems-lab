@@ -666,7 +666,7 @@ slack-2 pieces, or a deletion inside N that keeps the forced triple.
 Setting: §14, with the outside a single connected non-block piece N of slack s (by Lemma BP this is the case with
 no straddling link and one piece). Every link d a b then has a, b ∈ N, so it is a pair demand on N.
 `conjb_copycirc_realise.py` uses only exact facts: the H⁺ formula min_D τ_F(D) + c(E) = (28 + s + t)/9, the L
-formula min_D τ_{F−efx}(D) + c(E) = (20 + s + t)/9 (s(L) = 6), the condition that 1, 3, 5 are forced in L, the leaf
+formula min_D τ_{F−efx}(D) + c(E) = (19 + s + t)/9 (s(L) = 6), the condition that 1, 3, 5 are forced in L, the leaf
 form of (V), linearity (distinct pairs), and X saturated (one link at each of 1, 3, 5). Divisibility fixes the
 smallest t: t = 7 at s = 1 and t = 6 at s = 2.
 - **Bounds alone** (any piece): at s = 1, t = 7, 22 of the 35 ways to place the 4 extra links on doors 0, 2, 4, 6

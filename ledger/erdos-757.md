@@ -468,4 +468,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   L, forced 1, 3, 5, (V) and linearity rule out 22 of 35 door patterns at s = 1 (t = 7) and 3 of 20 at s = 2 (t = 6)
   for any piece; no realisation on connected slack-1 (6) or slack-2 (73) classes up to 10 points. Evidence only.
 
-  Internal audit: pending.
+  Internal audit: pass (PR 4040; logs reproduced, bounds-only counts checked independently; L-formula wording fixed).

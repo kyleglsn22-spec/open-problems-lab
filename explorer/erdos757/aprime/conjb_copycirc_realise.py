@@ -5,7 +5,7 @@ is a single connected piece N of slack s (no blocks), and every link is a one-do
 is a *pair demand* on N. With t links, c(E) = least extra cost (over tau(N)) of a transversal of N meeting the pairs
 of the links at doors in E. Exact facts used (all from the exact formulas, no relaxation):
   H+ :  min_D tau_F(D) + c(E(D)) = (28 + s + t) / 9                        (s(H+) = -2)
-  L  :  min_D tau_{F-efx}(D) + c(E(D)) = (20 + s + t) / 9                  (s(L) = 6)
+  L  :  min_D tau_{F-efx}(D) + c(E(D)) = (19 + s + t) / 9                  (s(L) = 6)
         and for x in X: min over D containing x of the same is >= that + 1 (x forced in L)
   (V):  c(U) <= (s + 4|U| - 1) / 9 for every nonempty set U of links (leaf form; at most 8 new points).
 Pairs: two points of N not inside an N-edge; distinct links use distinct pairs (linearity).
