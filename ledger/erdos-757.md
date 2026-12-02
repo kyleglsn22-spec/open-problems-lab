@@ -509,3 +509,24 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   more edge; the three outer pairs are then forced in K′ at slack 6, against F3. So STAR3's leftover is EDGE3 alone.
 
   Internal audit: pass (PR 4154; all four steps checked by hand; K′ keeps isolated points, wording fixed).
+- 2026-12-02: Notes 757-54 (hand argument, uses F3). `aprime/ATOM3.md` §8. GAD's tripod proof (G8) does not transfer to
+  EDGE3 in an atom, because the tripod web is H itself. Lemma E4: in the star leftover with s(H) = −1, H is a slack-7 web
+  M′ with forced triple a, b, c, plus a 7-point gadget (triangle x1x2a, x1x3b, x2x3c, pencil, g). Either two of a, b, c
+  are adjacent, or M′ + abc ∉ Q: Conjecture B at equality. On the way: PAIR-E holds under F3 (Lemmas 11, 12). The case
+  s(H) = 0 is open.
+
+  Internal audit: pass (PR 4164; all five steps checked by hand; Reading now says an equality characterisation of Conjecture B is needed, not B itself; regime (I) defined).
+- 2026-12-02: Notes 757-55 (hand argument). `aprime/ATOM3.md` §9: EDGE3 star case at s(H) = 0. With hub degree 2 it is
+  impossible (Fact P routing, else a 1-edge cut or n = 18). With hub degree 0, the key step (the other two x's are
+  forced in M − x_i, then Lemmas 9 and 14) gives d_i ≤ 2, or ≤ 1 when the other two share an edge. That kills a
+  triangle or two edges among the x's. What is left is hub degree 1, and hub degree 0 with at most one edge among the
+  x's (forced structures at slack 5 to 8).
+
+  Internal audit: pass (PR 4181; wording nits applied: split y-pair is still a 1-edge cut, Δ = 0 excluded).
+- 2026-12-02: Notes 757-56 (reformulation and data, no proof). `aprime/ATOM3.md` §10: in the EDGE3 star case at
+  s(H) = 0 with hub degree 1, this is exactly the block case (11 of 12 block edges). It suffices that HT5 holds: every
+  connected slack-1 web with points x1, x2, x3, p, q of the stated kind has at most 24 points. Facts from the idea seat
+  (EC on ypq, M connected, PAIR-E in M under F3) are included. Data: up to 11 points the only such webs are 10-point
+  block remnants (`atom3_hub1.py`, `atom3_ht5.py`).
+
+  Internal audit: pass as a reformulation (PR 4190; "equivalent" corrected to "suffices", HT5′ noted, usage check added).

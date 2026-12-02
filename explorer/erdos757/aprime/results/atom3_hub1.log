@@ -1,0 +1,12 @@
+S1 [195, 212, 229] hub deg in B 0
+S1 [408, 454, 500] y 526 d(x) [2, 2, 2] d(p),d(q) 2 2 e2 3 x-pairs co-opt in M [(0, 1), (0, 2), (1, 2)] p,q co-opt True |M| 10 tauM 4
+S2 [156, 556, 956] y 0 d(x) [1, 2, 2] d(p),d(q) 2 3 e2 2 x-pairs co-opt in M [(0, 1), (1, 2)] p,q co-opt True |M| 10 tauM 4
+S2 [277, 306, 335] y 292 d(x) [1, 2, 2] d(p),d(q) 3 2 e2 2 x-pairs co-opt in M [(0, 1), (1, 2)] p,q co-opt True |M| 10 tauM 4
+S3 [181, 184, 187] y 0 d(x) [1, 2, 2] d(p),d(q) 2 2 e2 2 x-pairs co-opt in M [(0, 1), (1, 2)] p,q co-opt True |M| 10 tauM 4
+S3 [526, 744, 962] y 656 d(x) [1, 2, 2] d(p),d(q) 2 2 e2 2 x-pairs co-opt in M [(0, 2), (1, 2)] p,q co-opt True |M| 10 tauM 4
+S4 [0, 634, 1268] y 1084 d(x) [2, 1, 2] d(p),d(q) 2 2 e2 1 x-pairs co-opt in M [(0, 1), (0, 2), (1, 2)] p,q co-opt True |M| 10 tauM 4
+S4 [774, 1336, 1898] y 1006 d(x) [2, 2, 2] d(p),d(q) 2 1 e2 1 x-pairs co-opt in M [(0, 1), (0, 2), (1, 2)] p,q co-opt True |M| 10 tauM 4
+S5 [152, 536, 920] y 0 d(x) [1, 2, 2] d(p),d(q) 2 2 e2 2 x-pairs co-opt in M [(0, 1), (1, 2)] p,q co-opt True |M| 10 tauM 4
+S7 [0, 1004, 2008] y 2224 d(x) [1, 2, 2] d(p),d(q) 2 2 e2 1 x-pairs co-opt in M [(0, 1), (0, 2), (1, 2)] p,q co-opt True |M| 10 tauM 4
+S7 [1527, 1666, 1805] y 1640 d(x) [1, 2, 2] d(p),d(q) 2 2 e2 1 x-pairs co-opt in M [(0, 1), (0, 2), (1, 2)] p,q co-opt True |M| 10 tauM 4
+S8 [499, 504, 509] y 468 d(x) [2, 2, 1] d(p),d(q) 2 2 e2 2 x-pairs co-opt in M [(0, 1), (0, 2)] p,q co-opt True |M| 10 tauM 4

@@ -19,6 +19,8 @@ so the box is not monochromatic; the same for `y` and `z`. Otherwise the residue
 so they span a box of `[k]^3`. If the box were monochromatic with colour `b`, then
 `f(x̄_i, ȳ_j, z̄_l) = b + h(x_i) + h(y_j) + h(z_l)` on it, which is affine. ∎
 
+Formalised in Lean for every `k ≥ 1`: `Lab/BoxFree/Doubling.lean` (`double_boxFree`).
+
 Monochromatic boxes are affine, so an affine-box-free `f` is also box-free. The condition is stronger: each box forbids
 16 of the 256 patterns, not 2. But the search space is 8 times smaller, and SAT handles it easily.
 

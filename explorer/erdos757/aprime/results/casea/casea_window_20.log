@@ -1,0 +1,6 @@
+n 20 k 2 file circ20_extremal.txt samples 400 seed 9
+15052 distinct maximal I
+796 bad
+670 bad, not all-loner
+121 ('all-loner', 'h', 5, 's', 4, 'val', 1, 'window', False, 'R1 hubs>0', True)
+5 ('all-loner', 'h', 4, 's', 3, 'val', 1, 'window', True, 'R1 hubs>0', True)
