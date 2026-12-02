@@ -498,3 +498,8 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   up. Checks in `atom3_star.py` (log `results/atom3_star.log`).
 
   Internal audit: pass (PR 4056; checked by hand, block fact re-run independently; note that blocks.py holds ten sets, MT ≅ S5).
+- 2026-12-02: Notes 757-52 (hand argument plus block check). `aprime/ATOM3.md` §6, Lemma STAR3+: in the blown-up-block
+  cases of STAR3, H keeps a second edge of three degree-2 points (EDGE3 again), except blow-ups of the single
+  all-degree-2 edge of S5 (≅ MT) or S8. Check: `atom3_star.py` (log `results/atom3_star.log`).
+
+  Internal audit: pending.

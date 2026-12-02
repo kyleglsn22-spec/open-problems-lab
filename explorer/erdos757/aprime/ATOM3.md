@@ -159,3 +159,29 @@ one of the following holds:
   - the disconnected-side profiles that the census does not list.
 - The blown-up blocks are the "block-shaped gluing" seen in §2. A further lemma would be needed to show that a blown-up
   block is never a T* counterexample.
+
+## 6. Most blown-up blocks contain a second EDGE3 edge (757-52, hand argument plus block check)
+
+Status: short hand argument plus a finite check on the blocks (`atom3_star.py`, `results/atom3_star.log`), **unaudited**.
+
+**Lemma STAR3+.** In cases (B1) and (B2) of Lemma STAR3, H still has an edge of three degree-2 points (so Lemma EDGE3
+applies to it), except in case (B1) on the block S5 (or MT, which is isomorphic to S5) with g = {152, 536, 920}, and on
+S8 with g = {499, 504, 509}.
+
+*Proof.*
+- In (B1), H′ = B is a block and H comes from B by replacing g with K. Every edge of B that avoids the points of g is
+  an edge of H. Each of its points keeps all its edges, which are edges of R or pencil edges. So it keeps its degree.
+- In (B2), H comes from S1 by replacing G0 = {0} ∪ {195, 212, 229} with R. The same holds for every edge of S1 that
+  avoids G0.
+- The block check lists, for each of the 13 all-degree-2 edges g with a pencil point y, the other all-degree-2 edges
+  of the same block that avoid g and y.
+  - Blocks S1, S2, S3, S4 and S7 have two such edges each, and each avoids the other edge and its pencil point. So any
+    blow-up of one leaves the other in H, still with three degree-2 points.
+  - For (B2), the second edge of S1 is {408, 454, 500}, which avoids G0.
+  - MT/S5 and S8 have only one all-degree-2 edge.
+∎
+
+**Reading.** Under the strongest census assumption, a 3-edge cut in a smallest T* atom now leaves only two things:
+- an EDGE3 configuration somewhere in H (`EDGE3.md`, not closed);
+- H = S5 or S8 with its single all-degree-2 edge blown up into a slack-1 piece K. Here |R| = 11 is fixed, K contains
+  the edge k1k2k3, and |K| ≥ 18.

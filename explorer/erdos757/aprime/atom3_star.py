@@ -32,5 +32,8 @@ for name, A in blocks.BLOCKS.items():
             tot += 1
             others = [[f for f in E if x in f and f != g][0] for x in g]
             common = set.intersection(*[set(f) for f in others]) - set(g)
-            print('block %s edge %s: pencil point %s of degree %s' % (name, sorted(g), sorted(common), [deg[v] for v in common]))
+            D = [h for h in E if all(deg[x] == 2 for x in h)]
+            rest = [sorted(h) for h in D if h != g and not (h & g) and not (h & common)]
+            print('block %s edge %s: pencil point %s of degree %s; other all-degree-2 edges avoiding g and the pencil point: %s'
+                  % (name, sorted(g), sorted(common), [deg[v] for v in common], rest))
 print('all-degree-2 edges in blocks:', tot)
