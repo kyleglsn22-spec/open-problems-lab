@@ -2739,3 +2739,24 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 | 2026-12-03 | CI trigger switch | PR 4507 | log-coverage + no-private-links: pull_request_target → pull_request | PASS (jobs run and pass on head; perms OK for same-repo PRs; notes: PR-side YAML, conflicts skip runs, root cause of startup_failure unknown) |
 | 2026-12-03 | 757-69 | PR 4305 | HT5″ scan on slack-1 cell (21,19,9) | PASS (data; cell regenerated, log reproduced exactly; own HT5/Q8/tight-set code agrees on 600 random + 50 HT5 classes; slack-1 cells ≤ 21 complete under I11) |
 | 2026-12-03 | 757 slack-7 | PR 4312 | slack-7 cells (14,10,5), (17,10,6), (20,10,7) | PASS (data; all three cells regenerated and reproduced exactly; cells (16,13,6), (18,16,7), (19,13,7) still uncovered) |
+| 2026-12-03 | #64 n=60 c22 | PR 4518 | log #1137, all 11 units | PASS (params/coverage match issue; unit 5 rerun identical, 261,537 nodes) |
+| 2026-12-03 | QUEUE | PR 4554 | c02 u0 re-cut to 30:64 (#4521–#4553), c22 dropped | PASS (32 tasks tile parts 0–63 once; note old 30:16 file names reused) |
+| 2026-12-03 | #64 n=60 logs | PR 4313 | issues 4 task logs | PASS (names/params/sub2 cut match issues; one slice rerun identical) |
+| 2026-12-03 | #64 n=60 logs | PR 4520 | issues 13 task logs | PASS (names/params/sub2 cut match issues; one slice rerun identical) |
+| 2026-12-03 | #64 n=60 logs | PR 4504 | issues 8 task logs | PASS (names/params/sub2 cut match issues; one slice rerun identical) |
+| 2026-12-03 | #64 n=60 logs | PR 4506 | issues 8 task logs | PASS (names/params/sub2 cut match issues; one slice rerun identical) |
+| 2026-12-03 | #64 n=60 logs | PR 4509 | issues 8 task logs | PASS (names/params/sub2 cut match issues; one slice rerun identical) |
+| 2026-12-03 | #64 n=60 logs | PR 4511 | issues 12 task logs | PASS (names/params/sub2 cut match issues; one slice rerun identical) |
+| 2026-12-03 | #64 n=60 logs | PR 4512 | issues 12 task logs | PASS (names/params/sub2 cut match issues; one slice rerun identical) |
+| 2026-12-03 | #64 n=60 logs | PR 4513 | issues 12 task logs | PASS (names/params/sub2 cut match issues; one slice rerun identical) |
+| 2026-12-03 | #64 n=60 logs | PR 4500 | issues 16 task logs | PASS (names/params/sub2 cut match issues; one slice rerun identical) |
+| 2026-12-03 | #64 n=60 logs | PR 4503 | issues 12 task logs | PASS (names/params/sub2 cut match issues; one slice rerun identical) |
+| 2026-12-03 | #64 n=60 logs | PR 4505 | issues 12 task logs | PASS (names/params/sub2 cut match issues; one slice rerun identical) |
+| 2026-12-03 | #64 n=60 logs | PR 4516 | issues 4 task logs | PASS (names/params/sub2 cut match issues; one slice rerun identical) |
+| 2026-12-03 | #64 n=60 logs | PR 4510 | c41 u0 parts (3 task logs) | PASS (names/params/sub2 cut match issues; s04 rerun identical, 170,061 nodes) |
+| 2026-12-03 | #64 n=60 partial | PR 4517 | c11 whole-log ckpt 26:16 slice 0 | PASS (partial; overlaps 30:64 part tasks, not counted) |
+| 2026-12-03 | #64 n=60 logs | PR 4501 | c11 u0 parts 40–55 + c41 ckpt partial | PASS (c41 slices 0–1 match PR 4510 s00 node-for-node) |
+| 2026-12-03 | #64 n=64 partial | PR 4502 | c26 h18 slices 0–14 | PASS (partial; n=64 paused) |
+| 2026-12-03 | #64 n=60 logs | PR 4555 | c11 parts (16 task logs) | PASS (names/params/30:64 cut match issues; one slice rerun identical) |
+| 2026-12-03 | #64 n=64 c172 | PR 4556 | complete chunk log | PASS (params/coverage match issue; one unit rerun identical, 69,174 nodes) |
+| 2026-12-03 | #64 n=64 c363 | PR 4529 | complete chunk log | PASS (params/coverage match issue; one unit rerun identical, 72,199 nodes) |
