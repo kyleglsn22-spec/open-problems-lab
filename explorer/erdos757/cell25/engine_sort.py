@@ -13,7 +13,7 @@ add w with d disjoint pairs, endpoints of G-degree <= d-1, keep connected member
 Further guards (theorems): m <= n-2 (sparsity), n <= 2m+1 (connected), 17 tau <= 5n + 3m (Henning-Yeo, Lean-checked in this
 lab as Lab/HenningYeo), slack >= 0 (I11, outside).
 
-Usage: python3 engine_dedup.py (engine.py with the ext output deduplicated on the fly by awk; same results, far less disk) n m t D [--nproc K] [--cells DIR] [--dry]
+Usage: python3 engine_sort.py (engine.py with the ext output deduplicated by sort -u under pipefail, so an ext failure still raises; same results, far less disk) n m t D [--nproc K] [--cells DIR] [--dry]
 """
 import sys, os, math, itertools, subprocess, time, json
 
@@ -100,7 +100,7 @@ def run_ext(inputs, NG, TP, T, d, tag):
         if not ch: continue
         fn = os.path.join(CELLS, "tmp_%s_%d" % (tag, i))
         with open(fn, "w") as f: f.write("\n".join(ch) + "\n")
-        procs.append((fn, subprocess.Popen("%s %d %d %d %d %d < %s | sort -u -S 3G -T %s > %s.out" % (EXT, NG, TP, T, d, d - 1, fn, CELLS, fn), shell=True)))
+        procs.append((fn, subprocess.Popen(["bash", "-o", "pipefail", "-c", "%s %d %d %d %d %d < %s | sort -u -S 3G -T %s > %s.out" % (EXT, NG, TP, T, d, d - 1, fn, CELLS, fn)])))
     hits = set(); tot = {}
     for fn, p in procs:
         if p.wait() != 0: raise RuntimeError("ext failed " + fn)
