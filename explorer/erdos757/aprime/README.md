@@ -62,6 +62,9 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
     to HT5 (slack-1 webs with a K3 × pair of point hard triples have at most 24 points). §11 (757-57, data): HT5 webs
     also exist at 12 and 19 points, but in every one the five points lie in a 12-point tight set, so the gadget breaks
     sparsity. Sharper target HT5″: on ≥ 25 points every HT5 configuration lies in a tight set.
+    §13 (757-71, unaudited, no proof of HT5″): tight sets sharing two points have a tight union, so three hard triples
+    in tight sets suffice; deletion arguments alone cannot prove HT5″; Lemmas T3 and MERGE3 (blocked surgeries on
+    M − {x1, x2, x3}); data: every configuration up to 19 points has two x's on a common edge.
     §12 (757-60, data): in the slack-2 catalogue up to 17 points, the §9(b) residue triples occur only once, in a
     10-point class whose gadget extension is a block; no e2 = 0 triple exists there.
   - Withdrawn on 2026-12-02: a script bug (an overwritten variable) had made the last two items look closed. The

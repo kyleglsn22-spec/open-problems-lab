@@ -1,0 +1,43 @@
+MERGE3 12 tau(W) - tau(M) 0 W is not linear : 5
+MERGE3 12 tau(W) - tau(M) 0 W is not sparse : 6
+T3 10 triple in no tight set: M-prime + triple is F7 : 13
+T3 12 triple has a co-edged pair : 60
+T3 12 triple in a tight set of M-prime : 55
+T3 19 triple in a tight set of M-prime : 32
+shape 10 mu 2 G3 False e2 2 d (1, 2, 2) xpq 3 |F0| 3 : 10
+shape 10 mu 2 G3 False e2 3 d (2, 2, 2) xpq 4 |F0| 3 : 3
+shape 10 mu 2 G3 True e2 1 d (1, 2, 2) xpq 3 |F0| 1 : 2
+shape 10 mu 2 G3 True e2 1 d (1, 2, 2) xpq 4 |F0| 1 : 4
+shape 10 mu 3 G3 True e2 1 d (2, 2, 2) xpq 4 |F0| 6 : 2
+shape 12 mu 2 G3 False e2 1 d (1, 2, 2) xpq 2 |F0| 2 : 6
+shape 12 mu 2 G3 False e2 1 d (1, 2, 2) xpq 3 |F0| 2 : 4
+shape 12 mu 2 G3 False e2 1 d (1, 2, 2) xpq 4 |F0| 2 : 1
+shape 12 mu 2 G3 False e2 2 d (1, 2, 2) xpq 1 |F0| 4 : 4
+shape 12 mu 2 G3 False e2 2 d (1, 2, 2) xpq 2 |F0| 4 : 3
+shape 12 mu 2 G3 False e2 2 d (1, 2, 2) xpq 3 |F0| 3 : 26
+shape 12 mu 2 G3 False e2 2 d (1, 2, 2) xpq 3 |F0| 4 : 6
+shape 12 mu 2 G3 False e2 2 d (1, 2, 3) xpq 3 |F0| 2 : 13
+shape 12 mu 2 G3 False e2 2 d (1, 2, 3) xpq 4 |F0| 2 : 4
+shape 12 mu 2 G3 False e2 2 d (1, 2, 3) xpq 5 |F0| 2 : 1
+shape 12 mu 2 G3 False e2 2 d (2, 2, 2) xpq 2 |F0| 2 : 2
+shape 12 mu 2 G3 False e2 2 d (2, 2, 2) xpq 3 |F0| 2 : 4
+shape 12 mu 2 G3 False e2 2 d (2, 2, 2) xpq 4 |F0| 2 : 12
+shape 12 mu 2 G3 False e2 2 d (2, 2, 2) xpq 5 |F0| 2 : 1
+shape 12 mu 2 G3 False e2 3 d (2, 2, 2) xpq 2 |F0| 4 : 5
+shape 12 mu 2 G3 False e2 3 d (2, 2, 2) xpq 4 |F0| 3 : 9
+shape 12 mu 2 G3 False e2 3 d (2, 2, 2) xpq 4 |F0| 4 : 2
+shape 12 mu 2 G3 False e2 3 d (2, 2, 3) xpq 3 |F0| 2 : 10
+shape 12 mu 2 G3 False e2 3 d (2, 2, 3) xpq 4 |F0| 2 : 7
+shape 12 mu 2 G3 False e2 3 d (2, 2, 3) xpq 5 |F0| 2 : 8
+shape 12 mu 2 G3 True e2 1 d (1, 2, 2) xpq 2 |F0| 1 : 1
+shape 12 mu 2 G3 True e2 1 d (1, 2, 2) xpq 3 |F0| 1 : 12
+shape 12 mu 2 G3 True e2 1 d (1, 2, 2) xpq 4 |F0| 1 : 10
+shape 12 mu 2 G3 True e2 1 d (2, 2, 2) xpq 4 |F0| 1 : 10
+shape 12 mu 2 G3 True e2 1 d (2, 2, 2) xpq 5 |F0| 1 : 1
+shape 12 mu 3 G3 True e2 1 d (1, 2, 2) xpq 2 |F0| 7 : 1
+shape 12 mu 3 G3 True e2 1 d (2, 2, 2) xpq 2 |F0| 7 : 1
+shape 12 mu 3 G3 True e2 1 d (2, 2, 2) xpq 3 |F0| 5 : 1
+shape 12 mu 3 G3 True e2 1 d (2, 2, 2) xpq 3 |F0| 7 : 14
+shape 12 mu 3 G3 True e2 1 d (2, 2, 2) xpq 4 |F0| 7 : 3
+shape 12 mu 3 G3 True e2 1 d (2, 2, 3) xpq 4 |F0| 5 : 5
+shape 19 mu 2 G3 False e2 2 d (1, 2, 2) xpq 3 |F0| 3 : 32
