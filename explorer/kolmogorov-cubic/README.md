@@ -62,8 +62,13 @@ Reproduce: `python3 cert.py certs/order7_A_start.json 7 30 800 "3=-24/25,7=27/25
 
 ## Why order 7 plus rank 6 gives 7 cycles
 
-Standard Hopf-Bautin argument (e.g. Christopher, *Estimating limit cycle bifurcations from
-centers*, 2006; Roussarie's book, Ch. 4). At the certified point `L_1 = ... = L_6 = 0`,
+Standard Hopf-Bautin argument. The statement we use (Christopher, *Estimating limit cycle
+bifurcations from centers*, 2006; Roussarie, *Bifurcations of planar vector fields and Hilbert's
+sixteenth problem*, Ch. 4; also Prop. 2.3/2.5 in arXiv 2304.05111): *if at a parameter value the
+focus quantities satisfy `L_0 = L_1 = ... = L_{k-1} = 0` and `L_k != 0`, where `L_0` is the trace,
+and the map from parameters to `(L_0, ..., L_{k-1})` has rank `k` there, then nearby parameters give
+`k` hyperbolic limit cycles bifurcating from the focus.* Here `k = 7`; the trace enters only `L_0`,
+so the rank is 1 + 6 = 7. At the certified point `L_1 = ... = L_6 = 0`,
 `L_7 != 0`. Because the map from parameters to `(L_1, ..., L_6)` has rank 6 there, each `L_j` can be
 moved independently. Make the signs alternate from `L_7` down to `L_1`, each change much smaller than the last.
 Then add a trace term of the opposite sign to `L_1`. Each step creates one more small cycle around

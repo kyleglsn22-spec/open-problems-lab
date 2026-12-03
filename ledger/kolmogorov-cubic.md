@@ -20,9 +20,10 @@ small-amplitude limit cycles that can bifurcate from one positive equilibrium?
 ## Claims
 | ID | Claim | Author (person + AI/model) | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| KC-1 | `M_K(3) >= 7`: weak focus of order 7 at `(1,1)` with independent `L_1..L_6` (two certified points) | Christopher Gilson + Claude | draft | explorer/kolmogorov-cubic/ (cert.py, certs/) |
+| KC-1 | `M_K(3) >= 7`: weak focus of order 7 at `(1,1)` with independent `L_1..L_6` (two certified points) | Christopher Gilson + Claude | audited (PR 4231) | explorer/kolmogorov-cubic/ (cert.py, certs/) |
 
 ## Log
+- 2026-12-03: internal audit PASS (strict). Open before outreach: read Lloyd et al. 2002 and confirm its order-6 family is a proper subfamily.
 - 2026-12-03: focus-quantity code checked against an exact real-coordinate recursion; continuation search found
   order-7 points (seeds 1, 18, 34, 79 of 100); points A and B certified by Krawczyk (radius 1e-30). Order 8: two
   attempts, both fell onto the centre set.
