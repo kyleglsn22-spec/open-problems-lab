@@ -43,6 +43,20 @@
     "hits": [],
     "nodes": 30641,
     "secs": 10079.2
+   },
+   {
+    "slice": 2,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 45535,
+    "secs": 17350.3
+   },
+   {
+    "slice": 3,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 60818,
+    "secs": 24519.0
    }
   ]
  }
