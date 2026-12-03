@@ -445,6 +445,15 @@ another.
   MONO-BAD classes raises the 12-point counts from 79 classes / 170 configurations to 87 / 187 (the 19-point counts are
   unchanged); every configuration still lies in a 12-point tight set.
 
+**Addendum (757-65, data): the 19-point examples also fail the atom condition.** In every one of the 32
+configurations at 19 points, the 12-point tight set Z holding the five points is a (12,10,5) web of slack 1, joined to
+the other 7 points of M by exactly **2 edges** (`atom3_ht5_cut.py`, `results/atom3_ht5_cut.log`). All gadget edges lie
+inside Z ∪ {y, k1, k2, k3}, so those 2 edges are also a 2-edge cut of H, and H is not an atom. In general: if M has a
+cut of at most 2 edges with all five points on one side and a nonempty other side, H has the same cut. So in §10's
+setting the five points sit in no tight set of M **and** behind no ≤ 2-edge cut of M. On the data, every 19-point
+example fails both (its 12-point tight set is unique, Auditor's check), and the 12-point examples fail the tight-set
+condition (there the tight set is all of M, so there is no cut).
+
 **Sharper target (HT5″).** In a connected slack-1 member M of Q on at least 25 points, every HT5 configuration
 x1, x2, x3, p, q lies in a tight set. This, or HT5, or a realisability argument for H, closes the hub-degree-1 case.
 HT5″ is the statement the data supports; it says the five points always sit in a dense 12-point-type piece.

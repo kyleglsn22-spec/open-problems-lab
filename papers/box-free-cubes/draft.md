@@ -246,8 +246,8 @@ block affine-box-free.
 above has no extension by a new x-value and a new y-value with constant corner `K`.
 
 *Verification.* The check is split into 512 pieces with sound symmetry breaking (per-residue slice swaps, then
-double-lex order). **All 512 pieces are unsatisfiable** (CaDiCaL 1.5.3; about 33 CPU-hours in total, the hardest
-piece 2.8 hours). These are solver verdicts without proof certificates; a re-check with certificates (DRAT) or a
+double-lex order). **All 512 pieces are unsatisfiable** (CaDiCaL 1.5.3; about 31 CPU-hours in total, counting one run per piece (33 including
+35 repeat runs), the hardest piece 2.8 hours). These are solver verdicts without proof certificates; a re-check with certificates (DRAT) or a
 second solver would make the result airtight.
 
 With the reduction: **no doubled 16-cube can gain a slice on two axes, so no 17-cube contains a doubled 16-cube.**
@@ -347,13 +347,8 @@ why the construction behind it stops at 16, and a map of where a 17-cube could s
   contains one.
 - **A 17-cube**, if it exists, contains only non-doubled 16-cubes and has almost no symmetry (§5.2).
 
-Alm has conjectured (personal communication) that a box-free `2n`-cube forces an affine-box-free `n`-cube. This holds
-for every `2n ≤ 16`, and by §4.1 it is equivalent to "no 18-cube exists", which would lower the ceiling from 20 to 17. A weaker
-reading, that every box-free `2n`-cube arises by doubling, is false at 16: the non-doubled 16-cubes of §3.3 have no
-pair of complementary slices on two of their axes.
-
-Our working guess is that 16 is the answer, perhaps 17. The most useful next steps are (1) a proof of Alm's
-conjecture, (2) a classification of near-extremal C4-free `20 × 20` matrices as a first step toward excluding 20,
+Our working guess is that 16 is the answer, perhaps 17. The most useful next steps are (1) ruling out an 18-cube, which would lower
+the ceiling from 20 to 17, (2) a classification of near-extremal C4-free `20 × 20` matrices as a first step toward excluding 20,
 and (3) settling the 33 unresolved symmetry types at side 17.
 
 ---

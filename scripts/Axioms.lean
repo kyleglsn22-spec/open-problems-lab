@@ -218,3 +218,16 @@ Add a `#print axioms` line for every theorem the ledger marks as checked.
 #print axioms OpenProblemsLab.BeginEnd.not_beginEndConjecture
 #print axioms OpenProblemsLab.BeginEnd.not_hasInducedBlockingOddCycle
 #print axioms OpenProblemsLab.BeginEnd.not_BEDiperfect
+
+-- Headline statements (Lab/Spec.lean)
+#print axioms OpenProblemsLab.Spec.erdos757_lower
+#print axioms OpenProblemsLab.Spec.erdos757_upper
+#print axioms OpenProblemsLab.Spec.erdos757_variants_lowerBound
+#print axioms OpenProblemsLab.Spec.erdos757_variants_upperBound
+#print axioms OpenProblemsLab.Spec.erdos757_eq_five_ninths_of_conjectureA
+#print axioms OpenProblemsLab.Spec.boxFree_12
+#print axioms OpenProblemsLab.Spec.boxFree_14
+#print axioms OpenProblemsLab.Spec.boxFree_15
+#print axioms OpenProblemsLab.Spec.boxFree_16
+#print axioms OpenProblemsLab.Spec.doubling
+#print axioms OpenProblemsLab.Spec.no_affineBoxFree_ge_10
