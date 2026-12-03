@@ -28,6 +28,13 @@
     "hits": [],
     "nodes": 176370,
     "secs": 2910.4
+   },
+   {
+    "slice": 1,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 212257,
+    "secs": 5038.9
    }
   ]
  }
