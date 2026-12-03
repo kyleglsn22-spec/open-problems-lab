@@ -304,9 +304,9 @@ Log: `results/atom3c_alpha.log` (about 20 seconds once the class list is built; 
 an hour with `make_classes_pkl.py 12`).
 
 **Result.** Only one configuration passes the τ conditions (M′ on 11 points: 012, 034, 057, 139, 148, 15a, 29a, 356),
-and its H fails sparsity: the six pairs are the three perfect matchings of the 4-set {4, 6, 7, 8}, so those four
-points with x1, x2, x3 carry 6 edges on 7 points. So there is no shape (α) with |M′| ≤ 12, that is |H| ≤ 19.
-The binding condition is the last one: 1,663 pairs of x's pass the pairwise test, but only one triangle avoids an
+with pairs {4,6}, {7,8} for x1, {4,7}, {6,8} for x2 and {5,8}, {6,7} for x3. Its H fails sparsity: the
+ten points 0, 3, 4, 5, 6, 7, 8, x1, x2, x3 carry 9 edges (the six x-edges plus 034, 057, 356). So there is no shape (α) with |M′| ≤ 12, that is |H| ≤ 19.
+The binding condition is the last one: 1,730 pairs of pair-pairs pass the pairwise test (67 on 9 points, 1,663 on 11), but only one triangle avoids an
 excess-1 transversal meeting all six pairs.
 
 Structural note. K = M′ + x1 + x2 + x3 has slack 5 + 9 + 6 − 18 = 2, the x's are pairwise exclusive in K and share
@@ -315,5 +315,6 @@ two x's forced. So (α) is the statement that a slack-2 web cannot carry three s
 near miss is blocked by sparsity, as in §8.
 
 Side check (data). The same 12-point class list has 104 connected slack-7 classes on 12 points, 94 with no forced
-point and 10 with one. So none has three or more forced points, which matches §5's "12 points: none" by a second
-count (brute force over minimum transversals rather than `atom3c_eq7.py`; same generator).
+point and 10 with one. So none has three or more forced points, which matches §5's "12 points: none". This is a second
+forced-point computation (brute force over minimum transversals, in `atom3c_alpha.py`, same log), not an independent
+enumeration: it uses the same generator as `atom3c_eq7.py`.
