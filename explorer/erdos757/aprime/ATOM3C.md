@@ -250,7 +250,7 @@ near-tight slack-2 classes, notes outside the repo) suggests **PPE2**: if q is e
 *Proof.* C has no forced point (Lemma 8), so τ(C − p) = τ − 1. Exclusivity gives τ(C − p − q) ≥ τ − 1, so equality.
 1. s(C − p − q) = 2 − 6 − d(p) − d(q) + 9 = 5 − d(p) − d(q) ≥ 0. If the sum is 5, C − p − q has slack 0, so it is a
    union of k blocks (an isolated point has slack 3). Route the five link pairs of p and q to blocks they meet, at most
-   two per block. A block plus p, q has 16 points and so at most 14 edges, which leaves room for at most two link pairs
+   two per block (a pair meeting only one block lies inside it, since C − p − q is all blocks). A block plus p, q has 16 points and so at most 14 edges, which leaves room for at most two link pairs
    inside it. Two blocks plus p, q have 30 points and at most 28 edges, so at most four link pairs lie inside their
    union. With five pairs in all, Hall's condition holds for every set of pairs. Fact P then gives a minimum
    transversal of each block through its assigned points, and their union covers C with 6k = τ − 1 points.
@@ -266,7 +266,7 @@ s(C′) ≤ s(C) − 3.
 So if s(C) ≤ 2, then C′ ∉ Q (T\* would give s(C′) ≥ 0). C′ is connected and linear, so the obstruction is sparsity
 (equivalently, p and q lie in a common tight set of C, since e_C[S − w + p + q] = e_{C′}[S]), or an F₇, or a Q8. At
 slack 2, every exclusive pair is therefore co-edged, has a common neighbour, lies in a tight set, or merges into an F₇
-or a Q8. In the idea seat's 120 cases at 17 points, the merge of the leaf q into v is always blocked by sparsity, with
+or a Q8. In the idea seat's 120 cases at 17 points (notes outside the repo, unverified here), the merge of the leaf q into v is always blocked by sparsity, with
 u, v, w in a tight set of C − q.
 
 **What is left of PPE2:** the case d(q) ≥ 2, where C7 gives d(u), d(v) ≤ 4 − d(q) for points not co-edged with q, and
