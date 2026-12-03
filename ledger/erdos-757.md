@@ -546,3 +546,9 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   is a 14-point block (isomorphic to S1). No e2 = 0 triple. Connected classes only; data stops at 17 points (`atom3_res9.py`). Also widens 757-57's data to all Q8-free classes.
 
   Internal audit: pass as data (PR 4202; REAL filter dropped in both scripts, renumbered from 757-59).
+- 2026-12-03: Notes 757-65 (data only). `aprime/ATOM3.md` §11 addendum: in all 32 HT5 configurations at 19 points the
+  12-point tight set holding the five points is a slack-1 (12,10,5) web joined to the rest of M by exactly 2 edges, so
+  the extension H also has a 2-edge cut and is not an atom (`atom3_ht5_cut.py`). Any ≤ 2-edge cut of M with all five
+  points on one side carries over to H. The 12-point examples fail only the tight-set condition.
+
+  Internal audit: pass as data (PR 4219; wording fixed: 19-point examples fail both, 12-point ones the tight-set one).
