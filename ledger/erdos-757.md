@@ -549,6 +549,6 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
 - 2026-12-03: Notes 757-64 (data only). `aprime/ATOM3.md` §11 addendum: in all 32 HT5 configurations at 19 points the
   12-point tight set holding the five points is a slack-1 (12,10,5) web joined to the rest of M by exactly 2 edges, so
   the extension H also has a 2-edge cut and is not an atom (`atom3_ht5_cut.py`). Any ≤ 2-edge cut of M with all five
-  points on one side carries over to H.
+  points on one side carries over to H. The 12-point examples fail only the tight-set condition.
 
-  Internal audit: pending.
+  Internal audit: pass as data (PR 4219; wording fixed: 19-point examples fail both, 12-point ones the tight-set one).
