@@ -277,7 +277,7 @@ forced points 1, 2, 3, 7, and the leaf on {1, 3}. Data, unaudited.
 
 **Lemma C9 (what does hold).** In a connected slack-2 member C of Q, let q be exclusive with u and with v, where
 u and v share no edge. Then d(q) ≤ 2. If d(q) = 2, C − q is at Lemma 9 equality (slack 6) with exactly u and v
-forced. If q is a leaf with edge qab, C − q has slack 7, with a, b, u and v forced.
+forced ("exactly" uses F3). If q is a leaf with edge qab, C − q has slack 7, with a, b, u and v forced.
 *Proof.* q is not forced (Lemma 8), so τ(C − q) = τ − 1. The minimum transversals of C − q are exactly T − q for the
 minimum transversals T of C through q, which miss u and v. So u and v are forced in C − q. Lemma 9 gives
 s(C − q) = 2 − 3 − d(q) + 9 = 8 − d(q) ≥ 6. At d(q) = 2, a third forced point would cost ≥ 7 (Theorem 10 and F3 in one
