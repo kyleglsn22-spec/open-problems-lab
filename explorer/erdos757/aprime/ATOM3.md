@@ -445,7 +445,7 @@ another.
   MONO-BAD classes raises the 12-point counts from 79 classes / 170 configurations to 87 / 187 (the 19-point counts are
   unchanged); every configuration still lies in a 12-point tight set.
 
-**Addendum (757-64, data): the 19-point examples also fail the atom condition.** In every one of the 32
+**Addendum (757-65, data): the 19-point examples also fail the atom condition.** In every one of the 32
 configurations at 19 points, the 12-point tight set Z holding the five points is a (12,10,5) web of slack 1, joined to
 the other 7 points of M by exactly **2 edges** (`atom3_ht5_cut.py`, `results/atom3_ht5_cut.log`). All gadget edges lie
 inside Z ∪ {y, k1, k2, k3}, so those 2 edges are also a 2-edge cut of H, and H is not an atom. In general: if M has a
