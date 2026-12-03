@@ -1,0 +1,5 @@
+range 8 12 part 0 done 297 time 0
+  cell,slack,best ext-slack after <=J additions: ((10, 7, 4), 1, 1) 5
+  cell,slack,best ext-slack after <=J additions: ((10, 8, 4), 2, 2) 71
+  cell,slack,best ext-slack after <=J additions: ((12, 10, 5), 1, 1) 219
+  cell,slack,best ext-slack after <=J additions: ((8, 5, 3), 2, 2) 2

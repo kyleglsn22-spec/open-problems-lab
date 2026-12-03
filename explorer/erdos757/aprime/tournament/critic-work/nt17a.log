@@ -1,0 +1,5 @@
+range 15 17 part 0 done 455 time 281
+  cell,slack,best ext-slack after <=J additions: ((15, 11, 6), 2, 2) 15
+  cell,slack,best ext-slack after <=J additions: ((17, 13, 7), 1, 1) 5
+  cell,slack,best ext-slack after <=J additions: ((17, 14, 7), 2, 2) 435
+  cell,slack,best ext-slack after <=J additions: timeout-skipped 3190
