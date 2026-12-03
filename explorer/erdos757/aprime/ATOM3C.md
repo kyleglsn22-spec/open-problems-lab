@@ -183,6 +183,26 @@ an excess-1 transversal but never all three". When some s(U_l) = 4, W_l is one o
 x_l a degree-2 point, and the case becomes a finite check on the blocks plus a slack-1 remainder. When all
 s(U_l) = 5, the U_l are all of M′ up to blocks. Neither sub-case is closed here.
 
+**Lemma C6 (one side a block, three crossing edges; conditional on the census assumption).** Suppose s(U_l) = 4 for
+some l, so W_l = U_l + x_l is a 14-point block X and U := U_l = X − x_l. Put R = M′ − U, so s(R) = 1, and R ≠ ∅
+because n ≥ 29 > 20. Then the edges of H meeting both R and H − R are exactly the edges of x_j and x_k (j, k ≠ l)
+that have a pair point in R, since x_l's pairs lie in U and the pencils and g avoid M′. So R is cut off by c ≤ 4
+edges, and c ≥ 3 in an atom. **If c = 3, this cannot happen under the census assumption** (unseen profiles impossible,
+corrected lookup, disconnected sides included; `ATOM3B.md` §§2, 6).
+
+*Proof.* Under that assumption the only profiles of a 3-edge cut with s(H) ≤ 0 are the STAR3 pencil and the bowtie
+(`ATOM3.md` §2, `ATOM3B.md` §6).
+- The bowtie needs both sides at slack ≥ 7 (census values 7 and 8). R has slack 1.
+- The pencil has one side with three single-point parts at slack 1 (the edge g) and the other side with three pairs
+  through one common point. On H − R, two crossing parts contain x_j (as {x_j} or {x_j, u}) and the third contains x_k
+  but not x_j (x_j is not in M′, so it is not on x_k's edge). So H − R has neither three distinct single points nor
+  three pairs through one point. ∎
+
+**Reading.** In the block sub-case only the 4-edge cut (all four edges of x_j and x_k reach R) is left, and 4-edge
+cuts are not covered by the census. The sub-case with every s(U_l) = 5 is untouched. Data (`atom3c_blockpairs.py`, log `results/atom3c_blockpairs.log`, over all 72 block points of degree 2): inside
+U there are only one or two disjoint pair-pairs that no minimum transversal of U meets together (x_l's own, and at most
+one more), so x_j and x_k can rarely keep both pairs inside U.
+
 ## 7. Gadget swaps do not shrink the residues (757-64, data)
 
 A smallest counterexample H can sometimes be shrunk by replacing a piece with a smaller piece that raises τ just as
