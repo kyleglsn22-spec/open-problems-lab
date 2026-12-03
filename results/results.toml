@@ -768,12 +768,23 @@ links = [["explorer/happy-edge", "explorer/happy-edge/README.md"]]
 
 [[result]]
 kind = "ruled-out"
+date = "2026-12-03"
+title = "Erdős #64 ($1000): no cubic counterexample up to 58 vertices"
+line = "Every connected cubic graph with at most 58 vertices has a cycle of length 4, 8 or 16, so the smallest cubic graph with no such cycle has at least 60 vertices (f(4) ≥ 60). The best published exhaustive cubic search reached 48 vertices (Ducoffe–Dumitru 2026), and Markström's unpublished computation, quoted by Exoo, gives f(4) ≥ 54."
+status = ["computer search", "audited"]
+novelty = "new"
+note = "Same audited cubgen.c as the 52 result. Sizes 54, 56 and 58 ran as helper chunks, each log audited; coverage.py (audited, PR 4185) checks the finished logs tile the whole search tree exactly once with no hits (315, 435 and 1,176 units). Last piece n = 56 c00 in PR 4220. Cubic graphs only. Not yet checked outside the lab."
+prs = [4185, 4220]
+links = [["explorer/erdos64", "explorer/erdos64/README.md"], ["ledger", "ledger/erdos-64.md"]]
+
+[[result]]
+kind = "ruled-out"
 date = "2026-11-29"
 title = "Erdős #64 ($1000): no cubic counterexample up to 52 vertices"
-line = "Every connected cubic graph with at most 52 vertices has a cycle of length 4, 8 or 16, so no cubic graph that small answers Erdős #64 negatively (earlier searches reached 34 vertices; Markström's published bound is 30)."
+line = "Every connected cubic graph with at most 52 vertices has a cycle of length 4, 8 or 16, so no cubic graph that small answers Erdős #64 negatively (the best published exhaustive cubic search reached 48 vertices, Ducoffe–Dumitru 2026; Markström's unpublished computation, quoted by Exoo, gives the same 52)."
 status = ["computer search", "audited with notes"]
 novelty = "new"
-note = "Exhaustive orderly generation with 4/8/16-cycle pruning, cross-checked against OEIS, nauty geng and an independent checker. The audit covered up to 50 vertices; 52 used the same code. Cubic graphs only."
+note = "Exhaustive orderly generation with 4/8/16-cycle pruning, cross-checked against OEIS, nauty geng and an independent checker. The audit covered up to 50 vertices; 52 used the same code. Cubic graphs only. New relative to the published record; it matches an unpublished bound. Superseded by the 58-vertex result (2026-12-03)."
 prs = [318]
 links = [["explorer/erdos64", "explorer/erdos64/README.md"], ["ledger", "ledger/erdos-64.md"]]
 
@@ -987,6 +998,17 @@ novelty = "new"
 note = "Box-freeness checked by brute force. Growth experiments on such cores (doubled 10 to 16) all stop at 16, but apart from BF-7 these are sampled SAT verdicts (evidence only)."
 prs = [3823, 3838]
 links = [["cube", "explorer/box-free/extend/cube16_nondoubled.txt"], ["second cube", "explorer/box-free/extend/ext_12_0_4-4-4.txt"], ["notes", "explorer/box-free/extend/README.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-12-02"
+title = "Box-free cubes doubled on two axes stop at 16 (Alm–Miller)"
+line = "A box-free cube whose colours swap under a half-shift along two of its axes has side at most 16: a 2k × 2k × m colouring of this kind needs C(k,2)(m − 8) ≤ m⌊k²/4⌋, and the tight case at side 18 forces an impossible 9 × 9 ±1 matrix."
+status = ["written proof", "audited"]
+novelty = "new"
+note = "Paper proof (not Lean). Extends our three-axis result (doubling stops at 16). An 18 × 18 × 17 brick doubled on two axes is not excluded and was not searched for. Problem: Alm–Miller, arXiv 2611.19635."
+prs = [4208]
+links = [["proof", "explorer/box-free/doubling/two-axis.md"], ["ledger", "ledger/box-free-cubes.md"]]
 
 [[result]]
 kind = "formal"
@@ -1274,3 +1296,14 @@ novelty = "unknown"
 note = "First published explicit constructions as far as we know (not in Alm–Miller arXiv 2611.19635 or their certificate repo). Cooper–Fenner–Purewal (2011) mention unlisted matching lower bounds, so the values may have been known. 5×7 (Alm–Miller conjecture 50, bound 52) is open; helper tasks #3979–#3984."
 prs = [3978]
 links = [["certs", "explorer/box-free/brick57/certs/"], ["README", "explorer/box-free/brick57/README.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-12-03"
+title = "Seven small limit cycles in a planar cubic Kolmogorov (two-species) system"
+line = "M_K(3) ≥ 7: two cubic Kolmogorov systems x' = xP, y' = yQ with a weak focus of order 7 at (1,1) and independent first six focus quantities, so 7 small limit cycles surround one positive equilibrium (record 6 since Lloyd et al. 2002)."
+status = ["computer proof", "audited"]
+novelty = "unknown"
+note = "Interval-arithmetic (Krawczyk) certificate, box radius 1e-30; focus quantities cross-checked by an independent exact computation and by the auditor's own code. No upper bound; order 8 not reached. Novelty (checked 2026-12-03): no prior 7 found. The two order-6/order-4 results of Lloyd–Pearson–Sáez–Szántó are for restricted classes: 1996 (Appl. Math. Lett. 9) treats x' = x(x−2y+2)(Ax+y+B), y' = y(2x−y−2)(Dx+y+C), 4 parameters, at most 4 cycles; 2002 (abstract and zbMATH: \"a class of cubic Kolmogorov systems\", with invariant lines; described by Carvalho et al. as \"a specific family\" and by Liu–Sáez–Szántó 2003 as factorizable P, Q with invariant lines). The 2002 full text is paywalled and was not read. Western thesis (Y. Tian 2014): no planar Kolmogorov result."
+prs = [4231]
+links = [["README", "explorer/kolmogorov-cubic/README.md"], ["certs", "explorer/kolmogorov-cubic/certs/"], ["ledger", "ledger/kolmogorov-cubic.md"]]

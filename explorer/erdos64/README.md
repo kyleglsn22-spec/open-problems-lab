@@ -6,9 +6,16 @@ is cubic graphs (every vertex has degree exactly 3). A cubic counterexample is a
 
 What was known before this search (from the problem page and its forum, as relayed to us; not re-checked here):
 a cubic counterexample needs at least 30 vertices (Markström), a bipartite one at least 32, a cubic bipartite one at
-least 64 (unrefereed forum search). General cubic graphs had been searched up to 34 vertices.
+least 64 (unrefereed forum search). General cubic graphs had been searched up to 34 vertices. (Update: Ducoffe–Dumitru, arXiv:2609.28594, Sep 2026, published an exhaustive search of all cubic graphs up to
+48 vertices, and Markström's unpublished f(4) ≥ 54 already covers 52; see `ledger/erdos-64.md`.)
 
 ## Result so far
+
+**Update 2026-12-03: no cubic counterexample with at most 58 vertices, so f(4) ≥ 60.** With the last n = 56 piece
+(c00, PR 4220), `python3 explorer/erdos64/coverage.py 52 54 56 58` reports every size COMPLETE: the finished logs tile the
+whole search tree exactly once, with no hits (271, 315, 435 and 1,176 units). Each chunk log passed the in-house audit, and so
+did `coverage.py` (PR 4185, `review/REVIEW-2026-12-02.md`). n = 60 still has 48 missing units (shards 198, 201, 204, 221);
+n = 62 and 64 are paused.
 
 **There is no cubic counterexample with at most 52 vertices.** Stronger: every connected cubic graph with at most 52
 vertices has a cycle of length 4, 8 or 16 (exhaustive computer search; all runs below forbid exactly 4, 8 and 16 during
@@ -123,8 +130,8 @@ graphs: identical output to the plain adjacency-list input.
 
 Write f(4) for the smallest number of vertices of a cubic graph with no cycle of length 4, 8 or 16. Exoo
 (arXiv:1403.5636) showed f(4) ≤ 78 and quoted 54 ≤ f(4) from an unpublished computation of Markström; Garcia
-(arXiv:2609.04686) repaired details of Exoo's constructions. The exhaustive runs above show directly that f(4) > 52
-(every cubic graph on at most 52 vertices has a 4-, 8- or 16-cycle), and each larger size the helpers finish raises this.
+(arXiv:2609.04686) repaired details of Exoo's constructions. The exhaustive runs show directly that f(4) > 58, so f(4) ≥ 60
+(every cubic graph on at most 58 vertices has a 4-, 8- or 16-cycle; sizes 54 to 58 checked by `coverage.py`).
 
 Tools for the upper side (no record beaten yet):
 
