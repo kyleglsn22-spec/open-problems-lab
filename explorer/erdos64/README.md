@@ -6,9 +6,14 @@ is cubic graphs (every vertex has degree exactly 3). A cubic counterexample is a
 
 What was known before this search (from the problem page and its forum, as relayed to us; not re-checked here):
 a cubic counterexample needs at least 30 vertices (Markström), a bipartite one at least 32, a cubic bipartite one at
-least 64 (unrefereed forum search). General cubic graphs had been searched up to 34 vertices.
+least 64 (unrefereed forum search). General cubic graphs had been searched up to 34 vertices. (Update: Ducoffe–Dumitru, arXiv:2609.28594, Sep 2026, published an exhaustive search of all cubic graphs up to
+48 vertices, and Markström's unpublished f(4) ≥ 54 already covers 52; see `ledger/erdos-64.md`.)
 
 ## Result so far
+
+**Coverage review 2026-12-02 (`review/REVIEW-2026-12-02.md`):** sizes 52, 54 and 58 are complete; 56, 60, 62 and 64
+still have unfinished pieces (`python3 explorer/erdos64/coverage.py 56 60 62 64` lists them). Only "at most 54" can be
+claimed until 56 is finished.
 
 **There is no cubic counterexample with at most 52 vertices.** Stronger: every connected cubic graph with at most 52
 vertices has a cycle of length 4, 8 or 16 (exhaustive computer search; all runs below forbid exactly 4, 8 and 16 during
