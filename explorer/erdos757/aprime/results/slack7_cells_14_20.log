@@ -1,0 +1,9 @@
+# Slack-7 cells (14,10,5), (17,10,6), (20,10,7) of class C (Erdős #757, hard-core thread; extends PR 4310's scan, which stopped at 12 points).
+# Cells: CELLS=<dir> EXT=../cell25/ext NPROC=3 python3 ../cell25/engine.py n m t D   with (n,m,t,D) = (14,10,5,6), (17,10,6,8), (20,10,7,9);
+#   D = floor((n-1)/2) is the trivial degree bound for a linear 3-graph on n points, so the cells are complete. All three cells together took under 1 minute on 3 procs.
+# Class counts of the engine: (14,10,5) 73,539; (17,10,6) 431; (20,10,7) 0.
+# Scan: python3 slack7_cells.py <cell file> 3, one line per cell below.  Check: the same script reproduces the 757 PR 4310 table on
+#   (7,4,2) 2/2/2/0, (9,7,3) 26 Q8-free, 12 with >=3 forced, 6 leaf, 4 pair, (12,7,4) 104, (15,7,5) 2.
+CELL (14, 10, [5]) classes in file 73539 contain Q8 75 Q8-free 73464 forced-count distribution {0: 68362, 1: 5081, 2: 21} >=3 forced 0 with forced leaf 0 with forced pair in an edge 0 FLAGGED (leaf and pair) 0 seconds 33
+CELL (17, 10, [6]) classes in file 431 contain Q8 0 Q8-free 431 forced-count distribution {0: 431} >=3 forced 0 with forced leaf 0 with forced pair in an edge 0 FLAGGED (leaf and pair) 0 seconds 0
+CELL (20, 10) classes in file 0 (the cell is EMPTY)
