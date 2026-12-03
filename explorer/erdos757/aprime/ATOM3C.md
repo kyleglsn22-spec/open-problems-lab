@@ -332,7 +332,7 @@ each x whose two pairs T does not both meet: total t + e + 5 − h(T), where h(T
 avoids y (then each pencil needs x_l or k_l, total ≥ 3 + t + e, and = 3 + t + e when h(T) ≥ 1, since a k_l then also
 covers g). So τ(H) = t + 4 iff h(T) ≤ 1 + e for all T and e = 0 forces h(T) = 0, i.e. (a) and (c) (for e ≥ 2,
 h ≤ 3 is automatic). ∎
-(c) is the same as τ(K) = t + 2, i.e. s(K) = 2. The pairwise condition (b) of §9 (for each two x's some T with t + 1
+Given (a), (c) says τ(K) ≥ t + 2, and T\* makes it equality (else s(K) = −7), so s(K) = 2. The pairwise condition (b) of §9 (for each two x's some T with t + 1
 points meets their four pairs) follows from T\* on M′ + x_i + x_j.
 
 **Lemma C10 (MERGE-X).** For any two x's, x_m and x_n, one of: (L) a pair of x_m and a pair of x_n share a point
@@ -354,10 +354,16 @@ that meets all six pairs, against (c) (with fewer points, against (a)). So |R| �
 **Data (7 configurations of §9 and PR 4463, the only ones passing (a) and (c) up to 17 points).**
 - All 7 are a *rotating triangle*: three points u0, u1, u2 of M′ with x_l's first pair = {u0, u1, u2} − u_l and
   x_l's second pair {u_l, a_l}. Then v_mn are the u's and the hypotheses of C11 hold.
-- In all 7, C11's merge is blocked by linearity: two u's have a common neighbour in M′ (in 5 of 7 it is the a-point of
-  the third x, giving an F₇-minus-a-line centred at a_l, as the idea seat noted). No two u's share an edge.
-- (a) and the pairwise condition alone do not force the shape: among the triangles of x's passing (a) and the strong
-  form of (b) on the 9- and 11-point slack-5 classes, 177 are rotating triangles and 940 are not, but all fail (c).
+- In all 7, C11's merge is blocked by linearity: two u's have a common neighbour in M′, and in all 7 it is the a-point
+  of the third x. In 5 of the 7 the three a-points are distinct, so the pattern is a clean F₇-minus-a-line centred at
+  that a-point (as the idea seat noted); in the other 2 (the 11-point case and the first 13-point one) two a-points
+  coincide. No two u's share an edge.
+- (a) and the pairwise condition do not force the shape, but (a) and (c) do on the small data.
+  `atom3c_alpha_shapes.py` (log `results/atom3c_alpha_shapes.log`) on the 9- and 11-point slack-5 classes:
+  with (a) and the strong form (b+) of (b) (the (t+1)-transversals meeting the four pairs of two x's cover every point
+  of M′), the triangles of x's failing (c) are 177 rotating and 940 not; the only one passing (c) is the known
+  rotating 11-point case. The Auditor's count with the plain (b) filter is 189 rotating and 1,066 not (14 + 175 and
+  62 + 1,004). With (a) and (c) only (no (b)), the sole surviving triple is again the rotating 11-point case.
 
 Open: show that (a)–(c) force (L) for all three pairs and the rotating triangle (rule out (S), (F) in C10 and the
 "hexagon" where each x has its two v's in different pairs), then turn C11's linearity blocking into a sparsity or F₇
