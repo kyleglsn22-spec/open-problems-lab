@@ -235,3 +235,54 @@ much. `atom3c_gadget.py` (log `results/atom3c_gadget.log`) tests this for the tw
 - Gadgets that use single points of a pair, or other points of M′, were not searched.
 - Q-membership was ignored, so these are clean negatives within the searched families. The residues are T\* itself at the gadget, not a local
   replacement lemma.
+
+## 8. Exclusive pairs at slack 2: toward PPE2 (757-66, hand arguments, unaudited)
+
+Shape (β) of Lemma C6 asks, for each k, that no minimum transversal of C (connected, slack 2) holds q_k together with
+a point of Q_k. Call two points **exclusive** if no minimum transversal holds both. The idea seat's data (17-point
+near-tight slack-2 classes, notes outside the repo) suggests **PPE2**: if q is exclusive with both points of a pair
+{u, v} that shares no edge, then q is a leaf whose edge passes through u or v. Two steps toward it:
+
+**Lemma C7 (Lemma 11 at slack 2).** Let C ∈ Q be connected with s(C) = 2, with T\* below n(C), and let p, q be exclusive.
+1. If p and q share no edge, then d(p) + d(q) ≤ 4.
+2. If they share an edge pqr, then d(p) + d(q) ≤ 5.
+
+*Proof.* C has no forced point (Lemma 8), so τ(C − p) = τ − 1. Exclusivity gives τ(C − p − q) ≥ τ − 1, so equality.
+1. s(C − p − q) = 2 − 6 − d(p) − d(q) + 9 = 5 − d(p) − d(q) ≥ 0. If the sum is 5, C − p − q has slack 0, so it is a
+   union of k blocks (an isolated point has slack 3). Route the five link pairs of p and q to blocks they meet, at most
+   two per block (a pair meeting only one block lies inside it, since C − p − q is all blocks). A block plus p, q has 16 points and so at most 14 edges, which leaves room for at most two link pairs
+   inside it. Two blocks plus p, q have 30 points and at most 28 edges, so at most four link pairs lie inside their
+   union. With five pairs in all, Hall's condition holds for every set of pairs. Fact P then gives a minimum
+   transversal of each block through its assigned points, and their union covers C with 6k = τ − 1 points.
+2. Now s(C − p − q) = 2 − 6 − (d(p) + d(q) − 1) + 9 = 6 − d(p) − d(q). If the sum is 6, route the four link pairs and
+   the single point r in the same way (each counts as an edge inside a block plus p, q). ∎
+
+**Lemma C8 (merging exclusive points).** Let C ∈ Q be connected, and let p, q be exclusive points that share no edge
+and have no common neighbour. Let C′ be C with p and q identified into one point w. Then τ(C′) ≥ τ(C), so
+s(C′) ≤ s(C) − 3.
+*Proof.* A transversal of C′ through w is T ∪ {w} with T covering C − p − q, so it has ≥ τ(C − p − q) + 1 ≥ τ points
+(exclusivity). One avoiding w is a transversal of C avoiding p and q. ∎
+
+So if s(C) ≤ 2, then C′ ∉ Q (T\* would give s(C′) ≥ 0). C′ is connected and linear, so the obstruction is sparsity
+(equivalently, p and q lie in a common tight set of C, since e_C[S − w + p + q] = e_{C′}[S]), or an F₇, or a Q8. At
+slack 2, every exclusive pair is therefore co-edged, has a common neighbour, lies in a tight set, or merges into an F₇
+or a Q8. In the idea seat's 120 cases at 17 points (notes outside the repo, unverified here), the merge of the leaf q into v is always blocked by sparsity, with
+u, v, w in a tight set of C − q.
+
+**Update (757-67): PPE2 is false.** Take a slack-7 web L with four forced points a, b, u, v, where neither {a, b}
+nor {u, v} lies in an edge, and add a leaf edge {a, b, q}. Then C = L + abq is in Q, connected, with slack 2, and q
+is exclusive with u and with v, but q's edge avoids both. `atom3c_ppe2.py` (log `results/atom3c_ppe2.log`) finds 12
+such C on 10 points, built from the 9-point classes of §5. For example, L = 012, 034, 057, 148, 245, 356, 678 with
+forced points 1, 2, 3, 7, and the leaf on {1, 3}. Data, unaudited.
+
+**Lemma C9 (what does hold).** In a connected slack-2 member C of Q, let q be exclusive with u and with v, where
+u and v share no edge. Then d(q) ≤ 2. If d(q) = 2, C − q is at Lemma 9 equality (slack 6) with exactly u and v
+forced ("exactly" uses F3). If q is a leaf with edge qab, C − q has slack 7, with a, b, u and v forced.
+*Proof.* q is not forced (Lemma 8), so τ(C − q) = τ − 1. The minimum transversals of C − q are exactly T − q for the
+minimum transversals T of C through q, which miss u and v. So u and v are forced in C − q. Lemma 9 gives
+s(C − q) = 2 − 3 − d(q) + 9 = 8 − d(q) ≥ 6. At d(q) = 2, a third forced point would cost ≥ 7 (Theorem 10 and F3 in one
+component; Lemma 9 plus Lemma 8 across components). For a leaf, a or b in a minimum transversal of C − q would give a
+transversal of C with τ − 1 points. ∎
+
+So for shape (β) the three points q_k have degree ≤ 2, and each C − q_k is either a Lemma 9 equality web or (for a
+leaf) a slack-7 web with three or four forced points, the class that §5 shows is not small.
