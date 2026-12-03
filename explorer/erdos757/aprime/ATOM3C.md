@@ -1,7 +1,7 @@
 # ATOM3C: the EDGE3 hub-degree-0 residues (notes 757-62)
 
 Owner: hard-core thread (handed over by the A′ proof thread on 2026-12-02). Setting and notation from `ATOM3.md` §9(b)
-and §12. All statements here are **hand arguments, unaudited** until this file's audit. Q = the Q8-free members of C
+and §12. §§1–3 (757-62) passed the in-house audit (PR 4207); §§4–5 (757-63) are **unaudited**. Q = the Q8-free members of C
 (no realisability filter). They use T\* below n, F3, Lemmas 8, 9 and 14 and Theorem 10 (`README.md`), and the atom's
 lack of leaves and of 1- and 2-edge cuts.
 
@@ -111,7 +111,178 @@ lie on two x-edges, so it need not be a leaf of H. Where the bound is 8 the isol
 | (ii) d = (2,2,1) | one component at s = 6 plus blocks | Lemma 9 equality |
 | (ii) d = (2,2,2) | s = 5 | open |
 
-Two of the five cases are now the same equality statement as `ATOM3.md` §8 (E4). A characterisation of the equality
-cases of F+ (k ≥ 3) and of Lemma 9 on at least 22 points would close those, and the s(H) = −1 star case of §8 along
-with them. Data (`ATOM3.md` §12): there is no e2 = 0 triple up to 17 points, and the only e2 = 1 triple extends to
+Two of the five cases are F+ (k ≥ 3) equality statements. §4 below shows that the s(H) = −1 star case of §8 needs no
+such statement (it is vacuous), and §5 shows that "equality only on small webs" is false, so these residues need the
+x-edge structure, not size. Data (`ATOM3.md` §12): there is no e2 = 0 triple up to 17 points, and the only e2 = 1 triple extends to
 block S1.
+
+## 4. Lemma E4 of `ATOM3.md` §8 is vacuous: the star case at s(H) = −1 cannot occur (757-63, hand argument)
+
+**Lemma C4.** In the setting of `ATOM3.md` §8 with s(B) = 4, the configuration of Lemma E4 does not exist.
+
+*Proof.* Steps 1–4 of E4's proof give deg_B(y) = 0, M = B − y with s(M) = 1, x's pairwise in no common minimum
+transversal of M, the triangle edges x1x2a, x1x3b, x2x3c, and d = (2, 2, 2). So the edges of M are those of
+M′ = M − {x1, x2, x3} plus the three triangle edges, and nothing else.
+- Let T0 be any minimum transversal of M′. Then T0 ∪ {x1, x2} covers all three triangle edges, so it is a transversal
+  of M with τ(M′) + 2 points through two x's.
+- Two x's lie in no common minimum transversal of M, so τ(M) < τ(M′) + 2, i.e. Δ = τ(M) − τ(M′) ≤ 1.
+- Then s(M′) = s(M) − 9 − 3 + 9Δ ≤ 1 − 12 + 9 = −2. M′ is in Q (a sub-web of H) and has n − 7 points, so T\* gives
+  s(M′) ≥ 0. Contradiction. ∎
+
+The slip in E4 was step 5, which allowed Δ = 2. Step 4's own remark that deleting two x's drops τ by exactly 1 already
+says Δ = 1. **So the s(H) = −1 star leftover of §§5–8 is closed, conditional only on what steps 1–4 of E4 use** (F3,
+T\* below n, Fact P, Lemmas 8, 11, 12, Theorem 10). It no longer needs Conjecture B at equality.
+
+## 5. Slack 7 with three forced points is not confined to small webs (757-63, data)
+
+`atom3c_eq7.py` lists every connected member L of Q with s(L) = 7 and k ≥ 3 forced points, by full enumeration
+(`forced_vertices.py`'s generator) up to 11 points (log `results/atom3c_eq7_11.log`), later to 12 points
+(`results/atom3c_eq7_12.log`, about 40 minutes), and adds the 27-point witness
+of the `f3_hunt.py` run (`README.md`, data list). Data only, unaudited.
+- **Up to 11 points: 14 classes,** 2 on 7 points (the two 7-point trees) and 12 on 9 points (7 edges each, the
+  sparsity maximum n − 2, τ = 3). No class on 8, 10 or 11 points; that is forced by arithmetic, since 3n + m ≡ 7
+  (mod 9) with (n − 1)/2 ≤ m ≤ n − 2 has no solution there. The next possible sizes are 12 (m = 7), 14, 15 and 16.
+- **12 points: none.** The 12-point run finds the same 14 classes and no new one, so the first size still open
+  between 9 and 27 is 14.
+- **The 27-point witness** has m = 25, τ = 11, s = 7 and forced points 1, 24, 26.
+- **Every one of them passes every local test we have.** Each forced triple is blocked (two of its points share an
+  edge, or L + abc ∉ Q), so it meets Conjecture B's hypothesis and E4's "moreover" clause. For each triple the full
+  7-point triangle gadget of `ATOM3.md` §8 can be attached keeping the result in Q. And every two forced points lie in
+  a transversal with τ(L) + 1 points (the conclusion of Lemma C3).
+
+**Consequence.** Statements like "a connected member of Q with three forced points at slack 7 has at most 21 points"
+are **false** (the 27-point witness). Earlier wording that the equality cases of Conjecture B are the 7-point trees
+was also wrong: ten of the twelve 9-point classes are equality cases (the other two have every forced triple
+adjacent, so they fall outside Conjecture B's non-adjacent hypothesis, but all twelve are equality cases of F+ at
+k ≥ 3 and fit E4's "moreover"). Residue (i) and the (2,1,1) case (§§1–2) therefore cannot be
+closed by size. What they have beyond these webs is the x-edge structure: unmeetable **pairs** rather than forced
+points, the pairs' x-edges, and the atom's cut conditions. Those are the next things to use.
+
+## 6. The (2,2,2) case: first reductions (757-64, hand argument, unaudited)
+
+Setting of §2 with d = (2, 2, 2), so s(M′) = 5. Each x_l has two pairs Q_l1, Q_l2, and no minimum transversal of M′
+meets both pairs of the same x.
+
+**Lemma C5.**
+1. **No pair is unmeetable.** An unmeetable pair is two forced points that share no edge of M′. In one component,
+   Lemma 9 gives slack ≥ 6 > 5. In two components, the cost is ≥ 3 + 3 > 5.
+2. **Each x's side costs at least 4.** Let U_l be the union of the components of M′ that meet Q_l1 ∪ Q_l2, and
+   W_l = U_l + x_l, the sub-web of H induced on V(U_l) ∪ {x_l}. W_l is connected, in Q, and has fewer than n points.
+   - τ(W_l) = τ(U_l) + 1. A transversal with τ(U_l) points avoiding x_l would be a minimum transversal of U_l meeting
+     both pairs, and it would extend to a minimum transversal of M′ meeting both.
+   - So s(W_l) = s(U_l) + 3 + 2 − 9 = s(U_l) − 4. T\* gives s(U_l) ≥ 4, with equality only if W_l is a block.
+   - Hence any two of U_1, U_2, U_3 share a component, since otherwise s(M′) ≥ 8.
+3. **Any two x's, but not all three.** M′ + x_i + x_j has slack 5 + 10 − 9Δ_ij ≥ 0, so Δ_ij ≤ 1. A transversal of
+   that size cannot contain an x (as in Lemma C1), so **some transversal of M′ with τ(M′) + 1 points meets all four
+   pairs of x_i and x_j**. Since Δ = 2 for M, **no such transversal meets all six pairs**.
+4. **Connection.** The pencils and g avoid M′, so every component of M′ meets some pair, i.e. M′ = U_1 ∪ U_2 ∪ U_3.
+   A block component of M′ meets at least three x-edges, else it hangs on a 1- or 2-edge cut.
+
+**Reading.** (2,2,2) is now "a slack-5 web, no unmeetable pair, three x's whose pairs are met two x's at a time by
+an excess-1 transversal but never all three". When some s(U_l) = 4, W_l is one of the nine 14-point blocks with
+x_l a degree-2 point, and the case becomes a finite check on the blocks plus a slack-1 remainder. When all
+s(U_l) = 5, the U_l are all of M′ up to blocks. Neither sub-case is closed here.
+
+**Lemma C6 (shape of M′ in the (2,2,2) case; hand argument, unaudited).** One of the following holds:
+- **(α)** M′ is connected, with s(M′) = 5 and at most one forced point;
+- **(β)** M′ = C + {f}, where C is connected with s(C) = 2, f is an isolated point of M′, and each x_k has one edge
+  {x_k, f, q_k} with q_k ∈ C and its other pair Q_k inside C.
+
+In particular the sub-case "some s(U_l) = 4" (U_l + x_l a 14-point block plus a slack-1 rest) is impossible, with
+no census assumption: there M′ = U_l ∪ R is disconnected and has no forced point.
+
+*Proof.*
+1. **At most one forced point.** One forced point costs ≥ 3 (≥ 4 unless isolated, Lemma 8). Two forced points cost
+   ≥ 6 (Lemma 9, which allows disconnected webs, or Lemma 14 if they share an edge). s(M′) = 5.
+2. **The basic step.** Minimum transversals of M′ are unions of minimum transversals of its components, and a point
+   that is not forced lies in one. So if a ∈ Q_k1 and b ∈ Q_k2 are both non-forced and lie in different components,
+   some minimum transversal meets both pairs of x_k, against the d_k = 2 condition. Hence, for each k, all non-forced
+   points of Q_k1 ∪ Q_k2 lie in one component C_k.
+3. **If x_k's pairs avoid every forced point,** then U_k = C_k and s(C_k) ≥ 4 by Lemma C5.
+4. **If one pair is {f, q_k} with f forced, f ∉ C_k,** take the sub-web induced on V(C_k) ∪ {x_k, f}. Its edges are
+   those of C_k, x_k ∪ Q_k and {x_k, q_k, f}, so f is a leaf. A transversal with τ(C_k) points would avoid x_k and f
+   and be a minimum transversal of C_k containing q_k and meeting Q_k, which extends to one of M′ meeting both pairs.
+   So τ rises by 1 and its slack is s(C_k) + 6 + 2 − 9 = s(C_k) − 1. It is connected and has a leaf, so T\* gives
+   ≥ 1, and s(C_k) ≥ 2.
+5. **No forced point.** Each U_k = C_k has slack ≥ 4, so all C_k are one component C (else ≥ 8). A component meeting
+   no pair meets no edge outside M′ (the pencils and g avoid M′), so H would be disconnected. So M′ = C: case (α).
+6. **One forced point f, in a component D.**
+   - If D = {f}, the other components have slack ≤ 2. By 3, f lies in a pair of every x_k. By 4, each s(C_k) ≥ 2, so
+     all C_k are one component C with s(C) = 2. As in 5, M′ = C + {f}: case (β).
+   - If D is not a single point, s(D) ≥ 4, and the other components have slack ≤ 1. By 3 and 4, every C_k ≠ D would
+     need slack ≥ 4 or ≥ 2. So every C_k = D, and as in 5, M′ = D: case (α).
+7. **The block sub-case.** If s(U_l) = 4, then U_l = X − x_l for a block X, and every point of U_l lies in a minimum
+   transversal of U_l (Fact P on X: x_l and the point lie in a common minimum transversal of X; remove x_l). The rest
+   R = M′ − U_l has slack 1, so it has no forced point either, and it is non-empty because n ≥ 29 > 20. So M′ has no
+   forced point and is disconnected, against 5. ∎
+
+**Reading.** (2,2,2) is down to two connected shapes. (β) is the sharper one: in H, f has degree 3 (one x-edge per
+x), and a transversal C-min ∪ {f, y, k} would have τ(H) − 1 points, so **no minimum transversal of C meets all three
+Q_k**, while for each k none contains q_k and meets Q_k. n ≥ 29 gives |C| ≥ 21. Neither (α) nor (β) is closed here.
+Data (`atom3c_blockpairs.py`, log `results/atom3c_blockpairs.log`, all 72 degree-2 block points): inside a block minus
+a degree-2 point there are only one or two disjoint pair-pairs that no minimum transversal meets together.
+
+## 7. Gadget swaps do not shrink the residues (757-64, data)
+
+A smallest counterexample H can sometimes be shrunk by replacing a piece with a smaller piece that raises τ just as
+much. `atom3c_gadget.py` (log `results/atom3c_gadget.log`) tests this for the two gadgets here. Data only.
+- **Residue (i).** The 7-point gadget (x's, y, k's; 8 edges, slack 29) costs 4, 3 or 2 extra points, according to
+  whether a transversal of M′ meets no pair, some pair, or a and all three pairs. No linear gadget on at most 6 new
+  points, built from new triples, P_i plus a new point, and a plus two new points, with slack ≤ 29, does as well.
+- **Pencil part, all residues.** y, k1, k2, k3 with the pencils and g (slack 16) cost 2 when at most one x is chosen
+  and 1 otherwise. No gadget on at most 3 new points over x1, x2, x3 with slack ≤ 16 does as well.
+- The audit re-ran the residue (i) search for p = 1, …, 6 without requiring every pair to be used: still no hit.
+- Gadgets that use single points of a pair, or other points of M′, were not searched.
+- Q-membership was ignored, so these are clean negatives within the searched families. The residues are T\* itself at the gadget, not a local
+  replacement lemma.
+
+## 8. Exclusive pairs at slack 2: toward PPE2 (757-66, hand arguments, unaudited)
+
+Shape (β) of Lemma C6 asks, for each k, that no minimum transversal of C (connected, slack 2) holds q_k together with
+a point of Q_k. Call two points **exclusive** if no minimum transversal holds both. The idea seat's data (17-point
+near-tight slack-2 classes, notes outside the repo) suggests **PPE2**: if q is exclusive with both points of a pair
+{u, v} that shares no edge, then q is a leaf whose edge passes through u or v. Two steps toward it:
+
+**Lemma C7 (Lemma 11 at slack 2).** Let C ∈ Q be connected with s(C) = 2, with T\* below n(C), and let p, q be exclusive.
+1. If p and q share no edge, then d(p) + d(q) ≤ 4.
+2. If they share an edge pqr, then d(p) + d(q) ≤ 5.
+
+*Proof.* C has no forced point (Lemma 8), so τ(C − p) = τ − 1. Exclusivity gives τ(C − p − q) ≥ τ − 1, so equality.
+1. s(C − p − q) = 2 − 6 − d(p) − d(q) + 9 = 5 − d(p) − d(q) ≥ 0. If the sum is 5, C − p − q has slack 0, so it is a
+   union of k blocks (an isolated point has slack 3). Route the five link pairs of p and q to blocks they meet, at most
+   two per block (a pair meeting only one block lies inside it, since C − p − q is all blocks). A block plus p, q has 16 points and so at most 14 edges, which leaves room for at most two link pairs
+   inside it. Two blocks plus p, q have 30 points and at most 28 edges, so at most four link pairs lie inside their
+   union. With five pairs in all, Hall's condition holds for every set of pairs. Fact P then gives a minimum
+   transversal of each block through its assigned points, and their union covers C with 6k = τ − 1 points.
+2. Now s(C − p − q) = 2 − 6 − (d(p) + d(q) − 1) + 9 = 6 − d(p) − d(q). If the sum is 6, route the four link pairs and
+   the single point r in the same way (each counts as an edge inside a block plus p, q). ∎
+
+**Lemma C8 (merging exclusive points).** Let C ∈ Q be connected, and let p, q be exclusive points that share no edge
+and have no common neighbour. Let C′ be C with p and q identified into one point w. Then τ(C′) ≥ τ(C), so
+s(C′) ≤ s(C) − 3.
+*Proof.* A transversal of C′ through w is T ∪ {w} with T covering C − p − q, so it has ≥ τ(C − p − q) + 1 ≥ τ points
+(exclusivity). One avoiding w is a transversal of C avoiding p and q. ∎
+
+So if s(C) ≤ 2, then C′ ∉ Q (T\* would give s(C′) ≥ 0). C′ is connected and linear, so the obstruction is sparsity
+(equivalently, p and q lie in a common tight set of C, since e_C[S − w + p + q] = e_{C′}[S]), or an F₇, or a Q8. At
+slack 2, every exclusive pair is therefore co-edged, has a common neighbour, lies in a tight set, or merges into an F₇
+or a Q8. In the idea seat's 120 cases at 17 points (notes outside the repo, unverified here), the merge of the leaf q into v is always blocked by sparsity, with
+u, v, w in a tight set of C − q.
+
+**Update (757-67): PPE2 is false.** Take a slack-7 web L with four forced points a, b, u, v, where neither {a, b}
+nor {u, v} lies in an edge, and add a leaf edge {a, b, q}. Then C = L + abq is in Q, connected, with slack 2, and q
+is exclusive with u and with v, but q's edge avoids both. `atom3c_ppe2.py` (log `results/atom3c_ppe2.log`) finds 12
+such C on 10 points, built from the 9-point classes of §5. For example, L = 012, 034, 057, 148, 245, 356, 678 with
+forced points 1, 2, 3, 7, and the leaf on {1, 3}. Data, unaudited.
+
+**Lemma C9 (what does hold).** In a connected slack-2 member C of Q, let q be exclusive with u and with v, where
+u and v share no edge. Then d(q) ≤ 2. If d(q) = 2, C − q is at Lemma 9 equality (slack 6) with exactly u and v
+forced ("exactly" uses F3). If q is a leaf with edge qab, C − q has slack 7, with a, b, u and v forced.
+*Proof.* q is not forced (Lemma 8), so τ(C − q) = τ − 1. The minimum transversals of C − q are exactly T − q for the
+minimum transversals T of C through q, which miss u and v. So u and v are forced in C − q. Lemma 9 gives
+s(C − q) = 2 − 3 − d(q) + 9 = 8 − d(q) ≥ 6. At d(q) = 2, a third forced point would cost ≥ 7 (Theorem 10 and F3 in one
+component; Lemma 9 plus Lemma 8 across components). For a leaf, a or b in a minimum transversal of C − q would give a
+transversal of C with τ − 1 points. ∎
+
+So for shape (β) the three points q_k have degree ≤ 2, and each C − q_k is either a Lemma 9 equality web or (for a
+leaf) a slack-7 web with three or four forced points, the class that §5 shows is not small.

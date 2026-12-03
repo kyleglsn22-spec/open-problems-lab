@@ -315,13 +315,17 @@ Moreover, either two of a, b, c share an edge of M′, or M′ + abc is not in Q
    forced), and s(M′ + abc) = 7 + 1 − 9 = −1. That web has n − 7 points, which contradicts minimality. ∎
 
 **Reading.**
-- The star leftover at s(H) = −1 is exactly **Conjecture B at equality**: a forced triple at slack 7 whose added edge
-  is blocked (or adjacent). It carries the 7-point gadget (triangle on a, b, c, pencil, g).
-- Conjecture B (`README.md`) is open in general. On data it holds up to 12 points, and its equality cases are the
-  7-point trees.
-- Proving Conjecture B as stated (s ≥ 7) would **not** close this case, which sits exactly at s = 7. What closes it is
-  an equality characterisation, for example "equality only for the 7-point trees", since here M′ has at least 22
-  points.
+- **Update (757-63, `ATOM3C.md` §4): Lemma E4's configuration does not exist.** T0 ∪ {x1, x2} is a transversal of M
+  through two x's, so Δ ≤ 1 and s(M′) ≤ −2, against T\*. Step 5 above wrongly allowed Δ = 2. The s(H) = −1 star case
+  is closed without Conjecture B.
+- *(Superseded by the update.)* ~~The star leftover at s(H) = −1 is exactly Conjecture B at equality: a forced triple
+  at slack 7 whose added edge is blocked (or adjacent).~~
+- Conjecture B (`README.md`) is open in general. On data it holds up to 12 points. Its equality cases include the
+  7-point trees, ten of the twelve 9-point slack-7 classes (the other two have every forced triple adjacent) and a
+  27-point web (`ATOM3C.md` §5).
+- *(Superseded by the update.)* ~~Proving Conjecture B as stated would not close this case; what closes it is an
+  equality characterisation, since here M′ has at least 22 points.~~ No such characterisation is needed, and the
+  27-point web shows "equality only on small webs" is false anyway.
 - The case s(B) = 5 (s(H) = 0) is not treated here.
 
 ## 9. EDGE3 star case at s(H) = 0: partial (757-55, hand argument)
@@ -440,6 +444,15 @@ another.
 - *Revision (757-60).* The first version kept only REAL classes, but Q needs no realisability. Including the Q8-free
   MONO-BAD classes raises the 12-point counts from 79 classes / 170 configurations to 87 / 187 (the 19-point counts are
   unchanged); every configuration still lies in a 12-point tight set.
+
+**Addendum (757-65, data): the 19-point examples also fail the atom condition.** In every one of the 32
+configurations at 19 points, the 12-point tight set Z holding the five points is a (12,10,5) web of slack 1, joined to
+the other 7 points of M by exactly **2 edges** (`atom3_ht5_cut.py`, `results/atom3_ht5_cut.log`). All gadget edges lie
+inside Z ∪ {y, k1, k2, k3}, so those 2 edges are also a 2-edge cut of H, and H is not an atom. In general: if M has a
+cut of at most 2 edges with all five points on one side and a nonempty other side, H has the same cut. So in §10's
+setting the five points sit in no tight set of M **and** behind no ≤ 2-edge cut of M. On the data, every 19-point
+example fails both (its 12-point tight set is unique, Auditor's check), and the 12-point examples fail the tight-set
+condition (there the tight set is all of M, so there is no cut).
 
 **Sharper target (HT5″).** In a connected slack-1 member M of Q on at least 25 points, every HT5 configuration
 x1, x2, x3, p, q lies in a tight set. This, or HT5, or a realisability argument for H, closes the hub-degree-1 case.

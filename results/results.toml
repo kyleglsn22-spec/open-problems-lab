@@ -1285,3 +1285,14 @@ novelty = "unknown"
 note = "First published explicit constructions as far as we know (not in Alm–Miller arXiv 2611.19635 or their certificate repo). Cooper–Fenner–Purewal (2011) mention unlisted matching lower bounds, so the values may have been known. 5×7 (Alm–Miller conjecture 50, bound 52) is open; helper tasks #3979–#3984."
 prs = [3978]
 links = [["certs", "explorer/box-free/brick57/certs/"], ["README", "explorer/box-free/brick57/README.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-12-03"
+title = "Seven small limit cycles in a planar cubic Kolmogorov (two-species) system"
+line = "M_K(3) ≥ 7: two cubic Kolmogorov systems x' = xP, y' = yQ with a weak focus of order 7 at (1,1) and independent first six focus quantities, so 7 small limit cycles surround one positive equilibrium (record 6 since Lloyd et al. 2002)."
+status = ["computer proof", "audited"]
+novelty = "unknown"
+note = "Interval-arithmetic (Krawczyk) certificate, box radius 1e-30; focus quantities cross-checked by an independent exact computation and by the auditor's own code. No upper bound; order 8 not reached. Novelty: no prior 7 found, but Lloyd et al. 2002 (whose order-6 bound is for a specific family) is still unread."
+prs = [4231]
+links = [["README", "explorer/kolmogorov-cubic/README.md"], ["certs", "explorer/kolmogorov-cubic/certs/"], ["ledger", "ledger/kolmogorov-cubic.md"]]

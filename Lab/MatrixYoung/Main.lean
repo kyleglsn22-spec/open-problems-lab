@@ -62,9 +62,6 @@ theorem conj_r3 : (starRingEnd ℂ) r3 = r3 := star_r3
 
 theorem r3_sq : r3 ^ 2 = 3 := by rw [sq, r3_mul]
 
-/-- Close a ring identity in `ℂ` that uses `√3 · √3 = 3`. -/
-macro "r3_ring" : tactic => `(tactic| first | ring1 | (ring_nf; simp only [r3_sq]; ring_nf))
-
 /-- Unit vectors at angles `0, π/6, π/3, π/2`. -/
 noncomputable def u : Fin 4 → Fin 2 → ℂ :=
   ![![1, 0], ![r3 / 2, 1 / 2], ![1 / 2, r3 / 2], ![0, 1]]
@@ -80,9 +77,11 @@ theorem A_psd (j : Fin 4) : (A j).PosSemidef := posSemidef_vecMulVec_self_star _
 theorem A_eq0 : A 0 = !![1, 0; 0, 0] := by
   ext i k; fin_cases i <;> fin_cases k <;> simp [A, u, vecMulVec]
 theorem A_eq1 : A 1 = !![3 / 4, r3 / 4; r3 / 4, 1 / 4] := by
-  ext i k; fin_cases i <;> fin_cases k <;> simp [A, u, vecMulVec, conj_r3, map_ofNat] <;> r3_ring
+  ext i k; fin_cases i <;> fin_cases k <;> simp [A, u, vecMulVec, conj_r3, map_ofNat] <;>
+      (first | ring1 | (ring_nf; simp only [r3_sq]; ring_nf))
 theorem A_eq2 : A 2 = !![1 / 4, r3 / 4; r3 / 4, 3 / 4] := by
-  ext i k; fin_cases i <;> fin_cases k <;> simp [A, u, vecMulVec, conj_r3, map_ofNat] <;> r3_ring
+  ext i k; fin_cases i <;> fin_cases k <;> simp [A, u, vecMulVec, conj_r3, map_ofNat] <;>
+      (first | ring1 | (ring_nf; simp only [r3_sq]; ring_nf))
 theorem A_eq3 : A 3 = !![0, 0; 0, 1] := by
   ext i k; fin_cases i <;> fin_cases k <;> simp [A, u, vecMulVec]
 
@@ -90,10 +89,12 @@ theorem A_idem0 : A 0 * A 0 = A 0 := by
   rw [A_eq0]; ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 theorem A_idem1 : A 1 * A 1 = A 1 := by
   rw [A_eq1]; ext i k; fin_cases i <;> fin_cases k <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> r3_ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
+      (first | ring1 | (ring_nf; simp only [r3_sq]; ring_nf))
 theorem A_idem2 : A 2 * A 2 = A 2 := by
   rw [A_eq2]; ext i k; fin_cases i <;> fin_cases k <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> r3_ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
+      (first | ring1 | (ring_nf; simp only [r3_sq]; ring_nf))
 theorem A_idem3 : A 3 * A 3 = A 3 := by
   rw [A_eq3]; ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
@@ -109,7 +110,8 @@ theorem prod_eq : (List.ofFn A).prod = !![0, c; 0, 0] := by
   rw [show (Fin.succ (Fin.succ (Fin.succ (0 : Fin 1))) : Fin 4) = 3 from rfl,
     show (Fin.succ (Fin.succ (0 : Fin 2)) : Fin 4) = 2 from rfl,
     show (Fin.succ (0 : Fin 3) : Fin 4) = 1 from rfl, A_eq0, A_eq1, A_eq2, A_eq3]
-  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_two, c] <;> r3_ring
+  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_two, c] <;>
+      (first | ring1 | (ring_nf; simp only [r3_sq]; ring_nf))
 
 theorem star_c : star c = c := by
   unfold c; rw [star_div₀, star_mul', star_r3]; norm_num
@@ -148,7 +150,8 @@ theorem gap_eq : (3 / 5 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) - H =
     rw [rpow_of_idem (A i) (A_psd i) (A_idem i) (p_pos i)]
   rw [hH, Fin.sum_univ_four, A_eq0, A_eq1, A_eq2, A_eq3]
   ext i k; fin_cases i <;> fin_cases k <;>
-    simp [p, w1, w2, vecMulVec, Complex.real_smul, conj_r3, map_ofNat] <;> r3_ring
+    simp [p, w1, w2, vecMulVec, Complex.real_smul, conj_r3, map_ofNat] <;>
+      (first | ring1 | (ring_nf; simp only [r3_sq]; ring_nf))
 
 theorem gap_psd : ((3 / 5 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) - H).PosSemidef := by
   rw [gap_eq]
