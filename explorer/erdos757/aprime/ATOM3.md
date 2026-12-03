@@ -557,3 +557,18 @@ edge x_l ∪ P of M with P ⊆ M′, and, when e2 = 1 with shared edge x_i x_j a
 - The 12-point tight set is the smallest tight set through the five points in every example, and 87 classes of 12-point
   webs occur. So a proof that rebuilds the tight set edge by edge is unlikely; the union rule 13.1 applied to a few
   blocked surgeries is the plausible shape of a proof.
+
+**13.7 Lemma LC (leaf and centre; added after the first draft).** Suppose x1 has exactly the two edges x1x2a and
+x1x3b in M, and x2 has only the edge x1x2a (the 19-point shape, with a = p). Put N = M − {x1, x2}. Then
+s(N) = 2, and N with a and b merged is not in Q: a and b share an edge, or have a common neighbour in N, or lie in a
+tight set of M, or the merge creates F₇ or Q8. If a ∈ {p, q}, the same holds for the pair a, x3.
+- *Proof.* A minimum transversal of M through x1 and not x2 exists (a good one through x1), and R + x1 covers M for
+  every transversal R of N, so τ(N) = τ − 1 and s(N) = 1 − 6 − 2 + 9 = 2. A transversal R of N of size τ − 1 through
+  a and b covers both removed edges, so it is a transversal of M of size τ − 1; so a and b lie in no common minimum
+  transversal of N. Merging them keeps τ and gives slack 2 − 3 = −1. For a ∈ {p, q} and x3: R + x1 would be a good
+  minimum transversal of M through x1 and x3. ∎
+- Data (the 32 configurations at 19 points, scratch check, not in the script): the only pairs among p, q, v, b, x3 in
+  no common minimum transversal of N are (p, b) and (p, x3), plus co-edged pairs; and p, b **share an edge of M in
+  all 32**, as do b and one of q, v. So here the lemma is met by linearity, and the link from b to the tight set S of
+  13.5 runs through edges {p, b, w} and {b, q or v, w′}, which bring new points w, w′ into play. This is the
+  "edge by edge" growth that 13.6 warns about.
