@@ -458,6 +458,12 @@ condition (there the tight set is all of M, so there is no cut).
 x1, x2, x3, p, q lies in a tight set. This, or HT5, or a realisability argument for H, closes the hub-degree-1 case.
 HT5″ is the statement the data supports; it says the five points always sit in a dense 12-point-type piece.
 
+**21-point data (757-69, seat 36).** Over all 25,589 Q8-free classes of the slack-1 cell (21,19,9) (D = 5 complete by I11),
+544 classes carry HT5, with 1,088 configurations; every one has its five points in a 12-point tight set Z (τ(Z) = 5,
+slack 1), so HT5″ holds on all data up to 21 points. The 2-edge-cut pattern of the 19-point cases does NOT persist: for
+the first-found Z, 568 configurations have 2 leaving edges, 240 have 3 and 280 have 4. So the tight set, not the cut, is
+the robust obstruction. (`atom3_ht5_21.py`, `results/atom3_ht5_21.log`; 9,242 of the 34,831 classes contain Q8 and are dropped.)
+
 ## 12. Data on the §9(b) residues (757-60, data only)
 
 Status: **data, no proof**. Setting: §9(b), the EDGE3 star at s(H) = 0 with hub degree 0. Here M = B − y has slack 2

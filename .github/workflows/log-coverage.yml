@@ -3,11 +3,13 @@
 # - fails if the PR deletes or renames away any file under a logs/ or certs/ folder;
 # - fails if the PR body closes team-search (chunk) issues but the diff adds or changes no file under logs/ or certs/;
 # - warns (does not fail) if it closes more issues than it touches log/cert files.
-# Uses the API only; no PR code is checked out or run, so pull_request_target is safe here.
+# Uses the API only; no PR code is checked out or run. Triggered on pull_request (not pull_request_target):
+# since 2026-12-02 22:47 UTC every pull_request_target run here ended in startup_failure ("No jobs were run"
+# emails). All lab PRs come from branches in this repository, so the pull_request token has the permissions below.
 name: Log coverage
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, reopened, synchronize]
 
 permissions:

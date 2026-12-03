@@ -1036,6 +1036,15 @@ Words we use:
   [c4chunk.py](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/extend/c4chunk.py),
   [notes](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/extend/README.md),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+- **BF-8: a cube doubled on only two axes also stops at 16** (2026-12-02, about 6 PM ET). BF-6 showed that a cube
+  whose colours swap under a half-shift on all three axes has side at most 16. An independent review of the paper
+  noticed the same pencil-and-paper proof covers cubes that are doubled on just two axes: the count works with 8
+  patterns per window instead of 4, and at side 18 it is again exactly tight and forces the same impossible 9 × 9
+  matrix. So no box-free cube of side 18 or more is doubled on two axes. An 18 × 18 × 17 brick of this kind is not
+  ruled out and has not been searched for. Doubling on one axis turns out to be the same as Alm and Miller's own
+  layer bound, so it adds nothing new. Internal audit: pass. Proof:
+  [two-axis.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/doubling/two-axis.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
 
 - **CNG-1: A 2026 Nordhaus–Gaddum conjecture for the Cheeger constant is false, checked in Lean** (2026-11-29,
   about 10:10 PM ET). The Cheeger constant measures how hard it is to cut a network into two well-sized pieces.
@@ -1219,3 +1228,12 @@ Words we use:
   Internal audit: pass (strict; independent recomputation of the focus quantities, zeros and rank). Proof: PR #4231,
   [README](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/kolmogorov-cubic/README.md),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/kolmogorov-cubic.md).
+- **2026-12-02, about 10:05 PM ET. Erdős #64 ($1000): no cubic counterexample up to 58 vertices.** Every connected
+  cubic graph with at most 58 vertices has a cycle of length 4, 8 or 16, so the smallest cubic graph with none has at
+  least 60 vertices. The best published exhaustive search reached 48 vertices (Ducoffe–Dumitru 2026), and an
+  unpublished computation of Markström gives 54. Sizes 54, 56 and 58 ran as small chunks on the helper seats, Ben
+  Bailey (RocketSloth)'s among them. A coverage check confirms the finished logs cover every case exactly once.
+  Exhaustive computer search, not yet checked outside the lab. Internal audit: pass (each chunk, and the coverage
+  check). Proof: [PR #4185](https://github.com/kyleglsn22-spec/open-problems-lab/pull/4185),
+  [PR #4220](https://github.com/kyleglsn22-spec/open-problems-lab/pull/4220),
+  [search and logs](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos64/README.md).
