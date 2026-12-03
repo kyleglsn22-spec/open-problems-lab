@@ -2718,3 +2718,24 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 | 2026-12-03 | #64 coverage review | PR 4185 | coverage.py, gapfill log, cubgen -n, literature corrections (Ducoffe–Dumitru 48, Markström unpublished 52) | PASS (coverage logic read; on main n=52–58 COMPLETE, n=60 48 missing; 2 gapfill units rerun identical; -n doesn't change search; 2609.28594 abstract confirms 48) |
 | 2026-12-03 | BF-8 records | PR 4210 | ledger/ACHIEVEMENTS/RESULTS for two-axis doubling bound | PASS (matches two-axis.md; RESULTS regenerates clean; nit: add 'written proof (not Lean)' status) |
 | 2026-12-03 | KC-1 novelty notes | PR 4247 | Lloyd et al. 1996/2002 class check (notes only) | PASS (1996 class and 2002 abstract quotes verified via zbMATH/MaRDI; paywall honestly stated; novelty kept unknown) |
+| 2026-12-03 | 757-65 follow-up | PR 4222 | 12-point independent rerun | NOT COMPLETED (own enumerator capped at 2 h in level 7; data line rests on PR script only; C6 PASS unaffected) |
+| 2026-12-03 | C64-4 + n=60 c41 cut | PR 4300 | no cubic counterexample ≤ 58 (f(4) ≥ 60); QUEUE c41 into 64 slice tasks | PASS (coverage 52–58 COMPLETE on head; results --check ok; 8 random n=52 units from 8 logs rerun identical, so C64-2 can leave draft; 64 issues tile 8×16; asked to confirm Ben credit) |
+| 2026-12-03 | #64 logs (5 issue(s)) | PR 4302 | PASS (`n60-c41-u4-s10.json` --n 60 --res 221 --sub 22:32:4:5 --sub2 30:16:11:12: 59,955 nodes vs log 59,955 (identical)) |
+| 2026-12-03 | #64 logs (4 issue(s)) | PR 4304 | PASS (`n60-c41-u7-s12.json` --n 60 --res 221 --sub 22:32:7:8 --sub2 30:16:12:13: 41,408 nodes vs log 41,408 (identical)) |
+| 2026-12-03 | #64 logs (4 issue(s)) | PR 4307 | PASS (`n60-c41-u7-s06.json` --n 60 --res 221 --sub 22:32:7:8 --sub2 30:16:7:8: 27,943 nodes vs log 27,943 (identical)) |
+| 2026-12-03 | #64 logs (12 issue(s)) | PR 4308 | PASS (`n60-c41-u5-s08.json` --n 60 --res 221 --sub 22:32:5:6 --sub2 30:16:9:10: 38,270 nodes vs log 38,270 (identical)) |
+| 2026-12-03 | #64 logs (7 issue(s)) | PR 4309 | PASS (`n60-c41-u4-s00.json` --n 60 --res 221 --sub 22:32:4:5 --sub2 30:16:1:2: 56,690 nodes vs log 56,690 (identical)) |
+| 2026-12-03 | #64 logs (15 issue(s)) | PR 4311 | PASS (`n60-c41-u2-s14.json` --n 60 --res 221 --sub 22:32:2:3 --sub2 30:16:15:16: 48,289 nodes vs log 48,289 (identical)) |
+| 2026-12-03 | #64 logs (1 issue(s)) | PR 4301 | PASS (`n60-c12.json` --n 60 --res 201 --sub 22:64:11:12 --ckpt 26:16: 260,741 nodes vs log 260,741 (identical)) |
+| 2026-12-03 | #64 logs (1 issue(s)) | PR 4303 | PASS (`n64-c26-h10.json`: rerun skipped (unit ran 7200 s; over the 1.5 h rerun cap)) |
+| 2026-12-03 | #64 partial logs | PR 4233 | PASS (partial; params match, ckpt deeper, 0 hits) |
+| 2026-12-03 | #64 partial logs | PR 4232 | PASS (partial; params match, ckpt deeper, 0 hits) |
+| 2026-12-03 | #64 partial logs | PR 4229 | PASS (partial; params match, ckpt deeper, 0 hits) |
+| 2026-12-03 | n=60 c14 + box-free rt17 chunks 44, 65 | PR 4221 | PASS on content (c14 unit 18 rerun 244,551 identical; TIMEOUT closes OK); body: drop private link |
+| 2026-12-03 | 757-68 | PR 4306 | ATOM3C §9 shape (α) ≤ 12 points + 12-pt slack-7 side check | PASS (data; full 12-pt rerun identical; near-miss sparsity set and side check 94/10 rechecked by own code) |
+| 2026-12-03 | slack-7 leaf/pair scan ≤ 12 | PR 4310 | forced leaf + co-edged forced pair, slack 7 | PASS (data; own brute-force forced sets on 12-pt class list reproduce all cells; 0 flagged) |
+| 2026-12-03 | QUEUE n=60 c11/c02/c22 cut | PR 4499 | 184 tasks #4314–#4498 | PASS (all 184 commands parsed; 28 pieces tiled exactly once; equals coverage.py gap set minus shard 221) |
+| 2026-12-03 | shape (α) slack-5 cells ≤ 17 | PR 4463 | ATOM3C §9 extension | PASS (data; cell list complete; all 6 cells regenerated, log reproduced; 7 near misses' sparsity sets rechecked by own code) |
+| 2026-12-03 | CI trigger switch | PR 4507 | log-coverage + no-private-links: pull_request_target → pull_request | PASS (jobs run and pass on head; perms OK for same-repo PRs; notes: PR-side YAML, conflicts skip runs, root cause of startup_failure unknown) |
+| 2026-12-03 | 757-69 | PR 4305 | HT5″ scan on slack-1 cell (21,19,9) | PASS (data; cell regenerated, log reproduced exactly; own HT5/Q8/tight-set code agrees on 600 random + 50 HT5 classes; slack-1 cells ≤ 21 complete under I11) |
+| 2026-12-03 | 757 slack-7 | PR 4312 | slack-7 cells (14,10,5), (17,10,6), (20,10,7) | PASS (data; all three cells regenerated and reproduced exactly; cells (16,13,6), (18,16,7), (19,13,7) still uncovered) |
