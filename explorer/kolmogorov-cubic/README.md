@@ -86,5 +86,9 @@ so plain Newton for `k >= 4` often lands on it; continuation avoids that.
 
 - No upper bound. Order 8 was not reached; we do not know whether 8 cycles are possible.
 - Novelty: as far as we know, no published planar cubic Kolmogorov system has 7 small cycles at one
-  point. Two possibly relevant sources could not be read (403): Lloyd et al. 1996, *Limit cycles of a
-  cubic Kolmogorov system*, and a Western University thesis. Check them before any outreach.
+  point. Checked 2026-12-03: Lloyd et al. 1996 studies the 4-parameter class
+  `x' = x(x-2y+2)(Ax+y+B)`, `y' = y(2x-y-2)(Dx+y+C)` (at most 4 cycles). Lloyd et al. 2002 proves
+  "at most six" for "a class of cubic Kolmogorov systems" with invariant lines (abstract, zbMATH; also
+  described as factorizable `P`, `Q` by Liu–Sáez–Szántó 2003), so it does not cover the full family.
+  Its full text is paywalled and we have not read it. The Western University thesis (Yun Tian 2014)
+  has no planar Kolmogorov result.
