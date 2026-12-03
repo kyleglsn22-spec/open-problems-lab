@@ -78,6 +78,62 @@
     "hits": [],
     "nodes": 16301,
     "secs": 1995.5
+   },
+   {
+    "slice": 7,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 16771,
+    "secs": 1953.3
+   },
+   {
+    "slice": 8,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 15462,
+    "secs": 1706.5
+   },
+   {
+    "slice": 9,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 15128,
+    "secs": 1781.9
+   },
+   {
+    "slice": 10,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 20959,
+    "secs": 3019.8
+   },
+   {
+    "slice": 11,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 15495,
+    "secs": 1736.2
+   },
+   {
+    "slice": 12,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 19249,
+    "secs": 2665.1
+   },
+   {
+    "slice": 13,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 16984,
+    "secs": 2167.7
+   },
+   {
+    "slice": 14,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 19152,
+    "secs": 2866.8
    }
   ]
  }
