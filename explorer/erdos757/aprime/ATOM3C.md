@@ -136,11 +136,14 @@ T\* below n, Fact P, Lemmas 8, 11, 12, Theorem 10). It no longer needs Conjectur
 ## 5. Slack 7 with three forced points is not confined to small webs (757-63, data)
 
 `atom3c_eq7.py` lists every connected member L of Q with s(L) = 7 and k ≥ 3 forced points, by full enumeration
-(`forced_vertices.py`'s generator) up to 11 points (log `results/atom3c_eq7_11.log`), and adds the 27-point witness
+(`forced_vertices.py`'s generator) up to 11 points (log `results/atom3c_eq7_11.log`), later to 12 points
+(`results/atom3c_eq7_12.log`, about 40 minutes), and adds the 27-point witness
 of the `f3_hunt.py` run (`README.md`, data list). Data only, unaudited.
 - **Up to 11 points: 14 classes,** 2 on 7 points (the two 7-point trees) and 12 on 9 points (7 edges each, the
   sparsity maximum n − 2, τ = 3). No class on 8, 10 or 11 points; that is forced by arithmetic, since 3n + m ≡ 7
   (mod 9) with (n − 1)/2 ≤ m ≤ n − 2 has no solution there. The next possible sizes are 12 (m = 7), 14, 15 and 16.
+- **12 points: none.** The 12-point run finds the same 14 classes and no new one, so the first size still open
+  between 9 and 27 is 14.
 - **The 27-point witness** has m = 25, τ = 11, s = 7 and forced points 1, 24, 26.
 - **Every one of them passes every local test we have.** Each forced triple is blocked (two of its points share an
   edge, or L + abc ∉ Q), so it meets Conjecture B's hypothesis and E4's "moreover" clause. For each triple the full
