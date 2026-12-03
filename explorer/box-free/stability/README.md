@@ -119,3 +119,24 @@ every slot is now known exactly: `PG(2,4)` minus an anti-flag, or minus a flag a
 becomes a finite question about laying six such plane pieces on one 20 × 20 grid in the sunflower pattern
 described there. Setting that up and solving it is the next step. Case I still allows the other five slots to
 have 90–96 ones, so it is not closed by this.
+
+## Literature check (2026-12-03, after audit)
+
+No earlier statement of the 95 case was found. Nearest work: Damásdi–Héger–Szőnyi (the 96 case and the
+`c ≤ n + 1` embedding of (3.3)); Metsch-type stability for C4-free bipartite graphs of size `q² + q + 1`, large q
+(remarked in He–Ma–Yang, arXiv 1912.00986); Firke–Kosek–Nash–Williford (arXiv 1201.4912) for non-bipartite C4-free
+graphs on `q² + q` vertices. Searched with general web search only; a library search could still turn something up.
+
+## Next step in progress: Case II with one slot pinned (`pg.py`, `case2.py`)
+
+`pg.py` builds `PG(2,q)` (q = 3, 4), its collineation group (orders 5,616 and 120,960; flag stabiliser 108 and
+1,152) and the 95-type pieces up to symmetry: the anti-flag piece and three flag-minus-incidence types (orbits of the
+flag stabiliser on incidences), four in all. `case2.py Q TYPE` asks for three slices whose six slots are C4-free with
+`Z − 1` ones each, the colour-1 slot of slices 0 and 1 pinned to piece `TYPE` (no loss: relabel slices, colours,
+rows and columns). UNSAT for all four types at q = 4 would close Case II. Runs and results go in `logs/case2_*`.
+
+**Result so far (negative):** even the q = 3 calibration (12 × 12, all six slots at 44) gave no answer for any of
+the four pinned types within 30 minutes (CaDiCaL 1.9.5, one core each). So plain SAT does not reach Case II even with
+one slot pinned; q = 4 was not run. A proof will need more structure. One fact for later: in Case II each row's total
+slot deficiency `Σ_slots (5 − degree)` is even (the six slot degrees of a row sum to `20 + 2·(constant cells in the
+row)`), and likewise for columns.

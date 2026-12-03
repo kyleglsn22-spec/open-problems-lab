@@ -34,6 +34,7 @@ for which some colouring has no monochromatic box?
 | BF-2 | No box-free 12-cube or 13-cube is invariant under any of the symmetry groups listed in `explorer/box-free/README.md` (about 90 groups) | Kyle + Claude (Opus 5.5), 2026-11-29 | draft (SAT verdicts, no proof certificates) | `explorer/box-free/logs/` |
 
 ## Log
+- 2026-12-03 evening: Case II of the cap-19 reduction with one slot pinned to each of the four BF-9 piece types (`explorer/box-free/stability/case2.py`): even the q = 3 analogue gives no SAT answer in 30 min, so q = 4 was not run (negative, no claim). New fact for later: in Case II each row's total slot deficiency is even. Kyle paused cube work here (BF-9 banked); backups from the neighbour scout stay listed.
 - 2026-12-03 afternoon: BF-9 (hand proof, audit PASS): every C4-free 20 × 20 matrix with ≥ 95 ones embeds in `PG(2,4)` (`explorer/box-free/stability/`). Picked by Kyle from a scout of neighbouring problems (report kept in the project files; backups: flag-algebra / SDP bound, five-colour bipartite Ramsey number b5(C4), 3D Zarankiewicz table). Key step: 15 full columns force an affine plane of order 4 minus a point. SAT cross-checks at q = 3 agree; q = 4 SAT runs were stopped once the hand proof was found.
 - 2026-12-02 evening: BF-8, doubling on two axes cannot reach side 18 (`explorer/box-free/doubling/two-axis.md`, PR #4208, audit PASS). Found during an independent review of the paper draft: the BF-6 counting works with 8 even patterns per window instead of 4 even classes, and the equality case at k = 9 is the same determinant contradiction on a single level. One-axis doubling reduces to the Alm–Miller layer bound (their Lemma 4.1), so it adds nothing. Probe `two_axis.py` (experiments only): 18 × 18 × m two-axis bricks found for m ≤ 5; plain CaDiCaL stalls from 6. No search for 18 × 18 × 17 is planned (Kyle, Dec 2).
 - 2026-12-02: BF-6 counting part Lean-proved (`Lab/BoxFree/NoAffine10.lean`, #4016): an `f : [k]³ → 𝔽₂` affine on no box has `⌊(k−4)k(k−1)/2⌋ ≤ k⌊k²/4⌋` (`counting_bound_floor`), so none exists for `k = 10` (`no_affineBoxFree_10`) or any `k ≥ 10` (`no_affineBoxFree`); axioms propext, Classical.choice, Quot.sound. The `k = 9` case stays a paper proof.
@@ -49,5 +50,6 @@ for which some colouring has no monochromatic box?
   12- and 13-ansatz is UNSAT; the less symmetric ansätze are cut into helper chunks (`ansatz.py chunk`).
 
 ## Dead ends
+- Case II of cap 19 by plain SAT with one slot pinned to a BF-9 piece: no answer even at the q = 3 analogue (4 × 30 min, 2026-12-03).
 - Extending Jac0xb's 11-cube by one new value on every axis: UNSAT (with and without `Z_11` symmetry on the new cells).
 - Cube-and-conquer on the plain `Z_12` circulant (fixing 14 variables): a single cube did not finish in 10 minutes.
