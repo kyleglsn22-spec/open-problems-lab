@@ -504,11 +504,24 @@ tight. Two consequences.
   set.
 - HT5″ follows if case (b) of Lemma HT5-DEG (a tight set of M − x_i through x_j, x_l, p, q) holds for two values of i.
 
-**13.2 Deleting points cannot prove HT5″ (remark, not a theorem).** A deletion argument applies T\* to H − R. Its only
-use of the sparsity of H is that H − R is in Q. Every inequality obtained with R inside M (the degree bounds of §§9–10,
-Lemma HT5-DEG's count) is equally true in the 12-, 19- and 21-point examples of §11, where H is not sparse. So a
-proof needs a surgery that is not a sub-web of H and whose membership in Q can fail by sparsity: merging points, or
-adding an edge. The lemmas below are of this kind.
+**13.2 Which deletions can help (remark, not a theorem; corrected in 757-72).** A deletion argument applies T\* to
+H − R, and its only use of the sparsity of H is that H − R is in Q.
+- If R meets the five points or the gadget, or the inequality is about M alone (the degree bounds of §§9–10, Lemma
+  HT5-DEG's count), the same inequality holds in the 12-, 19- and 21-point examples of §11, where H is not sparse. Such
+  steps cannot prove HT5″ by themselves.
+- *Correction.* The first version said that no deletion can work. That was too strong. If R ⊆ M avoids the five
+  points, then H − R keeps the whole gadget, and in the examples it stays non-sparse, so T\* on H − R does see the
+  sparsity of H. Lemma PATCH (`tournament/proposals-A-geometry.md`, Proposal 2; audited with PR 4584) is of this kind:
+  for a self-covering set Y off the five points with 9|I| ≤ 3|Y| + e(Y), the gadget's component of H − Y is a block.
+- The same file adds the intersection half of 13.1: tight sets sharing two points are closed under intersection, and a
+  tight set absorbs any edge with two points in it, so maximal tight sets meet pairwise in at most one point.
+- Relation of the two targets (idea seat, unaudited). In a least counterexample, Lemma 0 already gives
+  9|I| ≥ 3|Y| + e(Y) for every self-covering Y, so "M has a cheap patch off the five points" is a restatement of the
+  case, not a reduction. If K is a tight set through the five points with s(K) = 1 and R = M − K, then
+  s(M) = s(K) + 3|R| + e(R) − 9(τ(M) − τ(K)), so R is a cheap patch exactly when the edges meeting R can be covered
+  from inside R with τ(M) − τ(K) points. So PATCH-HT5 is HT5″ plus "the rest covers itself".
+- Data (idea seat run of `tournament/critic-work/patch21.py` on the whole cell (21,19,9), D ≤ 5): all 1,088 HT5
+  configurations (544 classes) have a cheap patch, always of type (|Y|, e(Y), |I|) = (9, 9, 4).
 
 **13.3 Lemma T3 (three out, add an edge).** Suppose μ = 2 and E_x ≥ 3. Then s(M′) = 10 − E_x, and for every triple f of points
 of M′ that no minimum transversal of M′ meets, one of these holds: two points of f share an edge of M′; f lies in a

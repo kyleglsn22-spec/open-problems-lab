@@ -65,6 +65,8 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
     §13 (757-71, unaudited, no proof of HT5″): tight sets sharing two points have a tight union, so three hard triples
     in tight sets suffice; deletion arguments alone cannot prove HT5″; Lemmas T3 and MERGE3 (blocked surgeries on
     M − {x1, x2, x3}); data: every configuration up to 19 points has two x's on a common edge.
+    §13.2 corrected (757-72): deletions off the five points can help (Lemma PATCH, `tournament/`); all 1,088 HT5
+    configurations at 21 points have a cheap patch.
     §12 (757-60, data): in the slack-2 catalogue up to 17 points, the §9(b) residue triples occur only once, in a
     10-point class whose gadget extension is a block; no e2 = 0 triple exists there.
   - Withdrawn on 2026-12-02: a script bug (an overwritten variable) had made the last two items look closed. The
