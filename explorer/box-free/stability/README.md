@@ -1,6 +1,6 @@
 # Near-perfect C4-free 20 × 20 pieces embed in PG(2,4) (stability at Z − 1)
 
-Status: **hand proof, awaiting internal audit.** Part of the cap-19 route for box-free cubes
+Status: **hand proof, internal audit PASS (PR #4582).** Literature check for prior statements of the 95 case still to do before outreach. Part of the cap-19 route for box-free cubes
 (`../upper/README.md`). Chosen by Kyle on 2026-12-03 from the neighbour-problem scout.
 
 ## Result
