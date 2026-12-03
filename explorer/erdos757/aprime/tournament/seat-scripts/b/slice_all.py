@@ -5,7 +5,7 @@ import sys, gzip, itertools, collections
 sys.path.insert(0, '.')
 from lib import *
 res = collections.Counter(); ex = {}
-for line in gzip.open('/home/user/open-problems-lab/explorer/erdos757/tight/results/near_tight_classes.log.gz', 'rt'):
+for line in gzip.open((__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/../../../../tight/results/near_tight_classes.log.gz'), 'rt'):
     if not line.startswith('CLASS'): continue
     head, rest = line.split(')', 1); n, m, t = eval(head.split('(', 1)[1].join('()'))
     f = rest.split(); q8 = f[2]

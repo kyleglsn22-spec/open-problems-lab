@@ -1,6 +1,6 @@
 import gzip, itertools, sys
 comb=itertools.combinations
-CAT='/home/user/open-problems-lab/explorer/erdos757/tight/results/near_tight_classes.log.gz'
+CAT=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/../../../../tight/results/near_tight_classes.log.gz')
 def load(path=CAT):
     for l in gzip.open(path,'rt'):
         if not l.startswith('CLASS'): continue

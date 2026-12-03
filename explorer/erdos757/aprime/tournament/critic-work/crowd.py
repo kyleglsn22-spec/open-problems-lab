@@ -1,6 +1,6 @@
 import ast, random, collections, itertools
 from slice import delta
-F='/home/user/open-problems-lab/explorer/erdos757/aprime/results/casea/'
+F=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/../../../aprime/results/casea/')
 rng=random.Random(3)
 for fn,n in (('circ38_rand_s31.txt',38),('circ20_extremal.txt',20)):
     L=[[tuple(e) for e in ast.literal_eval(l.strip())] for l in open(F+fn) if l.startswith('((')][:10]

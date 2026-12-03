@@ -1,6 +1,6 @@
 """Scratch helpers (no networkx/pysat/ortools available): circuit tests copied from the repo, own tau and matching."""
 import itertools, collections, re, sys
-SRC = open('/home/user/open-problems-lab/explorer/erdos757/aprime/conjb_caseA_anneal.py').read()
+SRC = open((__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/../../../../aprime/conjb_caseA_anneal.py')).read()
 SRC = SRC.replace('from ortools.sat.python import cp_model', '')
 SRC = SRC.split('def tau_count')[0]
 exec(SRC)   # pebble_circuit, linear, has_f7_q8

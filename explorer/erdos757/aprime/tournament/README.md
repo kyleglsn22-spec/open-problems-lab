@@ -1,6 +1,8 @@
 # Idea tournament on Erdős #757: a measured method experiment (2026-12-03)
 
-Status: **unaudited method note and data**. Nothing here is a proved result of the lab. Every mathematical
+Status: **method note and data**. The in-house audit (PR 4584) passed three things only: Lemma PATCH in the
+corrected form below, the reruns of the LOC(1,1) and 11-point counterexamples, and that the tables match the
+critic report. Everything else is unaudited. Nothing here is a proved result of the lab. Every mathematical
 statement below is either a conjecture, a hand argument that has not been through the in-house audit, or a
 computation run once by one seat and re-run once by a critic seat.
 
@@ -103,6 +105,10 @@ Survivors, in the critic's order:
    a patch. Together they would replace the sparsity statement HT5″ by a statement about M alone, where deletion
    and induction are allowed. Evidence: 32 of 32 configurations at 19 points, 372 of 1,088 at 21 points, no
    failure. All evidence is one family (12-point kernel plus a (7,6,3) or (9,9,4) patch).
+   Corrected form of the lemma's consequence (critic and Auditor): with W = Z + gadget, s(W) = s(Z) − 1 ≤ 0, so
+   every component of W has slack 0 and **the component of W carrying the gadget is a 14-point block** (not W
+   itself, since Z may be disconnected); any other component of Z is a slack-0 piece on its own. The proposal file
+   keeps the seat's original wording.
    Gap noted by the HT5″ owner after hand-checking the lemma: PATCH ends with "H − Y is a block plus other
    blocks", not yet with a contradiction. One still needs that an atom on ≥ 29 points cannot be blocks plus a
    self-covering patch Y with τ(H) = Στ(blocks) + |I|.

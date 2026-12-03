@@ -2,7 +2,7 @@ from clib import *
 from f1 import val
 from verify11 import iso_sub, F7, Q8
 import collections, itertools, sys
-sys.path.insert(0,'../s3')
+sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/../seat-scripts/b')
 E=[(0, 4, 12), (0, 5, 13), (0, 6, 11), (1, 7, 16), (1, 10, 14), (1, 15, 18), (2, 3, 14), (2, 4, 6), (3, 9, 10), (3, 15, 17), (4, 5, 16), (5, 11, 12), (6, 16, 19), (7, 9, 18), (7, 12, 19), (8, 9, 14), (8, 10, 15), (8, 17, 18), (11, 13, 19)]
 n=20;k=2
 deg=collections.Counter(v for e in E for v in e)

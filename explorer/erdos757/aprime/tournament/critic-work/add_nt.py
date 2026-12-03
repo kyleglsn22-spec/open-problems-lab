@@ -1,7 +1,7 @@
 import gzip, sys, time, collections
 from clib import *
 from addedges import try_H
-NT='/home/user/open-problems-lab/explorer/erdos757/tight/results/near_tight_classes.log.gz'
+NT=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/../../../tight/results/near_tight_classes.log.gz')
 lo,hi,part,nparts,J=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5])
 T=float(sys.argv[6])
 t0=time.time(); hist=collections.Counter(); i=0; done=0

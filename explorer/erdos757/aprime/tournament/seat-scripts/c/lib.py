@@ -1,6 +1,6 @@
 import gzip, itertools, sys
 from itertools import combinations
-NT='/home/user/open-problems-lab/explorer/erdos757/tight/results/near_tight_classes.log.gz'
+NT=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/../../../../tight/results/near_tight_classes.log.gz')
 def near_tight():
     for line in gzip.open(NT,'rt'):
         if not line.startswith('CLASS'): continue

@@ -1,5 +1,5 @@
 import sys, itertools
-sys.path.insert(0,'/home/user/open-problems-lab/explorer/erdos757/slack')
+sys.path.insert(0,(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/../../../../slack'))
 import blocks as _b
 def block_edges():
     out={}

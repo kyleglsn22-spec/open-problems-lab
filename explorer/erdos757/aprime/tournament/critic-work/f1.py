@@ -48,7 +48,7 @@ E=parse("""(10,11,12) (13,14,15) (16,17,18) (19,20,21) (22,23,24) (25,26,27) (28
   (8,11,27) (8,15,22) (9,36,37) (9,21,24) (9,13,31)""")
 check(E,38,10,'packet circuit')
 import re
-for fn,n,h in (('../s3/sat38.txt',38,10),('../s3/sat56.txt',56,15)):
+for fn,n,h in (((__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/../seat-scripts/b/sat38.txt'),38,10),((__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/../seat-scripts/b/sat56.txt'),56,15)):
     for li,line in enumerate(open(fn)):
         E=parse(line)
         if E: check(E,n,h,fn+'#%d'%li)

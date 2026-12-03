@@ -1,6 +1,6 @@
 import re, collections, sys, time
 from tk import *
-R='/home/user/open-problems-lab/explorer/erdos757/aprime/results/casea/'
+R=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/../../../../aprime/results/casea/')
 def load(f):
     out=[]
     for l in open(R+f):

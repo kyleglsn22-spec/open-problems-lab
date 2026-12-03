@@ -1,7 +1,7 @@
 import sys, ast, time, collections
 from lib import tau
 from wa import wa_test
-R='/home/user/open-problems-lab/explorer/erdos757/aprime/results/casea/'
+R=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/../../../../aprime/results/casea/')
 f=sys.argv[1]; lim=int(sys.argv[2]); st=collections.Counter(); t0=time.time()
 for i,line in enumerate(open(R+f)):
     if i>=lim: break

@@ -1,6 +1,6 @@
 from clib import *
 import collections, itertools
-SRC = open('/home/user/open-problems-lab/explorer/erdos757/aprime/conjb_caseA_anneal.py').read()
+SRC = open((__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/../../../aprime/conjb_caseA_anneal.py')).read()
 SRC = SRC.replace('from ortools.sat.python import cp_model', '').split('def tau_count')[0]
 ns={}; exec(SRC,ns)
 import inspect
