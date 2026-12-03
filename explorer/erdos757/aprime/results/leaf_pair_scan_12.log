@@ -1,0 +1,19 @@
+# leaf_pair_scan.py 12 (all connected Q8-free members of C up to 12 points; 4 cores, 3345 s). Unedited output follows.
+# edge level 2 new classes 1 elapsed 0s
+# edge level 3 new classes 3 elapsed 0s
+# edge level 4 new classes 10 elapsed 0s
+# edge level 5 new classes 36 elapsed 0s
+# edge level 6 new classes 185 elapsed 2s
+# edge level 7 new classes 968 elapsed 13s
+# edge level 8 new classes 5194 elapsed 88s
+# edge level 9 new classes 25028 elapsed 560s
+# edge level 10 new classes 87543 elapsed 3284s
+# edge level 11 new classes 0 elapsed 3345s
+connected Q8-free classes by n: [(3, 1), (5, 1), (6, 2), (7, 5), (8, 11), (9, 67), (10, 500), (11, 6359), (12, 112023)]
+cell (n, m, tau): slack-7 classes, with >=3 forced, with a forced leaf, with a forced pair in an edge
+CELL (7, 4, 2) 2 2 2 0
+CELL (9, 7, 3) 26 12 6 4
+CELL (12, 7, 4) 104 0 0 0
+FLAGGED (leaf and pair both): 0
+total elapsed 3345s
+# Companion run leaf_pair_scan.py e8 (at most 8 edges, any number of points; ~227 s): CELL (7,4,2) 2 2 2 0 | (9,7,3) 26 12 6 4 | (12,7,4) 104 0 0 0 | (15,7,5) 2 0 0 0 | FLAGGED 0
