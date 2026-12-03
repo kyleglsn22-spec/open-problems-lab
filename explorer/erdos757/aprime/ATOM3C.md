@@ -154,3 +154,40 @@ adjacent, so they fall outside Conjecture B's non-adjacent hypothesis, but all t
 k ≥ 3 and fit E4's "moreover"). Residue (i) and the (2,1,1) case (§§1–2) therefore cannot be
 closed by size. What they have beyond these webs is the x-edge structure: unmeetable **pairs** rather than forced
 points, the pairs' x-edges, and the atom's cut conditions. Those are the next things to use.
+
+## 6. The (2,2,2) case: first reductions (757-64, hand argument, unaudited)
+
+Setting of §2 with d = (2, 2, 2), so s(M′) = 5. Each x_l has two pairs Q_l1, Q_l2, and no minimum transversal of M′
+meets both pairs of the same x.
+
+**Lemma C5.**
+1. **No pair is unmeetable.** An unmeetable pair is two forced points that share no edge of M′. In one component,
+   Lemma 9 gives slack ≥ 6 > 5. In two components, the cost is ≥ 3 + 3 > 5.
+2. **Each x's side costs at least 4.** Let U_l be the union of the components of M′ that meet Q_l1 ∪ Q_l2, and
+   W_l = U_l + x_l, the sub-web of H induced on V(U_l) ∪ {x_l}. W_l is connected, in Q, and has fewer than n points.
+   - τ(W_l) = τ(U_l) + 1. A transversal with τ(U_l) points avoiding x_l would be a minimum transversal of U_l meeting
+     both pairs, and it would extend to a minimum transversal of M′ meeting both.
+   - So s(W_l) = s(U_l) + 3 + 2 − 9 = s(U_l) − 4. T\* gives s(U_l) ≥ 4, with equality only if W_l is a block.
+   - Hence any two of U_1, U_2, U_3 share a component, since otherwise s(M′) ≥ 8.
+3. **Any two x's, but not all three.** M′ + x_i + x_j has slack 5 + 10 − 9Δ_ij ≥ 0, so Δ_ij ≤ 1. A transversal of
+   that size cannot contain an x (as in Lemma C1), so **some transversal of M′ with τ(M′) + 1 points meets all four
+   pairs of x_i and x_j**. Since Δ = 2 for M, **no such transversal meets all six pairs**.
+4. **Connection.** The pencils and g avoid M′, so every component of M′ meets some pair, i.e. M′ = U_1 ∪ U_2 ∪ U_3.
+   A block component of M′ meets at least three x-edges, else it hangs on a 1- or 2-edge cut.
+
+**Reading.** (2,2,2) is now "a slack-5 web, no unmeetable pair, three x's whose pairs are met two x's at a time by
+an excess-1 transversal but never all three". When some s(U_l) = 4, W_l is one of the nine 14-point blocks with
+x_l a degree-2 point, and the case becomes a finite check on the blocks plus a slack-1 remainder. When all
+s(U_l) = 5, the U_l are all of M′ up to blocks. Neither sub-case is closed here.
+
+## 7. Gadget swaps do not shrink the residues (757-64, data)
+
+A smallest counterexample H can sometimes be shrunk by replacing a piece with a smaller piece that raises τ just as
+much. `atom3c_gadget.py` (log `results/atom3c_gadget.log`) tests this for the two gadgets here. Data only.
+- **Residue (i).** The 7-point gadget (x's, y, k's; 8 edges, slack 29) costs 4, 3 or 2 extra points, according to
+  whether a transversal of M′ meets no pair, some pair, or a and all three pairs. No linear gadget on at most 6 new
+  points, built from new triples, P_i plus a new point, and a plus two new points, with slack ≤ 29, does as well.
+- **Pencil part, all residues.** y, k1, k2, k3 with the pencils and g (slack 16) cost 2 when at most one x is chosen
+  and 1 otherwise. No gadget on at most 3 new points over x1, x2, x3 with slack ≤ 16 does as well.
+- Q-membership was ignored, so these are clean negatives. The residues are T\* itself at the gadget, not a local
+  replacement lemma.
