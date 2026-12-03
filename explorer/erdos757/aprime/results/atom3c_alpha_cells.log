@@ -18,3 +18,14 @@ TAU-OK n=13 M'=[(0, 8, 9), (1, 10, 12), (2, 11, 12), (3, 4, 12), (3, 6, 7), (3, 
 TAU-OK n=13 M'=[(0, 8, 9), (1, 11, 12), (2, 9, 12), (3, 4, 5), (3, 6, 10), (4, 7, 10), (5, 10, 11), (6, 7, 12), (6, 9, 11), (7, 8, 11), (8, 10, 12)] pairs=[[0, 1], [2, 8], [0, 2], [1, 9], [0, 12], [1, 2]] inQ False (not sparse: smallest violating set has 9 points carrying 8 edges)
 TAU-OK n=13 M'=[(0, 8, 9), (1, 11, 12), (2, 10, 12), (3, 4, 12), (3, 5, 9), (3, 6, 11), (4, 5, 8), (4, 7, 10), (5, 6, 7), (6, 9, 10), (7, 8, 11)] pairs=[[0, 1], [2, 9], [0, 2], [1, 8], [0, 12], [1, 2]] inQ False (not sparse: smallest violating set has 14 points carrying 13 edges)
 CELLFILE cell_13_11_5_D6.txt range 0 332157 classes 332157 [((13, 'M'), 329936), ((13, 'contain Q8 (dropped)'), 2221), ((13, 'good pp'), 113162), ((13, 'pairwise ok'), 37201), ((13, 'tau ok'), 6), ((13, 'triangles'), 6)] seconds 352
+
+# --- extension (seat 36, Dec 3): 18- and 21-point slack-5 cells, shape (alpha), fast mode ---
+CELLFILE cell_18_14_7_D8.txt range 0 900000 classes 900000 [((18, 'M'), 899841), ((18, 'contain Q8 (dropped)'), 159), ((18, 'good pp'), 4983), ((18, 'pairwise ok'), 3081)] seconds 1593
+CELLFILE cell_18_14_7_D8.txt range 900000 1800000 classes 900000 [((18, 'M'), 896840), ((18, 'contain Q8 (dropped)'), 3160), ((18, 'good pp'), 112), ((18, 'pairwise ok'), 12)] seconds 1782
+CELLFILE cell_18_14_7_D8.txt range 1800000 2700000 classes 900000 [((18, 'M'), 899083), ((18, 'contain Q8 (dropped)'), 917), ((18, 'good pp'), 17300), ((18, 'pairwise ok'), 15105)] seconds 1734
+CELLFILE cell_18_14_7_D8.txt range 2700000 3570744 classes 870744 [((18, 'M'), 867591), ((18, 'contain Q8 (dropped)'), 3153), ((18, 'good pp'), 42075), ((18, 'pairwise ok'), 37791)] seconds 1676
+CELLFILE cell_21_14_8_D10.txt range 0 610 classes 610 [((21, 'M'), 610), ((21, 'good pp'), 0)] seconds 13
+CELLFILE cell_19_11_7_D9.txt classes 0 (cell empty)
+CELLFILE cell_22_11_8_D10.txt classes 0 (cell empty)
+# (18,14,7) totals: 3,570,744 classes, 0 tau-OK configurations (good pp 64,470; pairwise ok 55,989)
+# (20,17,8) and (22,20,9): cells not enumerated (engine temp files >19 GB, stopped)
