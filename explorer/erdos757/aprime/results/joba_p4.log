@@ -1,0 +1,28 @@
+leafless classes (n, slack) -> count, all / P4:
+    (6, 4) 1 0
+    (8, 3) 1 0
+    (9, 6) 2 0
+    (9, 7) 11 0
+    (10, 1) 2 0
+    (10, 2) 33 0
+    (10, 10) 3 0
+    (10, 11) 43 0
+    (10, 20) 2 0
+    (11, 5) 31 0
+    (11, 6) 704 0
+    (11, 14) 11 0
+    (11, 15) 124 0
+    (12, 1) 146 0
+    (12, 8) 5 0
+    (12, 9) 405 0
+    (12, 10) 12046 0
+    (12, 18) 14 0
+    (12, 19) 318 0
+    (12, 28) 1 0
+least-slack P4 examples (n, s) -> (#deg-2 points, edges):
+
+Note (counting, explains the empty table): in a leafless member, 3m = sum of degrees >= 3n - n2, so n2 >= 3n - 3m.
+In P4 every edge holds at most one degree-2 point, so 2*n2 <= m. Hence 7m >= 6n. Sparsity gives m <= n - 2, so P4
+needs n >= 14, and at n = 14 only m = 12 with every edge holding exactly one degree-2 point and all other degrees 3.
+At 17 points with slack 2, m = 14 < 6*17/7, so P4 is impossible there by counting too. The emptiness of P4 in all
+data up to 17 points is therefore forced by counting, not evidence about larger n.

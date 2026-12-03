@@ -1,0 +1,1 @@
+{"problem": "Alm-Miller N(5,7), complement-closed stack", "rep": 3, "rep_rows": [88, 85, 41, 50, 14], "base_layers": 26, "stack_height": 52, "status": "TIMEOUT", "secs": 4500.1, "limit_secs": 4500.0}

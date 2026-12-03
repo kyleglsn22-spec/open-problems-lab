@@ -1,0 +1,8 @@
+n 20 k 2 file circ20_extremal.txt samples 150 seed 4
+12627 ('all', 'sparse', True, 'GCOUNT ineq', True)
+18 ('all', 'sparse', False, 'GCOUNT ineq', True)
+10 ('all', 'sparse', False, 'GCOUNT ineq', False)
+557 ('bad', 'sparse', True, 'gen-R1 hub', True, 'removal improves', True, 'swap improves', True)
+121 ('bad', 'sparse', True, 'gen-R1 hub', True, 'removal improves', True, 'swap improves', False)
+10 ('bad', 'sparse', False, 'gen-R1 hub', False, 'removal improves', False, 'swap improves', True)
+9 ('bad', 'sparse', False, 'gen-R1 hub', True, 'removal improves', True, 'swap improves', True)

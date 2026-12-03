@@ -1,0 +1,10 @@
+MT | edges 12 | min transversals 143 | hard 2-sets 0 | hard 3-sets by type: {'ttt': 35, 'rtt': 41, 'rrt': 4} | rrr hard: 0
+S1 | edges 12 | min transversals 137 | hard 2-sets 0 | hard 3-sets by type: {'ttt': 32, 'rtt': 36} | rrr hard: 0
+S2 | edges 12 | min transversals 147 | hard 2-sets 0 | hard 3-sets by type: {'ttt': 36, 'rtt': 42, 'rrt': 4} | rrr hard: 0
+S3 | edges 12 | min transversals 150 | hard 2-sets 0 | hard 3-sets by type: {'ttt': 36, 'rtt': 42, 'rrt': 4} | rrr hard: 0
+S4 | edges 12 | min transversals 149 | hard 2-sets 0 | hard 3-sets by type: {'ttt': 33, 'rtt': 40} | rrr hard: 0
+S5 | edges 12 | min transversals 143 | hard 2-sets 0 | hard 3-sets by type: {'ttt': 35, 'rtt': 41, 'rrt': 4} | rrr hard: 0
+S6 | edges 12 | min transversals 139 | hard 2-sets 0 | hard 3-sets by type: {'ttt': 34, 'rtt': 40, 'rrt': 4} | rrr hard: 0
+S7 | edges 12 | min transversals 147 | hard 2-sets 0 | hard 3-sets by type: {'ttt': 32, 'rtt': 40} | rrr hard: 0
+S8 | edges 12 | min transversals 144 | hard 2-sets 0 | hard 3-sets by type: {'ttt': 35, 'rtt': 41, 'rrt': 4} | rrr hard: 0
+S9 | edges 12 | min transversals 139 | hard 2-sets 0 | hard 3-sets by type: {'ttt': 34, 'rtt': 40, 'rrt': 4} | rrr hard: 0

@@ -777,8 +777,10 @@ Words we use:
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **2026-11-29, 11:45 AM ET.** By exhaustive computer search we showed that no cubic graph with at most 52
   vertices is a counterexample to Erdős problem #64 ($1000 prize): every such graph has a cycle of length 4, 8 or
-  16. Earlier searches had reached 34 vertices (published bound: 30). Internal audit: pass with notes (up to 50
-  vertices; 52 used the same audited code). This appears to be first. Proof: PR #318,
+  16. Correction (2026-12-02 review): the best published exhaustive cubic search reached 48 vertices
+  (Ducoffe–Dumitru, arXiv:2609.28594, Sep 2026), and an unpublished computation of Markström (quoted by Exoo) already
+  gives the same 52, so this is the first public, logged version of that bound rather than a new one. Internal
+  audit: pass with notes (up to 50 vertices; 52 used the same audited code). Proof: PR #318,
   [search and logs](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos64/README.md).
 - **KN-1732: Kourovka Notebook Problem 17.32 answered "no", checked in Lean** (2026-11-29, about 11:35 AM ET). The
   question asked whether a Cayley–Hamilton-style rule holds in free groups: if w, φ(w), …, φⁿ(w) generate the free group
@@ -1026,6 +1028,23 @@ Words we use:
   to 20 would need a different construction. Internal audit: pass. Proof:
   [counting.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/doubling/counting.md),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+- **BF-7: no doubled 16-cube can be grown, so no 17-cube contains one** (2026-12-01, about 9 AM ET). A doubled
+  16-cube cannot gain a new slice on two axes at once. The proof reduces the question to 4 levels on which the new
+  corner cells share a colour (pigeonhole; audited, PR #3888) and checks that case for every possible 8 × 8 × 4
+  building block by computer: all 512 pieces of a split SAT search are impossible (about 33 CPU-hours). The idea of
+  looking at the corner came from our idea seat. Computer-verified (SAT verdicts, no proof certificates yet). Proof:
+  [c4chunk.py](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/extend/c4chunk.py),
+  [notes](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/extend/README.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+- **BF-8: a cube doubled on only two axes also stops at 16** (2026-12-02, about 6 PM ET). BF-6 showed that a cube
+  whose colours swap under a half-shift on all three axes has side at most 16. An independent review of the paper
+  noticed the same pencil-and-paper proof covers cubes that are doubled on just two axes: the count works with 8
+  patterns per window instead of 4, and at side 18 it is again exactly tight and forces the same impossible 9 × 9
+  matrix. So no box-free cube of side 18 or more is doubled on two axes. An 18 × 18 × 17 brick of this kind is not
+  ruled out and has not been searched for. Doubling on one axis turns out to be the same as Alm and Miller's own
+  layer bound, so it adds nothing new. Internal audit: pass. Proof:
+  [two-axis.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/doubling/two-axis.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
 
 - **CNG-1: A 2026 Nordhaus–Gaddum conjecture for the Cheeger constant is false, checked in Lean** (2026-11-29,
   about 10:10 PM ET). The Cheeger constant measures how hard it is to cut a network into two well-sized pieces.
@@ -1141,3 +1160,80 @@ Words we use:
   bound and minimality are computer search only (not Lean). Standard axioms only. Internal audit: pass. Proof:
   [Main.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BeginEnd/Main.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/begin-end-conjecture.md).
+- **2026-11-30, about 8:20 AM ET. LV4-C1, LV4-C2: first proved cycle caps for food webs with 4 or more species.**
+  (1) If all n species share one intrinsic growth rate, the web's proportions follow an (n−1)-species web with exactly
+  the same number of small cycles, and every (n−1)-species web arises, even from n competitors. So equal growth rates
+  cost exactly one species: four equal-rate competitors can carry 8 small cycles and five can carry 13. With enough
+  species that act on all others equally (one, at 4 species), there are no limit cycles at all. This combines
+  classical facts (the radial projection and Hofbauer 1981); novelty is not claimed. (2) In any ring of species where
+  every species plays the same role, a closed formula for the first Lyapunov coefficient shows at most 1 small cycle,
+  stable whenever everything else is stable. Internal audit: pass. Proof: PR #3113,
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv4-cycle-caps.md).
+- **2026-11-30, about 7:15 PM ET. Erdős #757: a conditional structure theorem for a smallest counterexample to T\*
+  (the Q8-free strengthening that would give 5/9 exactly).** A counterexample to T\* that is least in (n, m) has at
+  least 29 points and no cut vertex, and every edge is critical. If it has a leaf, or splits apart when at most two
+  edges are cut, then a smaller member violates the open statement F3 ("a connected slack-6 member of Q has at most
+  two forced points"). So, given F3, it must be an "atom" on 29 or more points. This is a conditional structure
+  result, **not progress on the value 5/9 itself**: both reductions land on F3, which is unproved, and the atom case
+  is open (we also found that slack-1 atoms exist at 21 points, so atoms cannot be bounded in size). Hand proofs
+  plus computation up to 28 points. Internal audit: pass. Proof: PR #3870,
+  [STRUCTURE.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/aprime/STRUCTURE.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-757.md).
+- **2026-12-01, about 4:50 AM ET. Erdős #757, notes 757-32: one open case inside the F3 attack is closed.** Inside a
+  smallest counterexample to F3, an outside "piece" with three marked pairs (regime (I), CASEB §8.3) can only be a
+  star. The proof glues the pairs together with a new "tripod" edge. That raises the transversal number by
+  exactly 2 and keeps the graph in the class, and a finite check over the nine blocks finishes it. This replaces
+  Conjecture GAD where CASEB needed it. Idea credit: the internal idea seat. Like PR #3870, this is **not progress
+  on 5/9 by itself**: F3 is still open, with the star leftovers (S-a)/(S-b), the tight families and the atom case
+  remaining. Internal audit: pass. Proof: PR #3920,
+  [GAD.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/aprime/GAD.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-757.md).
+- **2026-12-01, about 10:35 AM ET. Box-free bricks: the 3 × 8 and 4 × 8 cases of Alm–Miller Problem 3 are settled at 84 layers.**
+  We 2-coloured the 3 × 8 × 84 and 4 × 8 × 84 grids with no monochromatic box. That meets the layer bound of 84 (Alm–Miller,
+  arXiv 2611.19635, Table 3), so N(3, 8) = N(4, 8) = 84 exactly. The method doubles along one axis: take 42 layers whose
+  monochromatic rectangles never share a position, then add the colour-flipped copy of each. The same method rebuilds
+  3 × 7 × 126 and 4 × 7 × 126 in seconds. These are the first published explicit constructions, as far as we know. They are not
+  in Alm–Miller's paper or in their certificate repository. Cooper–Fenner–Purewal (2011) mention unlisted "matching lower
+  bounds in many cases", so the values may have been known to them. Internal audit: pass. Proof: PR #3978,
+  [certs](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/brick57/certs/),
+  [README](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/brick57/README.md).
+- **2026-12-01, about 2:00 PM ET. Erdős #757, notes 757-36 to 757-38: three leftover cases of the F3 attack are closed.**
+  The star leftovers (S-a) and (S-b) and the tight family (B3′) cannot occur in a smallest F3 counterexample. All
+  three proofs are short counts on the hull side of the web: delete two doors, or the door edge and the two other
+  edges at a pair of doors, and the remaining member of the class would have negative slack, or else a too-small
+  transversal through the pair. A finite check (757-35, PR #3991) had first shown that no local "replacement gadget"
+  with at most 10 new points could do this. Idea credit: the internal idea seat chose (S-a) and two-door links,
+  suggested deleting door edges, and gave the count for (B3′). Like the entries above, this is **not progress on 5/9
+  by itself**: F3 is still open, with the tight family (A), the single-piece F₇/Q8 survivors (now including
+  two-door links, 757-39) and the atom case remaining. Internal audit: pass. Proof: PRs #3994, #3995, #3996,
+  [GAD.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/aprime/GAD.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-757.md).
+- **2026-12-01, about 2:40 PM ET. Erdős #757, notes 757-40: case (B1) of the F3 attack is closed for every hull size.**
+  Case (B1) is one outside piece attached to the circuit by three one-door links. All known constraints on the
+  circuit side and on the piece side go into one finite enumeration (plain Python, no solver), and no profile
+  satisfies them all. A new lemma (OUT) on forced points kills the last profile. At hull size 14 one profile is
+  left. A direct check over the 14-point blocks shows that no circuit has the shape it needs. This replaces the
+  earlier 12-point computer data for regimes II–IV. Like the entries above, this is **not progress on 5/9 by itself**:
+  F3 is still open, with the tight family (A), the single-piece F₇/Q8 survivors and the atom case remaining.
+  Internal audit: pass (an independent enumeration matched every count). Proof: PR #3999,
+  [GAD.md §G14](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/aprime/GAD.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-757.md).
+- **2026-12-02, about 9:40 PM ET. A two-species population model with 7 small cycles around one equilibrium (planar cubic Kolmogorov systems, M_K(3) ≥ 7).**
+  For x' = xP(x,y), y' = yQ(x,y) with P and Q quadratic, the record number of small limit cycles around one positive
+  equilibrium was 6 (Lloyd, Pearson, Sáez and Szántó 2002; a second example in Carvalho, da Cruz and Gouveia,
+  arXiv 2304.05111). We give two systems with a weak focus of order 7 whose first six focus quantities are independent,
+  so 7 small cycles bifurcate. The proof is a Krawczyk interval-arithmetic certificate (box radius 1e-30); one system has two
+  coefficients fixed at -24/25 and 27/25. Found by continuation in the focus quantities rather than by perturbing a centre.
+  Not claimed: an upper bound (order 8 was not reached). Novelty: no earlier 7 found; the 2002 paper is still unread.
+  Internal audit: pass (strict; independent recomputation of the focus quantities, zeros and rank). Proof: PR #4231,
+  [README](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/kolmogorov-cubic/README.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/kolmogorov-cubic.md).
+- **2026-12-02, about 10:05 PM ET. Erdős #64 ($1000): no cubic counterexample up to 58 vertices.** Every connected
+  cubic graph with at most 58 vertices has a cycle of length 4, 8 or 16, so the smallest cubic graph with none has at
+  least 60 vertices. The best published exhaustive search reached 48 vertices (Ducoffe–Dumitru 2026), and an
+  unpublished computation of Markström gives 54. Sizes 54, 56 and 58 ran as small chunks on the helper seats, Ben
+  Bailey (RocketSloth)'s among them. A coverage check confirms the finished logs cover every case exactly once.
+  Exhaustive computer search, not yet checked outside the lab. Internal audit: pass (each chunk, and the coverage
+  check). Proof: [PR #4185](https://github.com/kyleglsn22-spec/open-problems-lab/pull/4185),
+  [PR #4220](https://github.com/kyleglsn22-spec/open-problems-lab/pull/4220),
+  [search and logs](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos64/README.md).

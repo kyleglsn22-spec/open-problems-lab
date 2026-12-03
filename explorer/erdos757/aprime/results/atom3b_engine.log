@@ -1,0 +1,70 @@
+# python3 atom3b_engine.py results/atom3b_needs.log
+open   | engine bound 7 | base | ((1, 1, 1), ((0,), (1,), (2,))) (1, 1, 1, 1, 1, 1, 2) d>=4 ==> s >= 9 [L=7 census=none opt] F-type
+CLOSED | engine bound 10 | ('DEL', (2,), (2,)) | ((1, 1, 1), ((0,), (1,), (2,))) (1, 1, 1, 1, 2, 2, 2) d>=2 ==> s >= 9 [L=7 census=10 opt] F-type
+open   | engine bound 3 | ('STAR', 'if the other side has more than 4 points') | ((1, 1, 1), ((0,), (1,), (2,))) (0, 0, 0, 1, 1, 1, 1) d>=4 ==> s >= 5 [L=1 census=none must]
+open   | engine bound 4 | base | ((1, 1, 1), ((0,), (1,), (2,))) (0, 0, 1, 1, 1, 1, 1) d>=2 ==> s >= 5 [L=4 census=5 opt]
+CLOSED | engine bound 3 | ('STAR', 'if the other side has more than 4 points') | ((1, 1, 1), ((0,), (1,), (2,))) (0, 0, 0, 1, 1, 1, 1) d>=3 ==> s >= 3 [L=1 census=3 must]
+CLOSED | engine bound 9 | ('DEL', (0,), (0,)) | ((1, 1, 2), ((0,), (0,), (1, 2))) (1, 1, 1, 1, 2, 2, 2) d>=2 ==> s >= 9 [L=8 census=none must] F-type
+open   | engine bound 0 | base | ((1, 1, 2), ((0,), (0,), (1, 2))) (0, 0, 0, 0, 1, 1, 1) d>=2 ==> s >= 3 [L=1 census=none must]
+open   | engine bound 6 | base | ((1, 1, 2), ((0,), (1,), (0, 1))) (1, 1, 1, 1, 1, 1, 1) d>=3 ==> s >= 7 [L=6 census=none must] F-type
+open   | engine bound 7 | base | ((1, 1, 2), ((0,), (1,), (0, 2))) (1, 1, 1, 2, 1, 1, 2) d>=4 ==> s >= 9 [L=7 census=none must] F-type
+CLOSED | engine bound 10 | ('DEL', (1,), (1,)) | ((1, 1, 2), ((0,), (1,), (0, 2))) (1, 1, 1, 2, 1, 2, 2) d>=2 ==> s >= 9 [L=8 census=10 opt] F-type
+open   | engine bound 7 | base | ((1, 1, 2), ((0,), (1,), (0, 2))) (1, 1, 1, 2, 1, 1, 2) d>=2 ==> s >= 8 [L=7 census=8 must] F-type
+open   | engine bound 3 | base | ((1, 1, 2), ((0,), (1,), (0, 2))) (1, 0, 0, 1, 1, 1, 1) d>=2 ==> s >= 5 [L=4 census=5 opt]
+open   | engine bound 11 | ('PEND', 2) | ((1, 1, 2), ((0,), (1,), (2, 3))) (1, 1, 1, 1, 2, 2, 2) d>=2 ==> s >= 12 [L=8 census=13 must] F-type
+CLOSED | engine bound 11 | ('DEL', (1,), (1,)) | ((1, 1, 2), ((0,), (1,), (2, 3))) (1, 1, 1, 2, 1, 2, 2) d>=2 ==> s >= 10 [L=8 census=11 opt] F-type
+open   | engine bound 7 | base | ((1, 1, 2), ((0,), (1,), (2, 3))) (1, 1, 1, 1, 1, 1, 2) d>=4 ==> s >= 9 [L=7 census=9 must] F-type
+CLOSED | engine bound 10 | ('DEL', (1,), (1,)) | ((1, 1, 2), ((0,), (1,), (2, 3))) (1, 1, 1, 1, 1, 2, 2) d>=2 ==> s >= 9 [L=8 census=10 opt] F-type
+open   | engine bound 7 | base | ((1, 1, 2), ((0,), (1,), (2, 3))) (1, 1, 1, 2, 1, 1, 2) d>=2 ==> s >= 9 [L=7 census=9 must] F-type
+open   | engine bound 6 | base | ((1, 1, 2), ((0,), (1,), (2, 3))) (0, 0, 1, 1, 1, 1, 2) d>=4 ==> s >= 8 [L=6 census=9 opt]
+open   | engine bound 7 | base | ((1, 1, 2), ((0,), (1,), (2, 3))) (1, 1, 1, 1, 1, 1, 2) d>=3 ==> s >= 8 [L=7 census=8 must] F-type
+open   | engine bound 0 | base | ((1, 1, 2), ((0,), (1,), (2, 3))) (0, 0, 0, 1, 1, 1, 1) d>=4 ==> s >= 5 [L=1 census=5 must]
+open   | engine bound 4 | base | ((1, 1, 2), ((0,), (1,), (2, 3))) (0, 1, 0, 1, 1, 1, 1) d>=2 ==> s >= 5 [L=4 census=5 opt]
+open   | engine bound 1 | base | ((1, 1, 2), ((0,), (1,), (2, 3))) (0, 0, 0, 1, 1, 1, 2) d>=2 ==> s >= 4 [L=1 census=4 must]
+open   | engine bound 0 | base | ((1, 1, 2), ((0,), (1,), (2, 3))) (0, 0, 0, 0, 1, 1, 1) d>=2 ==> s >= 3 [L=1 census=3 must]
+open   | engine bound 3 | base | ((1, 2, 2), ((0,), (0, 1), (0, 2))) (1, 0, 0, 1, 1, 1, 1) d>=2 ==> s >= 5 [L=4 census=5 opt]
+CLOSED | engine bound 9 | ('DEL', (0,), (0,)) | ((1, 2, 2), ((0,), (0, 1), (1, 2))) (1, 1, 1, 1, 2, 1, 2) d>=2 ==> s >= 9 [L=7 census=10 must] F-type
+open   | engine bound 3 | base | ((1, 2, 2), ((0,), (0, 1), (1, 2))) (1, 0, 0, 1, 1, 1, 1) d>=2 ==> s >= 5 [L=4 census=6 opt]
+open   | engine bound 11 | ('PEND', 1) | ((1, 2, 2), ((0,), (0, 1), (2, 3))) (1, 1, 1, 1, 2, 2, 2) d>=2 ==> s >= 12 [L=11 census=13 opt] F-type
+CLOSED | engine bound 9 | ('DEL', (0,), (0,)) | ((1, 2, 2), ((0,), (0, 1), (2, 3))) (1, 1, 1, 1, 2, 1, 2) d>=2 ==> s >= 9 [L=7 census=10 must] F-type
+open   | engine bound 3 | base | ((1, 2, 2), ((0,), (0, 1), (2, 3))) (1, 0, 0, 1, 1, 1, 1) d>=2 ==> s >= 5 [L=4 census=5 opt]
+open   | engine bound 0 | base | ((1, 2, 2), ((0,), (0, 1), (2, 3))) (0, 0, 0, 0, 1, 1, 1) d>=2 ==> s >= 3 [L=2 census=3 opt]
+CLOSED | engine bound 11 | ('DEL', (0,), (0,)) | ((1, 2, 2), ((0,), (1, 2), (1, 3))) (1, 1, 1, 2, 2, 1, 2) d>=2 ==> s >= 10 [L=8 census=11 must] F-type
+open   | engine bound 7 | base | ((1, 2, 2), ((0,), (1, 2), (1, 3))) (0, 1, 1, 1, 1, 1, 2) d>=4 ==> s >= 9 [L=7 census=10 must]
+CLOSED | engine bound 10 | ('DEL', (0,), (0,)) | ((1, 2, 2), ((0,), (1, 2), (1, 3))) (1, 1, 1, 1, 2, 1, 2) d>=2 ==> s >= 9 [L=7 census=10 must] F-type
+open   | engine bound 1 | base | ((1, 2, 2), ((0,), (1, 2), (1, 3))) (0, 0, 0, 1, 1, 1, 2) d>=2 ==> s >= 8 [L=7 census=8 opt]
+open   | engine bound 0 | base | ((1, 2, 2), ((0,), (1, 2), (1, 3))) (0, 0, 0, 1, 1, 1, 1) d>=4 ==> s >= 6 [L=4 census=6 opt]
+open   | engine bound 4 | base | ((1, 2, 2), ((0,), (1, 2), (1, 3))) (1, 0, 0, 1, 1, 1, 1) d>=2 ==> s >= 6 [L=4 census=6 opt]
+open   | engine bound 0 | base | ((1, 2, 2), ((0,), (1, 2), (1, 3))) (0, 0, 0, 0, 0, 0, 1) d>=2 ==> s >= 1 [L=0 census=1 opt]
+open   | engine bound 12 | ('PEND', 1) | ((1, 2, 2), ((0,), (1, 2), (3, 4))) (1, 1, 1, 2, 2, 2, 2) d>=5 ==> s >= 15 [L=11 census=17 must] F-type
+CLOSED | engine bound 15 | ('DEL', (0,), (0,)) | ((1, 2, 2), ((0,), (1, 2), (3, 4))) (1, 1, 1, 2, 2, 2, 3) d>=2 ==> s >= 15 [L=13 census=18 opt] F-type
+open   | engine bound 12 | ('PEND', 1) | ((1, 2, 2), ((0,), (1, 2), (3, 4))) (1, 1, 1, 2, 2, 2, 2) d>=2 ==> s >= 14 [L=11 census=14 must] F-type
+CLOSED | engine bound 12 | ('PEND', 2) | ((1, 2, 2), ((0,), (1, 2), (3, 4))) (1, 1, 1, 1, 2, 2, 2) d>=2 ==> s >= 12 [L=11 census=14 opt] F-type
+CLOSED | engine bound 11 | ('DEL', (0,), (0,)) | ((1, 2, 2), ((0,), (1, 2), (3, 4))) (1, 1, 1, 2, 2, 1, 2) d>=2 ==> s >= 10 [L=8 census=11 must] F-type
+open   | engine bound 7 | base | ((1, 2, 2), ((0,), (1, 2), (3, 4))) (0, 1, 1, 1, 1, 1, 2) d>=4 ==> s >= 9 [L=7 census=10 must]
+open   | engine bound 7 | base | ((1, 2, 2), ((0,), (1, 2), (3, 4))) (1, 1, 1, 1, 1, 1, 2) d>=3 ==> s >= 9 [L=7 census=10 must] F-type
+CLOSED | engine bound 10 | ('DEL', (0,), (0,)) | ((1, 2, 2), ((0,), (1, 2), (3, 4))) (1, 1, 1, 1, 2, 1, 2) d>=2 ==> s >= 9 [L=7 census=10 must] F-type
+open   | engine bound 1 | base | ((1, 2, 2), ((0,), (1, 2), (3, 4))) (0, 0, 0, 1, 1, 1, 2) d>=4 ==> s >= 8 [L=6 census=8 opt]
+open   | engine bound 6 | base | ((1, 2, 2), ((0,), (1, 2), (3, 4))) (0, 0, 1, 1, 1, 1, 2) d>=2 ==> s >= 8 [L=7 census=8 opt]
+open   | engine bound 0 | base | ((1, 2, 2), ((0,), (1, 2), (3, 4))) (0, 0, 0, 1, 1, 1, 1) d>=4 ==> s >= 6 [L=2 census=6 must]
+open   | engine bound 1 | base | ((1, 2, 2), ((0,), (1, 2), (3, 4))) (0, 0, 0, 1, 1, 1, 2) d>=2 ==> s >= 6 [L=4 census=7 opt]
+open   | engine bound 0 | base | ((1, 2, 2), ((0,), (1, 2), (3, 4))) (0, 0, 0, 1, 1, 1, 1) d>=3 ==> s >= 5 [L=2 census=5 must]
+open   | engine bound 0 | base | ((1, 2, 2), ((0,), (1, 2), (3, 4))) (0, 0, 0, 1, 1, 1, 1) d>=2 ==> s >= 4 [L=2 census=4 must]
+open   | engine bound 0 | base | ((1, 2, 2), ((0,), (1, 2), (3, 4))) (0, 0, 0, 0, 1, 1, 1) d>=2 ==> s >= 3 [L=2 census=4 opt]
+open   | engine bound 0 | base | ((1, 2, 2), ((0,), (1, 2), (3, 4))) (0, 0, 0, 0, 0, 0, 1) d>=3 ==> s >= 1 [L=0 census=1 must]
+open   | engine bound 0 | base | ((2, 2, 2), ((0, 1), (0, 2), (0, 3))) (0, 0, 0, 1, 1, 1, 1) d>=4 ==> s >= 6 [L=4 census=6 must]
+open   | engine bound 0 | base | ((2, 2, 2), ((0, 1), (0, 2), (1, 2))) (0, 0, 0, 1, 1, 1, 2) d>=2 ==> s >= 9 [L=7 census=10 opt]
+open   | engine bound 0 | base | ((2, 2, 2), ((0, 1), (0, 2), (1, 2))) (0, 0, 0, 1, 1, 1, 1) d>=2 ==> s >= 6 [L=4 census=7 opt]
+open   | engine bound 1 | base | ((2, 2, 2), ((0, 1), (0, 2), (1, 3))) (0, 0, 0, 1, 1, 1, 2) d>=2 ==> s >= 9 [L=7 census=10 opt]
+open   | engine bound 0 | base | ((2, 2, 2), ((0, 1), (0, 2), (1, 3))) (0, 0, 0, 1, 1, 1, 1) d>=2 ==> s >= 6 [L=4 census=6 opt]
+CLOSED | engine bound 12 | ('PEND', 2) | ((2, 2, 2), ((0, 1), (0, 2), (3, 4))) (1, 1, 1, 1, 2, 2, 2) d>=2 ==> s >= 12 [L=11 census=14 opt] F-type
+open   | engine bound 1 | base | ((2, 2, 2), ((0, 1), (0, 2), (3, 4))) (0, 0, 0, 1, 1, 1, 2) d>=2 ==> s >= 9 [L=7 census=10 opt]
+open   | engine bound 0 | base | ((2, 2, 2), ((0, 1), (0, 2), (3, 4))) (0, 0, 0, 1, 1, 1, 1) d>=2 ==> s >= 6 [L=4 census=6 opt]
+open   | engine bound 0 | base | ((2, 2, 2), ((0, 1), (0, 2), (3, 4))) (0, 0, 0, 0, 1, 1, 1) d>=2 ==> s >= 3 [L=2 census=5 opt]
+open   | engine bound 12 | ('PEND', 0) | ((2, 2, 2), ((0, 1), (2, 3), (4, 5))) (1, 1, 1, 2, 2, 2, 2) d>=2 ==> s >= 15 [L=11 census=15 must] F-type
+CLOSED | engine bound 12 | ('PEND', 2) | ((2, 2, 2), ((0, 1), (2, 3), (4, 5))) (1, 1, 1, 1, 2, 2, 2) d>=2 ==> s >= 12 [L=11 census=14 opt] F-type
+open   | engine bound 1 | base | ((2, 2, 2), ((0, 1), (2, 3), (4, 5))) (0, 0, 0, 1, 1, 1, 2) d>=2 ==> s >= 9 [L=7 census=9 opt]
+CLOSED | engine bound 6 | ('TRI', 'if the other side has more than 3 points') | ((2, 2, 2), ((0, 1), (2, 3), (4, 5))) (0, 0, 0, 1, 1, 1, 1) d>=3 ==> s >= 6 [L=2 census=6 must]
+open   | engine bound 0 | base | ((2, 2, 2), ((0, 1), (2, 3), (4, 5))) (0, 0, 0, 1, 1, 1, 1) d>=2 ==> s >= 4 [L=2 census=4 must]
+open   | engine bound 0 | base | ((2, 2, 2), ((0, 1), (2, 3), (4, 5))) (0, 0, 0, 0, 1, 1, 1) d>=2 ==> s >= 3 [L=2 census=4 opt]
+statements: 68 | closed by the engine (bound >= v, or proven L >= v): 17

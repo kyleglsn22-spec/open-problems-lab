@@ -34,6 +34,11 @@
  *              one heavy shard into MOD pieces.
  *     -o       write accepted graphs to stdout in graph6.
  *     -q       quiet (no progress lines).
+ *     -n       near-miss report: also print, for each residue, one NEAR line with
+ *              the partial graph that came closest to a full cubic graph, i.e.
+ *              the most edges among all search nodes visited (every one of them
+ *              is free of the forbidden cycles).  Off by default; it does not
+ *              change the search, the counts or the node totals.
  *   A final cycle check covering every power of 2 up to n is applied to each
  *   accepted graph (cheap, since accepted graphs are rare); graphs passing it
  *   are reported as HIT lines on stderr.
@@ -56,7 +61,11 @@ static long long nodes = 0, accepted = 0, hits = 0;
 #define MAXSUB 4
 static int nsub = 0, sublevel[MAXSUB];
 static long long submod[MAXSUB], subres[MAXSUB], subcount[MAXSUB];
-static int outg = 0, quiet = 0;
+static int outg = 0, quiet = 0, nearmiss = 0;
+/* near-miss tracking (-n): edge count of the current partial graph and the best seen */
+static int ecount = 0, bestE = -1, bestNv = 0, bestDepth = 0;
+static long long bestCount = 0;
+static int bestAdj[MAXN][3], bestDeg[MAXN];
 static int rows[MAXN][3];      /* our code: sorted rows of processed vertices */
 
 /* ---------- forbidden-cycle test ---------- */
@@ -240,6 +249,25 @@ static void write_g6(FILE *f)
     fprintf(f, "%s\n", buf);
 }
 
+/* graph6 of the best near-miss partial graph, padded with isolated vertices to N */
+static void write_near(FILE *f)
+{
+    char buf[MAXN * MAXN / 6 + 10];
+    int p = 0, bits = 0, cur = 0;
+    buf[p++] = (char)(63 + N);
+    for (int j = 1; j < N; j++)
+        for (int i = 0; i < j; i++) {
+            int e = 0;
+            if (i < bestNv && j < bestNv)
+                for (int t = 0; t < bestDeg[i]; t++) if (bestAdj[i][t] == j) e = 1;
+            cur = (cur << 1) | e; bits++;
+            if (bits == 6) { buf[p++] = (char)(63 + cur); bits = 0; cur = 0; }
+        }
+    if (bits) { cur <<= (6 - bits); buf[p++] = (char)(63 + cur); }
+    buf[p] = 0;
+    fprintf(f, "%s\n", buf);
+}
+
 static void found_graph(void)
 {
     accepted++;
@@ -259,8 +287,8 @@ static void found_graph(void)
     fflush(stderr);
 }
 
-static void addedge(int a, int b) { adj[a][deg[a]++] = b; adj[b][deg[b]++] = a; }
-static void deledge(int a, int b) { deg[a]--; deg[b]--; }
+static void addedge(int a, int b) { adj[a][deg[a]++] = b; adj[b][deg[b]++] = a; ecount++; }
+static void deledge(int a, int b) { deg[a]--; deg[b]--; ecount--; }
 
 static void process(int v);
 
@@ -306,6 +334,13 @@ static void process(int v)
             long long c = subcount[i]++;
             if (c % submod[i] != subres[i]) return;
         }
+    if (nearmiss) {
+        if (ecount > bestE) {
+            bestE = ecount; bestNv = nv; bestDepth = v; bestCount = 0;
+            memcpy(bestAdj, adj, sizeof bestAdj); memcpy(bestDeg, deg, sizeof bestDeg);
+        }
+        if (ecount == bestE) bestCount++;
+    }
     if (v == N) { found_graph(); return; }
     if (v >= nv) return;               /* closed component smaller than N */
     /* parity / capacity prune: free valences among labelled vertices must be fillable */
@@ -331,7 +366,7 @@ static void process(int v)
 
 int main(int argc, char **argv)
 {
-    if (argc < 2) { fprintf(stderr, "usage: cubgen n [-f LIST] [-s L] [-m MOD] [-r RES[:RES2]] [-S L:MOD:RES] [-o] [-q]\n"); return 1; }
+    if (argc < 2) { fprintf(stderr, "usage: cubgen n [-f LIST] [-s L] [-m MOD] [-r RES[:RES2]] [-S L:MOD:RES] [-o] [-q] [-n]\n"); return 1; }
     N = atoi(argv[1]);
     if (N < 4 || N > MAXN || N % 2) { fprintf(stderr, "n must be even, 4..%d\n", MAXN); return 1; }
     for (int L = 4; L <= N; L *= 2) forb[L] = 1;
@@ -356,6 +391,7 @@ int main(int argc, char **argv)
             nsub++;
         } else if (!strcmp(argv[i], "-o")) outg = 1;
         else if (!strcmp(argv[i], "-q")) quiet = 1;
+        else if (!strcmp(argv[i], "-n")) nearmiss = 1;
         else { fprintf(stderr, "bad arg %s\n", argv[i]); return 1; }
     }
     forbmax = 0;
@@ -365,9 +401,15 @@ int main(int argc, char **argv)
         clock_t t0 = clock();
         memset(deg, 0, sizeof deg);
         nv = 1; splitcount = 0; nodes = 0; accepted = 0;
+        ecount = 0; bestE = -1; bestCount = 0;
         for (int i = 0; i < nsub; i++) subcount[i] = 0;
         process(0);
         tacc += accepted; tnodes += nodes;
+        if (nearmiss && bestE >= 0) {
+            fprintf(stderr, "NEAR n=%d res=%lld edges=%d missing_edge_ends=%d labelled=%d processed=%d count=%lld g6=",
+                    N, resid, bestE, 3 * N - 2 * bestE, bestNv, bestDepth, bestCount);
+            write_near(stderr);
+        }
         if (mod > 1)
             fprintf(stderr, "DONE n=%d mod=%lld res=%lld accepted=%lld hits=%lld nodes=%lld secs=%.1f\n",
                     N, mod, resid, accepted, hits, nodes, (double)(clock() - t0) / CLOCKS_PER_SEC);

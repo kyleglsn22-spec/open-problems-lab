@@ -13,7 +13,7 @@ jobs:
   claim:
     if: >-
       !github.event.issue.pull_request &&
-      contains(github.event.issue.labels.*.name, 'team-search') &&
+      (contains(github.event.issue.labels.*.name, 'team-search') || contains(github.event.issue.labels.*.name, 'proof-task')) &&
       (startsWith(github.event.comment.body, 'claiming') || startsWith(github.event.comment.body, 'Claiming') ||
        startsWith(github.event.comment.body, 'releasing') || startsWith(github.event.comment.body, 'Releasing'))
     runs-on: ubuntu-latest
@@ -34,14 +34,18 @@ jobs:
             // Replay the comments as a stack: `claiming` pushes, `releasing` pops the most recent claim.
             // Helpers may share one account, so claims are matched by order, not by author.
             // A claim older than 48 h has expired. The active claim is the oldest one left.
+            // On `proof-task` issues a `progress:` comment refreshes the active claim's clock
+            // (PROOF_TASKS.md asks for one every 24 h), so a seat that keeps posting progress keeps its claim.
+            const proofTask = (context.payload.issue.labels || []).some(l => l.name === 'proof-task');
             let stack = [];
             for (const c of comments) {
               const b = c.body.trim().toLowerCase();
               const t = new Date(c.created_at).getTime();
-              stack = stack.filter(x => t - new Date(x.created_at).getTime() < 48 * 3600 * 1000);
+              stack = stack.filter(x => t - x.t < 48 * 3600 * 1000);
               if (c.id === me.id) break;
-              if (b.startsWith('claiming')) stack.push(c);
+              if (b.startsWith('claiming')) stack.push({ c, t });
               else if (b.startsWith('releasing')) stack.pop();
+              else if (proofTask && b.startsWith('progress') && stack.length) stack[0].t = t;
             }
             if (body.startsWith('claiming')) {
               if (stack.length) {
@@ -50,6 +54,24 @@ jobs:
                   comment_id: me.id, content: '-1' });
               } else {
                 await label('claimed', 'ready');
+                // Priority steer: while the QUEUE's priority hunt has free chunks, a fresh claim on any other
+                // search task gets one short pointer to them. A resume of the seat's own partial log is left alone.
+                // Set PRIORITY to an issue-title prefix to turn the steer on; '' turns it off.
+                // Off since 2026-12-02 (box-free cubes paused by Kyle).
+                const PRIORITY = '';
+                const labels = (context.payload.issue.labels || []).map(l => l.name);
+                if (PRIORITY && labels.includes('team-search') && !context.payload.issue.title.startsWith(PRIORITY) &&
+                    !/resum/.test(body)) {
+                  const free = (await github.rest.issues.listForRepo({ ...context.repo, state: 'open',
+                    labels: 'team-search,ready', sort: 'created', direction: 'desc', per_page: 100 })).data
+                    .filter(i => !i.pull_request && i.title.startsWith(PRIORITY));
+                  if (free.length) {
+                    const first = free[free.length - 1].number;
+                    await github.rest.issues.createComment({ ...context.repo, issue_number,
+                      body: `Priority this week (QUEUE.md, top): the box-free 17-cube hunt has ${free.length} free chunks, starting at #${first}. ` +
+                            `Unless this claim resumes your own partial log, please comment \`releasing: priority hunt\` here and claim a hunt chunk instead.` });
+                  }
+                }
               }
             } else {
               stack.pop();

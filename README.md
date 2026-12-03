@@ -39,10 +39,13 @@ and is re-checked by the independent kernel checker `leanchecker`. Where a state
 | Chen–van der Holst–Luo–Ma conjecture (2026): every loopless multigraph has a cyclic odd-fold cover with chromatic index exactly L_ℓ(G) | false: Wang's Petersen-based 9-regular multigraph F_3 has L_3 = 9, but no cyclic 3-fold cover is 9-edge-colourable | [`not_conjecture`, `no_nine_colouring`](Lab/OddFoldCovers/Petersen.lean) | Wang, [arXiv:2611.13394](https://arxiv.org/abs/2611.13394) |
 | [Degree vs sensitivity](https://teorth.github.io/optimizationproblems/constants/37a.html) (Tao's constant C37) | no Boolean function of degree ≤ 4 has sensitivity 10 | [`no_degree4_sensitivity10`](Lab/C37/Degree4.lean) | Koshta (2026) result; our shorter two-block proof |
 | [Relevant variables](https://teorth.github.io/optimizationproblems/constants/44a.html) (Tao's constant C44) | C44 ≥ 3/2 | [`three_halves_le`](Lab/C44/LowerBound.lean) | Chiarelli–Hatami–Saks, [arXiv:1801.08564](https://arxiv.org/abs/1801.08564) |
+| [Box-free cubes](https://arxiv.org/abs/2611.19635) (Alm–Miller): the largest n such that [n]³ can be 2-coloured with no monochromatic 2×2×2 box (known: 10 ≤ n ≤ 20; 11 by Jac0xb) | a box-free 16-cube exists, so 16 ≤ n ≤ 20 (in their notation m(n) = 0 for n ≤ 16) | [`exists_boxFree_16`](Lab/BoxFree/Cube16.lean) | **Ours** (doubling construction); problem and upper bound 20 by Alm–Miller, [arXiv:2611.19635](https://arxiv.org/abs/2611.19635) |
+| | box-free 14-cube | [`exists_boxFree_14`](Lab/BoxFree/Cube14.lean) | **Ours** (helper SAT search) |
+| | box-free 12-cube | [`exists_boxFree_12`](Lab/BoxFree/Cube12.lean) | **Ours**; the first box-free 11-cube is Jac0xb's (Nov 2026) |
 
 Where the mathematics is someone else's, our contribution is the formal verification; as far as
 we could find, these are the first machine-checked proofs of these results (we may have missed
-something, and corrections are welcome). A dated plain-language log is in
+something, and corrections are welcome). Box-free cube results that are not Lean theorems (doubling cannot go past 16, no doubled 16-cube can grow, a non-doubled 16-cube, the 3×8 and 4×8 bricks at 84) are in [RESULTS.md](RESULTS.md) with their status. A dated plain-language log is in
 [ACHIEVEMENTS.md](ACHIEVEMENTS.md), and each problem's full notes, sources, computations and dead
 ends are in [`ledger/`](ledger/).
 

@@ -32,6 +32,7 @@ Add a `#print axioms` line for every theorem the ledger marks as checked.
 #print axioms OpenProblemsLab.E757.ConjA.deletion
 #print axioms OpenProblemsLab.E757.ConjA.mem_min_transversal
 #print axioms OpenProblemsLab.E757.ConjA.deg_eq_two_of_leaf
+#print axioms OpenProblemsLab.E757.EdgeDrop.edge_drop
 #print axioms OpenProblemsLab.C44.exists_degLE_all_relevant
 #print axioms OpenProblemsLab.C44.three_halves_le
 #print axioms OpenProblemsLab.Davenport.zeroSumFree_S
@@ -188,6 +189,8 @@ Add a `#print axioms` line for every theorem the ledger marks as checked.
 #print axioms OpenProblemsLab.Farber.not_farberConjecture
 #print axioms OpenProblemsLab.Farber.not_farberProperty
 #print axioms OpenProblemsLab.BoxFree.cube14_boxFree
+#print axioms OpenProblemsLab.BoxFree.NoAffine10.counting_bound_floor
+#print axioms OpenProblemsLab.BoxFree.NoAffine10.no_affineBoxFree
 #print axioms OpenProblemsLab.OkTutte.not_conjecture721
 #print axioms OpenProblemsLab.Sportiello.not_sportielloConjecture
 #print axioms OpenProblemsLab.Heinig.not_heinigQuestion_R1
@@ -215,3 +218,16 @@ Add a `#print axioms` line for every theorem the ledger marks as checked.
 #print axioms OpenProblemsLab.BeginEnd.not_beginEndConjecture
 #print axioms OpenProblemsLab.BeginEnd.not_hasInducedBlockingOddCycle
 #print axioms OpenProblemsLab.BeginEnd.not_BEDiperfect
+
+-- Headline statements (Lab/Spec.lean)
+#print axioms OpenProblemsLab.Spec.erdos757_lower
+#print axioms OpenProblemsLab.Spec.erdos757_upper
+#print axioms OpenProblemsLab.Spec.erdos757_variants_lowerBound
+#print axioms OpenProblemsLab.Spec.erdos757_variants_upperBound
+#print axioms OpenProblemsLab.Spec.erdos757_eq_five_ninths_of_conjectureA
+#print axioms OpenProblemsLab.Spec.boxFree_12
+#print axioms OpenProblemsLab.Spec.boxFree_14
+#print axioms OpenProblemsLab.Spec.boxFree_15
+#print axioms OpenProblemsLab.Spec.boxFree_16
+#print axioms OpenProblemsLab.Spec.doubling
+#print axioms OpenProblemsLab.Spec.no_affineBoxFree_ge_10

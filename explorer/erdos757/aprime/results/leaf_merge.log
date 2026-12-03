@@ -1,0 +1,6 @@
+12 deg q=1 blocker=sparse slack(N')=-2
+763 deg q=2 blocker=sparse slack(N')=-2
+
+real	0m1.985s
+user	0m1.934s
+sys	0m0.028s

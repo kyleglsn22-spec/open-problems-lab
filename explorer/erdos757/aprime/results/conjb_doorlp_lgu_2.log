@@ -1,0 +1,16 @@
+F7 (1, 2, 3, 4, 5) s = 3 -> SURVIVES (iterations 2, cuts 80)
+F7 (1, 2, 3, 4, 5) s = 12 -> SURVIVES (iterations 2, cuts 38)
+F7 (1, 3, 4, 5, 6) s = 3 -> SURVIVES (iterations 2, cuts 25)
+F7 (1, 3, 4, 5, 6) s = 12 -> SURVIVES (iterations 2, cuts 80)
+F7 (1, 2, 3, 4, 5, 6) s = 1 -> SURVIVES (iterations 1, cuts 12)
+F7 (1, 2, 3, 4, 5, 6) s = 2 -> SURVIVES (iterations 0, cuts 0)
+F7 (1, 2, 3, 4, 5, 6) s = 10 -> SURVIVES (iterations 1, cuts 12)
+F7 (1, 2, 3, 4, 5, 6) s = 11 -> SURVIVES (iterations 0, cuts 0)
+F7 (1, 2, 3, 4, 5, 6) s = 19 -> SURVIVES (iterations 1, cuts 12)
+F7 (1, 2, 3, 4, 5, 6) s = 20 -> SURVIVES (iterations 0, cuts 0)
+Q8 (0, 1, 2, 3, 4, 7) s = 7 -> SURVIVES (iterations 0, cuts 0)
+Q8 (0, 1, 2, 3, 4, 7) s = 16 -> SURVIVES (iterations 0, cuts 0)
+
+real	14m18.143s
+user	14m12.666s
+sys	0m0.148s

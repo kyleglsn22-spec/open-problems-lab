@@ -1,0 +1,2 @@
+# command: python3 atom3_ht5_cut.py ../tight/results/near_tight_classes.log.gz
+Counter({('tauZ', 5, 'slackZ', 1, 'cutEdges', 2): 32})

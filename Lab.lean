@@ -9,6 +9,7 @@ import Lab.Erdos757.EightN
 import Lab.Erdos757.ExactValues
 import Lab.Erdos757.ConjectureA
 import Lab.Erdos757.MinCounterexample
+import Lab.Erdos757.EdgeDrop
 import Lab.HenningYeo.Basic
 import Lab.HenningYeo.Theorem7
 import Lab.HenningYeo.Framework
@@ -125,6 +126,8 @@ import Lab.HenningYeoK.Theorem6
 import Lab.Erdos757.LowerBoundK
 import Lab.Farber.Main
 import Lab.BoxFree.Cube14
+import Lab.BoxFree.NoAffine10
+import Lab.BoxFree.Doubling
 import Lab.OkTutte.Main
 import Lab.Sportiello.Main
 import Lab.Heinig.Main
@@ -141,5 +144,6 @@ import Lab.EsserTotaro.Main
 import Lab.A320043.Main
 import Lab.HittingTime.Main
 import Lab.BeginEnd.Main
+import Lab.Spec
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/

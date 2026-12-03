@@ -1,0 +1,4 @@
+co-edged forced pairs by n: [(5, 2), (7, 7), (8, 19), (9, 59), (10, 1420), (11, 15553), (12, 158339)]
+Lemma 14: 175399 co-edged forced pairs, failures 0, least s(M) 7
+least s(M) with >= 3 forced vertices, some two co-edged: 7
+ALL CHECKS OK

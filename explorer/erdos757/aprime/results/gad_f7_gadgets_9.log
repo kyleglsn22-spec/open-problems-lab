@@ -1,0 +1,12 @@
+N6 disjoint: couples [((0, 1), (2, 3)), ((0, 1), (4, 5)), ((2, 3), (4, 5))]
+  join-status counts (gadgets, with repetition over labellings): {('Q', 'Q', 'sparsity'): 48, ('sparsity', 'Q', 'Q'): 48, ('Q', 'Q', 'Q'): 8328, ('Q', 'sparsity', 'Q'): 48, ('Q8', 'Q', 'Q'): 144, ('Q', 'Q8', 'Q'): 144, ('Q', 'Q', 'Q8'): 144}
+  (a) least slack with some join F7/Q8-blocked: 6, examples [(9, ((0, 2, 4), (0, 3, 6), (1, 2, 7), (1, 6, 8), (3, 7, 8), (5, 6, 7)), ('Q8', 'Q', 'Q')), (9, ((0, 2, 4), (0, 3, 6), (1, 2, 8), (1, 6, 7), (3, 7, 8), (5, 6, 8)), ('Q8', 'Q', 'Q')), (9, ((0, 2, 4), (0, 3, 7), (1, 2, 6), (1, 7, 8), (3, 6, 8), (5, 6, 7)), ('Q8', 'Q', 'Q'))]
+  (b) least slack with every couple join blocked: None, examples []
+N5 two share: couples [((0, 1), (3, 4)), ((0, 2), (3, 4))]
+  join-status counts (gadgets, with repetition over labellings): {('Q', 'Q'): 8588}
+  (a) least slack with some join F7/Q8-blocked: None, examples []
+  (b) least slack with every couple join blocked: None, examples []
+
+real	26m12.094s
+user	26m4.377s
+sys	0m0.042s

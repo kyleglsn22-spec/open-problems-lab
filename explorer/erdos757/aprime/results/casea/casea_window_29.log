@@ -1,0 +1,6 @@
+n 29 k 3 file circ29_rand_s12.txt samples 3000 seed 9
+10242 distinct maximal I
+134 bad
+131 bad, not all-loner
+2 ('all-loner', 'h', 7, 's', 5, 'val', 2, 'window', True, 'R1 hubs>0', True)
+1 ('all-loner', 'h', 7, 's', 5, 'val', 2, 'window', False, 'R1 hubs>0', True)

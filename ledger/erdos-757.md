@@ -167,3 +167,388 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   A complete census of edge-minimal forbidden patterns in C finds 1, 2, 5, 11, 100 of them on 8, 9, 10, 11, 12 points
   (all certified), so there is no short universal list. Proposed combinatorial target **A′: 9τ ≤ 3n + m on Q8-free
   members of C**, which implies rule A and holds for n ≤ 30. Internal audit: pass (PR 1363; census rerun identical for n ≤ 11).
+- 2026-11-30: Notes 757-15 addendum (burst seat 3): the tight cell (28,24,12) has 56 classes in C, all containing Q8,
+  so "realisable = Q8-free" holds at every A-tight cell up to 28 points (`explorer/erdos757/tight/results/tight_28_24_12.log`).
+  (30,27,13) not finished (sub-cells of several million classes exceed this machine's memory). Internal audit: pass (PR 2592; the 56 classes checked independently, completeness rests on the audited engine).
+- 2026-11-30: Notes 757-16 (thread "Prove Q8-free sets are achievable"): structure of a smallest counterexample to A′
+  (`explorer/erdos757/aprime/README.md`). Paper lemmas: Q8 is exactly a pair of "twin" points (two points whose three
+  progressions each use the same six other points); a smallest counterexample to A′ has **no cut vertex**; a leaf in it
+  forces an **exactly tight structure with a leaf** two points smaller. Stronger target **T: 9τ ≤ 3n + m − [H has a
+  leaf]** on Q8-free members of C reduces to (a) leafless, cut-vertex-free hypergraphs and (b) tight structures with a
+  leaf. Data: over 9,401 near-tight classes, a tight class has a leaf exactly when it contains Q8; all six (25,23,11)
+  violators are a tight (23,21,10) Q8 structure plus a leaf edge. Lemma 5: a leaf is removed by deleting 3 points and
+  adding one edge unless every candidate edge is blocked. Theorem 6: sharper target **T\*: every connected Q8-free member
+  of C other than the nine 14-point blocks has slack ≥ 1**. In a smallest counterexample to T\*, the leaf case shrinks to
+  one narrow situation (slack-1 K plus a two-edge gadget); the d(a) = 3 case is impossible (pair property of the blocks).
+  Lemmas toward A′, not a proof of A′. Internal audit: pass (PR 3115).
+- 2026-11-30: Notes 757-17 (same thread): Theorem 7. In the leaf case of a smallest counterexample to T\*, `L = H − {u,a,b}`
+  has slack exactly 6 and all 3–4 gadget points are **forced** (in no minimum transversal). So job (b) reduces to
+  **Conjecture F: three attachable forced points cost slack ≥ 7**. F and the stronger F+ (`s ≥ 1 + min(2k, 6)` per
+  component with `k` forced points) hold on all 6,946 connected Q8-free members of C up to 11 points, sharply. In C they
+  fail because Q8's six non-twin points are all forced. Internal audit: pass (PR 3139).
+- 2026-11-30: Notes 757-18 (same thread): Lemma 9 (a pendant edge `cdz` on two forced points that share no edge stays in
+  Q and costs exactly 5, so `s ≥ 6`), plus reductions R1–R5 from an internal review note. Theorem 10: a connected
+  counterexample to the `k ≥ 3` case of F+ has slack exactly 6. Job (b) now reduces to **Conjecture LP (leaf pair
+  property)**: in a connected slack-1 member of Q with a leaf `b` in edge `bef`, every point outside `bef` shares a minimum
+  transversal with `b`. LP holds at all 136 leaves of the slack-1 Q8-free classes in the near-tight log and at all leaves of connected
+  slack-1 classes up to 12 points (12-point log in 757-19). Internal audit: pass (PR 3378).
+- 2026-11-30: Notes 757-19 (same thread, with the internal idea seat): **Lemma 11**. In a slack-1 member of Q, a pair
+  of points with no common edge and no common minimum transversal has degree sum ≤ 3. So **PAIR-E (any two points with
+  no common edge are co-optimal) holds for every leafless slack-1 member**, given T\* below. PAIR-E holds on all 1,136
+  near-tight slack-1 classes (up to 28 points). The leaf case of PAIR-E, LP and job (b) all reduce to **Conjecture B** plus an adjacent sub-case (open):
+  a forced, pairwise non-adjacent triple whose edge is blocked from Q costs slack ≥ 7. In C the blocker is always
+  sparsity. Lemma 13: Q8 minus any edge plus an alternate triple contains F₇. F and F+ are checked on all 118,969
+  connected classes up to 12 points. Internal audit: pass (PR 3495).
+- 2026-11-30: Notes 757-20 (`aprime/CONJB.md`, with the internal idea seat). The next layer of Conjecture B, in the
+  form F3: a connected slack-6 member of Q has at most two forced points. Contents: bridge lemma, circuit lemma, bounds
+  C0 and C1, and Theorems I to III. In a smallest F3 counterexample:
+  - the sparsity blocker leaves only (A) a saturated 9k + 2 point shape or (B) three used doors;
+  - the F₇ and Q8 blockers need at least 4 and 5 one-door links.
+
+  Case (A) is empty at 20 points (one-point extension of the (19,16,8) cell). Hand proofs. Internal audit: pass (PR 3801; Lemmas VX and ID not audited).
+- 2026-11-30: Notes 757-21 (`aprime/README.md`, Lemma 14, edge drop). Two forced points on a common edge give slack
+  ≥ 7: deleting that edge keeps τ, keeps both points forced, lowers slack by 1, and Lemma 9 applies. So in an F3
+  counterexample the forced points are pairwise non-adjacent, and **the adjacent sub-case of Conjecture B is closed**.
+  What is left of job (b) is Conjecture B proper. Checked on every co-edged forced pair in the connected classes up to
+  12 points (175,399 pairs, `edge_drop.py`); the bound 7 is sharp. Internal audit: pass (PR 3829).
+- 2026-11-30: Notes 757-22 (`aprime/CASEB.md`, with the internal idea seat). Case (B) of Theorem I:
+  - (B2) is dead and (B3) reduces to a tight family (B3′);
+  - in (B1), Pasch dies by sparsity across the hull (Lemma SP), and the star dies by replacement (REPLACE), except
+    for a tight family (S-a) and stars with collinear doors (S-b).
+  - Data up to 12 points: (B1) regimes II–IV are empty; regime (I) is stars only; (S-b) has no instance.
+  - Data at 20 points: no F3 counterexample with a degree-3 point v such that H+ − v is in Q.
+
+  Left: the tight families at 9k + 2 ≥ 29 points, plus (B1) and (S-b) beyond 12 points. Internal audit: pass (PR 3833; the six-point count is heuristic only).
+- 2026-11-30: Notes 757-23 (`aprime/JOBA.md`, with the internal idea seat). Job (a), the leafless case:
+  - Lemma EC: every edge of a smallest counterexample is critical.
+  - Lemma D2 (a degree-2 move) and D2-T (its triangle shape). On data a D2 move raises slack by exactly 1, and
+    leafless D2 expansions of slack-1 parents raise τ only when they produce a block (269,216 expansions up to 12
+    points; none from 17 points).
+  - Theorem CUT: with F3 below, a smallest T* counterexample has no ≤ 2-edge cut. So job (a) reduces to atoms; the
+    slack ≤ 1 atoms in the near-tight log stop at 14 points.
+  - Negative: small local replacements never gain structurally.
+
+  Internal audit: pass (PR 3848, at 984960036).
+- 2026-11-30: Notes 757-24 (`aprime/EDGE3.md`, with the internal idea seat). Lemma EDGE3: in a smallest T*
+  counterexample, an edge of three degree-2 points has τ(H) = τ(B) + 1 + t with t ∈ {1, 2}. At t = 1 the rest B is a
+  regime-(I) piece (s(B) = 5 + s(H)); at t = 2, 11 ≤ s(B) ≤ 14. Conditional on GAD, t = 1 forces a T7 star. Data: the
+  blocks match line by line; 3-edge-cut data for atoms of slack ≤ 2. Closes no case.
+
+  Internal audit: pass (PR 3851).
+- 2026-11-30: Notes 757-25 (`aprime/NEGATIVE.md`, with the internal idea seat). Negative results for job (a), each with a
+  witness: a 21-point slack-1 atom refutes "T*1" and "ATOM-GAP"; P4 needs 7m ≥ 6n (counting); MIX(3, 6) holds up to
+  11 points but fails on 30 Q8-free 17-point classes with 3 leaf-edges. Positive leftovers as data (CAP rehearsal,
+  FLEX checks). No new lemma.
+
+  Internal audit: pass (PR 3867).
+- 2026-12-01: Notes 757-26 (`aprime/STRUCTURE.md`). Assembles 757-16 to 757-24 into one conditional theorem: a
+  counterexample to T* least in (n, m) has n ≥ 29, is connected with no cut vertex, has every edge critical, satisfies
+  EDGE3, and if it has a leaf or a partition crossed by ≤ 2 edges then F3 fails on fewer points. So given F3, it is an
+  atom on ≥ 29 points. No new mathematics; not a proof of A′.
+
+  Internal audit: pass (PR 3870). That review also serves as the recorded audit of README Theorem 6 (757-16), which
+  had no recorded review on PR 3115.
+
+- 2026-12-01: Notes 757-27 (`aprime/GAD.md`). Partial results on Conjecture GAD (regime (I) of CASEB §8.3). Proved:
+  N = 3 is impossible and N = 4 is the star; the two-pair join has slack s − 4 (Lemma J). Under the unproved
+  hypothesis J-Q (the joins lie in Q), slack 4 is impossible for N = 5 and N = 6 (a hand reduction to blocks plus a
+  finite check, `gad_s4_blocks.py`), and slack 5 is narrowed (G4). GAD itself remains open. Also in this PR:
+  `f3_hunt.py`, an F3 counterexample hunt up to 30 points that found no hit (data only; about 165,000 webs over
+  300,000 steps; the 27-point slack-7 witness with 3 forced points is printed and rechecked by
+  `f3_witness_check.py`).
+
+  Internal audit: pass (PR 3879), fixes applied: G4 now assumes T* up to |R| + 4 explicitly; Lemma 8 citation and
+  the u-argument in G4.3 tightened. G5 (relaxation data) and `saturated_ladder.py` were added after the review and
+  are unaudited data.
+
+- 2026-12-01: Notes 757-28 (`aprime/STARS.md`). Star account: s = def + max over star partitions of Σ(4k − 9)
+  (exact), and its two-stage form for maximum degree ≤ 3. Lemma J-count (proved). Conjecture CO-OPT: in a connected
+  member of Q with slack ≤ 2, every set of pairwise non-adjacent points of degree ≥ 3 lies in a minimum
+  transversal. No failure on the near-tight classes to 19 points (22,544 non-trivial sets). Over all slacks to 12
+  points the first failure is at slack 6 (|I| = 2). This is a regularity statement, not a step to A′ by itself.
+  Idea credit: idea seat (on-call 39).
+
+  Internal audit: pass (PR 3887).
+
+- 2026-12-01: Notes 757-29 (`aprime/STARS.md` §6). Lemma CO-SHARP: a set of k ≥ 2 pairwise non-adjacent points
+  lying in no minimum transversal has degree sum ≤ 6k + s − 10 (one better than J-count), given T* below and Fact
+  P. It generalises the first bound of Lemma 11. Consequence: CO-OPT holds for triples at slack 0, and the slack-1/2
+  triple cases are cut down to degree sums 9 (s = 1) and 9 or 10 (s = 2), with M − I made of blocks plus non-block
+  parts of total slack 1 or 2. Data check on all classes up to 12 points: 0 violations.
+
+  Internal audit: pass (PR 3893).
+
+- 2026-12-01: Notes 757-30 (`aprime/GAD.md` §G6, `aprime/STARS.md` Lemma 2P). Lemma P3: three pendant edges on the
+  pairs of a regime-(I) piece give a connected member of Q with three forced points and slack s + 3, so s ≥ 4 by
+  Theorem 10 and F3 below, with no J-Q hypothesis. This proves the star part of GAD and narrows regime (I) to
+  s ∈ {4, 5}. Lemma 2P (idea seat): in a slack-1 member, any two edge-free pairs share a minimum transversal. CO-OPT
+  for triples at slack 1–2 parked.
+
+  Internal audit: pass (PR 3895), size-range wording added.
+
+- 2026-12-01: Notes 757-31 (`aprime/GAD.md` §G7). For slack 4 in regime (I): one join in Q already gives a
+  contradiction (G7a, with the existing finite check), and sparsity can block at most one join (G7b, by
+  submodularity and Lemma SP). So J-Q at slack 4 is needed only against F₇ and Q8 copies through the join point.
+  The F₇ blocker shape is recorded.
+
+  Internal audit: pass (PR 3917; G7a's finite check independently rechecked, 0 hits; two wording nits applied).
+- 2026-12-01: Notes 757-32 (`aprime/GAD.md` §G8, idea credit: the idea seat). The tripod R⁺⁺ = R + three pendant
+  edges z_i ∪ P_i + the edge z1z2z3 has τ + 2 and slack s − 5. For N ≥ 5 it lies in Q: sparsity needs exactly
+  Lemma SP; F₇ and Q8 cannot use the tripod edge. So regime (I) needs s ≥ 5, and at s = 5 the tripod is a 14-point
+  block. A finite check over the blocks (`gad_tripod_blocks.py`) shows that every edge of a block with three
+  degree-2 points has a star as its link pairs. So **regime (I) is the star only** in the hull setting. This is what
+  CASEB §10.4 needed GAD for. It also makes J-Q and the F₇/Q8 blockers of §G7 unnecessary.
+
+  Internal audit: pass (PR 3920; finite check rerun independently, T1/T2 also sanity-checked on all regime-(I)
+  gadgets up to 8 points; the bound s ≤ 5 is inherited from CASEB §8.3; nits applied).
+- 2026-12-01: Notes 757-33 (`aprime/GAD.md` §G9). The tripod on a regime-(I) star R is in Q exactly when the three
+  outer points x1x2x3 are not an edge of R. Without that edge, s(R) = 5 and R is a block minus an all-degree-2
+  edge. So s(R) = 4 needs x1x2x3 to be an edge. With collinear doors, that edge would make F₇ in L, so **(S-b) at
+  s(R) = 4 is dead**. At s(R) = 5, L contains a whole block with the door edge as its tripod edge.
+
+  Internal audit: pass (PR 3921; the F₇ characterisation was rechecked on all 272 star gadgets up to 8 points; one nit applied).
+- 2026-12-01: Notes 757-34 (`aprime/DOORS.md`, idea credit: the idea seat suggested the tripod here). The door
+  accounting of CONJB Parts II/III (F₇ and Q8 blockers, one-door links) is solved exactly by an integer-feasibility
+  check (`conjb_doorlp.py`) over all door sets and piece splits, using only proved per-piece constraints (leaf
+  gadgets, forced-point bounds, Lemma BR), plus hand proofs of the two headline cases.
+  - **Q8 with t = 5 links is dead**, with no new gadget.
+  - **F₇ with t = 4 links is dead** using the tripod. This needs H⁺ sparse, which is CONJB's convention that F₇ is
+    the only obstruction.
+  - At t = 5 and t = 6 only a single outside piece carrying all links survives. Its slack is 3 or 12 (F₇, t = 5),
+    one of 0–2, 8–11, 17–20 (F₇, t = 6), or 7 or 16 (Q8, t = 6).
+
+  Internal audit: pass (PR 3925; solver re-encoded independently in z3 with matching survivors and slacks; open-list
+  entry "F₇/Q8 copy with a sparsity circuit, P ⊆ S0" added; one wording fix applied).
+- 2026-12-01: Notes 757-34b (`aprime/DOORS.md` §6, idea credit: the idea seat, Lemma LG). The leaf-graph gadget
+  generalises the leaves and the tripod: any linear, sparse, maximum-degree-2 3-graph G on the leaves. It is added to
+  the exact check (`conjb_doorlp.py lg`). No further case dies. The F₇ t = 6 single-piece slacks narrow to
+  {1, 2, 10, 11, 19, 20}.
+
+  Internal audit: pass (PR 3929; Lemma LG rechecked by hand, leaf-graph counts 1/4/25/270 and all survivors and slacks reproduced by an independent re-encoding). The survivor-profile data (`conjb_doorlp_witness.py`) was rechecked in a second review; one wording fix applied (at F₇ t = 5, s = 12 not every link need be pair-forced).
+- 2026-12-01: Notes 757-34c (`aprime/DOORS.md` §7, idea credit: the idea seat, Lemmas MX1 and MX2, on-call 43). The
+  mixed case, an F₇/Q8 copy together with the sparsity circuit of H⁺ with P ⊆ S0: there are at least 3 circuit
+  links (MX1), and a tripod or LG gadget can fail sparsity only if every circuit link lies in a G-tight leaf set
+  (MX2). The exact check rerun with an unknown circuit set (`conjb_doorlp.py tripod mixed`, `lg mixed`) gives the
+  same survivors and slacks as the sparse case. So the one-door F₇/Q8 conclusions of 757-34/34b no longer assume H⁺
+  sparse when its circuit contains P. Data only, same PR: `conjb_caseA_anneal.py` (case (A) anneal; at 29 points
+  τ ≤ 11 found, 12 = 4k not reached; at 20 points 224 pairwise non-isomorphic τ = 8 circuits, structurally diverse).
+
+  Internal audit: pass (PR 3969; MX1 and MX2 rechecked, mixed rerun reproduced by an independent encoding, all anneal states rechecked: circuit, linear, F₇/Q8-free, stated τ, pairwise non-isomorphic).
+- 2026-12-01: Notes 757-34d (data and one refutation). (1) `aprime/DOORS.md` §8, LG+U (idea seat's suggestion):
+  gadgets with one or two extra new points, admitted only if no F₇/Q8 copy through them can exist for any R and any
+  choice of pairs (`conjb_doorlp_lgu.py`). Every single-piece survivor stays feasible at every slack. So the survivors
+  need the geometry of the pairs. (2) The idea seat's Conjecture M3 (9τ_X ≤ 3n + m + Σ_X (2d − 3)) is FALSE: a
+  17-point slack-2 member of Q with three pairwise non-adjacent leaves (`m3_check.py`). It holds on all 118,969
+  members up to 12 points. The leaf-weight-0 variant has no counterexample in the near-tight file up to 19 points or
+  in 135 leaf-merged hosts. M3 is the OUT form of MIX at w2 = 3, refuted on the same 30 classes in 757-25
+  (`NEGATIVE.md` §5); M3′ is recorded there as an open conjecture.
+
+  Internal audit: pass (PR 3989; LG+U survivor profiles rechecked with independent code, Γ counts and potential-copy
+  test matched; M3 violators confirmed and matched one-to-one with the MIX classes; two cosmetic nits, no effect).
+- 2026-12-01: Notes 757-35 (`aprime/GAD.md` §G10, finite check, a negative result). For the collinear-door stars
+  (S-b) at piece slack 5, no replacement gadget on the doors plus at most 10 new points (keeping the door edge and
+  the exact door profile) satisfies the value bound and the local Q conditions. Hand cases plus CP-SAT
+  (`conjb_sb_gadget.py`) and an exhaustive search over door-free parts up to isomorphism (`conjb_sb_replace.py`).
+  At 9 new points, 31 candidates have the right profile and value; all fail sparsity on a set holding all three
+  doors, by one edge. So a local exchange cannot remove (S-b); it needs the rest of L.
+
+  Internal audit: pass (PR 3991; hand cases and necessity of the local conditions checked; both scripts reread and
+  rerun; own brute force for P ≤ 5 agrees; fix applied: all small cases now also run exhaustively, since the (8, 3)
+  CP-SAT run is borderline at its time limit; nits on the edge cap and b = 0 applied).
+- 2026-12-01: Notes 757-36 (`aprime/GAD.md` §G11, a hand proof). **The collinear-door stars (S-b) are dead at piece
+  slack 5**, so at every slack (G9 did 4). The exact formula forces s(Z) = −1 on the hull circuit and
+  τ_Z(d_i, d_j) ≥ τ(Z) + 1 for each pair of doors. Then Y0 = Z − d1d2d3 has slack 7, and deleting the two other
+  edges at a pair of doors leaves a member of Q with slack −1, or else gives a too-small transversal through the
+  pair. This uses the hull side, as G10 said it must. Only (S-a) is left among the star cases.
+
+  Internal audit: pass (PR 3994; Step 1 rechecked against CONJB's exact formula and C0, Y0 ∈ Q via the unique
+  circuit, pair argument checked; nit applied: why W has c − 1 points, by Lemma CI).
+- 2026-12-01: Notes 757-37 (`aprime/GAD.md` §G12, a hand proof plus a data check; idea credit: the idea seat chose
+  (S-a) and suggested deleting door edges on the hull side). **The star family (S-a) is dead.** Lemma D2: if the
+  three doors of the hull circuit Z are not collinear, some pair has a_ij ≥ −8 (delete the two doors and their
+  edges, then apply (S1); when all three pairs share edges, the third door becomes isolated). A regime-(I) piece
+  needs a_ij ≤ −5 − s(R) for every pair, so s(R) ≤ 3, while (S-a) has s(R) = 4. Data: 5,740 circuits up to 11
+  points, no exception (`gad_d2_check.py`). With 757-33 and 757-36, no star case is left.
+
+  Internal audit: pass (PR 3995; D2 checked by hand and the data rerun; wording fix applied: the twelve circuits
+  with a pair at −10 have W_ij ≅ F₇ and lie outside the setting, so "every pair ≥ −8" is open, not refuted).
+- 2026-12-01: Notes 757-38 (`aprime/GAD.md` §G13, a hand proof; idea credit: the idea seat checked the profile and
+  gave the count). **The tight family (B3′) is dead.** For D'' = {d1, d3} both links are covered, so the exact formula
+  gives a_13 ≤ −10. Deleting d1, d3 and their k ≥ 3 edges from the hull circuit leaves a member of Q, so
+  a_13 ≥ s(W) + k − 12 ≥ −9. Of the tight families of Theorem I, only (A) is left.
+
+  Internal audit: pass (PR 3996; profile and direct count rechecked, W ∈ Q and the arithmetic checked; independent
+  data: in all 5,352 F₇/Q8-free circuits with three doors up to 11 points every door pair has a_ij ≥ −6; optional
+  nit applied).
+- 2026-12-01: Notes 757-39 (`aprime/DOORS.md` §9, data with proved constraints; idea credit: the idea seat chose
+  two-door links). The F₇/Q8 door accounting with two-door links {p, q, y} (`conjb_doorlp2.py`): pendant-edge
+  gadget at y (weight 7), Lemma BR(b) for one-link pieces, and a new Fact P constraint (a slack-0 piece has
+  c(U) = 0 for |U| ≤ 2). Of 1,159 F₇ and 1,865 Q8 placements with at least one two-door link, 14 and 6 survive, and
+  every survivor is a single piece through all six doors. Tripod/LG and the mixed case are not yet applied.
+
+  Internal audit: pass (PR 3997; all constraints checked by hand; counts and the 20 survivors reproduced by an
+  independent encoding; the boundary case n(R_V) + 1 = |L| checked to change nothing; nit applied).
+- 2026-12-01: Notes 757-40 (`aprime/GAD.md` §G14, a finite accounting check). **Case (B1) of Theorem I is dead**,
+  in all regimes and for every hull size. Hull constraints (C0, C1, the pair counts of G11–G13, Lemma D2) and piece constraints
+  ((c), (V), (FP), the tripod for collinear doors) leave no profile (`gad_b1_acct.py`, plain enumeration). New
+  Lemma OUT: in R_V, the pair of a link k outside V is forced when every cover through it costs more than c(V). It
+  kills the last non-collinear profile (s = 7, all pairs forced). At c = 14 (C1 relaxed to −4) one profile is
+  left, and it needs Z − d to be a block at every door; `gad_b1_c14.py` shows no such circuit exists over the ten
+  blocks. This replaces the 12-point data for regimes II–IV.
+
+  Internal audit: pass (PR 3999; hull and piece constraints checked against their sources, Lemma OUT proved,
+  independent enumeration matches all counts incl. c = 14; fix applied: tripod in Q argued for every pair shape).
+- 2026-12-01: Notes 757-41 (`aprime/DOORS.md` §10). **Lemma CG**: with a single outside piece and t links,
+  s(R) ≡ −2 − W(F) − t (mod 9), because every term of the exact formula is congruent to W(F) + s + t and the maximum
+  is exactly −2. This removes the F₇ t = 6 slacks 1, 10, 19, so what is left is F₇ t = 5 {3, 12}, F₇ t = 6 {2, 11, 20}
+  and Q8 {7, 16}. Data: sub-webs R + links + part of L[P] = F − efx (in Q by heredity), with X forced in L, kill nothing
+  beyond CG at any position of efx (`conjb_doorlp_sub.py`). Realisation test R-1 (data, necessary conditions only; `conjb_r1_realise.py`): no Q8-free
+  slack-1/2 class in the near-tight list (connected, slack 2 up to 17 points, slack 1 up to 19) carries six pairs
+  meeting the hull conditions for F₇ t = 6. Idea credit: the internal idea seat proposed sub-webs and R-1.
+
+  Internal audit: pass (PR 4005; CG proof checked, incl. the mixed case; sub-web and R-1 runs reproduced, R-1
+  independently re-implemented on all classes up to 12 points; fix applied: full sub-web log regenerated).
+- 2026-12-01: Notes 757-42 (`aprime/DOORS.md` §11, data only, necessary conditions). Realisation tests for every
+  smallest single-piece survivor: R-2 (hard triples of pairs get rarer as slack-2 webs grow: ≤ 4 among six pairs from
+  15 points on), R-3 (disconnected R: block + slack-2 / slack-1 class, two slack-1 classes, all ≤ 10-point
+  components: no hits), R-4 (all 118,969 classes up to 12 points: no web carries the pairs for F₇ t = 5 at s = 3 or Q8
+  at s = 7). Recorded as Conjecture HT and siblings. Idea credit: the internal idea seat proposed R-2 to R-4.
+
+  Internal audit: pass (PR 4013; R-2, R-3 and the R-1 refactor rerun exactly, R-4 rerun up to 11 points; all data or conjecture, labelled as such).
+- 2026-12-01: Notes 757-43 (`aprime/DOORS.md` §12). **Lemma K2: caveat (K2) of CONJB never fails.** If H⁺ − v were a
+  union of b blocks, sparsity of L lets each block take at most two edges at v, Hall plus Fact P cover all edges at v
+  with block minimum transversals, so τ(H⁺) = 6b and s(H⁺) > 0. Hence (Lemma XD) points of X have degree ≤ 3 in H⁺.
+  Mixed F₇/Q8 obstructions: of the 35 shapes of two copies through efx (`conjb_mixed_cores.py`), 31 put degree ≥ 4 on
+  an efx point and die by XD; of the four left, the two 10-point cores die by Lemma V at a degree-4 point lying in
+  every obstruction (no third copy fits, `conjb_mixed_four.py`); the 9-point Q8+Q8 core dies by door accounting with
+  the pair caps of Lemma V2 (`conjb_mixed_q8q8.py`). Left: the F₇+F₇ core on 11 points.
+
+  Internal audit: pass (PR 4027; K2 and XD checked line by line, the 114 labelled unions and 4 classes reproduced by an
+  independent enumeration, the degree-4 kill confirmed on all 96 labelled 10-point unions; the q8q8 forced count was
+  then tightened to one point per door, same result).
+- 2026-12-02: Notes 757-44 (`aprime/DOORS.md` §13–§14). **Lemma MX3:** if H⁺ has one F₇/Q8 copy on P and its
+  sparsity circuit on S0 with P ⊄ S0, then P ∩ S0 = X, the copy is an F₇ with efx off its centre, X is saturated
+  (degree 3: two copy edges and one circuit edge), and S0 − X is tight. Data: door accounting with links bundled per
+  door (`conjb_mixed_f7f7.py`, `conjb_mixed_copycirc.py`; exact formula, (V) in real-door and small leaf form, sub-webs
+  of L, point deletions with the exact τ drop) leaves survivors for the 11-point F₇+F₇ core (sparse and circuit
+  cases) and for copy + circuit with P ⊄ S0. Both cases stay open. An earlier "infeasible" came from a script bug
+  (a variable overwritten); the in-house Auditor caught it and the claim was withdrawn before merge. Idea credit: the
+  internal idea seat proposed the sub-web families and the (MT) dichotomy.
+
+  Internal audit: pass (PR 4029 re-review; MX3 checked line by line and by an independent enumeration, the degree cap
+  via {x, d} confirmed, the copycirc survivor reproduced; the first version's kill claims were withdrawn after the
+  Auditor found the overwritten minimum).
+- 2026-12-02: Notes 757-45 (`aprime/DOORS.md` §15, data). Hard-triple census on the slack-2 classes (15, 17 points;
+  idea seat's HT-1/2/4, `conjb_ht_census.py`): shapes (prism 10,202, F₇-minus-a-line 3,832, other 1,404 at 17 points),
+  every hard triple lies in a set Y with e[Y] − |Y| ≥ −3 and |Y| ≤ 10, and hard triples sharing two pairs share that
+  set, so the idea seat's band argument is dead as stated. The 11-point F₇+F₇ core with 14-point blocks split off
+  (sparse case): s = 0 dies, s ≥ 1 survives; still open.
+
+  Internal audit: pass (PR 4033; all three census logs reproduced, an independent count agrees, s = 0 and the s = 4
+  survivor confirmed).
+- 2026-12-02: Notes 757-46. `aprime/README.md` open-items list consolidated: one place that says what of the F3
+  attack is closed (with PRs) and what is left, each open item with what was tried and why it stopped. Data: point
+  deletions with the exact τ drop added to the single-copy accounting kill none of the 35 F₇ and 6 Q8 cases
+  (`conjb_doorlp_del.py`). `DOORS.md` §15: the free-block-links step now covers links that straddle two blocks (Hall
+  with capacity 2, as in Lemma K2), following the Auditor's caveat.
+  `DOORS.md` §16, Lemma B0: in the copy + circuit case (§14) the outside has slack s ≥ 1. At s = 0 the outside is a
+  union of blocks, S1 sits in one block B, links inside P ∪ W number at most 2|W| + [B ∈ W], and Hall (capacity 3 at
+  B, 2 elsewhere) gives B exactly the three X pair demands; no block has a hard set of three pair demands
+  (`conjb_block_demands.py`), so every C is 0 and D = ∅ breaks the exact formula. Model check:
+  `results/conjb_mixed_copycirc_blocks0.log`.
+  `DOORS.md` §17, Lemma BP: in the same case, if no link joins a block to a non-block piece, the outside has no
+  blocks (delete all blocks: τ drops by exactly 6 per block, so L minus the blocks has slack 6 − (links to blocks)
+  with e, f, x forced, and (S2) forces that number to 0). Data: the per-piece cost bounds alone leave survivors at
+  s = 1, 2, 3 (`results/conjb_mixed_copycirc_pieces.log`).
+
+  Internal audit: pass (PR 4034; §15 Hall fix, Lemma B0 and Lemma BP checked, runs reproduced; two wording fixes applied).
+
+- 2026-12-02: Notes 757-47 (data). `aprime/DOORS.md` §18: realisation test for the copy + circuit case with one
+  outside piece (`conjb_copycirc_realise.py`, log `results/conjb_copycirc_realise_10.log`). Exact formulas for H⁺ and
+  L, forced 1, 3, 5, (V) and linearity rule out 22 of 35 door patterns at s = 1 (t = 7) and 3 of 20 at s = 2 (t = 6)
+  for any piece; no realisation on connected slack-1 (6) or slack-2 (73) classes up to 10 points. Evidence only.
+
+  Internal audit: pass (PR 4040; logs reproduced, bounds-only counts checked independently; L-formula wording fixed).
+
+- 2026-12-02: Notes 757-48. `aprime/DOORS.md` §19, Lemma BP2: in the sparse 11-point F₇+F₇ core, if no link joins a
+  block to a non-block piece, the outside has no blocks; and every block meeting a link carries at least 3 links. Same
+  proof as Lemma BP (§17), with the count λ(W) ≤ 2|W| of §15. The circuit case of the core is not covered.
+
+  Internal audit: pass (PR 4048; sparsity count, Hall step and slack bookkeeping checked; no fixes).
+
+- 2026-12-02: Notes 757-49. `aprime/DOORS.md` §20, Lemma SZ (count from the idea seat, made exact): with one
+  connected outside piece N and no blocks, the link count against sparsity (t ≤ n − e + 1 for copy + circuit, t ≤ n − e
+  for the sparse F₇+F₇ core) plus Henning–Yeo Theorem 6 (17τ ≤ 4n + 4e) give n ≥ (19k − 17s)/4: at least 25 / 16 points
+  (copy + circuit, s = 1 / 2) and 39 / 30 / 21 / 12 (core, s = 1..4). This also shows the §18 test up to 10 points
+  was vacuous (stated in §20).
+
+  Internal audit: pass (PR 4051; §20, README rewrite and ledger checked; two optional wording nits applied).
+
+- 2026-12-02: Notes 757-50 (data). `aprime/ATOM3.md`: a CUT2-style profile analysis of 3-edge cuts in a smallest T*
+  counterexample (`atom3_profiles.py`, `atom3_census.py`, `atom3_phi.py`; logs `results/atom3_*.log`). 9,934 profiles
+  survive the local lemmas. A census of profiles realised by small sides (7,283 classes) leaves 474 survivors if
+  unrealised profiles need slack ≥ 8, and 160 (all at s(H) = 0) if they are impossible. So 3-edge cuts reduce to F3-type
+  "high cost needs high slack" statements. Not a proof.
+
+  Internal audit: pass (PR 4056; wording fixes applied: "reduces to", s(H) = −1 with G0, limits on representative deletion and the UNSEEN cap, census command logged).
+- 2026-12-02: Notes 757-51 (hand argument). `aprime/ATOM3.md` §5, Lemma STAR3: the 160 survivors above are a single
+  profile pair (the EDGE3 shape, a pencil across the cut). A disconnected gadget G0 (slack 4) that the census missed
+  moves them to s(H) = −1. Swapping either side for its gadget (G0 or a single edge) shows that a smallest T*
+  counterexample with this cut has s ≥ −1 and is either an EDGE3 configuration or a 14-point block with one piece blown
+  up. Checks in `atom3_star.py` (log `results/atom3_star.log`).
+
+  Internal audit: pass (PR 4056; checked by hand, block fact re-run independently; note that blocks.py holds ten sets, MT ≅ S5).
+- 2026-12-02: Notes 757-52 (hand argument plus block check). `aprime/ATOM3.md` §6, Lemma STAR3+: in the blown-up-block
+  cases of STAR3, H keeps a second edge of three degree-2 points (EDGE3 again), except blow-ups of the single
+  all-degree-2 edge of S5 (≅ MT) or S8. Check: `atom3_star.py` (log `results/atom3_star.log`).
+
+  Internal audit: pass (PR 4126; pencil clause added; block list re-derived independently).
+- 2026-12-02: Notes 757-53 (hand argument, uses F3). `aprime/ATOM3.md` §7, Lemma BLOW: case (B1) of STAR3 (a block
+  with its all-degree-2 edge g blown up into a slack-1 piece K ≠ g) is impossible for every block. Steps: deleting two
+  of g's points bounds their degree sum by 4 (Fact P routing); the B/K′ cut formula forces each to have exactly one
+  more edge; the three outer pairs are then forced in K′ at slack 6, against F3. So STAR3's leftover is EDGE3 alone.
+
+  Internal audit: pass (PR 4154; all four steps checked by hand; K′ keeps isolated points, wording fixed).
+- 2026-12-02: Notes 757-54 (hand argument, uses F3). `aprime/ATOM3.md` §8. GAD's tripod proof (G8) does not transfer to
+  EDGE3 in an atom, because the tripod web is H itself. Lemma E4: in the star leftover with s(H) = −1, H is a slack-7 web
+  M′ with forced triple a, b, c, plus a 7-point gadget (triangle x1x2a, x1x3b, x2x3c, pencil, g). Either two of a, b, c
+  are adjacent, or M′ + abc ∉ Q: Conjecture B at equality. On the way: PAIR-E holds under F3 (Lemmas 11, 12). The case
+  s(H) = 0 is open.
+
+  Internal audit: pass (PR 4164; all five steps checked by hand; Reading now says an equality characterisation of Conjecture B is needed, not B itself; regime (I) defined).
+- 2026-12-02: Notes 757-55 (hand argument). `aprime/ATOM3.md` §9: EDGE3 star case at s(H) = 0. With hub degree 2 it is
+  impossible (Fact P routing, else a 1-edge cut or n = 18). With hub degree 0, the key step (the other two x's are
+  forced in M − x_i, then Lemmas 9 and 14) gives d_i ≤ 2, or ≤ 1 when the other two share an edge. That kills a
+  triangle or two edges among the x's. What is left is hub degree 1, and hub degree 0 with at most one edge among the
+  x's (forced structures at slack 5 to 8).
+
+  Internal audit: pass (PR 4181; wording nits applied: split y-pair is still a 1-edge cut, Δ = 0 excluded).
+- 2026-12-02: Notes 757-56 (reformulation and data, no proof). `aprime/ATOM3.md` §10: in the EDGE3 star case at
+  s(H) = 0 with hub degree 1, this is exactly the block case (11 of 12 block edges). It suffices that HT5 holds: every
+  connected slack-1 web with points x1, x2, x3, p, q of the stated kind has at most 24 points. Facts from the idea seat
+  (EC on ypq, M connected, PAIR-E in M under F3) are included. Data: up to 11 points the only such webs are 10-point
+  block remnants (`atom3_hub1.py`, `atom3_ht5.py`).
+
+  Internal audit: pass as a reformulation (PR 4190; "equivalent" corrected to "suffices", HT5′ noted, usage check added).
+- 2026-12-02: Notes 757-57 (data and a sharper target, no proof). `aprime/ATOM3.md` §11: on the slack-1 cells of the
+  near-tight catalogue, HT5 webs exist at 12 and 19 points (not only 10-point block remnants), but in all 219 such
+  configurations the five points lie in a 12-point tight set, so adding the EDGE3 gadget breaks sparsity
+  (`atom3_ht5_sparse.py`). For an HT5 web the gadget always gives s(H) = 0, so the hub-degree-1 case needs an HT5 web
+  whose extension is in Q and is an atom, on ≥ 29 points. New target HT5″: on ≥ 25 points every HT5 configuration lies
+  in a tight set. Data stops at 19 points; the 12-point cases are trivially tight.
+
+  Internal audit: pass as data plus a sharper target (PR 4193; heading softened, MONO-BAD side check marked unaudited,
+  ledger matched to §11). Revised in 757-60: counts now include Q8-free MONO-BAD classes
+  (12 points: 87 classes, 187 configurations; conclusion unchanged).
+- 2026-12-02: Notes 757-60 (data only). `aprime/ATOM3.md` §12: over the slack-2 cells of the near-tight catalogue
+  (7,346 Q8-free connected classes up to 17 points, realisable or not), the §9(b) residue triples (pairwise in no common minimum transversal,
+  each in one, not an edge) occur exactly once: a 10-point class with e2 = 1, degrees (1, 2, 2), whose gadget extension
+  is a 14-point block (isomorphic to S1). No e2 = 0 triple. Connected classes only; data stops at 17 points (`atom3_res9.py`). Also widens 757-57's data to all Q8-free classes.
+
+  Internal audit: pass as data (PR 4202; REAL filter dropped in both scripts, renumbered from 757-59).
+- 2026-12-03: Notes 757-65 (data only). `aprime/ATOM3.md` §11 addendum: in all 32 HT5 configurations at 19 points the
+  12-point tight set holding the five points is a slack-1 (12,10,5) web joined to the rest of M by exactly 2 edges, so
+  the extension H also has a 2-edge cut and is not an atom (`atom3_ht5_cut.py`). Any ≤ 2-edge cut of M with all five
+  points on one side carries over to H. The 12-point examples fail only the tight-set condition.
+
+  Internal audit: pass as data (PR 4219; wording fixed: 19-point examples fail both, 12-point ones the tight-set one).
