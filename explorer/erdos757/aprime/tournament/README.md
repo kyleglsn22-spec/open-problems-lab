@@ -103,6 +103,9 @@ Survivors, in the critic's order:
    a patch. Together they would replace the sparsity statement HT5″ by a statement about M alone, where deletion
    and induction are allowed. Evidence: 32 of 32 configurations at 19 points, 372 of 1,088 at 21 points, no
    failure. All evidence is one family (12-point kernel plus a (7,6,3) or (9,9,4) patch).
+   Gap noted by the HT5″ owner after hand-checking the lemma: PATCH ends with "H − Y is a block plus other
+   blocks", not yet with a contradiction. One still needs that an atom on ≥ 29 points cannot be blocks plus a
+   self-covering patch Y with τ(H) = Στ(blocks) + |I|.
 2. **X4, A′ with rank.** 9τ ≤ 3n + 2m − r(H) for every linear F₇/Q8-free 3-graph, with no sparsity assumption
    (a dependent edge weighs 2). On Q it is A′; at one dependent edge it is Conjecture B's sparsity case and
    "case (A) is empty". New equality cases: a 9-point circuit and four cubic 13-point configurations.
