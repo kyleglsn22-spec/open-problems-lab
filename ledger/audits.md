@@ -2780,3 +2780,8 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 | 2026-12-03 | 757-71 | PR 4580 | ATOM3 §13: union rule, T3, MERGE3, LC, HT5 shape data | PASS (proofs check; T3 needs E_x ≥ 3 justified; script rerun identical; §13.5 tallies match) |
 | 2026-12-03 | #64 n=60 partial | PR 4572 | c02 u0 p34 complete; p32/p44/p46 partial | PASS (closes only #4539; done slice 32 rerun identical) |
 | 2026-12-03 | #64 n=60 partial | PR 4574 | c02 u0 p36–p40 complete, p42 partial | PASS (closes only #4540–#4542; slice 37 rerun identical) |
+| 2026-12-03 | #64 n=60 partial | PR 4573 | c02 u0 p16–p22 ckpt partials | PASS (closes nothing; ckpt slice 0 of p16 rerun identical) |
+| 2026-12-03 | BF-9 | PR 4582 | C4-free 20×20 with ≥95 ones embeds in PG(2,4) (Lemmas 1–5) | PASS (hand proof checked line by line; Lemma 2 bound recomputed; both 95-configurations built in PG(2,4) and checked) |
+| 2026-12-03 | 757 tournament | PR 4584 | idea tournament: Lemma PATCH, LOC(1,1) counterexamples, 11-pt CONF witness, README tables | PASS (PATCH correct with disconnected-Z fix; f1/verify11 reruns identical + aprime_core cross-check; tables match) |
+| 2026-12-03 | BF-9 Case II | PR 4583 | pinned-SAT set-up, pg.py group/stabiliser reruns, parity fact; negative note | PASS |
+| 2026-12-03 | 757-71 | PR 4585 | CASEA LOC(1,1) false at 38 pts: rerun identical + independent Tutte-rank/circuit check | PASS |
