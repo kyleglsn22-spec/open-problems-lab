@@ -1,0 +1,2 @@
+(a)+(b+) triangles: [('b+ pairs', 1659), ((11, 'a+b+ triangle', 'c', 'ROT'), 1), ((11, 'a+b+ triangle', 'not c', 'ROT'), 171), ((11, 'a+b+ triangle', 'not c', 'noROT'), 923), ((9, 'a+b+ triangle', 'not c', 'ROT'), 6), ((9, 'a+b+ triangle', 'not c', 'noROT'), 17)]
+(a)+(c) only: [((11, 'ROT'), 1)]
