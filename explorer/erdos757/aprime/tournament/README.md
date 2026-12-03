@@ -149,3 +149,14 @@ Hand X9 to the HT5″ work: (1) audit Lemma PATCH with the disconnected-Z case f
 `critic-work/patch21.py` over all 25,589 classes of the (21,19,9) cell, about 1.5 core-hours, where one
 configuration with no patch refutes PATCH-HT5; (3) build HT5 webs at 23 to 28 points outside the one family seen
 so far and run the same test.
+
+## Follow-up (2026-12-03, later the same day)
+
+- PATCH-HT5 was run on the whole (21,19,9) cell by the seat that owns HT5″: all 1,088 HT5 configurations have a
+  cheap patch, always of type (9, 9, 4). After a proof attempt the same seat judged PATCH-HT5 to be closer to a
+  restatement than a reduction: in a least counterexample Lemma 0 already gives 9|I| ≥ 3|Y| + e(Y) for every
+  self-covering (Y, I), so PATCH-HT5 amounts to "HT5″ plus the rest covers itself". The tight-set calculus from the
+  same proposal is being kept. So this run's top-ranked "actionable" item passed its test but has not yet moved the
+  wall; "actionable" as scored by the critic is not the same as progress.
+- A second run of the same experiment, on the box-free cube, is in
+  [`../../../box-free/tournament/README.md`](../../../box-free/tournament/README.md), with a comparison of both runs.
