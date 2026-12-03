@@ -1207,7 +1207,7 @@ Words we use:
   Internal audit: pass (an independent enumeration matched every count). Proof: PR #3999,
   [GAD.md §G14](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/aprime/GAD.md),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-757.md).
-- **2026-12-03, about 9:40 PM ET (Dec 2). A two-species population model with 7 small cycles around one equilibrium (planar cubic Kolmogorov systems, M_K(3) ≥ 7).**
+- **2026-12-02, about 9:40 PM ET. A two-species population model with 7 small cycles around one equilibrium (planar cubic Kolmogorov systems, M_K(3) ≥ 7).**
   For x' = xP(x,y), y' = yQ(x,y) with P and Q quadratic, the record number of small limit cycles around one positive
   equilibrium was 6 (Lloyd, Pearson, Sáez and Szántó 2002; a second example in Carvalho, da Cruz and Gouveia,
   arXiv 2304.05111). We give two systems with a weak focus of order 7 whose first six focus quantities are independent,
