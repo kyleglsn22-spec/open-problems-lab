@@ -1,0 +1,1 @@
+q=3 variant=b result=UNSAT time=5.1s (see z95b.py)
