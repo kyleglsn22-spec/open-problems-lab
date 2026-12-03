@@ -42,6 +42,9 @@ Key: seat A wrote Y2, Y7, Y10, Y13; seat B wrote Y3, Y6, Y9, Y11; seat C wrote Y
 
 Critic: 270k tokens, 32 minutes, 35 tool calls.
 
+Cost rows give the tokens, wall-clock minutes and tool calls recorded by the harness for each seat, in both runs.
+The seats' own "time spent" estimates at the end of their files are larger and are not used.
+
 | | Tournament (A + B + critic) | Baseline (C alone) |
 |---|---|---|
 | Proposals | 8 | 5 |
@@ -106,7 +109,10 @@ that choose their own effort, and a control that is a fresh seat and not the lab
 3. **Y2 (seat A): an explicit box-free 20 × 20 × 3 stack with N = 80 constant cells (S₃ = 560).** File
    `seat-scripts/a/stack80.txt`, built by `affine80.py`; six slot sizes 92, 96, 92, 96, 92, 92; verified three
    times independently (seat, critic, and a brute-force check when this note was written). The previous best in
-   the lab's notes was N ≈ 48 to 54; cap 19 by the triple route needs N ≤ 84. Lemma: if 16 rows are full in all
+   the lab's notes was N ≈ 48 to 54; cap 19 by the triple route needs N ≤ 84. The slice weights are 196, 200, 200,
+   so one slice is not balanced. The triple bound does not assume balanced slices, so the stack does count
+   against the N ≤ 84 target, but the Case II SAT set-up in `../stability/case2.py` fixes 200 ones per slice and
+   would not see it. Lemma: if 16 rows are full in all
    six slots and the six affine planes share their parallel classes, then N ≤ 80. Conjecture A: the same without
    the shared-classes hypothesis (no failure on 344 sampled stacks with different planes).
 4. **Y7 (seat A, closed by the critic):** no Case II stack is invariant under a fixed-point-free order-5

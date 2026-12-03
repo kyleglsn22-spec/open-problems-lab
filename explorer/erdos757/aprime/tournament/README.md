@@ -153,7 +153,7 @@ so far and run the same test.
 ## Follow-up (2026-12-03, later the same day)
 
 - PATCH-HT5 was run on the whole (21,19,9) cell by the seat that owns HT5″: all 1,088 HT5 configurations have a
-  cheap patch, always of type (9, 9, 4). After a proof attempt the same seat judged PATCH-HT5 to be closer to a
+  cheap patch, always of type (9, 9, 4). (That full run is PR 4587 and was still under audit when this was written.) After a proof attempt the same seat judged PATCH-HT5 to be closer to a
   restatement than a reduction: in a least counterexample Lemma 0 already gives 9|I| ≥ 3|Y| + e(Y) for every
   self-covering (Y, I), so PATCH-HT5 amounts to "HT5″ plus the rest covers itself". The tight-set calculus from the
   same proposal is being kept. So this run's top-ranked "actionable" item passed its test but has not yet moved the
