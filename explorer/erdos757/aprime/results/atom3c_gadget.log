@@ -1,0 +1,10 @@
+residue (i) gadget, p = 4 new points: hits = 0
+residue (i) gadget, p = 5 new points: hits = 0
+residue (i) gadget, p = 6 new points: hits = 0
+pencil gadget, p = 1 new points: hits = 0
+pencil gadget, p = 2 new points: hits = 0
+pencil gadget, p = 3 new points: hits = 0
+
+real	0m51.109s
+user	0m51.025s
+sys	0m0.004s
