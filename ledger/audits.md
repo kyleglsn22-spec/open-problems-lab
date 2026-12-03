@@ -2760,3 +2760,23 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 | 2026-12-03 | #64 n=60 logs | PR 4555 | c11 parts (16 task logs) | PASS (names/params/30:64 cut match issues; one slice rerun identical) |
 | 2026-12-03 | #64 n=64 c172 | PR 4556 | complete chunk log | PASS (params/coverage match issue; one unit rerun identical, 69,174 nodes) |
 | 2026-12-03 | #64 n=64 c363 | PR 4529 | complete chunk log | PASS (params/coverage match issue; one unit rerun identical, 72,199 nodes) |
+| 2026-12-03 | #64 n=60 logs | PR 4559 | c02 u0 parts (4 task logs, 30:64) | PASS (names/params/30:64 cut match new issues; one slice rerun identical) |
+| 2026-12-03 | #64 n=60 logs | PR 4560 | c02 u0 parts (4 task logs, 30:64) | PASS (names/params/30:64 cut match new issues; one slice rerun identical) |
+| 2026-12-03 | 757-70 | PR 4567 | ATOM3C §10: exact τ condition, Lemmas C10, C11, rotating-triangle data | PASS on hand arguments (fixes: (c)⇔τ(K)=t+2 needs (a)+T*; '5 of 7' is 7 of 7; 177/940 not reproduced, own count 189/1,066 +1 passing) |
+| 2026-12-03 | 757 shape (α) | PR 4563 | slack-5 cells 18–22 pts: (18,14,7) full, (21,14,8), (19,11,7), (22,11,8) | PASS (data; cells regenerated with identical counts, full rescan identical, fast=slow checked; (20,17,8), (22,20,9) open) |
+| 2026-12-03 | #64 n=64 c26 | PR 4569 | piece h23, 4 units | PASS (params/coverage match #2288; no rerun: unit > 1.5 h) |
+| 2026-12-03 | #64 n=60 logs | PR 4557 | c11 parts (8 task logs) | PASS (names/params/30:64 cut match issues; one slice rerun identical) |
+| 2026-12-03 | #64 n=60 logs | PR 4565 | c02 u0 parts 24–31 (4 task logs, 30:64) | PASS (names/params/30:64 cut match #4534–#4537; one slice rerun identical) |
+| 2026-12-03 | #64 n=64 partials | PR 4570 | c26 h24, h25, h29 partial | PASS (params/ranges ok, valid ckpt slices, closes nothing) |
+| 2026-12-03 | #64 n=64 partials | PR 4575 | c26 h19–h22 (h22 complete) | PASS (closes only #2287; h19–h21 partial left open) |
+| 2026-12-03 | #64 n=64 partial | PR 4576 | c435 ckpt slices 0–14 | PASS (partial, closes nothing) |
+| 2026-12-03 | QUEUE | PR 4579 | n=60 wind-down: lab seats stop, helper seat takes c02 u0 + #4235 | PASS (coverage.py 60 on main: 42 missing = shard 198 ×40 + 221 ×2, 0 clashes) |
+| 2026-12-03 | #64 n=60 logs | PR 4566 | c02 u0 parts 8–15 (4 task logs, 30:64) | PASS (cut matches issues; slice 11 rerun identical) |
+| 2026-12-03 | #64 n=64 c138 | PR 4564 | complete chunk log | PASS (params/coverage ok; unit rerun identical, 73,605 nodes) |
+| 2026-12-03 | 757 shape (β) | PR 4578 | slack-2 cells ≤20 pts; (19,17,8) classes 0–79,999 only | PASS (data, partial; all cells regenerated identically, every CELLFILE line reproduced; 19-pt 80,000+ open) |
+| 2026-12-03 | #64 n=60 partial | PR 4571 | c02 u0 p54 complete, p48 partial | PASS (closes only #4549; done slice 48 rerun identical) |
+| 2026-12-03 | #64 n=60 logs | PR 4568 | c41 u0 slices 2–3 (#4235) | PASS (slice 2 rerun identical, 233,925 nodes; matches PR 4501 partial) |
+| 2026-12-03 | 757 slack-7 | PR 4577 | status of (16,13,6), (18,16,7), (19,13,7); engine_sort.py | PASS as status only; (19,13,7)=515,787 likely incomplete (d=7 branch in=1 nodes=0; stock rerun OOM at 13.8 GB); pipefail bug found and fixed |
+| 2026-12-03 | 757-71 | PR 4580 | ATOM3 §13: union rule, T3, MERGE3, LC, HT5 shape data | PASS (proofs check; T3 needs E_x ≥ 3 justified; script rerun identical; §13.5 tallies match) |
+| 2026-12-03 | #64 n=60 partial | PR 4572 | c02 u0 p34 complete; p32/p44/p46 partial | PASS (closes only #4539; done slice 32 rerun identical) |
+| 2026-12-03 | #64 n=60 partial | PR 4574 | c02 u0 p36–p40 complete, p42 partial | PASS (closes only #4540–#4542; slice 37 rerun identical) |
