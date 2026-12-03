@@ -1,0 +1,6 @@
+v 12 samples 20000 distinct(inv) 226 bound 5 time 27
+  f7=False q8=False tau=4 : 39
+  f7=False q8=False tau=5 : 167
+  f7=False q8=True tau=4 : 3
+  f7=False q8=True tau=5 : 2
+  f7=True q8=False tau=5 : 15

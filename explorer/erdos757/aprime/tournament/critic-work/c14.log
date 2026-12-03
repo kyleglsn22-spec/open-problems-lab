@@ -1,0 +1,8 @@
+v 14 samples 40000 distinct(inv) 16865 bound 6 time 81
+  f7=False q8=False tau=5 : 13025
+  f7=False q8=False tau=6 : 3361
+  f7=False q8=True tau=5 : 56
+  f7=False q8=True tau=6 : 5
+  f7=True q8=False tau=5 : 141
+  f7=True q8=False tau=6 : 276
+  f7=True q8=True tau=6 : 1
