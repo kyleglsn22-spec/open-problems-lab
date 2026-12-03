@@ -482,3 +482,97 @@ search does not impose the degree or e2 conditions, so it is broader than the re
 **Limits.** The catalogue lists connected classes only, while M may be disconnected (up to three components, one per
 pencil edge). The data stops at 17 points, and the residues concern M on at least 25 points. It supports the guess
 that both residues are block-only, but proves nothing for large M.
+
+## 13. HT5″ as a proof problem: what a proof must look like, three partial lemmas, shape data (757-71, hand arguments, unaudited)
+
+Status: **no proof of HT5″**. Hand arguments from the idea seat, unaudited, plus one data script. Setting and
+notation as in §§10–11: M is connected of slack 1, B = M + y + ypq has slack 5, H = M + gadget has slack 0, and T\*
+holds below |H| = |M| + 4. Write τ = τ(M), d_i = deg_M(x_i), e2 for the number of co-edged pairs of x's, E_x for the
+number of edges of M that meet {x1, x2, x3} (so E_x = Σ d_i − e2), and M′ = M − {x1, x2, x3}. A minimum transversal
+of M is *good* if it meets {p, q} and *bad* otherwise. Two flags:
+- μ = the largest number of x's in one minimum transversal of M. Fact 2 of §10 gives μ ≥ 2, and τ(M′) = τ − μ.
+- G3 = "some good transversal of M of size τ + 1 holds all three x's" (equivalently, some good transversal of M′ has
+  size τ − 2).
+
+A minimum transversal of H holds all three x's exactly when μ = 3 or G3 holds. If some x_i has every edge through
+another x (so e2 ≥ 2), then μ = 2 and G3 fails: remove x_i from such a transversal.
+
+**13.1 Tight sets are closed under unions that share two points.** If S, T are tight (e = size − 2) and
+|S ∩ T| ≥ 2, then e(S ∪ T) ≥ e(S) + e(T) − e(S ∩ T) ≥ |S| + |T| − 4 − (|S ∩ T| − 2) = |S ∪ T| − 2, so S ∪ T is
+tight. Two consequences.
+- HT5″ follows if three of the hard triples, for instance {x1, x2, p}, {x1, x3, p}, {x1, x2, q}, each lie in a tight
+  set.
+- HT5″ follows if case (b) of Lemma HT5-DEG (a tight set of M − x_i through x_j, x_l, p, q) holds for two values of i.
+
+**13.2 Deleting points cannot prove HT5″ (remark, not a theorem).** A deletion argument applies T\* to H − R. Its only
+use of the sparsity of H is that H − R is in Q. Every inequality obtained with R inside M (the degree bounds of §§9–10,
+Lemma HT5-DEG's count) is equally true in the 12-, 19- and 21-point examples of §11, where H is not sparse. So a
+proof needs a surgery that is not a sub-web of H and whose membership in Q can fail by sparsity: merging points, or
+adding an edge. The lemmas below are of this kind.
+
+**13.3 Lemma T3 (three out, add an edge).** Suppose μ = 2 and E_x ≥ 3. Then s(M′) = 10 − E_x, and for every triple f of points
+of M′ that no minimum transversal of M′ meets, one of these holds: two points of f share an edge of M′; f lies in a
+tight set of M′ (which is a tight set of M); or M′ + f contains F₇ or Q8.
+- *Proof.* τ(M′) = τ − 2 gives s(M′) = 1 − 9 − E_x + 18. Otherwise M′ + f is in Q, has τ(M′) + 1, and slack
+  10 − E_x + 1 − 9 = 2 − E_x ≤ −1, since E_x ≥ 3. ∎
+- On the hypothesis E_x ≥ 3 (gap found by the Auditor). Every d_i ≥ 1, so E_x ≥ 2. E_x = 2 with e2 = 2 cannot
+  happen: the centre x1 would cover every edge at the x's, and a minimum transversal through two x's (Fact 2 of §10)
+  would shrink to one of size τ − 1. So the only excluded case is d = (1, 1, 1) with e2 = 1, where M′ + f has slack
+  0 and the conclusion weakens to "or M′ + f is a union of blocks". E_x ≥ 3 holds in all 240 data configurations.
+- If G3 fails, then p and q are in no minimum transversal of M′ (a minimum transversal of M′ through p or q is a G3
+  witness).
+- Example: the triangle case e2 = 3 with d = (2, 2, 2) and edges x1x2a, x1x3b, x2x3c. A minimum transversal T0 of M′
+  through a would give the transversal T0 + x3 of M, of size τ − 1. So a, b, c, p, q are in no minimum transversal
+  of M′, and every triple of them falls under the lemma. If they all lie in one tight set S of M′, then
+  S + {x1, x2, x3} gains three points and three edges, so it is tight and holds the five points.
+
+**13.4 Lemma MERGE3 (merge the three x's inside B).** Suppose e2 ≤ 1, μ = 2 and G3 fails (that is, no minimum
+transversal of H holds all three x's). Let W be M′ plus two new points y, z and the edges ypq, {z} ∪ P for every
+edge x_l ∪ P of M with P ⊆ M′, and, when e2 = 1 with shared edge x_i x_j a, the edge {y, z, a}. Then W is not in Q.
+- *Proof.* W has |M| − 1 points and |E(M)| + 1 edges. Let U be a transversal of W and T = U ∩ M′.
+  - y, z ∉ U: T is good and covers every pair P and the point a, so T is a transversal of M and |U| ≥ τ.
+  - z ∈ U, y ∉ U: T is a good transversal of M′, so |T| ≥ τ − 1 as G3 fails.
+  - y ∈ U, z ∉ U: T covers every pair P, so T + x_i is a transversal of M and |T| ≥ τ − 1.
+  - y, z ∈ U: |T| ≥ τ(M′) = τ − 2.
+  So τ(W) ≥ τ and s(W) ≤ 3(|M| − 1) + |E(M)| + 1 − 9τ = −1, against T\* if W is in Q. ∎
+- W can fail to be in Q by linearity (two residual pairs share a point, or a pair is co-edged in M′), by sparsity, or
+  by F₇/Q8. The lemma needs e2 ≤ 1 because y and z can share only one edge.
+
+**13.5 Data** (`atom3_ht5_shape.py`, `results/atom3_ht5_shape.log`; the slack-1 cells of the near-tight catalogue,
+10, 12 and 19 points, 240 configurations: 21 at 10 points, 187 at 12, 32 at 19).
+- **Every configuration has e2 ≥ 1**, and every one has at least one co-edged pair (x_i, p or q). Degrees d_i are at
+  most 3. So the five points are always densely co-edged, and surgeries are often blocked by linearity.
+- e2 ≥ 2 (162 of 240): always μ = 2 and no G3. e2 = 1 (78): G3 holds in 67, and μ = 3 in 27 of those.
+- All 32 configurations at 19 points have one shape: e2 = 2, d = (1, 2, 2), three points of M′ in no minimum
+  transversal of M′, two of them p and q. The edges at the x's are x1x2p, x1x3b and x3qv (up to names; checked
+  directly on the 32), and Lemma T3 puts {p, q, v} in a tight set S of M′. Then S + x3 is tight. Reaching x1 and x2 needs b ∈ S, which T3
+  does not give.
+- Lemma T3 on the data: at 12 and 19 points, every triple it covers has a co-edged pair (60) or lies in a tight set
+  (87). At 10 points (the block remnants) all 13 such triples are blocked by F₇ instead. So the F₇ exit is real, and
+  it is how the blocks escape.
+- Lemma MERGE3 applies to 11 configurations (all at 12 points). In each, τ(W) = τ, and W fails linearity (5) or
+  sparsity (6).
+
+**13.6 Where this leaves HT5″.**
+- No single surgery covers all shapes. A gadget on M′ with at most two new points can copy one shared edge
+  x_i x_j a (as {y, z, a}) but not two, so e2 ≥ 2 needs a base that keeps one of the x's.
+- The smallest concrete target is the 19-point shape: M has edges x1x2p, x1x3b, x3qv with d = (2, 1, 2); show that b
+  lies in a tight set with two points of S + x3.
+- The 12-point tight set is the smallest tight set through the five points in every example, and 87 classes of 12-point
+  webs occur. So a proof that rebuilds the tight set edge by edge is unlikely; the union rule 13.1 applied to a few
+  blocked surgeries is the plausible shape of a proof.
+
+**13.7 Lemma LC (leaf and centre; added after the first draft).** Suppose x1 has exactly the two edges x1x2a and
+x1x3b in M, and x2 has only the edge x1x2a (the 19-point shape, with a = p). Put N = M − {x1, x2}. Then
+s(N) = 2, and N with a and b merged is not in Q: a and b share an edge, or have a common neighbour in N, or lie in a
+tight set of M, or the merge creates F₇ or Q8. If a ∈ {p, q}, the same holds for the pair a, x3.
+- *Proof.* A minimum transversal of M through x1 and not x2 exists (a good one through x1), and R + x1 covers M for
+  every transversal R of N, so τ(N) = τ − 1 and s(N) = 1 − 6 − 2 + 9 = 2. A transversal R of N of size τ − 1 through
+  a and b covers both removed edges, so it is a transversal of M of size τ − 1; so a and b lie in no common minimum
+  transversal of N. Merging them keeps τ and gives slack 2 − 3 = −1. For a ∈ {p, q} and x3: R + x1 would be a good
+  minimum transversal of M through x1 and x3. ∎
+- Data (the 32 configurations at 19 points, scratch check, not in the script): the only pairs among p, q, v, b, x3 in
+  no common minimum transversal of N are (p, b) and (p, x3), plus co-edged pairs; and p, b **share an edge of M in
+  all 32**, as do b and one of q, v. So here the lemma is met by linearity, and the link from b to the tight set S of
+  13.5 runs through edges {p, b, w} and {b, q or v, w′}, which bring new points w, w′ into play. This is the
+  "edge by edge" growth that 13.6 warns about.
