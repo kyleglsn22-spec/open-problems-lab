@@ -4,11 +4,13 @@
 #    PRs are left alone.
 # 2. commits: fails if a commit (made after 2026-11-30 00:30 UTC) in a maintainer-account PR has a `Claude-Session:` line or a claude.ai
 #    link; for other authors it only warns (squash merges replace those messages anyway).
-# Uses the API only; no PR code is checked out or run, so pull_request_target is safe here.
+# Uses the API only; no PR code is checked out or run. Triggered on pull_request (not pull_request_target):
+# since 2026-12-02 22:47 UTC every pull_request_target run here ended in startup_failure ("No jobs were run"
+# emails). All lab PRs come from branches in this repository, so the pull_request token has the permissions below.
 name: Private links
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, reopened, synchronize]
 
 permissions:
