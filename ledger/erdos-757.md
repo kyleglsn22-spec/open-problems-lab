@@ -552,7 +552,7 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   points on one side carries over to H. The 12-point examples fail only the tight-set condition.
 
   Internal audit: pass as data (PR 4219; wording fixed: 19-point examples fail both, 12-point ones the tight-set one).
-- 2026-12-03: Notes 757-68 (data only; Sonnet seat 36). `aprime/ATOM3.md` §11: over all 25,589 Q8-free classes of the
+- 2026-12-03: Notes 757-69 (data only; Sonnet seat 36). `aprime/ATOM3.md` §11: over all 25,589 Q8-free classes of the
   slack-1 cell (21,19,9) with D = 5 (34,831 classes in all, 9,242 contain Q8), 544 classes carry HT5, 1,088 configurations;
   every one has its five points in a 12-point tight set Z (τ(Z) = 5, slack 1), so HT5″ holds on all data up to 21 points.
   The 2-edge-cut pattern of 757-65 does not persist: for the first-found Z, 568 configurations have 2 leaving edges, 240
