@@ -777,8 +777,10 @@ Words we use:
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/lv3-limit-cycles.md).
 - **2026-11-29, 11:45 AM ET.** By exhaustive computer search we showed that no cubic graph with at most 52
   vertices is a counterexample to Erdős problem #64 ($1000 prize): every such graph has a cycle of length 4, 8 or
-  16. Earlier searches had reached 34 vertices (published bound: 30). Internal audit: pass with notes (up to 50
-  vertices; 52 used the same audited code). This appears to be first. Proof: PR #318,
+  16. Correction (2026-12-02 review): the best published exhaustive cubic search reached 48 vertices
+  (Ducoffe–Dumitru, arXiv:2609.28594, Sep 2026), and an unpublished computation of Markström (quoted by Exoo) already
+  gives the same 52, so this is the first public, logged version of that bound rather than a new one. Internal
+  audit: pass with notes (up to 50 vertices; 52 used the same audited code). Proof: PR #318,
   [search and logs](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos64/README.md).
 - **KN-1732: Kourovka Notebook Problem 17.32 answered "no", checked in Lean** (2026-11-29, about 11:35 AM ET). The
   question asked whether a Cayley–Hamilton-style rule holds in free groups: if w, φ(w), …, φⁿ(w) generate the free group
@@ -1207,3 +1209,13 @@ Words we use:
   Internal audit: pass (an independent enumeration matched every count). Proof: PR #3999,
   [GAD.md §G14](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/aprime/GAD.md),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-757.md).
+- **2026-12-02, about 9:40 PM ET. A two-species population model with 7 small cycles around one equilibrium (planar cubic Kolmogorov systems, M_K(3) ≥ 7).**
+  For x' = xP(x,y), y' = yQ(x,y) with P and Q quadratic, the record number of small limit cycles around one positive
+  equilibrium was 6 (Lloyd, Pearson, Sáez and Szántó 2002; a second example in Carvalho, da Cruz and Gouveia,
+  arXiv 2304.05111). We give two systems with a weak focus of order 7 whose first six focus quantities are independent,
+  so 7 small cycles bifurcate. The proof is a Krawczyk interval-arithmetic certificate (box radius 1e-30); one system has two
+  coefficients fixed at -24/25 and 27/25. Found by continuation in the focus quantities rather than by perturbing a centre.
+  Not claimed: an upper bound (order 8 was not reached). Novelty: no earlier 7 found; the 2002 paper is still unread.
+  Internal audit: pass (strict; independent recomputation of the focus quantities, zeros and rank). Proof: PR #4231,
+  [README](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/kolmogorov-cubic/README.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/kolmogorov-cubic.md).
