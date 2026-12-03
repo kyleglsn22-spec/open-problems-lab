@@ -286,3 +286,35 @@ transversal of C with τ − 1 points. ∎
 
 So for shape (β) the three points q_k have degree ≤ 2, and each C − q_k is either a Lemma 9 equality web or (for a
 leaf) a slack-7 web with three or four forced points, the class that §5 shows is not small.
+
+## 9. Shape (α): no example up to 12 points (757-68, data)
+
+Shape (α) of Lemma C6: M′ connected, s(M′) = 5, and each x_l meets M′ in two edges {x_l} ∪ P_l and {x_l} ∪ Q_l,
+where P_l and Q_l are disjoint pairs not inside an edge of M′ and the six pairs are distinct (linearity).
+`atom3c_alpha.py` takes every connected slack-5 class from `forced_vertices.py`'s generator up to 12 points
+(6 classes on 9 points, 566 on 11, none on 10 or 12) and every choice of the three pair-pairs that passes the
+necessary conditions of §6:
+
+- no minimum transversal of M′ meets both P_l and Q_l (for each l);
+- for each two x's, some transversal of M′ with τ(M′) + 1 points meets their four pairs, and no minimum one does;
+- no transversal with τ(M′) + 1 points meets all six pairs.
+
+It then builds H (pencils k_l y x_l and g = k1k2k3), checks τ(H) = τ(M′) + 4 directly, and tests H for membership in Q.
+Log: `results/atom3c_alpha.log` (about 20 seconds once the class list is built; the 12-point class list takes about
+an hour with `make_classes_pkl.py 12`).
+
+**Result.** Only one configuration passes the τ conditions (M′ on 11 points: 012, 034, 057, 139, 148, 15a, 29a, 356),
+with pairs {4,6}, {7,8} for x1, {4,7}, {6,8} for x2 and {5,8}, {6,7} for x3. Its H fails sparsity: the
+ten points 0, 3, 4, 5, 6, 7, 8, x1, x2, x3 carry 9 edges (the six x-edges plus 034, 057, 356). So there is no shape (α) with |M′| ≤ 12, that is |H| ≤ 19.
+The binding condition is the last one: 1,730 pairs of pair-pairs pass the pairwise test (67 on 9 points, 1,663 on 11), but only one triangle avoids an
+excess-1 transversal meeting all six pairs.
+
+Structural note. K = M′ + x1 + x2 + x3 has slack 5 + 9 + 6 − 18 = 2, the x's are pairwise exclusive in K and share
+no edge, so C7 holds with equality (degree sum 4), and by C9 each K − x_l is at Lemma 9 equality with exactly the other
+two x's forced. So (α) is the statement that a slack-2 web cannot carry three such points; the data say the only
+near miss is blocked by sparsity, as in §8.
+
+Side check (data). The same 12-point class list has 104 connected slack-7 classes on 12 points, 94 with no forced
+point and 10 with one. So none has three or more forced points, which matches §5's "12 points: none". This is a second
+forced-point computation (brute force over minimum transversals, in `atom3c_alpha.py`, same log), not an independent
+enumeration: it uses the same generator as `atom3c_eq7.py`.
