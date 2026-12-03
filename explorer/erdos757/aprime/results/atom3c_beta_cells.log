@@ -1,0 +1,18 @@
+# Shape (beta) search (ATOM3C section 6, Lemma C6) on all slack-2 cells with n <= 20 (Erdős #757, hard-core thread; run by Sonnet seat 31).
+# Slack-2 cells (3n+m-9tau = 2; connected n <= 2m+1, sparse m <= n-2, 17tau <= 5n+3m, I11 slack 3n+2m-11tau >= 0), complete list for n <= 20:
+#   (8,5,3) (10,8,4) (13,8,5) (15,11,6) (17,14,7) (19,17,8) (20,14,8); none at n = 9, 11, 12, 14, 16, 18.
+# Cells: CELLS=<dir> EXT=../cell25/ext NPROC=4 python3 ../cell25/engine.py n m t D with D = floor((n-1)/2):
+#   (8,5,3,3) 2 classes; (10,8,4,4) 73 (2 contain Q8); (13,8,5,6) 0; (15,11,6,7) 30; (17,14,7,8) 7,382 (138 contain Q8);
+#   (19,17,8,9) 785,127; (20,14,8,9) 0.
+# Search: python3 atom3c_beta_cells.py <cell file> 4 [START END]. Check: n <= 11 reproduces the earlier cl11 run
+#   (2 classes at 8 points, 71 at 10 after dropping Q8, 6 local triples (A and B), all failing E (tau(H) = tau(C)+4)).
+# Coverage: all cells up to 17 points and 20 points complete. The 19-point cell (785,127 classes) is done for classes
+#   0..79,999 only (about 1.5 h on 4 cores per 80,000); classes 80,000..785,126 are NOT covered yet.
+# No HIT anywhere. Counts are per cell file; 'C' = connected Q8-free classes searched, 'good (q,Q)' = condition A pairs.
+CELLFILE cell_8_5_3_D3.txt range 0 2 classes 2 [((8, 'C with good'), 2), ((8, 'C'), 2), ((8, 'good (q,Q)'), 6)] seconds 0
+CELLFILE cell_10_8_4_D4.txt range 0 73 classes 73 [((10, 'C with good'), 36), ((10, 'C'), 71), ((10, 'contain Q8 (dropped)'), 2), ((10, 'good (q,Q)'), 100), ((10, 'local triples'), 6)] seconds 0
+CELLFILE cell_13_8_5_D6.txt range 0 0 classes 0 [] seconds 0
+CELLFILE cell_15_11_6_D7.txt range 0 30 classes 30 [((15, 'C'), 30), ((15, 'good (q,Q)'), 0)] seconds 0
+CELLFILE cell_17_14_7_D8.txt range 0 7382 classes 7382 [((17, 'C with good'), 56), ((17, 'C'), 7244), ((17, 'contain Q8 (dropped)'), 138), ((17, 'good (q,Q)'), 120)] seconds 106
+CELLFILE cell_19_17_8_D9.txt range 0 80000 classes 80000 [((19, 'C'), 79464), ((19, 'contain Q8 (dropped)'), 536), ((19, 'good (q,Q)'), 0)] seconds 5505
+CELLFILE cell_20_14_8_D9.txt range 0 0 classes 0 [] seconds 0

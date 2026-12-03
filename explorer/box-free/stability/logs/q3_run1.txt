@@ -1,0 +1,1 @@
+q=3 run=1 clauses=70103 result=UNSAT time=780.7s
