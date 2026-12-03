@@ -152,6 +152,15 @@ Facts behind the table:
   `results/casea/casea_glue29_s1.log`), gave 2,934 valid circuits, all with τ ≤ 11. So case (A) at 29 points would need
   τ = 13 where nothing we can reach exceeds 11.
 
+**Correction (757-71, Dec 3): LOC(1,1) is FALSE from 38 points.** The idea tournament (PR 4584,
+`tournament/seat-scripts/b/`) found F₇/Q8-free near-cubic circuits on 38 and 56 points with a maximal hub set of
+size h = 2.5k, an all-loner remainder and val = k − 1, which no (1,1) move improves. `casea_loc.py` confirms this
+exhaustively on the three 38-point ones (`results/casea/casea_loc_bad38.txt`, log `results/casea/casea_loc_bad38.log`:
+3 of 3 circuits have a bad LOC(1,1)-local optimum, e.g. I = {0, …, 9}, val 3 < 5). The 56-point cases were checked by
+the tournament's critic only (our exhaustive run ran out of memory). A (2,0) move improves each, so LOC(2,2) is not
+refuted. Consequence for §3.5–3.6: rule R1 plus single swaps cannot close the window; the "0 bad" entries in the table
+above are for random and extremal circuits only, not adversarial ones.
+
 ### 3.4 What a proof of LOC needs (plan, not done)
 
 Fix I optimal for (val, |I|) and let D, A, C be the Gallai–Edmonds decomposition of the intersection graph G of R, so
