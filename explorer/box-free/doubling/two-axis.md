@@ -75,8 +75,6 @@ BF-6 is the special case of a cube doubled on all three axes.
   (arXiv 2611.19635, Lemma 4.1). So one-axis doubling adds nothing to their bound, and stays open up to 20.
 - **What is left open.** Theorem 2 allows a box-free `18 × 18 × 17` doubled on two axes (`36·9 = 324 ≤ 340`). Such a
   brick would contain a box-free 17-cube. The block has `9·9·17 = 1,377` unknowns.
-- **Alm's conjecture** ("a box-free 2n-cube forces an affine-box-free n-block"). By Corollary 3 there is no
-  two-axis-doubled box-free cube with `2n ≥ 18`, so two-axis doubling cannot produce a counterexample in that range.
 
 ## Probes (experiments, CaDiCaL 1.5.3 via PySAT, `two_axis.py k m cap [shift]`)
 
