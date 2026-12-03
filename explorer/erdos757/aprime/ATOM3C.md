@@ -183,25 +183,44 @@ an excess-1 transversal but never all three". When some s(U_l) = 4, W_l is one o
 x_l a degree-2 point, and the case becomes a finite check on the blocks plus a slack-1 remainder. When all
 s(U_l) = 5, the U_l are all of M′ up to blocks. Neither sub-case is closed here.
 
-**Lemma C6 (one side a block, three crossing edges; conditional on the census assumption).** Suppose s(U_l) = 4 for
-some l, so W_l = U_l + x_l is a 14-point block X and U := U_l = X − x_l. Put R = M′ − U, so s(R) = 1, and R ≠ ∅
-because n ≥ 29 > 20. Then the edges of H meeting both R and H − R are exactly the edges of x_j and x_k (j, k ≠ l)
-that have a pair point in R, since x_l's pairs lie in U and the pencils and g avoid M′. So R is cut off by c ≤ 4
-edges, and c ≥ 3 in an atom. **If c = 3, this cannot happen under the census assumption** (unseen profiles impossible,
-corrected lookup, disconnected sides included; `ATOM3B.md` §§2, 6).
+**Lemma C6 (shape of M′ in the (2,2,2) case; hand argument, unaudited).** One of the following holds:
+- **(α)** M′ is connected, with s(M′) = 5 and at most one forced point;
+- **(β)** M′ = C + {f}, where C is connected with s(C) = 2, f is an isolated point of M′, and each x_k has one edge
+  {x_k, f, q_k} with q_k ∈ C and its other pair Q_k inside C.
 
-*Proof.* Under that assumption the only profiles of a 3-edge cut with s(H) ≤ 0 are the STAR3 pencil and the bowtie
-(`ATOM3.md` §2, `ATOM3B.md` §6).
-- The bowtie needs both sides at slack ≥ 7 (census values 7 and 8). R has slack 1.
-- The pencil has one side with three single-point parts at slack 1 (the edge g) and the other side with three pairs
-  through one common point. On H − R, two crossing parts contain x_j (as {x_j} or {x_j, u}) and the third contains x_k
-  but not x_j (x_j is not in M′, so it is not on x_k's edge). So H − R has neither three distinct single points nor
-  three pairs through one point. ∎
+In particular the sub-case "some s(U_l) = 4" (U_l + x_l a 14-point block plus a slack-1 rest) is impossible, with
+no census assumption: there M′ = U_l ∪ R is disconnected and has no forced point.
 
-**Reading.** In the block sub-case only the 4-edge cut (all four edges of x_j and x_k reach R) is left, and 4-edge
-cuts are not covered by the census. The sub-case with every s(U_l) = 5 is untouched. Data (`atom3c_blockpairs.py`, log `results/atom3c_blockpairs.log`, over all 72 block points of degree 2): inside
-U there are only one or two disjoint pair-pairs that no minimum transversal of U meets together (x_l's own, and at most
-one more), so x_j and x_k can rarely keep both pairs inside U.
+*Proof.*
+1. **At most one forced point.** One forced point costs ≥ 3 (≥ 4 unless isolated, Lemma 8). Two forced points cost
+   ≥ 6 (Lemma 9, which allows disconnected webs, or Lemma 14 if they share an edge). s(M′) = 5.
+2. **The basic step.** Minimum transversals of M′ are unions of minimum transversals of its components, and a point
+   that is not forced lies in one. So if a ∈ Q_k1 and b ∈ Q_k2 are both non-forced and lie in different components,
+   some minimum transversal meets both pairs of x_k, against the d_k = 2 condition. Hence, for each k, all non-forced
+   points of Q_k1 ∪ Q_k2 lie in one component C_k.
+3. **If x_k's pairs avoid every forced point,** then U_k = C_k and s(C_k) ≥ 4 by Lemma C5.
+4. **If one pair is {f, q_k} with f forced, f ∉ C_k,** take the sub-web induced on V(C_k) ∪ {x_k, f}. Its edges are
+   those of C_k, x_k ∪ Q_k and {x_k, q_k, f}, so f is a leaf. A transversal with τ(C_k) points would avoid x_k and f
+   and be a minimum transversal of C_k containing q_k and meeting Q_k, which extends to one of M′ meeting both pairs.
+   So τ rises by 1 and its slack is s(C_k) + 6 + 2 − 9 = s(C_k) − 1. It is connected and has a leaf, so T\* gives
+   ≥ 1, and s(C_k) ≥ 2.
+5. **No forced point.** Each U_k = C_k has slack ≥ 4, so all C_k are one component C (else ≥ 8). A component meeting
+   no pair meets no edge outside M′ (the pencils and g avoid M′), so H would be disconnected. So M′ = C: case (α).
+6. **One forced point f, in a component D.**
+   - If D = {f}, the other components have slack ≤ 2. By 3, f lies in a pair of every x_k. By 4, each s(C_k) ≥ 2, so
+     all C_k are one component C with s(C) = 2. As in 5, M′ = C + {f}: case (β).
+   - If D is not a single point, s(D) ≥ 4, and the other components have slack ≤ 1. By 3 and 4, every C_k ≠ D would
+     need slack ≥ 4 or ≥ 2. So every C_k = D, and as in 5, M′ = D: case (α).
+7. **The block sub-case.** If s(U_l) = 4, then U_l = X − x_l for a block X, and every point of U_l lies in a minimum
+   transversal of U_l (Fact P on X: x_l and the point lie in a common minimum transversal of X; remove x_l). The rest
+   R = M′ − U_l has slack 1, so it has no forced point either, and it is non-empty because n ≥ 29 > 20. So M′ has no
+   forced point and is disconnected, against 5. ∎
+
+**Reading.** (2,2,2) is down to two connected shapes. (β) is the sharper one: in H, f has degree 3 (one x-edge per
+x), and a transversal C-min ∪ {f, y, k} would have τ(H) − 1 points, so **no minimum transversal of C meets all three
+Q_k**, while for each k none contains q_k and meets Q_k. n ≥ 29 gives |C| ≥ 21. Neither (α) nor (β) is closed here.
+Data (`atom3c_blockpairs.py`, log `results/atom3c_blockpairs.log`, all 72 degree-2 block points): inside a block minus
+a degree-2 point there are only one or two disjoint pair-pairs that no minimum transversal meets together.
 
 ## 7. Gadget swaps do not shrink the residues (757-64, data)
 
