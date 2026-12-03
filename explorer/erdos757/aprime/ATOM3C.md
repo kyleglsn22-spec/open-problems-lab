@@ -189,5 +189,7 @@ much. `atom3c_gadget.py` (log `results/atom3c_gadget.log`) tests this for the tw
   points, built from new triples, P_i plus a new point, and a plus two new points, with slack ≤ 29, does as well.
 - **Pencil part, all residues.** y, k1, k2, k3 with the pencils and g (slack 16) cost 2 when at most one x is chosen
   and 1 otherwise. No gadget on at most 3 new points over x1, x2, x3 with slack ≤ 16 does as well.
-- Q-membership was ignored, so these are clean negatives. The residues are T\* itself at the gadget, not a local
+- The audit re-ran the residue (i) search for p = 1, …, 6 without requiring every pair to be used: still no hit.
+- Gadgets that use single points of a pair, or other points of M′, were not searched.
+- Q-membership was ignored, so these are clean negatives within the searched families. The residues are T\* itself at the gadget, not a local
   replacement lemma.

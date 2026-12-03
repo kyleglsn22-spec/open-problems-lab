@@ -42,8 +42,10 @@ Related data (`joba_k3.py`, `results/joba_k3.log`): of the 3,435 leafless slack-
 Already in JOBA.md (data section). No move "delete U, add k new edges" with |U| ≤ 2 and k ≤ 2 has structural gain ≥ 0,
 on all 1,009 classes tested; none with |U| ≤ 3 on the five no-move classes. Scripts: `joba_r3.py`, `joba_r3s.py`.
 
-The same holds for the gadgets of the EDGE3 hub-degree-0 residues: no smaller gadget with the same covering costs
-exists (`ATOM3C.md` §7, `atom3c_gadget.py`, 757-64).
+The same holds for the gadgets of the EDGE3 hub-degree-0 residues, within the searched families: no gadget on at
+most 6 new points built from new triples, P_i plus a new point, and a plus two new points replaces the residue (i)
+gadget, and none on at most 3 new points attached only at x1, x2, x3 replaces the pencil part (`ATOM3C.md` §7,
+`atom3c_gadget.py`, 757-64). Gadgets using single points of a pair, or other points of M′, were not searched.
 
 ## 4. Case P4 needs 7m ≥ 6n, so its absence from the data is no evidence
 
