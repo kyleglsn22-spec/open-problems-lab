@@ -246,8 +246,8 @@ block affine-box-free.
 above has no extension by a new x-value and a new y-value with constant corner `K`.
 
 *Verification.* The check is split into 512 pieces with sound symmetry breaking (per-residue slice swaps, then
-double-lex order). **All 512 pieces are unsatisfiable** (CaDiCaL 1.5.3; about 33 CPU-hours in total, the hardest
-piece 2.8 hours). These are solver verdicts without proof certificates; a re-check with certificates (DRAT) or a
+double-lex order). **All 512 pieces are unsatisfiable** (CaDiCaL 1.5.3; about 31 CPU-hours in total, counting one run per piece (33 including
+35 repeat runs), the hardest piece 2.8 hours). These are solver verdicts without proof certificates; a re-check with certificates (DRAT) or a
 second solver would make the result airtight.
 
 With the reduction: **no doubled 16-cube can gain a slice on two axes, so no 17-cube contains a doubled 16-cube.**
