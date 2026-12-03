@@ -510,11 +510,15 @@ Lemma HT5-DEG's count) is equally true in the 12-, 19- and 21-point examples of 
 proof needs a surgery that is not a sub-web of H and whose membership in Q can fail by sparsity: merging points, or
 adding an edge. The lemmas below are of this kind.
 
-**13.3 Lemma T3 (three out, add an edge).** Suppose μ = 2. Then s(M′) = 10 − E_x, and for every triple f of points
+**13.3 Lemma T3 (three out, add an edge).** Suppose μ = 2 and E_x ≥ 3. Then s(M′) = 10 − E_x, and for every triple f of points
 of M′ that no minimum transversal of M′ meets, one of these holds: two points of f share an edge of M′; f lies in a
 tight set of M′ (which is a tight set of M); or M′ + f contains F₇ or Q8.
 - *Proof.* τ(M′) = τ − 2 gives s(M′) = 1 − 9 − E_x + 18. Otherwise M′ + f is in Q, has τ(M′) + 1, and slack
   10 − E_x + 1 − 9 = 2 − E_x ≤ −1, since E_x ≥ 3. ∎
+- On the hypothesis E_x ≥ 3 (gap found by the Auditor). Every d_i ≥ 1, so E_x ≥ 2. E_x = 2 with e2 = 2 cannot
+  happen: the centre x1 would cover every edge at the x's, and a minimum transversal through two x's (Fact 2 of §10)
+  would shrink to one of size τ − 1. So the only excluded case is d = (1, 1, 1) with e2 = 1, where M′ + f has slack
+  0 and the conclusion weakens to "or M′ + f is a union of blocks". E_x ≥ 3 holds in all 240 data configurations.
 - If G3 fails, then p and q are in no minimum transversal of M′ (a minimum transversal of M′ through p or q is a G3
   witness).
 - Example: the triangle case e2 = 3 with d = (2, 2, 2) and edges x1x2a, x1x3b, x2x3c. A minimum transversal T0 of M′
