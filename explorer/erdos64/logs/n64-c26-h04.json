@@ -33,96 +33,92 @@
    "nodes": 152880,
    "secs": 44712.0,
    "sub2": 16
+  },
+  {
+   "res": 198,
+   "sub": 0,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 317977,
+   "secs": 65604.7,
+   "ckpt": "34:16",
+   "sub2": 17
   }
  ],
  "hits": [],
  "complete": false,
  "started_utc": "2026-12-01T01:25:35Z",
  "partial": {
-  "198/0/17|34:16": [
+  "198/0/18|34:16": [
    {
     "slice": 0,
     "accepted": 0,
     "hits": [],
-    "nodes": 28045,
-    "secs": 7102.9
+    "nodes": 14875,
+    "secs": 1981.6
    },
    {
     "slice": 1,
     "accepted": 0,
     "hits": [],
-    "nodes": 16196,
-    "secs": 2239.1
+    "nodes": 18067,
+    "secs": 2461.4
    },
    {
     "slice": 2,
     "accepted": 0,
     "hits": [],
-    "nodes": 15941,
-    "secs": 2148.1
+    "nodes": 16333,
+    "secs": 2220.6
    },
    {
     "slice": 3,
     "accepted": 0,
     "hits": [],
-    "nodes": 19341,
-    "secs": 3298.0
+    "nodes": 19472,
+    "secs": 3465.7
    },
    {
     "slice": 4,
     "accepted": 0,
     "hits": [],
-    "nodes": 19610,
-    "secs": 3338.6
+    "nodes": 17271,
+    "secs": 2339.2
    },
    {
     "slice": 5,
     "accepted": 0,
     "hits": [],
-    "nodes": 18157,
-    "secs": 3101.0
+    "nodes": 18100,
+    "secs": 2524.8
    },
    {
     "slice": 6,
     "accepted": 0,
     "hits": [],
-    "nodes": 16666,
-    "secs": 2806.2
+    "nodes": 17929,
+    "secs": 2158.9
    },
    {
     "slice": 7,
     "accepted": 0,
     "hits": [],
-    "nodes": 18219,
-    "secs": 3264.4
+    "nodes": 16185,
+    "secs": 1397.4
    },
    {
     "slice": 8,
     "accepted": 0,
     "hits": [],
-    "nodes": 16388,
-    "secs": 2418.6
+    "nodes": 15285,
+    "secs": 1147.1
    },
    {
     "slice": 9,
     "accepted": 0,
     "hits": [],
-    "nodes": 15448,
-    "secs": 2188.4
-   },
-   {
-    "slice": 10,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 18284,
-    "secs": 3627.9
-   },
-   {
-    "slice": 11,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 21034,
-    "secs": 4779.9
+    "nodes": 17185,
+    "secs": 1617.7
    }
   ]
  }
