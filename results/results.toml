@@ -26,6 +26,39 @@
 
 [[result]]
 kind = "ours"
+date = "2026-12-04"
+title = "No box-free 20-cube is built only from near-perfect slots (Alm–Miller)"
+line = "In a box-free 20 × 20 × 20 colouring, some slot matrix (cells where two parallel slices share a colour) has at most 94 of the possible 96 ones: if all 1,140 had 95 or 96, exact identities tying the three directions together would contradict BF-9's description of those pieces."
+status = ["computer proof", "not audited"]
+novelty = "new"
+note = "BF-10. Hand proof plus a short exact enumeration of slice types, re-derived by three independent programs. Found by an idea-tournament seat; partial step toward 'no box-free 20-cube'."
+prs = [4593]
+links = [["README", "explorer/box-free/cube95/README.md"], ["ledger", "ledger/box-free-cubes.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-12-04"
+title = "C4-free 20 × 20 pieces with 94 ones embed in PG(2,4)"
+line = "Every 20 × 20 0/1 matrix with no 2 × 2 all-ones submatrix and at least 94 ones is a piece of the projective plane of order 4 (plane minus a point and a line, with up to two more ones removed); a 93-one example shows this is sharp."
+status = ["computer proof", "not audited"]
+novelty = "new"
+note = "BF-11, extending BF-9 (95 ones) by one step; the 96 case is Damásdi–Héger–Szőnyi. Two small enumerations of 14-point configurations, done by exact cover (twice) and by SAT."
+prs = [4593]
+links = [["BF94.md", "explorer/box-free/stability/BF94.md"], ["ledger", "ledger/box-free-cubes.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-12-04"
+title = "Open sub-problem: agreeing cells in three slices of a box-free 20-cube"
+line = "Let N₃(20) be the largest number of cells on which three 20 × 20 slices all agree, over box-free 20 × 20 × 3 stacks. Bounds: 80 ≤ N₃(20) ≤ 88. Proving N₃(20) ≤ 84 would show that no box-free 20-cube exists (cap 19)."
+status = ["computer search", "audited"]
+novelty = "new"
+note = "Lower bound: explicit stack with 80 (idea tournament; exactly 80 in its plane class with 16 commonly full rows, exhaustive check, PR 4590). Upper bound 88 is the trivial one (six slot matrices of at most 96 ones, and their total is 400 + 2N); nothing tighter is proved. Local search near the 80-stack finds nothing higher."
+prs = [4588, 4590, 4593]
+links = [["triple route", "explorer/box-free/upper/README.md"], ["80-stack", "explorer/box-free/tournament/seat-scripts/a/stack80.txt"], ["check85", "explorer/box-free/tournament/check85/README.md"]]
+
+[[result]]
+kind = "ours"
 date = "2026-11-29"
 title = "Maximum assortativity of power-law degree sequences"
 line = "For 40 of 200 Barabási–Albert(1000, 3) degree sequences no wiring reaches degree correlation 0.3 (exact maxima 0.163 to 0.663), and a proved closed-form rank bound matches the exact maximum within 0.0003 on all 200."

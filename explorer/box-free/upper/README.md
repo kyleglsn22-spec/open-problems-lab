@@ -134,3 +134,7 @@ decisive calibration point.
 - **BF-10** (`../cube95/README.md`): no box-free 20-cube has all its slots at 95 or 96. This is a whole-cube
   statement and does not bound a single triple, so the target `N ≤ 84` for every stack is still open. The best
   known stack has `N = 80` (`../tournament/`, check85: exactly 80 in the derived-plane class with 16 commonly full rows).
+
+**The sub-problem in one line.** `N₃(20)` = largest number of all-agree cells in a box-free 20 × 20 × 3 stack.
+Known: `80 ≤ N₃(20) ≤ 88` (lower: the tournament's explicit stack; upper: trivial, from six slots of at most 96).
+`N₃(20) ≤ 84` would give cap 19.
