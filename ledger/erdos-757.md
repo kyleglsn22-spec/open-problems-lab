@@ -564,3 +564,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   weights were suggested by an external AI review of the repository (Gemini). The follow-up suggestion 8/15 at
   (15, 4, 3, 0, 2) is not a change of constants (`explorer/erdos757/proof/perturbed-hy/reweight/README.md`).
   Internal audit pending.
+- 2026-12-04: The 8/15 reweighting (weights `15 τ ≤ 4n + 3m`, strict slack 2, from an external AI review (Gemini)) is parked. Its three failing Claim 4 steps are one deletion that is short by 1/15. A stronger induction (every connected graph with ≥ 2 edges has 1 unit to spare) would close them, but it is false in class K: the 9-point example X9 is exactly tight. Local case tables do not converge either. Notes and checks: `explorer/erdos757/proof/perturbed-hy/eight-fifteenths/`.
