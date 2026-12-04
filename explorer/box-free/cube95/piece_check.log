@@ -1,0 +1,5 @@
+('95 anti-flag', 95, 0, 1, 0) cases: 16
+('95 flag-minus-incidence', 95, 0, 1, 0) cases: 320
+('95 flag-minus-incidence', 95, 0, 2, 1) cases: 160
+('96 flag', 96, 0, 1, 0) cases: 5
+OK: e in {0,1,2}, at most one special per piece; none in 96 and anti-flag pieces

@@ -140,3 +140,9 @@ the four pinned types within 30 minutes (CaDiCaL 1.9.5, one core each). So plain
 one slot pinned; q = 4 was not run. A proof will need more structure. One fact for later: in Case II each row's total
 slot deficiency `Σ_slots (5 − degree)` is even (the six slot degrees of a row sum to `20 + 2·(constant cells in the
 row)`), and likewise for columns.
+
+## Follow-ups (2026-12-04)
+
+- **BF-11** (`BF94.md`): the theorem extends to 94 ones (plane minus a flag and two incidences, or minus an anti-flag
+  and one incidence), and is sharp: a 93-one C4-free matrix with a row of degree 6 does not embed.
+- **BF-10** (`../cube95/README.md`): no box-free 20-cube has all 1,140 slot matrices at 95 or 96 ones.

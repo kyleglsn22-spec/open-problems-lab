@@ -1,0 +1,24 @@
+deg 6 need 69 in 19x 14 minSum 93 cap 91 IMPOSSIBLE
+deg 7 need 68 in 19x 13 minSum 90 cap 78 IMPOSSIBLE
+deg 8 need 67 in 19x 12 minSum 87 cap 66 IMPOSSIBLE
+deg 9 need 66 in 19x 11 minSum 84 cap 55 IMPOSSIBLE
+deg 10 need 65 in 19x 10 minSum 81 cap 45 IMPOSSIBLE
+deg 11 need 64 in 19x 9 minSum 78 cap 36 IMPOSSIBLE
+deg 12 need 63 in 19x 8 minSum 75 cap 28 IMPOSSIBLE
+deg 13 need 62 in 19x 7 minSum 72 cap 21 IMPOSSIBLE
+deg 14 need 61 in 19x 6 minSum 69 cap 15 IMPOSSIBLE
+deg 15 need 60 in 19x 5 minSum 66 cap 10 IMPOSSIBLE
+deg 16 need 59 in 19x 4 minSum 63 cap 6 IMPOSSIBLE
+deg 17 need 58 in 19x 3 minSum 60 cap 3 IMPOSSIBLE
+deg 18 need 57 in 19x 2 minSum 57 cap 1 IMPOSSIBLE
+deg 19 need 56 in 19x 1 minSum 55 cap 0 IMPOSSIBLE
+deg 20 need 55 in 19x 0 minSum 53 cap 0 IMPOSSIBLE
+a=14 row profiles: [[(5, 1), (4, 8), (3, 11)], [(4, 11), (3, 8), (2, 1)], [(4, 10), (3, 10)]]
+case (i) 4^10 3^10 one uncovered pair: SAT? False
+case (ii) solutions: 248832 not completing to AG(2,4): 0
+{'parallel class': 5, '4 lines through a': 5, '4 lines through b': 5}
+six-column families: 135 missing object kinds: {'a', 'ideal', 'b'}
+
+real	5m17.650s
+user	5m15.073s
+sys	0m0.735s
