@@ -2,6 +2,7 @@ import Lab.Erdos757.UpperBound
 import Lab.Erdos757.FiveNinths
 import Lab.Erdos757.Unconditional
 import Lab.Erdos757.LowerBoundK
+import Lab.Erdos757.LowerBoundW
 import Lab.Erdos757.ConjectureA
 import Lab.BoxFree.Cube12
 import Lab.BoxFree.Cube14
@@ -46,8 +47,13 @@ example (c : ℝ) : Erdos757.IsAdmissible c ↔ ∀ {A : Set ℝ}, A.Finite →
       ∃ S ⊆ A, IsSidon S ∧ c * A.ncard ≤ (S.ncard : ℝ) :=
   Iff.rfl
 
-/-- Lower bound: `9001/17000 ≤ sup`. -/
+/-- Lower bound: `17/32 ≤ sup`. -/
 theorem erdos757_lower :
+    (17 / 32 : ℝ) ≤ sSup {c : ℝ | Erdos757.IsAdmissible c} :=
+  OpenProblemsLab.E757.LowerBoundW.lb_le_sSup
+
+/-- The earlier lower bound `9001/17000 ≤ sup` (weights `4009/3990/983`), kept as recorded. -/
+theorem erdos757_lower_9001 :
     (9001 / 17000 : ℝ) ≤ sSup {c : ℝ | Erdos757.IsAdmissible c} :=
   OpenProblemsLab.E757.LowerBoundK.nine001_le_sSup
 
