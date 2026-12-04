@@ -2790,3 +2790,9 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 | 2026-12-04 | 757-73 | PR 4589 | ATOM3 §13.8 Lemma PRIV, slack-1 patch table, rest19 data | PASS (proof checked; 3 logs rerun identical; add T* step for |I| = τ−1) |
 | 2026-12-04 | BF check85 (Y2) | PR 4590 | 16 commonly full rows ⇒ N = 80 in derived-plane class | PASS (rerun identical; full E02 run 61/0 without symmetry; own SAT 0/2440; controls) |
 | 2026-12-04 | #64 n=60 logs | PR 4591 | c02 u0 p18–23, p46–47 complete (#4531–#4533, #4545) | PASS (p22 sub2 slice rerun identical, 168,213 nodes) |
+| 2026-12-04 | BF-10, BF-11 | PR 4593 | no 20-cube with all slots ≥ 95; BF-9 extends to 94 (sharp at 93) | PASS (proofs checked; own Step-3 minima −60/−74; own pair-cover search 0 / 1,296; all scripts rerun) |
+| 2026-12-04 | N3(20) notes | PR 4594 | idea-seat notes: correlation identity, full-line pigeonhole, cyclic Z21 kill, witnesses, lns UNSAT | PASS (notes; own difference-set enumeration; reruns match) |
+| 2026-12-04 | N3(20) notes §5 | PR 4596 | four-slice target: S4 = 800 + ΣN, threshold 1137, s4.c anneal | PASS (notes; identities checked; 2 seeds rerun, 435) |
+| 2026-12-04 | BF-6 k=9 Lean | PR 4598 | NoAffine9.lean: no affine-box-free block for k ≥ 9 | PASS (statements match counting.md; det 2^24·17 checked; CI axioms standard, kernel replay) |
+| 2026-12-04 | 757 8/15 notes | PR 4599 | why the 8/15 reweighting is stuck; X9 refutes the +1 strengthening in K | PASS (negative note; X9 rerun + connected; deletion counts 31 vs 32 checked in Lean source) |
+| 2026-12-04 | 757-74 | PR 4597 | Lean lower bound 17/32 (HenningYeoW, weights 32/8/7/1/3) | PASS (reweight.py rerun byte-identical; every substituted number is a weight; CI axioms standard + kernel replay; new vs Tao 5b) |
