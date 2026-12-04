@@ -1,0 +1,8 @@
+('tight slack-1 12-set: tau_R(rest) - (tau(M)-5)', 0) 902
+classes 902
+classes with a tight slack-1 12-set 902
+non-self-covering examples: []
+
+real	1m0.491s
+user	0m56.378s
+sys	0m0.012s

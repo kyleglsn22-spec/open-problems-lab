@@ -67,6 +67,9 @@ counterexample → `STRUCTURE.md` (conditional on F3, plus the atom case) → F3
     M − {x1, x2, x3}); data: every configuration up to 19 points has two x's on a common edge.
     §13.2 corrected (757-72): deletions off the five points can help (Lemma PATCH, `tournament/`); all 1,088 HT5
     configurations at 21 points have a cheap patch.
+    §13.8 (757-73, unaudited): Lemma PRIV (a patch is the complement of the private edges of part of a minimum
+    transversal); every slack-1 Q8-free class we hold (1,136 up to 19 points, 25,589 at 21) has a cheap patch, two
+    21-point classes only the trivial one, and those two carry no HT5 configuration. HT5″ stays open.
     §12 (757-60, data): in the slack-2 catalogue up to 17 points, the §9(b) residue triples occur only once, in a
     10-point class whose gadget extension is a block; no e2 = 0 triple exists there.
   - Withdrawn on 2026-12-02: a script bug (an overwritten variable) had made the last two items look closed. The
