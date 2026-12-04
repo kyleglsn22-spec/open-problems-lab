@@ -1253,13 +1253,14 @@ Words we use:
   [PR #4220](https://github.com/kyleglsn22-spec/open-problems-lab/pull/4220),
   [search and logs](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos64/README.md).
 
-- **2026-12-04. Erdős #757: lower bound raised to 17/32.** Every (4,5)-set has a Sidon subset of at least
+- **2026-12-04, 10:51 AM ET. Erdős #757: lower bound raised to 17/32.** Every (4,5)-set has a Sidon subset of at least
   17/32 = 0.53125 of its size. Our previous record was 9001/17000 ≈ 0.52947 and the published bound is 9/17 ≈ 0.52941
   (Ma–Tang, 2026). It is the same computer-checked proof as before with better weights
   (32 τ ≤ 8 n + 7 m + h): Lean re-checked every step at the new numbers and nothing broke. The idea of re-solving for
   the weights, and the weights themselves, came from an external AI review of this repository (Gemini); we tested
-  it and ran the proof. Lean-checked, standard axioms only. Internal audit: pending. Appears to be first: Tao's
+  it and ran the proof. Lean-checked, standard axioms only. Internal audit: pass. Appears to be first: Tao's
   optimization-constants table (constant 5b) listed 9001/17000 as the best lower bound on this date. Proof:
+  [PR #4597](https://github.com/kyleglsn22-spec/open-problems-lab/pull/4597),
   [LowerBoundW.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Erdos757/LowerBoundW.lean),
   [Lab/HenningYeoW](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/HenningYeoW/),
   [notes](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/proof/perturbed-hy/reweight/README.md),
