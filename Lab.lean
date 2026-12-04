@@ -129,6 +129,7 @@ import Lab.Erdos757.LowerBoundW
 import Lab.Farber.Main
 import Lab.BoxFree.Cube14
 import Lab.BoxFree.NoAffine10
+import Lab.BoxFree.NoAffine9
 import Lab.BoxFree.Doubling
 import Lab.OkTutte.Main
 import Lab.Sportiello.Main

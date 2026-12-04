@@ -9,6 +9,7 @@ import Lab.BoxFree.Cube14
 import Lab.BoxFree.Cube16
 import Lab.BoxFree.Doubling
 import Lab.BoxFree.NoAffine10
+import Lab.BoxFree.NoAffine9
 
 
 /-!
@@ -147,5 +148,12 @@ open OpenProblemsLab.BoxFree.NoAffine10 in
 theorem no_affineBoxFree_ge_10 {k : ℕ} (hk : 10 ≤ k) :
     ¬ ∃ f : Fin k → Fin k → Fin k → Bool, AffineBoxFree f :=
   no_affineBoxFree hk
+
+open OpenProblemsLab.BoxFree.NoAffine10 in
+/-- No colouring of `[k]³` with `k ≥ 9` is affine on no box (BF-6 complete), so doubling gives
+box-free cubes of side at most 16. -/
+theorem no_affineBoxFree_ge_9 {k : ℕ} (hk : 9 ≤ k) :
+    ¬ ∃ f : Fin k → Fin k → Fin k → Bool, AffineBoxFree f :=
+  OpenProblemsLab.BoxFree.NoAffine9.no_affineBoxFree_ge9 hk
 
 end OpenProblemsLab.Spec
