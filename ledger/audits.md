@@ -2785,3 +2785,8 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 | 2026-12-03 | 757 tournament | PR 4584 | idea tournament: Lemma PATCH, LOC(1,1) counterexamples, 11-pt CONF witness, README tables | PASS (PATCH correct with disconnected-Z fix; f1/verify11 reruns identical + aprime_core cross-check; tables match) |
 | 2026-12-03 | BF-9 Case II | PR 4583 | pinned-SAT set-up, pg.py group/stabiliser reruns, parity fact; negative note | PASS |
 | 2026-12-03 | 757-71 | PR 4585 | CASEA LOC(1,1) false at 38 pts: rerun identical + independent Tutte-rank/circuit check | PASS |
+| 2026-12-03 | cube tournament run 2 | PR 4588 | N = 80 stack (v80 rerun + own numpy check, 32 variants), README tables vs critic report | PASS for (a),(b); Y9/Y5 not audited |
+| 2026-12-04 | 757-72 | PR 4587 | ATOM3 §13.2 correction, s(M) identity, tight-set slack, 21-pt PATCH data | PASS (full 4-part rerun byte-identical; identity needs s(M)=1 stated) |
+| 2026-12-04 | 757-73 | PR 4589 | ATOM3 §13.8 Lemma PRIV, slack-1 patch table, rest19 data | PASS (proof checked; 3 logs rerun identical; add T* step for |I| = τ−1) |
+| 2026-12-04 | BF check85 (Y2) | PR 4590 | 16 commonly full rows ⇒ N = 80 in derived-plane class | PASS (rerun identical; full E02 run 61/0 without symmetry; own SAT 0/2440; controls) |
+| 2026-12-04 | #64 n=60 logs | PR 4591 | c02 u0 p18–23, p46–47 complete (#4531–#4533, #4545) | PASS (p22 sub2 slice rerun identical, 168,213 nodes) |
