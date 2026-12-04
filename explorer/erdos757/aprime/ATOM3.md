@@ -590,3 +590,52 @@ tight set of M, or the merge creates F₇ or Q8. If a ∈ {p, q}, the same holds
   all 32**, as do b and one of q, v. So here the lemma is met by linearity, and the link from b to the tight set S of
   13.5 runs through edges {p, b, w} and {b, q or v, w′}, which bring new points w, w′ into play. This is the
   "edge by edge" growth that 13.6 warns about.
+
+**13.8 Patches in all slack-1 webs, and the private-edge form of a patch (757-73; hand argument plus data,
+unaudited).** A cheap patch (13.2) is a pair (Y, I): I ⊆ Y, Y ≠ V(M), I meets every edge that meets Y, and
+9|I| ≤ 3|Y| + e(Y), where e(Y) counts the edges meeting Y. Call it *trivial* if M − Y is a single edge.
+- **Lemma PRIV (patches come from part of a minimum transversal).** Let T be a minimum transversal of M and
+  J ⊂ T, J ≠ ∅, T; put I = T ∖ J. Let Z be the set of points on edges missed by I, and Y = V(M) ∖ Z. Then
+  (i) I ⊆ Y and I meets every edge that meets Y; (ii) the edges inside Z are exactly the edges missed by I, and
+  τ(Z) = |J|; (iii) s(M) = s(Z) + 3|Y| + e(Y) − 9|I|. So (Y, I) is a cheap patch exactly when s(Z) ≤ s(M).
+  - *Proof.* A point of I lies only on edges met by I, so it is not in Z; an edge missed by I lies inside Z, so an
+    edge meeting Y is met by I. This is (i). An edge inside Z has no point of I (those are in Y), which is the
+    first half of (ii). J covers the edges missed by I, so τ(Z) ≤ |J|; a transversal of Z together with I covers
+    M, so τ(Z) ≥ τ − |I| = |J|. For (iii), points split as |Z| + |Y|, edges as e(Z) + e(Y) by (i) and (ii), and
+    τ = |J| + |I|. ∎
+  - For J = {t}: Z is the union of the k edges private to t in T (the edges that T meets only in t). They pairwise
+    meet only in t, so |Z| = 2k + 1 and s(Z) = 3(2k + 1) + k − 9 = 7k − 6. So a slack-1 web has a trivial patch
+    as soon as some minimum transversal has a point with exactly one private edge.
+- **Data: every slack-1 Q8-free class we hold has a cheap patch** (`atom3_slack1_patch.py`, logs
+  `results/atom3_slack1_patch.log`, 1 s, and `results/atom3_slack1_patch_21.log`, 4 parts of about 22 s). The
+  search is over all I up to size τ − 1, smallest first; the table gives the least patch as (|Y|, e(Y), |I|).
+
+  | cell (points, edges, τ) | classes | least cheap patch | what is left |
+  |---|---|---|---|
+  | (10,7,4) | 5 | (7,6,3), trivial only | one edge |
+  | (12,10,5) | 185 | (9,9,4), trivial only | one edge |
+  | (12,10,5) | 34 | (2,3,1) | a (10,7,4) web |
+  | (17,13,7) | 10 | (7,6,3) | a (10,7,4) web |
+  | (19,16,8) | 902 | (7,6,3) | a (12,10,5) web |
+  | (21,19,9) | 25,587 | (4,6,2), (7,7,3), (9,9,4) or (11,12,5): 3,195 / 632 / 21,315 / 445 | 17, 14, 12 or 10 points |
+  | (21,19,9) | 2 | (18,18,8), trivial only | one edge |
+
+  The first five rows are all 1,136 slack-1 Q8-free classes of the near-tight catalogue. The (21,19,9) rows are the
+  25,589 Q8-free classes of the cell file used in 13.2 (9,242 further classes there contain Q8). "Trivial only"
+  means no cheap patch with smaller I exists; a patch with |I| = τ − 1 leaves a web with τ = 1 and slack at most 1,
+  which is a single edge.
+- **The two 21-point classes with only the trivial patch** are listed in `atom3_slack1_patch.py`. Both have degree
+  sequence 2⁸3¹¹4², 1,206 minimum transversals, every point in one, no F₇, and **no HT5 configuration** (scratch
+  check with the test of `tournament/critic-work/patch21.py`). So "slack 1 and more than 12 points forces a
+  non-trivial patch" is false in general at 21 points, but no HT5 web is among the exceptions.
+- **Data at 19 points** (`atom3_rest19.py`, log `results/atom3_rest19.log`, 1 min): each of the 902 classes of
+  (19,16,8) contains a 12-point set K with 10 edges inside and τ(K) = 5, and for **every** such K in every class the
+  other 7 points cover all edges meeting them with 3 of their own points. So at 19 points every tight slack-1
+  12-set is the kernel of a cheap patch.
+- **What this says about HT5″.** In all data the five points lie in a kernel of at most 12 points (10 or 12 at 10
+  and 12 points; 12 at 19 and 21 points, 13.2), and the kernel is the tight set HT5″ asks for. By Lemma PRIV,
+  PATCH-HT5 is the statement: some minimum transversal T has a proper part J whose private edges span a set containing
+  the five points with slack at most 1. The case a proof still has to exclude is a tight slack-1 set K through the
+  five whose rest R = M − K cannot cover the edges meeting it with τ(M) − τ(K) of its own points (it needs a point
+  of K to do so; by the identity in 13.2, 3|R| + e(R) = 9(τ(M) − τ(K)) holds either way). This does not occur at 19
+  points (previous bullet). We have no argument that it cannot occur at 25 points or more. **HT5″ stays open.**
