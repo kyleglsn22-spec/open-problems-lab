@@ -509,15 +509,16 @@ H − R, and its only use of the sparsity of H is that H − R is in Q.
 - If R meets the five points or the gadget, or the inequality is about M alone (the degree bounds of §§9–10, Lemma
   HT5-DEG's count), the same inequality holds in the 12-, 19- and 21-point examples of §11, where H is not sparse. Such
   steps cannot prove HT5″ by themselves.
-- *Correction.* The first version said that no deletion can work. That was too strong. If R ⊆ M avoids the five
-  points, then H − R keeps the whole gadget, and in the examples it stays non-sparse, so T\* on H − R does see the
+- *Correction.* The first version said that no deletion can work. That was too strong. If R ⊆ M avoids a tight
+  set K that holds the five points (for example R = M − K), then H − R keeps K and the whole gadget, and in the
+  examples it stays non-sparse, so T\* on H − R does see the
   sparsity of H. Lemma PATCH (`tournament/proposals-A-geometry.md`, Proposal 2; audited with PR 4584) is of this kind:
   for a self-covering set Y off the five points with 9|I| ≤ 3|Y| + e(Y), the gadget's component of H − Y is a block.
 - The same file adds the intersection half of 13.1: tight sets sharing two points are closed under intersection, and a
   tight set absorbs any edge with two points in it, so maximal tight sets meet pairwise in at most one point.
 - Relation of the two targets (idea seat, unaudited). In a least counterexample, Lemma 0 already gives
   9|I| ≥ 3|Y| + e(Y) for every self-covering Y, so "M has a cheap patch off the five points" is a restatement of the
-  case, not a reduction. If K is a tight set through the five points with s(K) = 1 and R = M − K, then
+  case, not a reduction. If K is a tight set through the five points with s(K) = 1 = s(M) and R = M − K, then
   s(M) = s(K) + 3|R| + e(R) − 9(τ(M) − τ(K)), so R is a cheap patch exactly when the edges meeting R can be covered
   from inside R with τ(M) − τ(K) points. So PATCH-HT5 is HT5″ plus "the rest covers itself".
 - Data (idea seat run of `tournament/critic-work/patch21.py` on the whole cell (21,19,9), D ≤ 5): all 1,088 HT5
