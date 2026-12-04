@@ -1045,6 +1045,21 @@ Words we use:
   layer bound, so it adds nothing new. Internal audit: pass. Proof:
   [two-axis.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/doubling/two-axis.md),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+- **BF-10: a box-free 20-cube cannot be built only from near-perfect pieces** (2026-12-04, about 6 AM ET). In a
+  box-free cube, the cells where two parallel slices share a colour form a pattern with no rectangle, at most 96
+  marks in a 20 × 20 cube. BF-9 says the patterns with 95 or 96 marks are all pieces of one geometric object (the
+  projective plane of order 4). Three exact counts that tie the cube's three directions together show a 20-cube
+  cannot use only such pieces: at least one of its 1,140 patterns must have 94 marks or fewer. A step toward "no
+  box-free 20-cube", not that result itself. Found by a seat of our idea tournament; checked by three independent
+  programs. Internal audit: pass. Proof:
+  [cube95](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/cube95/README.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+- **BF-11: rectangle-free 20 × 20 patterns with 94 marks are still pieces of the plane** (2026-12-04, about 6 AM
+  ET). BF-9 one step further: every 20 × 20 pattern with no rectangle and at least 94 marks is part of the projective
+  plane of order 4, and an explicit 93-mark pattern shows this is where it stops. Hand proof plus two small
+  computer enumerations, each done three independent ways. Internal audit: pass. Proof:
+  [BF94.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/stability/BF94.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
 
 - **CNG-1: A 2026 Nordhaus–Gaddum conjecture for the Cheeger constant is false, checked in Lean** (2026-11-29,
   about 10:10 PM ET). The Cheeger constant measures how hard it is to cut a network into two well-sized pieces.

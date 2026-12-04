@@ -97,6 +97,9 @@ that choose their own effort, and a control that is a fresh seat and not the lab
 
 ## Mathematical by-products of run 2 (all unaudited)
 
+Update 2026-12-04: items 1 and 2 are written up as BF-10 (`../cube95/README.md`) and BF-11
+(`../stability/BF94.md`), each with a third independent check, and passed the internal audit (PR #4593).
+
 1. **Y9 (seat B): no box-free 20-cube has all slots ≥ 95.** From exact per-slice identities linking the three axes
    (second moments of slice Gram matrices) and the BF-9 list of 95- and 96-pieces, a type table of 68 slice types
    and a dual certificate give a contradiction, with a thin margin (demand ≥ 1200 "special" lines against a supply
