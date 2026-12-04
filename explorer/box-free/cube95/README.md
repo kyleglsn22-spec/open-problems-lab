@@ -1,7 +1,7 @@
 # BF-10: no box-free 20-cube has every slot matrix with at least 95 ones
 
 Status: **hand proof plus a short exact computation; three independent implementations agree (seat, critic,
-write-up). Awaiting internal audit.** Found in the second idea tournament (`../tournament/`, item Y9, seat B),
+write-up). Internal audit PASS (PR #4593); the auditor also re-derived the enumerations with its own code.** Found in the second idea tournament (`../tournament/`, item Y9, seat B),
 re-derived by the tournament critic (`../tournament/critic-work/t95.py`), and re-derived a third time for this
 note with new code (`t95_check.py`, `piece_check.py`).
 
