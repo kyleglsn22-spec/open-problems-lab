@@ -24,26 +24,31 @@
    ]
   }
  },
- "done": [],
+ "done": [
+  {
+   "res": 198,
+   "sub": 0,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 169008,
+   "secs": 4957.1,
+   "ckpt": "34:16",
+   "sub2": 22
+  },
+  {
+   "res": 198,
+   "sub": 0,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 168213,
+   "secs": 4193.6,
+   "ckpt": "34:16",
+   "sub2": 23
+  }
+ ],
  "hits": [],
- "complete": false,
+ "complete": true,
  "started_utc": "2026-12-03T11:46:43Z",
- "partial": {
-  "198/0/22|34:16": [
-   {
-    "slice": 0,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 10370,
-    "secs": 361.1
-   },
-   {
-    "slice": 1,
-    "accepted": 0,
-    "hits": [],
-    "nodes": 10395,
-    "secs": 357.2
-   }
-  ]
- }
+ "finished_utc": "2026-12-04T02:54:41Z",
+ "total_nodes": 337221
 }
