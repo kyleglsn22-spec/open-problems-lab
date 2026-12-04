@@ -558,3 +558,4 @@ finite sets equals the asymptotic constant. Details in `ledger/audits.md`.
   The 2-edge-cut pattern of 757-65 does not persist: for the first-found Z, 568 configurations have 2 leaving edges, 240
   have 3, 280 have 4. The same script on (19,16,8,5) reproduces the near-tight catalogue figures (54 Q8, 16 classes, 32
   configurations, size 12). Scripts and log: `aprime/atom3_ht5_21.py`, `aprime/results/atom3_ht5_21.log`.
+- 2026-12-04: The 8/15 reweighting (weights `15 τ ≤ 4n + 3m`, strict slack 2, from an external AI review (Gemini)) is parked. Its three failing Claim 4 steps are one deletion that is short by 1/15. A stronger induction (every connected graph with ≥ 2 edges has 1 unit to spare) would close them, but it is false in class K: the 9-point example X9 is exactly tight. Local case tables do not converge either. Notes and checks: `explorer/erdos757/proof/perturbed-hy/eight-fifteenths/`.
