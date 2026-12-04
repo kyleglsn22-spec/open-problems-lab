@@ -981,12 +981,12 @@ links = [["c4chunk.py", "explorer/box-free/extend/c4chunk.py"], ["notes", "explo
 kind = "ours"
 date = "2026-11-30"
 title = "Doubling cannot beat 16 for box-free cubes (Alm–Miller)"
-line = "No 9 × 9 × 9 (or larger) F2-array avoids affine 2 × 2 × 2 boxes, so the doubling construction behind the box-free 16-cube cannot give 18 or 20; paper proof."
-status = ["written proof", "audited"]
+line = "No 9 × 9 × 9 (or larger) F2-array avoids affine 2 × 2 × 2 boxes, so the doubling construction behind the box-free 16-cube cannot give 18 or 20; Lean-checked (k ≥ 10 counting and the k = 9 determinant step)."
+status = ["Lean-checked", "audited"]
 novelty = "new"
-note = "Counting rules out k ≥ 10; at k = 9 equality forces a ±1 matrix with MMᵀ = 8I + J (the Barba equality case), impossible since 2·9 − 1 = 17 is not a square. Earlier k = 9 helper search chunks were run in part by Ben Bailey (RocketSloth)."
-prs = [1342]
-links = [["counting.md", "explorer/box-free/doubling/counting.md"], ["ledger", "ledger/box-free-cubes.md"]]
+note = "Counting rules out k ≥ 10; at k = 9 equality forces a ±1 matrix with MMᵀ = 8I + J (the Barba equality case), impossible since 2·9 − 1 = 17 is not a square. Earlier k = 9 helper search chunks were run in part by Ben Bailey (RocketSloth). The k = 9 step was formalised after a suggestion in an external AI review (Gemini)."
+prs = [1342, 4016]
+links = [["NoAffine9.lean", "Lab/BoxFree/NoAffine9.lean"], ["NoAffine10.lean", "Lab/BoxFree/NoAffine10.lean"], ["counting.md", "explorer/box-free/doubling/counting.md"], ["ledger", "ledger/box-free-cubes.md"]]
 
 [[result]]
 kind = "ours"

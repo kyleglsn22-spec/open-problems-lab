@@ -2,7 +2,7 @@
 
 **Theorem.** Let `f : [k]^3 → 𝔽₂` be affine on no box `{x₁,x₂}×{y₁,y₂}×{z₁,z₂}`. Then `⌊k²/4⌋ ≥ (k−4)(k−1)/2`.
 In particular `k ≤ 9`, and for `k = 9` equality holds everywhere; the equality case is impossible too (section
-"k = 9" below), so **`k ≤ 8`**. Status: paper proof, internal audit PASS (both parts).
+"k = 9" below), so **`k ≤ 8`**. Status: paper proof, internal audit PASS (both parts). **Lean-proved**: `k ≥ 10` in `Lab/BoxFree/NoAffine10.lean`, `k = 9` in `Lab/BoxFree/NoAffine9.lean` (2026-12-04).
 
 **Lemma 1 (affine boxes).** Write `R = {y₁,y₂}×{z₁,z₂}` and `f_x = f(x,·,·)|_R ∈ 𝔽₂⁴`. `f` is affine on
 `{x₁,x₂}×R` iff `f_{x₁} + f_{x₂}` is constant on `R` and `f_{x₁}` has even weight.
