@@ -70,6 +70,17 @@ links = [["README", "explorer/max-assortativity/README.md"], ["ledger", "ledger/
 
 [[result]]
 kind = "ours"
+date = "2026-12-04"
+title = "Erdős #757: lower bound 17/32"
+line = "Every (4,5)-set has a Sidon subset of at least 17/32 = 0.53125 of its size, up from our 9001/17000 ≈ 0.52947 and the published 9/17 ≈ 0.52941; Lean-checked with no assumptions."
+status = ["Lean-checked"]
+novelty = "new"
+note = "The same Lean proof as 9001/17000 with the weights changed to 32 τ ≤ 8n + 7m + h; no step fails and the case tables regenerate. The new weights were suggested by an external AI review of the repository (Gemini). Tao's optimization-constants table (5b) listed 9001/17000 as the best lower bound on 2026-12-04. Internal audit pending."
+prs = []
+links = [["LowerBoundW.lean", "Lab/Erdos757/LowerBoundW.lean"], ["Lab/HenningYeoW", "Lab/HenningYeoW/"], ["notes", "explorer/erdos757/proof/perturbed-hy/reweight/README.md"], ["ledger", "ledger/erdos-757.md"]]
+
+[[result]]
+kind = "ours"
 date = "2026-11-29"
 title = "Erdős #757: lower bound 9001/17000"
 line = "Every (4,5)-set has a Sidon subset of at least 9001/17000 ≈ 0.52947 of its size, beating the published 9/17 ≈ 0.52941; Lean-checked with no assumptions."
