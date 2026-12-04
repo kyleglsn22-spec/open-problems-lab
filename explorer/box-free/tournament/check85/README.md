@@ -35,6 +35,10 @@ of the problem).
 
 Total 43 feasible plane choices, the same number the critic found. Logs: `run_c0.txt`, `run_c1.txt`.
 
+**Without the symmetry step** (`const17 0 10`, every choice of E02 from the 11 planes, suggested by the audit): 61 feasible
+plane choices (41 + 2 · 10, matching the orbit count), **0** with a constant-cell 17th row, about 7 s. Log: `run_all.txt`.
+So the result does not depend on the S₅ argument below. The audit also re-derived it with its own SAT encoding (0 of 61 × 40 instances SAT).
+
 **Outcome A (in this class):** for every stack whose 16 commonly full rows carry six planes from the standard plane
 and its 10 derived planes, no 17th row has a constant cell, so N = 80 exactly. Conjecture A holds in this class,
 for every labelling.
