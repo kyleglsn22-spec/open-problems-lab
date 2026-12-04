@@ -80,8 +80,32 @@ larger blocks are open and were stopped, not exhausted.
    below 80, including ones that start from perfect pieces, and every solver question large enough to matter
    times out. The only stack known above 60 is still the algebraic one.
 
+## 5. Four slices (added later on 2026-12-04; unaudited)
+
+Suggested by an external AI review (Gemini) passed on by Kyle, and checked by the cap-19 proof seat: a box-free
+20-cube needs some four slices whose 12 slots total `S₄ ≥ 1137` (the trivial bound is `12·96 = 1152`), so
+"every `S₄ ≤ 1136`" also gives cap 19.
+
+How this relates to N₃. Every slot of a 4-stack lies in exactly two of its four triples, so
+`S₄ = (sum of the four S₃)/2 = 800 + N_a + N_b + N_c + N_d`, the `N`'s being the constant-cell counts of the four
+triples. Hence **`S₄ ≥ 1137` is the same as `N_a + N_b + N_c + N_d ≥ 337`**, which forces at least one triple with
+`N ≥ 85`. So:
+
+- `N₃(20) ≤ 84` implies the 4-slice statement; the 4-slice statement is weaker, and can be true even if
+  `N₃(20) ≥ 85`. It asks only that four triples sharing slices cannot average above 84.
+- It cannot be tested from the known stack: any 4-stack containing a triple with `N = 80` has
+  `S₄ ≤ 560 + 6·96 = 1136` automatically. A 4-stack that matters must have all four triples at 81 or more, and no
+  triple above 80 is known.
+- What the known stack does show is that it extends badly. `s4.c` anneals a fourth slice on top of it (the six new
+  slots C4-free, maximising their total): best 439 of 576 in four runs of 3·10⁸ moves, i.e. `S₄ ≈ 999`. This is a
+  weak search and only a lower bound for that extension. The proof seat's hand count gives `S₄ ≤ 992` inside the
+  translation-invariant family.
+
+So the 4-slice target is a legitimate, weaker goal, but it does not make the search side easier: the same wall
+(no structured example near the threshold, solvers stalling) applies, on a larger object.
+
 ## Files
 
-`psa.c`, `sym.c`, `sun.c` (annealers; `gcc -O2 x.c -lm`), `perm.py`, `qff.py`, `lns.py`, `stage2.py` (need
+`psa.c`, `sym.c`, `sun.c`, `s4.c` (annealers; `gcc -O2 x.c -lm`), `perm.py`, `qff.py`, `lns.py`, `stage2.py` (need
 `pip install python-sat`), `chk.py` (independent box / slot / N checker for a stack file), `chksun.py` (checker for
 the three-piece witnesses), `witness/`.
