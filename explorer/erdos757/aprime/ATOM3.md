@@ -603,8 +603,8 @@ unaudited).** A cheap patch (13.2) is a pair (Y, I): I ⊆ Y, Y ≠ V(M), I meet
     first half of (ii). J covers the edges missed by I, so τ(Z) ≤ |J|; a transversal of Z together with I covers
     M, so τ(Z) ≥ τ − |I| = |J|. For (iii), points split as |Z| + |Y|, edges as e(Z) + e(Y) by (i) and (ii), and
     τ = |J| + |I|. ∎
-  - For J = {t}: Z is the union of the k edges private to t in T (the edges that T meets only in t). They pairwise
-    meet only in t, so |Z| = 2k + 1 and s(Z) = 3(2k + 1) + k − 9 = 7k − 6. So a slack-1 web has a trivial patch
+  - For J = {t}: Z is the union of the j edges private to t in T (the edges that T meets only in t). They pairwise
+    meet only in t, so |Z| = 2j + 1 and s(Z) = 3(2j + 1) + j − 9 = 7j − 6. So a slack-1 web has a trivial patch
     as soon as some minimum transversal has a point with exactly one private edge.
 - **Data: every slack-1 Q8-free class we hold has a cheap patch** (`atom3_slack1_patch.py`, logs
   `results/atom3_slack1_patch.log`, 1 s, and `results/atom3_slack1_patch_21.log`, 4 parts of about 22 s). The
@@ -622,14 +622,16 @@ unaudited).** A cheap patch (13.2) is a pair (Y, I): I ⊆ Y, Y ≠ V(M), I meet
 
   The first five rows are all 1,136 slack-1 Q8-free classes of the near-tight catalogue. The (21,19,9) rows are the
   25,589 Q8-free classes of the cell file used in 13.2 (9,242 further classes there contain Q8). "Trivial only"
-  means no cheap patch with smaller I exists; a patch with |I| = τ − 1 leaves a web with τ = 1 and slack at most 1,
-  which is a single edge.
+  means no cheap patch with smaller I exists; a patch with |I| = τ − 1 leaves a single edge: with Z = M − Y, the identity in 13.2
+  gives s(Z) ≤ s(M) − 9(τ(Z) + |I| − τ), and s(Z) ≥ 0 by T\* on the smaller web Z, so τ(Z) = 1 and
+  7j − 6 ≤ 1 forces j = 1. The same step shows that for s(M) ≤ 8 every cheap patch has τ(Z) = τ − |I|, so it is a
+  patch of Lemma PRIV.
 - **The two 21-point classes with only the trivial patch** are listed in `atom3_slack1_patch.py`. Both have degree
   sequence 2⁸3¹¹4², 1,206 minimum transversals, every point in one, no F₇, and **no HT5 configuration** (scratch
   check with the test of `tournament/critic-work/patch21.py`). So "slack 1 and more than 12 points forces a
   non-trivial patch" is false in general at 21 points, but no HT5 web is among the exceptions.
 - **Data at 19 points** (`atom3_rest19.py`, log `results/atom3_rest19.log`, 1 min): each of the 902 classes of
-  (19,16,8) contains a 12-point set K with 10 edges inside and τ(K) = 5, and for **every** such K in every class the
+  (19,16,8) contains exactly one 12-point set K with 10 edges inside and τ(K) = 5, and in every class the
   other 7 points cover all edges meeting them with 3 of their own points. So at 19 points every tight slack-1
   12-set is the kernel of a cheap patch.
 - **What this says about HT5″.** In all data the five points lie in a kernel of at most 12 points (10 or 12 at 10
