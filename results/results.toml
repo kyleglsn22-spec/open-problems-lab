@@ -76,7 +76,7 @@ line = "Every (4,5)-set has a Sidon subset of at least 17/32 = 0.53125 of its si
 status = ["Lean-checked"]
 novelty = "new"
 note = "The same Lean proof as 9001/17000 with the weights changed to 32 τ ≤ 8n + 7m + h; no step fails and the case tables regenerate. The new weights were suggested by an external AI review of the repository (Gemini). Tao's optimization-constants table (5b) listed 9001/17000 as the best lower bound on 2026-12-04. Internal audit pending."
-prs = []
+prs = [4597]
 links = [["LowerBoundW.lean", "Lab/Erdos757/LowerBoundW.lean"], ["Lab/HenningYeoW", "Lab/HenningYeoW/"], ["notes", "explorer/erdos757/proof/perturbed-hy/reweight/README.md"], ["ledger", "ledger/erdos-757.md"]]
 
 [[result]]
