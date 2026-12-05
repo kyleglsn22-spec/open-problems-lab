@@ -22,6 +22,12 @@ of length 4, 8, 16, 32, …)? A single counterexample answers it.
 | No counterexample on ≤ 40 vertices (any graph with min degree 3); cubic ≤ 48; bipartite ≤ 66 | Ducoffe–Dumitru, arXiv 2609.28594 (Sep 2026), SAT modulo symmetries | cubic part: yes, implied by C64-1/C64-2 |
 | Cubic vertex-transitive graphs ≤ 1,280 and Conder's symmetric census ≤ 10,000 all have a cycle of length 4, 8, 16 or 32 | hipotures/conjectures (Zenodo 10.5281/zenodo.24624865); mcolsen/erdos-gyarfas (GitHub) | yes for VT ≤ 1,280 and symmetric ≤ 2,048 (C64-3 notes) |
 | Cayley graphs of odd order, and of nilpotent groups | Burkhart, arXiv 2611.05060 (Nov 2026) | no |
+| Structure of a minimal counterexample: vertices of degree ≥ 4 are independent, every vertex has a degree-3 neighbour, at least 4n/7 vertices have degree 3 | Carr, arXiv 2605.22844 (May 2026), building on Markström 2004 | re-proved in `STRUCTURE.md` (M0, M1) |
+| Every graph with minimum degree 3 on ≤ 23 vertices has a 4- or 8-cycle (DRAT-certified) | Garcia, arXiv 2609.04686 | no |
+| Cubic counterexamples on ≤ 40 vertices are 3-connected (computational) | Allikvere, Zenodo 10.5281/zenodo.21650783 | no |
+| True for 3-connected cubic projective-planar graphs of edge-width ≥ 48 | Culus, arXiv 2610.26403 (Oct 2026) | no |
+| f(5) ≤ 370 (cubic, no 4-, 8-, 16-, 32-cycle) | Henry, Zenodo 10.5281/zenodo.23886386 (Nov 2026, unrefereed) | no |
+| A cubic bipartite counterexample has more than 70 vertices (i.e. at least 72) | Zhang, Zenodo 10.5281/zenodo.22728410 (unrefereed) | no |
 | f(4) (smallest cubic graph with no 4-, 8-, 16-cycle): 54 ≤ f(4) ≤ 78 (lower bound unpublished, Markström) | Exoo arXiv 1403.5636; Garcia arXiv 2609.04686 | upper: yes (78-vertex graph rebuilt, `gadgets/`); lower: f(4) ≥ 62 by C64-5 (unpublished 54 beaten) |
 
 ## Claims
@@ -50,3 +56,5 @@ Side fact found on the way (agrees with the literature as far as we know): the s
 ## Dead ends
 - Simulated annealing (`anneal/`) and random cyclic covers (`lifts/`) do not get below 78 vertices for {4, 8, 16}:
   annealing stalls at one forbidden cycle (2026-11-29).
+- Mixed-degree orderly search with minimal-counterexample pruning (`explorer/erdos64/mixed/`, 2026-11-30): ~2.2x per vertex,
+  no faster than SAT; not pursued. See `explorer/erdos64/STRUCTURE.md` (PR 2823).
