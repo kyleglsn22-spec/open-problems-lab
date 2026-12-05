@@ -1,0 +1,19 @@
+# HT5'' scan on the slack-1 cell (21,19,9), maximum degree <= 5 (Erdős #757, ATOM3.md section 11).
+# Cell: CELLS=<dir> EXT=../cell25/ext NPROC=3 python3 ../cell25/engine.py 21 19 9 5   (34,831 classes, 1,096.6 s on 3 procs;
+#   nauty 2.8.8 from libnauty-dev; the cell file is not committed, rerun engine.py to regenerate)
+# Scan: python3 atom3_ht5_21.py <cell_21_19_9_D5.txt> --nproc 3     (2,551 s on 3 procs)
+# Method as atom3_ht5_sparse.py / atom3_ht5_cut.py (Q8 test aprime_core.has_q8; cut numbers are for the first tight set
+#   of the smallest size found, any size-12 ties are not compared).
+# Check: the same script on cell (19,16,8,5) (956 classes) gives 54 Q8 classes, 16 Q8-free classes with HT5, 32
+#   configurations, all smallest tight set 12, i.e. exactly the figures of atom3_ht5_sparse.py on the near-tight catalogue.
+classes read 34831
+Q8-free classes 25589
+Q8-free classes with HT5 544
+HT5 configurations 1088
+('  tau(S), slack(S), edges leaving S for the smallest tight set', 5, 1, 2) 568
+('  tau(S), slack(S), edges leaving S for the smallest tight set', 5, 1, 3) 240
+('  tau(S), slack(S), edges leaving S for the smallest tight set', 5, 1, 4) 280
+('HT5 configuration: smallest tight set size', 12) 1088
+classes containing Q8 (dropped) 9242
+configurations with NO tight set (size 0): none
+seconds 2551

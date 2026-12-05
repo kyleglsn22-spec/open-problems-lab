@@ -1045,6 +1045,21 @@ Words we use:
   layer bound, so it adds nothing new. Internal audit: pass. Proof:
   [two-axis.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/doubling/two-axis.md),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+- **BF-10: a box-free 20-cube cannot be built only from near-perfect pieces** (2026-12-04, about 6 AM ET). In a
+  box-free cube, the cells where two parallel slices share a colour form a pattern with no rectangle, at most 96
+  marks in a 20 × 20 cube. BF-9 says the patterns with 95 or 96 marks are all pieces of one geometric object (the
+  projective plane of order 4). Three exact counts that tie the cube's three directions together show a 20-cube
+  cannot use only such pieces: at least one of its 1,140 patterns must have 94 marks or fewer. A step toward "no
+  box-free 20-cube", not that result itself. Found by a seat of our idea tournament; checked by three independent
+  programs. Internal audit: pass. Proof:
+  [cube95](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/cube95/README.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
+- **BF-11: rectangle-free 20 × 20 patterns with 94 marks are still pieces of the plane** (2026-12-04, about 6 AM
+  ET). BF-9 one step further: every 20 × 20 pattern with no rectangle and at least 94 marks is part of the projective
+  plane of order 4, and an explicit 93-mark pattern shows this is where it stops. Hand proof plus two small
+  computer enumerations, each done three independent ways. Internal audit: pass. Proof:
+  [BF94.md](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/box-free/stability/BF94.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
 
 - **CNG-1: A 2026 Nordhaus–Gaddum conjecture for the Cheeger constant is false, checked in Lean** (2026-11-29,
   about 10:10 PM ET). The Cheeger constant measures how hard it is to cut a network into two well-sized pieces.
@@ -1236,4 +1251,26 @@ Words we use:
   Exhaustive computer search, not yet checked outside the lab. Internal audit: pass (each chunk, and the coverage
   check). Proof: [PR #4185](https://github.com/kyleglsn22-spec/open-problems-lab/pull/4185),
   [PR #4220](https://github.com/kyleglsn22-spec/open-problems-lab/pull/4220),
+  [search and logs](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos64/README.md).
+
+- **2026-12-04, 10:51 AM ET. Erdős #757: lower bound raised to 17/32.** Every (4,5)-set has a Sidon subset of at least
+  17/32 = 0.53125 of its size. Our previous record was 9001/17000 ≈ 0.52947 and the published bound is 9/17 ≈ 0.52941
+  (Ma–Tang, 2026). It is the same computer-checked proof as before with better weights
+  (32 τ ≤ 8 n + 7 m + h): Lean re-checked every step at the new numbers and nothing broke. The idea of re-solving for
+  the weights, and the weights themselves, came from an external AI review of this repository (Gemini); we tested
+  it and ran the proof. Lean-checked, standard axioms only. Internal audit: pass. Appears to be first: Tao's
+  optimization-constants table (constant 5b) listed 9001/17000 as the best lower bound on this date. Proof:
+  [PR #4597](https://github.com/kyleglsn22-spec/open-problems-lab/pull/4597),
+  [LowerBoundW.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Erdos757/LowerBoundW.lean),
+  [Lab/HenningYeoW](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/HenningYeoW/),
+  [notes](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/proof/perturbed-hy/reweight/README.md),
+  [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-757.md) (claim 757-74).
+
+- **2026-12-05, about 4:40 AM ET. Erdős #64 ($1000): no cubic counterexample up to 60 vertices.** Every connected
+  cubic graph with at most 60 vertices has a cycle of length 4, 8 or 16, so the smallest cubic graph with none has at
+  least 62 vertices (up from 60 two days ago). The best published exhaustive search reached 48 vertices (Ducoffe–Dumitru
+  2026), and an unpublished computation of Markström gives 54. Size 60 ran as 2,954 small units on the helper seats;
+  Ben Bailey (RocketSloth)'s seat finished the last ones. A coverage check confirms the finished logs cover every case
+  exactly once. Exhaustive computer search, not yet checked outside the lab. Internal audit: pass (each chunk, and the
+  coverage check). Proof: [PR #4603](https://github.com/kyleglsn22-spec/open-problems-lab/pull/4603),
   [search and logs](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos64/README.md).

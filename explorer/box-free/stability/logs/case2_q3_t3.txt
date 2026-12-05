@@ -1,0 +1,1 @@
+q=3 type=3: no answer within the 30-minute cap (process ended by timeout 1900 s without printing; the solver interrupt did not fire), started 2026-12-03 21:05 UTC

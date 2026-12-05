@@ -458,6 +458,12 @@ condition (there the tight set is all of M, so there is no cut).
 x1, x2, x3, p, q lies in a tight set. This, or HT5, or a realisability argument for H, closes the hub-degree-1 case.
 HT5″ is the statement the data supports; it says the five points always sit in a dense 12-point-type piece.
 
+**21-point data (757-69, seat 36).** Over all 25,589 Q8-free classes of the slack-1 cell (21,19,9) (D = 5 complete by I11),
+544 classes carry HT5, with 1,088 configurations; every one has its five points in a 12-point tight set Z (τ(Z) = 5,
+slack 1), so HT5″ holds on all data up to 21 points. The 2-edge-cut pattern of the 19-point cases does NOT persist: for
+the first-found Z, 568 configurations have 2 leaving edges, 240 have 3 and 280 have 4. So the tight set, not the cut, is
+the robust obstruction. (`atom3_ht5_21.py`, `results/atom3_ht5_21.log`; 9,242 of the 34,831 classes contain Q8 and are dropped.)
+
 ## 12. Data on the §9(b) residues (757-60, data only)
 
 Status: **data, no proof**. Setting: §9(b), the EDGE3 star at s(H) = 0 with hub degree 0. Here M = B − y has slack 2
@@ -476,3 +482,162 @@ search does not impose the degree or e2 conditions, so it is broader than the re
 **Limits.** The catalogue lists connected classes only, while M may be disconnected (up to three components, one per
 pencil edge). The data stops at 17 points, and the residues concern M on at least 25 points. It supports the guess
 that both residues are block-only, but proves nothing for large M.
+
+## 13. HT5″ as a proof problem: what a proof must look like, three partial lemmas, shape data (757-71, hand arguments, unaudited)
+
+Status: **no proof of HT5″**. Hand arguments from the idea seat, unaudited, plus one data script. Setting and
+notation as in §§10–11: M is connected of slack 1, B = M + y + ypq has slack 5, H = M + gadget has slack 0, and T\*
+holds below |H| = |M| + 4. Write τ = τ(M), d_i = deg_M(x_i), e2 for the number of co-edged pairs of x's, E_x for the
+number of edges of M that meet {x1, x2, x3} (so E_x = Σ d_i − e2), and M′ = M − {x1, x2, x3}. A minimum transversal
+of M is *good* if it meets {p, q} and *bad* otherwise. Two flags:
+- μ = the largest number of x's in one minimum transversal of M. Fact 2 of §10 gives μ ≥ 2, and τ(M′) = τ − μ.
+- G3 = "some good transversal of M of size τ + 1 holds all three x's" (equivalently, some good transversal of M′ has
+  size τ − 2).
+
+A minimum transversal of H holds all three x's exactly when μ = 3 or G3 holds. If some x_i has every edge through
+another x (so e2 ≥ 2), then μ = 2 and G3 fails: remove x_i from such a transversal.
+
+**13.1 Tight sets are closed under unions that share two points.** If S, T are tight (e = size − 2) and
+|S ∩ T| ≥ 2, then e(S ∪ T) ≥ e(S) + e(T) − e(S ∩ T) ≥ |S| + |T| − 4 − (|S ∩ T| − 2) = |S ∪ T| − 2, so S ∪ T is
+tight. Two consequences.
+- HT5″ follows if three of the hard triples, for instance {x1, x2, p}, {x1, x3, p}, {x1, x2, q}, each lie in a tight
+  set.
+- HT5″ follows if case (b) of Lemma HT5-DEG (a tight set of M − x_i through x_j, x_l, p, q) holds for two values of i.
+
+**13.2 Which deletions can help (remark, not a theorem; corrected in 757-72).** A deletion argument applies T\* to
+H − R, and its only use of the sparsity of H is that H − R is in Q.
+- If R meets the five points or the gadget, or the inequality is about M alone (the degree bounds of §§9–10, Lemma
+  HT5-DEG's count), the same inequality holds in the 12-, 19- and 21-point examples of §11, where H is not sparse. Such
+  steps cannot prove HT5″ by themselves.
+- *Correction.* The first version said that no deletion can work. That was too strong. If R ⊆ M avoids a tight
+  set K that holds the five points (for example R = M − K), then H − R keeps K and the whole gadget, and in the
+  examples it stays non-sparse, so T\* on H − R does see the
+  sparsity of H. Lemma PATCH (`tournament/proposals-A-geometry.md`, Proposal 2; audited with PR 4584) is of this kind:
+  for a self-covering set Y off the five points with 9|I| ≤ 3|Y| + e(Y), the gadget's component of H − Y is a block.
+- The same file adds the intersection half of 13.1: tight sets sharing two points are closed under intersection, and a
+  tight set absorbs any edge with two points in it, so maximal tight sets meet pairwise in at most one point.
+- Relation of the two targets (idea seat, unaudited). In a least counterexample, Lemma 0 already gives
+  9|I| ≥ 3|Y| + e(Y) for every self-covering Y, so "M has a cheap patch off the five points" is a restatement of the
+  case, not a reduction. If K is a tight set through the five points with s(K) = 1 = s(M) and R = M − K, then
+  s(M) = s(K) + 3|R| + e(R) − 9(τ(M) − τ(K)), so R is a cheap patch exactly when the edges meeting R can be covered
+  from inside R with τ(M) − τ(K) points. So PATCH-HT5 is HT5″ plus "the rest covers itself".
+- Data (idea seat run of `tournament/critic-work/patch21.py` on the whole cell (21,19,9), D ≤ 5): all 1,088 HT5
+  configurations (544 classes) have a cheap patch, always of type (|Y|, e(Y), |I|) = (9, 9, 4).
+
+**13.3 Lemma T3 (three out, add an edge).** Suppose μ = 2 and E_x ≥ 3. Then s(M′) = 10 − E_x, and for every triple f of points
+of M′ that no minimum transversal of M′ meets, one of these holds: two points of f share an edge of M′; f lies in a
+tight set of M′ (which is a tight set of M); or M′ + f contains F₇ or Q8.
+- *Proof.* τ(M′) = τ − 2 gives s(M′) = 1 − 9 − E_x + 18. Otherwise M′ + f is in Q, has τ(M′) + 1, and slack
+  10 − E_x + 1 − 9 = 2 − E_x ≤ −1, since E_x ≥ 3. ∎
+- On the hypothesis E_x ≥ 3 (gap found by the Auditor). Every d_i ≥ 1, so E_x ≥ 2. E_x = 2 with e2 = 2 cannot
+  happen: the centre x1 would cover every edge at the x's, and a minimum transversal through two x's (Fact 2 of §10)
+  would shrink to one of size τ − 1. So the only excluded case is d = (1, 1, 1) with e2 = 1, where M′ + f has slack
+  0 and the conclusion weakens to "or M′ + f is a union of blocks". E_x ≥ 3 holds in all 240 data configurations.
+- If G3 fails, then p and q are in no minimum transversal of M′ (a minimum transversal of M′ through p or q is a G3
+  witness).
+- Example: the triangle case e2 = 3 with d = (2, 2, 2) and edges x1x2a, x1x3b, x2x3c. A minimum transversal T0 of M′
+  through a would give the transversal T0 + x3 of M, of size τ − 1. So a, b, c, p, q are in no minimum transversal
+  of M′, and every triple of them falls under the lemma. If they all lie in one tight set S of M′, then
+  S + {x1, x2, x3} gains three points and three edges, so it is tight and holds the five points.
+
+**13.4 Lemma MERGE3 (merge the three x's inside B).** Suppose e2 ≤ 1, μ = 2 and G3 fails (that is, no minimum
+transversal of H holds all three x's). Let W be M′ plus two new points y, z and the edges ypq, {z} ∪ P for every
+edge x_l ∪ P of M with P ⊆ M′, and, when e2 = 1 with shared edge x_i x_j a, the edge {y, z, a}. Then W is not in Q.
+- *Proof.* W has |M| − 1 points and |E(M)| + 1 edges. Let U be a transversal of W and T = U ∩ M′.
+  - y, z ∉ U: T is good and covers every pair P and the point a, so T is a transversal of M and |U| ≥ τ.
+  - z ∈ U, y ∉ U: T is a good transversal of M′, so |T| ≥ τ − 1 as G3 fails.
+  - y ∈ U, z ∉ U: T covers every pair P, so T + x_i is a transversal of M and |T| ≥ τ − 1.
+  - y, z ∈ U: |T| ≥ τ(M′) = τ − 2.
+  So τ(W) ≥ τ and s(W) ≤ 3(|M| − 1) + |E(M)| + 1 − 9τ = −1, against T\* if W is in Q. ∎
+- W can fail to be in Q by linearity (two residual pairs share a point, or a pair is co-edged in M′), by sparsity, or
+  by F₇/Q8. The lemma needs e2 ≤ 1 because y and z can share only one edge.
+
+**13.5 Data** (`atom3_ht5_shape.py`, `results/atom3_ht5_shape.log`; the slack-1 cells of the near-tight catalogue,
+10, 12 and 19 points, 240 configurations: 21 at 10 points, 187 at 12, 32 at 19).
+- **Every configuration has e2 ≥ 1**, and every one has at least one co-edged pair (x_i, p or q). Degrees d_i are at
+  most 3. So the five points are always densely co-edged, and surgeries are often blocked by linearity.
+- e2 ≥ 2 (162 of 240): always μ = 2 and no G3. e2 = 1 (78): G3 holds in 67, and μ = 3 in 27 of those.
+- All 32 configurations at 19 points have one shape: e2 = 2, d = (1, 2, 2), three points of M′ in no minimum
+  transversal of M′, two of them p and q. The edges at the x's are x1x2p, x1x3b and x3qv (up to names; checked
+  directly on the 32), and Lemma T3 puts {p, q, v} in a tight set S of M′. Then S + x3 is tight. Reaching x1 and x2 needs b ∈ S, which T3
+  does not give.
+- Lemma T3 on the data: at 12 and 19 points, every triple it covers has a co-edged pair (60) or lies in a tight set
+  (87). At 10 points (the block remnants) all 13 such triples are blocked by F₇ instead. So the F₇ exit is real, and
+  it is how the blocks escape.
+- Lemma MERGE3 applies to 11 configurations (all at 12 points). In each, τ(W) = τ, and W fails linearity (5) or
+  sparsity (6).
+
+**13.6 Where this leaves HT5″.**
+- No single surgery covers all shapes. A gadget on M′ with at most two new points can copy one shared edge
+  x_i x_j a (as {y, z, a}) but not two, so e2 ≥ 2 needs a base that keeps one of the x's.
+- The smallest concrete target is the 19-point shape: M has edges x1x2p, x1x3b, x3qv with d = (2, 1, 2); show that b
+  lies in a tight set with two points of S + x3.
+- The 12-point tight set is the smallest tight set through the five points in every example, and 87 classes of 12-point
+  webs occur. So a proof that rebuilds the tight set edge by edge is unlikely; the union rule 13.1 applied to a few
+  blocked surgeries is the plausible shape of a proof.
+
+**13.7 Lemma LC (leaf and centre; added after the first draft).** Suppose x1 has exactly the two edges x1x2a and
+x1x3b in M, and x2 has only the edge x1x2a (the 19-point shape, with a = p). Put N = M − {x1, x2}. Then
+s(N) = 2, and N with a and b merged is not in Q: a and b share an edge, or have a common neighbour in N, or lie in a
+tight set of M, or the merge creates F₇ or Q8. If a ∈ {p, q}, the same holds for the pair a, x3.
+- *Proof.* A minimum transversal of M through x1 and not x2 exists (a good one through x1), and R + x1 covers M for
+  every transversal R of N, so τ(N) = τ − 1 and s(N) = 1 − 6 − 2 + 9 = 2. A transversal R of N of size τ − 1 through
+  a and b covers both removed edges, so it is a transversal of M of size τ − 1; so a and b lie in no common minimum
+  transversal of N. Merging them keeps τ and gives slack 2 − 3 = −1. For a ∈ {p, q} and x3: R + x1 would be a good
+  minimum transversal of M through x1 and x3. ∎
+- Data (the 32 configurations at 19 points, scratch check, not in the script): the only pairs among p, q, v, b, x3 in
+  no common minimum transversal of N are (p, b) and (p, x3), plus co-edged pairs; and p, b **share an edge of M in
+  all 32**, as do b and one of q, v. So here the lemma is met by linearity, and the link from b to the tight set S of
+  13.5 runs through edges {p, b, w} and {b, q or v, w′}, which bring new points w, w′ into play. This is the
+  "edge by edge" growth that 13.6 warns about.
+
+**13.8 Patches in all slack-1 webs, and the private-edge form of a patch (757-73; hand argument plus data,
+unaudited).** A cheap patch (13.2) is a pair (Y, I): I ⊆ Y, Y ≠ V(M), I meets every edge that meets Y, and
+9|I| ≤ 3|Y| + e(Y), where e(Y) counts the edges meeting Y. Call it *trivial* if M − Y is a single edge.
+- **Lemma PRIV (patches come from part of a minimum transversal).** Let T be a minimum transversal of M and
+  J ⊂ T, J ≠ ∅, T; put I = T ∖ J. Let Z be the set of points on edges missed by I, and Y = V(M) ∖ Z. Then
+  (i) I ⊆ Y and I meets every edge that meets Y; (ii) the edges inside Z are exactly the edges missed by I, and
+  τ(Z) = |J|; (iii) s(M) = s(Z) + 3|Y| + e(Y) − 9|I|. So (Y, I) is a cheap patch exactly when s(Z) ≤ s(M).
+  - *Proof.* A point of I lies only on edges met by I, so it is not in Z; an edge missed by I lies inside Z, so an
+    edge meeting Y is met by I. This is (i). An edge inside Z has no point of I (those are in Y), which is the
+    first half of (ii). J covers the edges missed by I, so τ(Z) ≤ |J|; a transversal of Z together with I covers
+    M, so τ(Z) ≥ τ − |I| = |J|. For (iii), points split as |Z| + |Y|, edges as e(Z) + e(Y) by (i) and (ii), and
+    τ = |J| + |I|. ∎
+  - For J = {t}: Z is the union of the j edges private to t in T (the edges that T meets only in t). They pairwise
+    meet only in t, so |Z| = 2j + 1 and s(Z) = 3(2j + 1) + j − 9 = 7j − 6. So a slack-1 web has a trivial patch
+    as soon as some minimum transversal has a point with exactly one private edge.
+- **Data: every slack-1 Q8-free class we hold has a cheap patch** (`atom3_slack1_patch.py`, logs
+  `results/atom3_slack1_patch.log`, 1 s, and `results/atom3_slack1_patch_21.log`, 4 parts of about 22 s). The
+  search is over all I up to size τ − 1, smallest first; the table gives the least patch as (|Y|, e(Y), |I|).
+
+  | cell (points, edges, τ) | classes | least cheap patch | what is left |
+  |---|---|---|---|
+  | (10,7,4) | 5 | (7,6,3), trivial only | one edge |
+  | (12,10,5) | 185 | (9,9,4), trivial only | one edge |
+  | (12,10,5) | 34 | (2,3,1) | a (10,7,4) web |
+  | (17,13,7) | 10 | (7,6,3) | a (10,7,4) web |
+  | (19,16,8) | 902 | (7,6,3) | a (12,10,5) web |
+  | (21,19,9) | 25,587 | (4,6,2), (7,7,3), (9,9,4) or (11,12,5): 3,195 / 632 / 21,315 / 445 | 17, 14, 12 or 10 points |
+  | (21,19,9) | 2 | (18,18,8), trivial only | one edge |
+
+  The first five rows are all 1,136 slack-1 Q8-free classes of the near-tight catalogue. The (21,19,9) rows are the
+  25,589 Q8-free classes of the cell file used in 13.2 (9,242 further classes there contain Q8). "Trivial only"
+  means no cheap patch with smaller I exists; a patch with |I| = τ − 1 leaves a single edge: with Z = M − Y, the identity in 13.2
+  gives s(Z) ≤ s(M) − 9(τ(Z) + |I| − τ), and s(Z) ≥ 0 by T\* on the smaller web Z, so τ(Z) = 1 and
+  7j − 6 ≤ 1 forces j = 1. The same step shows that for s(M) ≤ 8 every cheap patch has τ(Z) = τ − |I|, so it is a
+  patch of Lemma PRIV.
+- **The two 21-point classes with only the trivial patch** are listed in `atom3_slack1_patch.py`. Both have degree
+  sequence 2⁸3¹¹4², 1,206 minimum transversals, every point in one, no F₇, and **no HT5 configuration** (scratch
+  check with the test of `tournament/critic-work/patch21.py`). So "slack 1 and more than 12 points forces a
+  non-trivial patch" is false in general at 21 points, but no HT5 web is among the exceptions.
+- **Data at 19 points** (`atom3_rest19.py`, log `results/atom3_rest19.log`, 1 min): each of the 902 classes of
+  (19,16,8) contains exactly one 12-point set K with 10 edges inside and τ(K) = 5, and in every class the
+  other 7 points cover all edges meeting them with 3 of their own points. So at 19 points every tight slack-1
+  12-set is the kernel of a cheap patch.
+- **What this says about HT5″.** In all data the five points lie in a kernel of at most 12 points (10 or 12 at 10
+  and 12 points; 12 at 19 and 21 points, 13.2), and the kernel is the tight set HT5″ asks for. By Lemma PRIV,
+  PATCH-HT5 is the statement: some minimum transversal T has a proper part J whose private edges span a set containing
+  the five points with slack at most 1. The case a proof still has to exclude is a tight slack-1 set K through the
+  five whose rest R = M − K cannot cover the edges meeting it with τ(M) − τ(K) of its own points (it needs a point
+  of K to do so; by the identity in 13.2, 3|R| + e(R) = 9(τ(M) − τ(K)) holds either way). This does not occur at 19
+  points (previous bullet). We have no argument that it cannot occur at 25 points or more. **HT5″ stays open.**

@@ -286,3 +286,85 @@ transversal of C with τ − 1 points. ∎
 
 So for shape (β) the three points q_k have degree ≤ 2, and each C − q_k is either a Lemma 9 equality web or (for a
 leaf) a slack-7 web with three or four forced points, the class that §5 shows is not small.
+
+## 9. Shape (α): no example up to 12 points (757-68, data)
+
+Shape (α) of Lemma C6: M′ connected, s(M′) = 5, and each x_l meets M′ in two edges {x_l} ∪ P_l and {x_l} ∪ Q_l,
+where P_l and Q_l are disjoint pairs not inside an edge of M′ and the six pairs are distinct (linearity).
+`atom3c_alpha.py` takes every connected slack-5 class from `forced_vertices.py`'s generator up to 12 points
+(6 classes on 9 points, 566 on 11, none on 10 or 12) and every choice of the three pair-pairs that passes the
+necessary conditions of §6:
+
+- no minimum transversal of M′ meets both P_l and Q_l (for each l);
+- for each two x's, some transversal of M′ with τ(M′) + 1 points meets their four pairs, and no minimum one does;
+- no transversal with τ(M′) + 1 points meets all six pairs.
+
+It then builds H (pencils k_l y x_l and g = k1k2k3), checks τ(H) = τ(M′) + 4 directly, and tests H for membership in Q.
+Log: `results/atom3c_alpha.log` (about 20 seconds once the class list is built; the 12-point class list takes about
+an hour with `make_classes_pkl.py 12`).
+
+**Result.** Only one configuration passes the τ conditions (M′ on 11 points: 012, 034, 057, 139, 148, 15a, 29a, 356),
+with pairs {4,6}, {7,8} for x1, {4,7}, {6,8} for x2 and {5,8}, {6,7} for x3. Its H fails sparsity: the
+ten points 0, 3, 4, 5, 6, 7, 8, x1, x2, x3 carry 9 edges (the six x-edges plus 034, 057, 356). So there is no shape (α) with |M′| ≤ 12, that is |H| ≤ 19.
+The binding condition is the last one: 1,730 pairs of pair-pairs pass the pairwise test (67 on 9 points, 1,663 on 11), but only one triangle avoids an
+excess-1 transversal meeting all six pairs.
+
+Structural note. K = M′ + x1 + x2 + x3 has slack 5 + 9 + 6 − 18 = 2, the x's are pairwise exclusive in K and share
+no edge, so C7 holds with equality (degree sum 4), and by C9 each K − x_l is at Lemma 9 equality with exactly the other
+two x's forced. So (α) is the statement that a slack-2 web cannot carry three such points; the data say the only
+near miss is blocked by sparsity, as in §8.
+
+Side check (data). The same 12-point class list has 104 connected slack-7 classes on 12 points, 94 with no forced
+point and 10 with one. So none has three or more forced points, which matches §5's "12 points: none". This is a second
+forced-point computation (brute force over minimum transversals, in `atom3c_alpha.py`, same log), not an independent
+enumeration: it uses the same generator as `atom3c_eq7.py`.
+
+## 10. Shape (α): the τ conditions, two merge lemmas, and the rotating triangle (757-70, hand arguments, unaudited)
+
+Notation as in §9: t = τ(M′), and x_l meets M′ in the pairs P_l, Q_l. K = M′ + x1 + x2 + x3 (a sub-web of H, so in Q,
+connected), s(K) = 2 when τ(K) = t + 2.
+
+**Exact τ condition.** τ(H) = t + 4 if and only if
+(a) no minimum transversal of M′ meets both pairs of one x, and
+(c) no transversal of M′ with t + 1 points meets all six pairs.
+*Proof.* A cover of H either uses y (cost 2 with one k for g, plus a transversal T of M′ with t + e points, plus one x for
+each x whose two pairs T does not both meet: total t + e + 5 − h(T), where h(T) counts the x's T double-meets), or it
+avoids y (then each pencil needs x_l or k_l, total ≥ 3 + t + e, and = 3 + t + e when h(T) ≥ 1, since a k_l then also
+covers g). So τ(H) = t + 4 iff h(T) ≤ 1 + e for all T and e = 0 forces h(T) = 0, i.e. (a) and (c) (for e ≥ 2,
+h ≤ 3 is automatic). ∎
+Given (a), (c) says τ(K) ≥ t + 2, and T\* makes it equality (else s(K) = −7), so s(K) = 2. The pairwise condition (b) of §9 (for each two x's some T with t + 1
+points meets their four pairs) follows from T\* on M′ + x_i + x_j.
+
+**Lemma C10 (MERGE-X).** For any two x's, x_m and x_n, one of: (L) a pair of x_m and a pair of x_n share a point
+(x_m, x_n have a common neighbour); (S) x_m, x_n lie in a common tight set of K; (F) identifying x_m with x_n creates
+an F₇ or a Q8.
+*Proof.* x_m, x_n are exclusive in K: a minimum transversal of K through both has t further points covering M′ and both
+pairs of the third x, against (a). They share no edge. Lemma C8 then gives τ(K′) ≥ τ(K) for the merged web K′, so
+s(K′) ≤ −1 and K′ ∉ Q (T\*); K′ is connected, so the failure is linearity (a common neighbour), sparsity, an F₇ or a Q8. ∎
+
+**Lemma C11 (MERGE-V).** Suppose (L) holds for all three pairs, with shared points v12, v13, v23, distinct, such that
+every one of the six pairs contains some v, and for each two v's some x has them in different pairs. Let M″ be M′ with
+v12, v13, v23 identified into one point w. Then τ(M″) ≥ t, so s(M″) ≤ −1 and M″ ∉ Q: two v's share an edge or a
+neighbour in M′, or lie in a common tight set, or the merge creates an F₇ or a Q8.
+*Proof.* The v's are pairwise exclusive in M′ (a minimum transversal through two of them would meet both pairs of the x
+that separates them, against (a)). A cover of M″ avoiding w is a transversal of M′ (≥ t points). One through w is
+w plus a cover R of M′ − {v's}; if |R| ≤ t − 2, then R + {v12, v13, v23} is a transversal of M′ with ≤ t + 1 points
+that meets all six pairs, against (c) (with fewer points, against (a)). So |R| ≥ t − 1. ∎
+
+**Data (7 configurations of §9 and PR 4463, the only ones passing (a) and (c) up to 17 points).**
+- All 7 are a *rotating triangle*: three points u0, u1, u2 of M′ with x_l's first pair = {u0, u1, u2} − u_l and
+  x_l's second pair {u_l, a_l}. Then v_mn are the u's and the hypotheses of C11 hold.
+- In all 7, C11's merge is blocked by linearity: two u's have a common neighbour in M′, and in all 7 it is the a-point
+  of the third x. In 5 of the 7 the three a-points are distinct, so the pattern is a clean F₇-minus-a-line centred at
+  that a-point (as the idea seat noted); in the other 2 (the 11-point case and the first 13-point one) two a-points
+  coincide. No two u's share an edge.
+- (a) and the pairwise condition do not force the shape, but (a) and (c) do on the small data.
+  `atom3c_alpha_shapes.py` (log `results/atom3c_alpha_shapes.log`) on the 9- and 11-point slack-5 classes:
+  with (a) and the strong form (b+) of (b) (the (t+1)-transversals meeting the four pairs of two x's cover every point
+  of M′), the triangles of x's failing (c) are 177 rotating and 940 not; the only one passing (c) is the known
+  rotating 11-point case. The Auditor's count with the plain (b) filter is 189 rotating and 1,066 not (14 + 175 and
+  62 + 1,004). With (a) and (c) only (no (b)), the sole surviving triple is again the rotating 11-point case.
+
+Open: show that (a)–(c) force (L) for all three pairs and the rotating triangle (rule out (S), (F) in C10 and the
+"hexagon" where each x has its two v's in different pairs), then turn C11's linearity blocking into a sparsity or F₇
+contradiction in H.

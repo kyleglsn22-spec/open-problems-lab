@@ -125,3 +125,16 @@ the 95-one ones for Case II; (2) a custom search for Case I that uses the 1152-e
 route may simply be false: at k = 6 the best triple is only 2 constant cells short of trivial (N = 28 of 30), and
 k = 20 needs 4 short (84 of 88). The k = 12 truth (between 51 and 63; 59 is the threshold analogue) would be the
 decisive calibration point.
+
+## Update 2026-12-04: two partial results from the idea tournament
+
+- **BF-11** (`../stability/BF94.md`): every C4-free 20 × 20 matrix with ≥ 94 ones embeds in `PG(2,4)`; sharp at 93.
+  For `S₃ ≥ 570`, every slot with deficit ≤ 2 is now a known plane piece; the profiles with a slot at deficit ≥ 3
+  are listed there (each has at most two unclassified slots and at least two slots at 96).
+- **BF-10** (`../cube95/README.md`): no box-free 20-cube has all its slots at 95 or 96. This is a whole-cube
+  statement and does not bound a single triple, so the target `N ≤ 84` for every stack is still open. The best
+  known stack has `N = 80` (`../tournament/`, check85: exactly 80 in the derived-plane class with 16 commonly full rows).
+
+**The sub-problem in one line.** `N₃(20)` = largest number of all-agree cells in a box-free 20 × 20 × 3 stack.
+Known: `80 ≤ N₃(20) ≤ 88` (lower: the tournament's explicit stack; upper: trivial, from six slots of at most 96).
+`N₃(20) ≤ 84` would give cap 19.

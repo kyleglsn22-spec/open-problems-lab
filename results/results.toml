@@ -26,6 +26,39 @@
 
 [[result]]
 kind = "ours"
+date = "2026-12-04"
+title = "No box-free 20-cube is built only from near-perfect slots (Alm–Miller)"
+line = "In a box-free 20 × 20 × 20 colouring, some slot matrix (cells where two parallel slices share a colour) has at most 94 of the possible 96 ones: if all 1,140 had 95 or 96, exact identities tying the three directions together would contradict BF-9's description of those pieces."
+status = ["computer proof", "audited"]
+novelty = "new"
+note = "BF-10. Hand proof plus a short exact enumeration of slice types, re-derived by three independent programs. Found by an idea-tournament seat; partial step toward 'no box-free 20-cube'."
+prs = [4593]
+links = [["README", "explorer/box-free/cube95/README.md"], ["ledger", "ledger/box-free-cubes.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-12-04"
+title = "C4-free 20 × 20 pieces with 94 ones embed in PG(2,4)"
+line = "Every 20 × 20 0/1 matrix with no 2 × 2 all-ones submatrix and at least 94 ones is a piece of the projective plane of order 4 (plane minus a point and a line, with up to two more ones removed); a 93-one example shows this is sharp."
+status = ["computer proof", "audited"]
+novelty = "new"
+note = "BF-11, extending BF-9 (95 ones) by one step; the 96 case is Damásdi–Héger–Szőnyi. Two small enumerations of 14-point configurations, done by exact cover (twice) and by SAT."
+prs = [4593]
+links = [["BF94.md", "explorer/box-free/stability/BF94.md"], ["ledger", "ledger/box-free-cubes.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-12-04"
+title = "Open sub-problem: agreeing cells in three slices of a box-free 20-cube"
+line = "Let N₃(20) be the largest number of cells on which three 20 × 20 slices all agree, over box-free 20 × 20 × 3 stacks. Bounds: 80 ≤ N₃(20) ≤ 88. Proving N₃(20) ≤ 84 would show that no box-free 20-cube exists (cap 19)."
+status = ["computer search", "audited"]
+novelty = "new"
+note = "Lower bound: explicit stack with 80 (idea tournament; exactly 80 in its plane class with 16 commonly full rows, exhaustive check, PR 4590). Upper bound 88 is the trivial one (six slot matrices of at most 96 ones, and their total is 400 + 2N); nothing tighter is proved. Local search near the 80-stack finds nothing higher."
+prs = [4588, 4590, 4593]
+links = [["triple route", "explorer/box-free/upper/README.md"], ["80-stack", "explorer/box-free/tournament/seat-scripts/a/stack80.txt"], ["check85", "explorer/box-free/tournament/check85/README.md"]]
+
+[[result]]
+kind = "ours"
 date = "2026-11-29"
 title = "Maximum assortativity of power-law degree sequences"
 line = "For 40 of 200 Barabási–Albert(1000, 3) degree sequences no wiring reaches degree correlation 0.3 (exact maxima 0.163 to 0.663), and a proved closed-form rank bound matches the exact maximum within 0.0003 on all 200."
@@ -34,6 +67,17 @@ novelty = "new"
 note = "Question from J. F. Alm (Alm and Mack, arXiv:1606.08768). Exact maximum via a degree-class integer program, as in Winterbach–Van Mieghem et al. 2012 (b-matching); each optimum is rebuilt as an explicit graph. Asymptotic vanishing of r_max is known (Menche–Valleriani–Lipowsky 2010); the finite-size rank bound was not found stated."
 prs = [1362]
 links = [["README", "explorer/max-assortativity/README.md"], ["ledger", "ledger/max-assortativity.md"]]
+
+[[result]]
+kind = "ours"
+date = "2026-12-04"
+title = "Erdős #757: lower bound 17/32"
+line = "Every (4,5)-set has a Sidon subset of at least 17/32 = 0.53125 of its size, up from our 9001/17000 ≈ 0.52947 and the published 9/17 ≈ 0.52941; Lean-checked with no assumptions."
+status = ["Lean-checked", "audited"]
+novelty = "new"
+note = "The same Lean proof as 9001/17000 with the weights changed to 32 τ ≤ 8n + 7m + h; no step fails and the case tables regenerate. The new weights were suggested by an external AI review of the repository (Gemini). Tao's optimization-constants table (5b) listed 9001/17000 as the best lower bound on 2026-12-04."
+prs = [4597]
+links = [["LowerBoundW.lean", "Lab/Erdos757/LowerBoundW.lean"], ["Lab/HenningYeoW", "Lab/HenningYeoW/"], ["notes", "explorer/erdos757/proof/perturbed-hy/reweight/README.md"], ["ledger", "ledger/erdos-757.md"]]
 
 [[result]]
 kind = "ours"
@@ -768,12 +812,23 @@ links = [["explorer/happy-edge", "explorer/happy-edge/README.md"]]
 
 [[result]]
 kind = "ruled-out"
+date = "2026-12-05"
+title = "Erdős #64 ($1000): no cubic counterexample up to 60 vertices"
+line = "Every connected cubic graph with at most 60 vertices has a cycle of length 4, 8 or 16, so the smallest cubic graph with no such cycle has at least 62 vertices (f(4) ≥ 62). The best published exhaustive cubic search reached 48 vertices (Ducoffe–Dumitru 2026), and Markström's unpublished computation, quoted by Exoo, gives f(4) ≥ 54."
+status = ["computer search", "audited"]
+novelty = "new"
+note = "Same audited cubgen.c and coverage.py as the 58 result. n = 60 ran as 2,954 helper units (heavy shards re-cut with --sub2 and --ckpt), each log audited; coverage.py reports n = 60 COMPLETE with no hits. Last units by Ben Bailey (RocketSloth)'s helper seat in PR 4603. Cubic graphs only. Not yet checked outside the lab."
+prs = [4185, 4603]
+links = [["explorer/erdos64", "explorer/erdos64/README.md"], ["ledger", "ledger/erdos-64.md"]]
+
+[[result]]
+kind = "ruled-out"
 date = "2026-12-03"
 title = "Erdős #64 ($1000): no cubic counterexample up to 58 vertices"
 line = "Every connected cubic graph with at most 58 vertices has a cycle of length 4, 8 or 16, so the smallest cubic graph with no such cycle has at least 60 vertices (f(4) ≥ 60). The best published exhaustive cubic search reached 48 vertices (Ducoffe–Dumitru 2026), and Markström's unpublished computation, quoted by Exoo, gives f(4) ≥ 54."
 status = ["computer search", "audited"]
 novelty = "new"
-note = "Same audited cubgen.c as the 52 result. Sizes 54, 56 and 58 ran as helper chunks, each log audited; coverage.py (audited, PR 4185) checks the finished logs tile the whole search tree exactly once with no hits (315, 435 and 1,176 units). Last piece n = 56 c00 in PR 4220. Cubic graphs only. Not yet checked outside the lab."
+note = "Same audited cubgen.c as the 52 result. Sizes 54, 56 and 58 ran as helper chunks, each log audited; coverage.py (audited, PR 4185) checks the finished logs tile the whole search tree exactly once with no hits (315, 435 and 1,176 units). Last piece n = 56 c00 in PR 4220. Cubic graphs only. Superseded by the 60-vertex result (2026-12-05)."
 prs = [4185, 4220]
 links = [["explorer/erdos64", "explorer/erdos64/README.md"], ["ledger", "ledger/erdos-64.md"]]
 
@@ -948,12 +1003,12 @@ links = [["c4chunk.py", "explorer/box-free/extend/c4chunk.py"], ["notes", "explo
 kind = "ours"
 date = "2026-11-30"
 title = "Doubling cannot beat 16 for box-free cubes (Alm–Miller)"
-line = "No 9 × 9 × 9 (or larger) F2-array avoids affine 2 × 2 × 2 boxes, so the doubling construction behind the box-free 16-cube cannot give 18 or 20; paper proof."
-status = ["written proof", "audited"]
+line = "No 9 × 9 × 9 (or larger) F2-array avoids affine 2 × 2 × 2 boxes, so the doubling construction behind the box-free 16-cube cannot give 18 or 20; Lean-checked (k ≥ 10 counting and the k = 9 determinant step)."
+status = ["Lean-checked", "audited"]
 novelty = "new"
-note = "Counting rules out k ≥ 10; at k = 9 equality forces a ±1 matrix with MMᵀ = 8I + J (the Barba equality case), impossible since 2·9 − 1 = 17 is not a square. Earlier k = 9 helper search chunks were run in part by Ben Bailey (RocketSloth)."
-prs = [1342]
-links = [["counting.md", "explorer/box-free/doubling/counting.md"], ["ledger", "ledger/box-free-cubes.md"]]
+note = "Counting rules out k ≥ 10; at k = 9 equality forces a ±1 matrix with MMᵀ = 8I + J (the Barba equality case), impossible since 2·9 − 1 = 17 is not a square. Earlier k = 9 helper search chunks were run in part by Ben Bailey (RocketSloth). The k = 9 step was formalised after a suggestion in an external AI review (Gemini)."
+prs = [1342, 4016]
+links = [["NoAffine9.lean", "Lab/BoxFree/NoAffine9.lean"], ["NoAffine10.lean", "Lab/BoxFree/NoAffine10.lean"], ["counting.md", "explorer/box-free/doubling/counting.md"], ["ledger", "ledger/box-free-cubes.md"]]
 
 [[result]]
 kind = "ours"

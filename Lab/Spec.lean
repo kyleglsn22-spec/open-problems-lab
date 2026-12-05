@@ -2,12 +2,14 @@ import Lab.Erdos757.UpperBound
 import Lab.Erdos757.FiveNinths
 import Lab.Erdos757.Unconditional
 import Lab.Erdos757.LowerBoundK
+import Lab.Erdos757.LowerBoundW
 import Lab.Erdos757.ConjectureA
 import Lab.BoxFree.Cube12
 import Lab.BoxFree.Cube14
 import Lab.BoxFree.Cube16
 import Lab.BoxFree.Doubling
 import Lab.BoxFree.NoAffine10
+import Lab.BoxFree.NoAffine9
 
 
 /-!
@@ -45,8 +47,13 @@ example (c : ℝ) : Erdos757.IsAdmissible c ↔ ∀ {A : Set ℝ}, A.Finite →
       ∃ S ⊆ A, IsSidon S ∧ c * A.ncard ≤ (S.ncard : ℝ) :=
   Iff.rfl
 
-/-- Lower bound: `9001/17000 ≤ sup`. -/
+/-- Lower bound: `17/32 ≤ sup`. -/
 theorem erdos757_lower :
+    (17 / 32 : ℝ) ≤ sSup {c : ℝ | Erdos757.IsAdmissible c} :=
+  OpenProblemsLab.E757.LowerBoundW.lb_le_sSup
+
+/-- The earlier lower bound `9001/17000 ≤ sup` (weights `4009/3990/983`), kept as recorded. -/
+theorem erdos757_lower_9001 :
     (9001 / 17000 : ℝ) ≤ sSup {c : ℝ | Erdos757.IsAdmissible c} :=
   OpenProblemsLab.E757.LowerBoundK.nine001_le_sSup
 
@@ -141,5 +148,12 @@ open OpenProblemsLab.BoxFree.NoAffine10 in
 theorem no_affineBoxFree_ge_10 {k : ℕ} (hk : 10 ≤ k) :
     ¬ ∃ f : Fin k → Fin k → Fin k → Bool, AffineBoxFree f :=
   no_affineBoxFree hk
+
+open OpenProblemsLab.BoxFree.NoAffine10 in
+/-- No colouring of `[k]³` with `k ≥ 9` is affine on no box (BF-6 complete), so doubling gives
+box-free cubes of side at most 16. -/
+theorem no_affineBoxFree_ge_9 {k : ℕ} (hk : 9 ≤ k) :
+    ¬ ∃ f : Fin k → Fin k → Fin k → Bool, AffineBoxFree f :=
+  OpenProblemsLab.BoxFree.NoAffine9.no_affineBoxFree_ge9 hk
 
 end OpenProblemsLab.Spec

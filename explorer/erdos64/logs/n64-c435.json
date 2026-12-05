@@ -1,0 +1,132 @@
+{
+ "script": "hunt64.py",
+ "version": "erdos64-hunt 1.0",
+ "params": {
+  "n": 64,
+  "forbidden": "4,8,16 during generation; every power of 2 up to n checked at the end",
+  "split_level": 14,
+  "split_mod": 256,
+  "res": "226",
+  "sub": {
+   "level": 22,
+   "mod": 4096,
+   "res": [
+    476,
+    485
+   ]
+  }
+ },
+ "done": [],
+ "hits": [],
+ "complete": false,
+ "started_utc": "2026-12-02T02:10:41Z",
+ "partial": {
+  "226/476/None|30:16": [
+   {
+    "slice": 0,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 5657051,
+    "secs": 9562.9
+   },
+   {
+    "slice": 1,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 6465123,
+    "secs": 8661.6
+   },
+   {
+    "slice": 2,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 5637393,
+    "secs": 9023.5
+   },
+   {
+    "slice": 3,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 5377138,
+    "secs": 7179.6
+   },
+   {
+    "slice": 4,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 6459585,
+    "secs": 11161.6
+   },
+   {
+    "slice": 5,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 5662398,
+    "secs": 8091.2
+   },
+   {
+    "slice": 6,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 4827965,
+    "secs": 6699.1
+   },
+   {
+    "slice": 7,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 5759501,
+    "secs": 7604.8
+   },
+   {
+    "slice": 8,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 5631013,
+    "secs": 7001.5
+   },
+   {
+    "slice": 9,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 5806427,
+    "secs": 6105.7
+   },
+   {
+    "slice": 10,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 5884070,
+    "secs": 7773.8
+   },
+   {
+    "slice": 11,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 5403318,
+    "secs": 6197.3
+   },
+   {
+    "slice": 12,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 6501072,
+    "secs": 7398.6
+   },
+   {
+    "slice": 13,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 6190265,
+    "secs": 6766.0
+   },
+   {
+    "slice": 14,
+    "accepted": 0,
+    "hits": [],
+    "nodes": 5516544,
+    "secs": 5815.8
+   }
+  ]
+ }
+}

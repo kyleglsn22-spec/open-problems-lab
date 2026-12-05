@@ -1,0 +1,12 @@
+sides with all |pair sum|<=2: 274
+feasible ordered slice types: 94
+min specials-8E even: (-60, ((-1, 2), (0, 16), (1, 2)), ((-1, 2), (0, 16), (1, 2)), 8, 4)
+odd: (-74, ((-1, 3), (0, 16), (2, 1)), ((-1, 3), (0, 16), (2, 1)), 14, 38)
+unordered slice types: 62
+0 SumE <= 5040/17 296.47058823529414 SumE >= 300 CONTRADICTION
+1 SumE <= 5054/17 297.29411764705884 SumE >= 318 CONTRADICTION
+2 SumE <= 5068/17 298.11764705882354 SumE >= 336 CONTRADICTION
+3 SumE <= 5082/17 298.94117647058823 SumE >= 354 CONTRADICTION
+4 SumE <= 5096/17 299.7647058823529 SumE >= 372 CONTRADICTION
+5 SumE <= 5110/17 300.5882352941176 SumE >= 390 CONTRADICTION
+6 SumE <= 5124/17 301.4117647058824 SumE >= 408 CONTRADICTION
