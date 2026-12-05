@@ -1,7 +1,7 @@
 # Erdős #757: why the 8/15 reweighting is stuck (negative result, Dec 4 2026)
 
 **Status:** negative result and data. This is not a proof, and the target is not shown to be false.
-The 8/15 attempt is parked (again on Dec 5, after a second review round, §6). The proved record stays at 17/32 (claim 757-74, PR 4597).
+The 8/15 attempt is closed: 8/15 was proved first by Amin Ouahchi (Dec 1, 2026; see §7). Rounds 2 and 3 are in §6 and §7. The proved record stays at 17/32 (claim 757-74, PR 4597).
 
 **Credit.** The weights (P, A, B, C, S) = (15, 4, 3, 0, 2), i.e. `15 τ ≤ 4n + 3m` with strict slack 2, were proposed
 by an external AI review of this repository (Gemini). The analysis below is ours.
@@ -149,3 +149,40 @@ A second external AI review (Gemini) proposed two lemmas and a plan ("Path A"). 
 | `tight_filter.py` | Keeps the F7-free graphs without a 3-regular sub-hypergraph (exact test) |
 | `local_branch_tight.py` | `local_branch.py` with leaf gain (Lemma 1) and the tight-graph facts (`LG`, `TC` environment flags) |
 | `tight_local.py` | Local search for the classification of tight leafless graphs around a degree-2 vertex |
+
+## 7. Round 3 and the end of this attempt (Dec 5 2026)
+
+**8/15 was proved first by someone else.** Amin Ouahchi posted a proof on Dec 1, 2026:
+- Preprint: https://github.com/aminouahchiao-lab/erdos-757-8-15-Proposed-Improved-Bound
+- Lean proof: registered on Palomar as PALOMAR-2026-12-05-000021.
+
+Their inequality is 15τ ≤ 3n + 4m + 2c, where c is the number of components. It holds for all linear F7-free 3-uniform hypergraphs. Our route was different: 15τ ≤ 4n + 3m on class K. We have not checked their proof. This attempt stops here; below is what it found, recorded for anyone continuing this route.
+
+**The 17/32 trick** (external AI review, Gemini). Apply the proved 17/32 bound (32τ ≤ 8n + 7m + h) to a tight leafless graph. This gives n₂ ≤ n/3, so graphs with many degree-2 points cannot be tight. That was the obstruction in §6.
+
+**The plan: a joint induction of three statements.**
+- (G) is the 8/15 bound with strictness.
+- (T) says a tight connected leafless graph is X9₁ or X9₂.
+- (L) says a leafy, non-exceptional graph with Δ ≤ 3 and slack exactly 2 is one of the two 8-point leaf graphs, L8a or L8b.
+
+**Where the proof is exactly tight.** Scratch Lean runs, not committed:
+- (T): target +1 with the original induction hypothesis. The proof is tight only at LocalDelW, Claim 6, Star3 and Star5.
+- (L): target slack 3 with the induction hypothesis at slack 2. The proof is tight at exactly 5 steps: Claim4:163, Claim43:347, and the three steps of §1.
+
+**What was settled.** These results are conditional on the induction hypothesis, and all checks are by computer unless noted.
+- **Star5** closes with room to spare: the drop is 46, against 45 needed.
+- **LocalDelW** closes: the P2 table generators find a witness everywhere with +1.
+- **Claim 6** for (T), assuming (L): G − x is L8a/b plus at most 2 X9s. `round3/glue.py` finds no tight graph on 18 or 27 points.
+- **No 18-point tight leafless graph.** Two inputs:
+  - complete lists of connected Δ ≤ 3 graphs with slack ≤ 2 up to 17 points (`round3/cells.sh`; `round3/run1713.sh` for the cell (17,13,7), ~8 CPU-h);
+  - gluing a vertex x onto every possible G − x (`round3/glue.py`).
+- **Leafy graphs with slack ≤ 2 up to 17 points** (Δ ≤ 3): only the edge, two leafy H₁₀s, L8a and L8b.
+- **(L) at Claim4:163 and Claim43:347.** Only L8b and L8a come out (`round3/l163.py`, `round3/l43.py`). For Claim4:163, the case with ≥ 4 components is settled by hand.
+- **(G)'s three failing steps, assuming (T).**
+  - Claim44 H3_K and the Claim46 main case: no counterexample (`round3/step1.py`, `round3/step2.py`).
+  - claim4_end: settled only for the F7 copy's component plus ≤ 1 more component (`round3/step3.py`).
+
+**Still open in this route.**
+- (L) at the three steps of §1. There the reduced graph has slack exactly 1, so the induction would need a classification of slack-1 graphs. Known up to 15 points: Fano minus a line, and four 10-point graphs. The cell (16,14) is unscanned.
+- Star3 for (T). Gemini gave a hand argument; it has not been checked against the Lean definitions.
+- claim4_end with 2 or 3 extra components.
