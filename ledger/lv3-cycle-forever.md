@@ -175,6 +175,134 @@ Footnote: for the RUNAWAY entries that come from `tri12`, only Hopf-born cycles 
 This table is about *possibility* (some strengths work). Which strengths work, and how wide the window is, is the
 natural next question.
 
+## How wide is the window? (numerical survey, not a proof)
+
+The role table says which newcomer roles *can* restore a community that cycles forever. `window.py` asks how
+often they do, when the strengths are not tuned. For each web it draws 20,000 random communities: every
+interaction strength and self-limitation ~ 10^U(−1, 1) (a factor of 10 either way), and a random coexistence
+equilibrium x*_i ~ 10^U(−0.5, 0.5), with growth rates set so x* exists. Each community is classed as not
+permanent (Hofbauer test fails), steady (stable equilibrium), cycle (simulated attractor is a periodic orbit,
+period up to 4), or complex (not periodic in the test window). A cycle is called **robust** if no species
+drops below 5% of its equilibrium density along it.
+
+| Web | Cycles forever | Robust | Permanent at all | Median lowest density on the cycle |
+| --- | --- | --- | --- | --- |
+| `tri07` (1 eats 2; 1,3 compete; 2 eats 3) | 6.59% | 1.37% | 74.8% | 0.00041 |
+| `tri14` (1 eats 2; 1 eats 3; 2 eats 3) | 2.48% | 0.58% | 88.6% | 0.00097 |
+| `tri15` (1 eats 2; 3 eats 1; 2 eats 3) | 1.66% | 0.27% | 84.6% | 3.7e-05 |
+| `tri04` (1,2 mutualists; 3 eats 1; 2,3 compete) | 1.38% | 0.19% | 31.7% | 2.9e-06 |
+| `path_C_eats` (1,2 compete; 2 eats 3) | 1.10% | 0.25% | 61.8% | 0.0013 |
+| `tri11` (1,2 mutualists; 1 eats 3; 2 eats 3) | 1.04% | 0.29% | 50.4% | 0.0052 |
+| `tri02` (1 eats 2; 1,3 compete; 2,3 compete) | 1.00% | 0.17% | 35.05% | 0.00025 |
+| `tri13` (1 eats 2; 1 eats 3; 2,3 mutualists) | 0.91% | 0.21% | 50.4% | 6.5e-05 |
+| `path_C_eaten` (1,2 compete; 3 eats 2) | 0.89% | 0.34% | 61.2% | 0.019 |
+| `tri05` (1,2 mutualists; 1 eats 3; 2,3 compete) | 0.80% | 0.32% | 32.2% | 0.016 |
+| `tri03` (1,2 mutualists; 1,3 mutualists; 2,3 compete) | 0.48% | 0.09% | 19.8% | 2.9e-05 |
+| `tri00` (1,2 compete; 1,3 compete; 2,3 compete) | 0.19% | 0.03% | 20.8% | 1.4e-07 |
+| `tri10` (1,2 mutualists; 1,3 mutualists; 2 eats 3) | 0.16% | 0.03% | 25.5% | 0.00011 |
+| `tri06` (1 eats 2; 1,3 compete; 3 eats 2) | 0.15% | 0.05% | 48.5% | 0.0095 |
+| `tri08` (1 eats 2; 1 eats 3; 2,3 compete) | 0.13% | 0.11% | 48.5% | 0.15 |
+| `path_M_eaten` (1,2 mutualists; 3 eats 2) | 0.00% | 0.00% | 49.8% | — |
+| `path_M_eats` (1,2 mutualists; 2 eats 3) | 0.00% | 0.00% | 49.8% | — |
+| `tri12` (1,2 mutualists; 1 eats 3; 3 eats 2) | 0.00% | 0.00% | 41.6% | — |
+
+Logs: `explorer/lv3-limit-cycles/logs/window/<web>_s1.json` (seed 1, n = 20,000 each; standard error of a 1%
+fraction is about 0.07 percentage points).
+
+**What it says (ecology).**
+- **Untuned, lasting cycles are uncommon.** Even the best web cycles forever in about 1 random community in 15;
+  the minimal two-link webs in about 1 in 100. Started near the equilibrium, most webs that can cycle settle to
+  a steady state instead.
+- **The easiest roles are "middle links".** The widest window by far (6.6%) is `tri07`: a three-level chain whose top
+  and bottom species also compete. Omnivory (`tri14`, 2.5%) and the predation loop (`tri15`, 1.7%) come next. So in
+  the role table, a newcomer that slots *between* the two survivors (eats one, is eaten by or competes with the
+  other) is the most forgiving stand-in.
+- **Most cycles flirt with extinction.** Robust windows are 3 to 10 times smaller than the raw ones; in most webs the typical
+  cycle takes the rarest species down to 0.1% or less of its average. Mathematically everyone persists, but in a real
+  population that is a near-extinction every cycle. The exception is one predator on two competing prey (`tri08`):
+  it rarely cycles (0.13%), but when it does, the cycles are gentle (median low point 15% of average).
+- **Sanity check.** The three mutualist-predation webs show 0 cycles in 60,000 samples, as LV3-V2 predicts.
+
+**Caveats.** Absolute percentages depend on the sampling ranges (here: strengths within a factor of 10, which is a
+choice). The ranking between webs is the more meaningful output. Two biases, both toward *undercounting* cycles
+(internal audit, PR 836): (i) `steady` only means the equilibrium is locally stable; a stable equilibrium can sit
+inside a stable large cycle (bistability, which the project's higher-order weak foci produce), and such runs are
+not simulated, so the 'cycle' fraction is a lower bound for "can cycle forever from some starting densities";
+(ii) `complex` can hide slowly converging cycles (tri05: 159 complex beside 160 cycles; tri07: 424 complex), so
+those windows may be underestimates. The permanence test is sufficient, not
+necessary, so "not permanent" is slightly overcounted. Replicates with other seeds are queued as helper chunks.
+
+### Window per replacement role
+
+Rows marked RUNAWAY can never cycle with bounded populations (LV3-V2); NEVER rows are omitted.
+
+| Remaining pair | Newcomer N | Web | Can cycle forever? | Window (cycle) | Robust window (min density >= 5%) |
+| --- | --- | --- | --- | --- | --- |
+| no link | N competes A; N eats B | `path_C_eats` | FOREVER | 1.10% | 0.25% |
+| no link | N eats A; N competes B | `path_C_eats` | FOREVER | 1.10% | 0.25% |
+| no link | N competes A; N is eaten by B | `path_C_eaten` | FOREVER | 0.89% | 0.34% |
+| no link | N is eaten by A; N competes B | `path_C_eaten` | FOREVER | 0.89% | 0.34% |
+| no link | N eats A; N mutualist B | `path_M_eats` | RUNAWAY | 0.00% | 0.00% |
+| no link | N is eaten by A; N mutualist B | `path_M_eaten` | RUNAWAY | 0.00% | 0.00% |
+| no link | N mutualist A; N eats B | `path_M_eats` | RUNAWAY | 0.00% | 0.00% |
+| no link | N mutualist A; N is eaten by B | `path_M_eaten` | RUNAWAY | 0.00% | 0.00% |
+| competitors | N eats A; N is eaten by B | `tri07` | FOREVER | 6.59% | 1.37% |
+| competitors | N is eaten by A; N eats B | `tri07` | FOREVER | 6.59% | 1.37% |
+| competitors | N is eaten by A; N mutualist B | `tri04` | FOREVER | 1.38% | 0.19% |
+| competitors | N mutualist A; N is eaten by B | `tri04` | FOREVER | 1.38% | 0.19% |
+| competitors | N is eaten by A; N none B | `path_C_eats` | FOREVER | 1.10% | 0.25% |
+| competitors | N none A; N is eaten by B | `path_C_eats` | FOREVER | 1.10% | 0.25% |
+| competitors | N competes A; N eats B | `tri02` | FOREVER | 1.00% | 0.17% |
+| competitors | N competes A; N is eaten by B | `tri02` | FOREVER | 1.00% | 0.17% |
+| competitors | N eats A; N competes B | `tri02` | FOREVER | 1.00% | 0.17% |
+| competitors | N is eaten by A; N competes B | `tri02` | FOREVER | 1.00% | 0.17% |
+| competitors | N eats A; N none B | `path_C_eaten` | FOREVER | 0.89% | 0.34% |
+| competitors | N none A; N eats B | `path_C_eaten` | FOREVER | 0.89% | 0.34% |
+| competitors | N eats A; N mutualist B | `tri05` | FOREVER | 0.80% | 0.32% |
+| competitors | N mutualist A; N eats B | `tri05` | FOREVER | 0.80% | 0.32% |
+| competitors | N mutualist A; N mutualist B | `tri03` | FOREVER | 0.48% | 0.09% |
+| competitors | N competes A; N competes B | `tri00` | FOREVER | 0.19% | 0.03% |
+| competitors | N is eaten by A; N is eaten by B | `tri06` | FOREVER | 0.15% | 0.05% |
+| competitors | N eats A; N eats B | `tri08` | FOREVER | 0.13% | 0.11% |
+| mutualists | N competes A; N eats B | `tri04` | FOREVER | 1.38% | 0.19% |
+| mutualists | N eats A; N competes B | `tri04` | FOREVER | 1.38% | 0.19% |
+| mutualists | N is eaten by A; N is eaten by B | `tri11` | FOREVER | 1.04% | 0.29% |
+| mutualists | N eats A; N eats B | `tri13` | FOREVER | 0.91% | 0.21% |
+| mutualists | N competes A; N is eaten by B | `tri05` | FOREVER | 0.80% | 0.32% |
+| mutualists | N is eaten by A; N competes B | `tri05` | FOREVER | 0.80% | 0.32% |
+| mutualists | N competes A; N mutualist B | `tri03` | FOREVER | 0.48% | 0.09% |
+| mutualists | N mutualist A; N competes B | `tri03` | FOREVER | 0.48% | 0.09% |
+| mutualists | N eats A; N mutualist B | `tri10` | FOREVER | 0.16% | 0.03% |
+| mutualists | N is eaten by A; N mutualist B | `tri10` | FOREVER | 0.16% | 0.03% |
+| mutualists | N mutualist A; N eats B | `tri10` | FOREVER | 0.16% | 0.03% |
+| mutualists | N mutualist A; N is eaten by B | `tri10` | FOREVER | 0.16% | 0.03% |
+| mutualists | N eats A; N is eaten by B | `tri12` | RUNAWAY | 0.00% | 0.00% |
+| mutualists | N eats A; N none B | `path_M_eaten` | RUNAWAY | 0.00% | 0.00% |
+| mutualists | N is eaten by A; N eats B | `tri12` | RUNAWAY | 0.00% | 0.00% |
+| mutualists | N is eaten by A; N none B | `path_M_eats` | RUNAWAY | 0.00% | 0.00% |
+| mutualists | N none A; N eats B | `path_M_eaten` | RUNAWAY | 0.00% | 0.00% |
+| mutualists | N none A; N is eaten by B | `path_M_eats` | RUNAWAY | 0.00% | 0.00% |
+| A eats B | N competes A; N is eaten by B | `tri07` | FOREVER | 6.59% | 1.37% |
+| A eats B | N eats A; N competes B | `tri07` | FOREVER | 6.59% | 1.37% |
+| A eats B | N eats A; N eats B | `tri14` | FOREVER | 2.48% | 0.58% |
+| A eats B | N is eaten by A; N eats B | `tri14` | FOREVER | 2.48% | 0.58% |
+| A eats B | N is eaten by A; N is eaten by B | `tri14` | FOREVER | 2.48% | 0.58% |
+| A eats B | N eats A; N is eaten by B | `tri15` | FOREVER | 1.66% | 0.27% |
+| A eats B | N competes A; N mutualist B | `tri04` | FOREVER | 1.38% | 0.19% |
+| A eats B | N competes A; N none B | `path_C_eats` | FOREVER | 1.10% | 0.25% |
+| A eats B | N mutualist A; N eats B | `tri11` | FOREVER | 1.04% | 0.29% |
+| A eats B | N competes A; N competes B | `tri02` | FOREVER | 1.00% | 0.17% |
+| A eats B | N is eaten by A; N mutualist B | `tri13` | FOREVER | 0.91% | 0.21% |
+| A eats B | N none A; N competes B | `path_C_eaten` | FOREVER | 0.89% | 0.34% |
+| A eats B | N mutualist A; N competes B | `tri05` | FOREVER | 0.80% | 0.32% |
+| A eats B | N mutualist A; N mutualist B | `tri10` | FOREVER | 0.16% | 0.03% |
+| A eats B | N competes A; N eats B | `tri06` | FOREVER | 0.15% | 0.05% |
+| A eats B | N is eaten by A; N competes B | `tri08` | FOREVER | 0.13% | 0.11% |
+| A eats B | N eats A; N mutualist B | `tri12` | RUNAWAY | 0.00% | 0.00% |
+| A eats B | N mutualist A; N is eaten by B | `tri12` | RUNAWAY | 0.00% | 0.00% |
+| A eats B | N mutualist A; N none B | `path_M_eats` | RUNAWAY | 0.00% | 0.00% |
+| A eats B | N none A; N mutualist B | `path_M_eaten` | RUNAWAY | 0.00% | 0.00% |
+
 ## Where this sits
 
 - Permanence criteria and Hopf bifurcation in 3-species LV systems are classical (Hofbauer–Sigmund 1998, Ch. 13). The
