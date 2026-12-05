@@ -11,6 +11,10 @@ least 64 (unrefereed forum search). General cubic graphs had been searched up to
 
 ## Result so far
 
+**Update 2026-12-05: no cubic counterexample with at most 60 vertices, so f(4) ≥ 62.** With the last c02 unit 0 parts
+(PR 4603), `python3 explorer/erdos64/coverage.py 60` reports n = 60 COMPLETE: 2,954 finished units tile the whole search tree
+exactly once, with no hits. Heavy shards were re-cut with `--sub2` and run with `--ckpt`. n = 62 and 64 are paused.
+
 **Update 2026-12-03: no cubic counterexample with at most 58 vertices, so f(4) ≥ 60.** With the last n = 56 piece
 (c00, PR 4220), `python3 explorer/erdos64/coverage.py 52 54 56 58` reports every size COMPLETE: the finished logs tile the
 whole search tree exactly once, with no hits (271, 315, 435 and 1,176 units). Each chunk log passed the in-house audit, and so
@@ -130,8 +134,8 @@ graphs: identical output to the plain adjacency-list input.
 
 Write f(4) for the smallest number of vertices of a cubic graph with no cycle of length 4, 8 or 16. Exoo
 (arXiv:1403.5636) showed f(4) ≤ 78 and quoted 54 ≤ f(4) from an unpublished computation of Markström; Garcia
-(arXiv:2609.04686) repaired details of Exoo's constructions. The exhaustive runs show directly that f(4) > 58, so f(4) ≥ 60
-(every cubic graph on at most 58 vertices has a 4-, 8- or 16-cycle; sizes 54 to 58 checked by `coverage.py`).
+(arXiv:2609.04686) repaired details of Exoo's constructions. The exhaustive runs show directly that f(4) > 60, so f(4) ≥ 62
+(every cubic graph on at most 60 vertices has a 4-, 8- or 16-cycle; sizes 54 to 60 checked by `coverage.py`).
 
 Tools for the upper side (no record beaten yet):
 
