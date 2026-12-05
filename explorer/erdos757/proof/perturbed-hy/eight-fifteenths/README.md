@@ -1,7 +1,7 @@
 # Erdős #757: why the 8/15 reweighting is stuck (negative result, Dec 4 2026)
 
 **Status:** negative result and data. This is not a proof, and the target is not shown to be false.
-The 8/15 attempt is parked. The proved record stays at 17/32 (claim 757-74, PR 4597).
+The 8/15 attempt is parked (again on Dec 5, after a second review round, §6). The proved record stays at 17/32 (claim 757-74, PR 4597).
 
 **Credit.** The weights (P, A, B, C, S) = (15, 4, 3, 0, 2), i.e. `15 τ ≤ 4n + 3m` with strict slack 2, were proposed
 by an external AI review of this repository (Gemini). The analysis below is ours.
@@ -96,6 +96,47 @@ The open cases grow with depth.
   graph (n₂ = 5, slack 2), so it would need a full linear-programming redesign of the proof's constraints.
 - A class between C and K that excludes X9-like tight graphs and is still closed under the Claim 4 edge addition.
 
+## 6. Second review round (Dec 5 2026)
+
+A second external AI review (Gemini) proposed two lemmas and a plan ("Path A"). We checked it.
+
+**What holds up**
+- **Lemma 1.** A leaf that is not on an isolated edge gives slack at least 1. The strict induction applies to the
+  leaf's component; a closed H₁₀ gives 61 = 60 + 1, and a pendant gadget gives 46 = 45 + 1.
+- **Lemma 2.** In a tight leafless graph, every pair of vertices lies in some minimum transversal. Deleting the pair
+  drops the weight by at least 17 > 15.
+- **Effect on the tables.** With Lemma 1, `local_depth0.py` drops from 318 open cases to 30, as claimed.
+- **A second tight graph.** X9₂ = 012, 034, 056, 135, 146, 278, 367, 458.
+- **Claim 1B.** The class-C graph E12 = 134, 156, 352, 467, 807, 836, 845, 9AB, A01, B02 (A = 10, B = 11) has
+  H₃ = X9, taking v₁, v₂ = 10, 11 and S₀ = 012. So no class between C and K that is closed under the Claim 4 edge
+  addition can exclude X9.
+- **Path A data.** X9₁ and X9₂ are the only connected tight leafless K-graphs up to 15 points. This is exhaustive:
+  `nauty-genbg -cq -d2:3 -D3:3 -Z1 n m | ./tight_tau n m T | python3 tight_filter.py n` for the possible cells
+  (n, m, T) = (9, 8, 4), (12, 9, 5), (15, 10, 6). The first run without the degree cap (`-D20:3`) gives the same result.
+
+**New facts (ours, valid inside the induction)**
+- **Max degree 3.** A tight graph has no vertex of degree 4 or more. Deleting a vertex of degree d drops the weight by
+  4 + 3d, while τ drops by at most 1.
+- **Shape of a tight graph.** It has n ≡ 0 (mod 3) and m < n. A tight leafless K-graph has a degree-2 vertex, because
+  all degrees 3 would make it 3-regular.
+- **Forced sets.** Let drop(S) = 4|S| + 3e(S) + 4·iso(S), where e(S) counts the edges that meet S and iso(S) counts
+  the vertices left isolated.
+  - If drop(S) > 15(|S| − 1), then S lies in some minimum transversal.
+  - drop(S) > 15|S| is impossible.
+  - If drop(S) = 15|S|, then G − S is tight again.
+- **No exact pair in X9₂.** X9₂ has no pair with drop exactly 30, only exact triples. So "delete two vertices and
+  recurse" can't be the whole classification proof.
+
+**Why Path A is parked**
+- **Claim 4.6 tables.** We added the tight-graph facts to the branch tables (`local_branch_tight.py`). The open cases
+  at depth 3, 4 and 5 are now 1,514, 1,390 and 9,118. The tables still diverge.
+- **Classification search.** A local search for the classification around a degree-2 vertex (`tight_local.py`) also
+  diverges: 1,997, 18,567 and 668,719 open cases at depth 3, 4 and 5.
+- **Where it sticks.** The stuck pictures are long runs of degree-2 vertices, which no local deletion can see.
+  - The pure degree-2 case falls to the cubic-graph matching bound ν ≥ (4m − 1)/9.
+  - Mixed cases need a global argument, in effect an equality-case analysis of the whole proof. We estimate 1 to 2
+    weeks with Lean, with an uncertain outcome.
+
 ## Files
 
 | File | What it does |
@@ -104,3 +145,7 @@ The open cases grow with depth.
 | `hg.py` | Small helpers: τ by branch and bound, the F7 test, linearity, a sufficient K test (empty 3-core) |
 | `local_depth0.py` | The depth-0 local check of Claim 4.6 at (15, 4, 3, 0, 2) |
 | `local_branch.py` | The branching local search; the argument is the depth |
+| `tight_tau.c` | Reads bipartite graph6 from `nauty-genbg` (points, then edges) and keeps the graphs with τ ≥ T |
+| `tight_filter.py` | Keeps the F7-free graphs without a 3-regular sub-hypergraph (exact test) |
+| `local_branch_tight.py` | `local_branch.py` with leaf gain (Lemma 1) and the tight-graph facts (`LG`, `TC` environment flags) |
+| `tight_local.py` | Local search for the classification of tight leafless graphs around a degree-2 vertex |
