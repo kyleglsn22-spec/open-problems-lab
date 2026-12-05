@@ -1265,3 +1265,12 @@ Words we use:
   [Lab/HenningYeoW](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/HenningYeoW/),
   [notes](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos757/proof/perturbed-hy/reweight/README.md),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-757.md) (claim 757-74).
+
+- **2026-12-05, about 4:40 AM ET. Erdős #64 ($1000): no cubic counterexample up to 60 vertices.** Every connected
+  cubic graph with at most 60 vertices has a cycle of length 4, 8 or 16, so the smallest cubic graph with none has at
+  least 62 vertices (up from 60 two days ago). The best published exhaustive search reached 48 vertices (Ducoffe–Dumitru
+  2026), and an unpublished computation of Markström gives 54. Size 60 ran as 2,954 small units on the helper seats;
+  Ben Bailey (RocketSloth)'s seat finished the last ones. A coverage check confirms the finished logs cover every case
+  exactly once. Exhaustive computer search, not yet checked outside the lab. Internal audit: pass (each chunk, and the
+  coverage check). Proof: [PR #4603](https://github.com/kyleglsn22-spec/open-problems-lab/pull/4603),
+  [search and logs](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos64/README.md).

@@ -812,12 +812,23 @@ links = [["explorer/happy-edge", "explorer/happy-edge/README.md"]]
 
 [[result]]
 kind = "ruled-out"
+date = "2026-12-05"
+title = "Erdős #64 ($1000): no cubic counterexample up to 60 vertices"
+line = "Every connected cubic graph with at most 60 vertices has a cycle of length 4, 8 or 16, so the smallest cubic graph with no such cycle has at least 62 vertices (f(4) ≥ 62). The best published exhaustive cubic search reached 48 vertices (Ducoffe–Dumitru 2026), and Markström's unpublished computation, quoted by Exoo, gives f(4) ≥ 54."
+status = ["computer search", "audited"]
+novelty = "new"
+note = "Same audited cubgen.c and coverage.py as the 58 result. n = 60 ran as 2,954 helper units (heavy shards re-cut with --sub2 and --ckpt), each log audited; coverage.py reports n = 60 COMPLETE with no hits. Last units by Ben Bailey (RocketSloth)'s helper seat in PR 4603. Cubic graphs only. Not yet checked outside the lab."
+prs = [4185, 4603]
+links = [["explorer/erdos64", "explorer/erdos64/README.md"], ["ledger", "ledger/erdos-64.md"]]
+
+[[result]]
+kind = "ruled-out"
 date = "2026-12-03"
 title = "Erdős #64 ($1000): no cubic counterexample up to 58 vertices"
 line = "Every connected cubic graph with at most 58 vertices has a cycle of length 4, 8 or 16, so the smallest cubic graph with no such cycle has at least 60 vertices (f(4) ≥ 60). The best published exhaustive cubic search reached 48 vertices (Ducoffe–Dumitru 2026), and Markström's unpublished computation, quoted by Exoo, gives f(4) ≥ 54."
 status = ["computer search", "audited"]
 novelty = "new"
-note = "Same audited cubgen.c as the 52 result. Sizes 54, 56 and 58 ran as helper chunks, each log audited; coverage.py (audited, PR 4185) checks the finished logs tile the whole search tree exactly once with no hits (315, 435 and 1,176 units). Last piece n = 56 c00 in PR 4220. Cubic graphs only. Not yet checked outside the lab."
+note = "Same audited cubgen.c as the 52 result. Sizes 54, 56 and 58 ran as helper chunks, each log audited; coverage.py (audited, PR 4185) checks the finished logs tile the whole search tree exactly once with no hits (315, 435 and 1,176 units). Last piece n = 56 c00 in PR 4220. Cubic graphs only. Superseded by the 60-vertex result (2026-12-05)."
 prs = [4185, 4220]
 links = [["explorer/erdos64", "explorer/erdos64/README.md"], ["ledger", "ledger/erdos-64.md"]]
 
