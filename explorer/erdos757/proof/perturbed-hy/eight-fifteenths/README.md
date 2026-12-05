@@ -111,7 +111,8 @@ A second external AI review (Gemini) proposed two lemmas and a plan ("Path A"). 
   H₃ = X9, taking v₁, v₂ = 10, 11 and S₀ = 012. So no class between C and K that is closed under the Claim 4 edge
   addition can exclude X9.
 - **Path A data.** X9₁ and X9₂ are the only connected tight leafless K-graphs up to 15 points. This is exhaustive:
-  `nauty-genbg` piped through `tight_tau.c` and `tight_filter.py`.
+  `nauty-genbg -cq -d2:3 -D3:3 -Z1 n m | ./tight_tau n m T | python3 tight_filter.py n` for the possible cells
+  (n, m, T) = (9, 8, 4), (12, 9, 5), (15, 10, 6). The first run without the degree cap (`-D20:3`) gives the same result.
 
 **New facts (ours, valid inside the induction)**
 - **Max degree 3.** A tight graph has no vertex of degree 4 or more. Deleting a vertex of degree d drops the weight by
