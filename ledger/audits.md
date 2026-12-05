@@ -2796,3 +2796,8 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 | 2026-12-04 | BF-6 k=9 Lean | PR 4598 | NoAffine9.lean: no affine-box-free block for k ≥ 9 | PASS (statements match counting.md; det 2^24·17 checked; CI axioms standard, kernel replay) |
 | 2026-12-04 | 757 8/15 notes | PR 4599 | why the 8/15 reweighting is stuck; X9 refutes the +1 strengthening in K | PASS (negative note; X9 rerun + connected; deletion counts 31 vs 32 checked in Lean source) |
 | 2026-12-04 | 757-74 | PR 4597 | Lean lower bound 17/32 (HenningYeoW, weights 32/8/7/1/3) | PASS (reweight.py rerun byte-identical; every substituted number is a weight; CI axioms standard + kernel replay; new vs Tao 5b) |
+| 2026-12-04 | #64 n=60 logs | PR 4595 | c02 u0 p48–53 complete (#4546–#4548) | PASS (p48 slice rerun identical, 33,698 nodes) |
+| 2026-12-05 | 757 8/15 round 2 | PR 4602 | tight-graph facts, forced sets, X9_2, E12, exhaustive ≤15 points | PASS (notes; genbg rerun reproduces X9_1, X9_2 only; E12 class C checked) |
+| 2026-12-05 | 64-n60-final | PR 4603 | #64 n=60 last logs c02 u0 p16-17/32-33/42-45; coverage COMPLETE 2,954/0/0 | PASS |
+| 2026-12-05 | C64-5 | PR 4604 | records for #64 n=60 (f(4) ≥ 62) | PASS |
+| 2026-12-05 | 757-8/15-closed | PR 4605 | notes: Ouahchi credit (Palomar verified), 17/32 trick, round-3 checks | PASS |
