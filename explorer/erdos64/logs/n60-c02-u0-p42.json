@@ -33,9 +33,21 @@
    "nodes": 41676,
    "secs": 8653.1,
    "sub2": 42
+  },
+  {
+   "res": 198,
+   "sub": 0,
+   "accepted": 0,
+   "hits": 0,
+   "nodes": 232333,
+   "secs": 12472.3,
+   "ckpt": "34:16",
+   "sub2": 43
   }
  ],
  "hits": [],
- "complete": false,
- "started_utc": "2026-12-03T07:18:48Z"
+ "complete": true,
+ "started_utc": "2026-12-03T07:18:48Z",
+ "finished_utc": "2026-12-05T04:20:58Z",
+ "total_nodes": 274009
 }
