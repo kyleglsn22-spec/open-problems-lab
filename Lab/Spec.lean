@@ -10,6 +10,7 @@ import Lab.BoxFree.Cube16
 import Lab.BoxFree.Doubling
 import Lab.BoxFree.NoAffine10
 import Lab.BoxFree.NoAffine9
+import Lab.Erdos840.Bridge
 
 
 /-!
@@ -155,5 +156,23 @@ box-free cubes of side at most 16. -/
 theorem no_affineBoxFree_ge_9 {k : ℕ} (hk : 9 ≤ k) :
     ¬ ∃ f : Fin k → Fin k → Fin k → Bool, AffineBoxFree f :=
   OpenProblemsLab.BoxFree.NoAffine9.no_affineBoxFree_ge9 hk
+
+/- ## Erdős Problem #840 (quasi-Sidon sets)
+
+`Erdos840.IsQuasiSidonConstant c` and `Constant1a.C1a` are both from `formal-conjectures`:
+`c` is attained by sets `A_N ⊆ [1, N]` with `|A_N| ~ c √N` and `|A_N + A_N| ~ C(|A_N|, 2)`, and
+`C1a` is Tao's autocorrelation constant 1a. -/
+
+/-- Every quasi-Sidon constant `c` satisfies `c² · C1a ≤ 4`. -/
+theorem erdos840_sq_mul_C1a_le {c : ℝ} (hc : Erdos840.IsQuasiSidonConstant c) :
+    c ^ 2 * Constant1a.C1a ≤ 4 :=
+  Erdos840Lab.sq_mul_C1a_le hc
+
+/-- With `C1a ≥ 131/100` (a Lean theorem of P. Akhtyamov, Palomar PALOMAR-2026-11-27-000088 v2,
+built on a newer toolchain and so taken as a hypothesis here), every quasi-Sidon constant is at
+most `20/√131 ≈ 1.7474`. -/
+theorem erdos840_le (h131 : (131 / 100 : ℝ) ≤ Constant1a.C1a) {c : ℝ}
+    (hc : Erdos840.IsQuasiSidonConstant c) : c ≤ 20 / Real.sqrt 131 :=
+  Erdos840Lab.le_of_C1a_ge h131 hc
 
 end OpenProblemsLab.Spec
