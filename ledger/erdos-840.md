@@ -2,7 +2,7 @@
 problem: Erdős #840 (largest quasi-Sidon subset of {1,…,N})
 source: https://www.erdosproblems.com/840
 lean_statement: FormalConjectures/ErdosProblems/840.lean (`Erdos840.IsQuasiSidonConstant`, `erdos_840`)
-status: active
+status: parked (upper bound QS-1 done; lower bound parked 2026-12-06)
 ---
 
 # Erdős #840: quasi-Sidon sets
@@ -56,7 +56,7 @@ is admissible, so `c² C_1a ≤ 4`.
 `C_1a ≥ 1.36028952297*` would give `c ≤ 1.71482`. The constant `1.768` in the Sully2490 README is the same
 implication with Cloninger–Steinerberger's `C ≥ 1.28`.
 
-**Credit.** Transfers between Sidon-type sets and autoconvolution constants are classical (Cilleruelo, Ruzsa, Vinuesa and others). The link to the autoconvolution constant (via a weak limit) is noted in the Sully2490/erdos-840 README,
+**Credit.** Transfers between Sidon-type sets and autoconvolution constants are classical: Cilleruelo, Ruzsa and Vinuesa, "Generalized Sidon sets", Adv. Math. 225 (2010), 2786–2807 (arXiv:0909.5024), relate `B_2[g]` sets as `g → ∞` to constant 1a; see also Matolcsi–Vinuesa and others. The link to the autoconvolution constant (via a weak limit) is noted in the Sully2490/erdos-840 README,
 and the bin-and-window idea goes back to Cloninger–Steinerberger (2017). What is ours: the finite smoothing argument
 above, which needs no weak limits or measures, and the plug-in of the Lean-proved `C_1a ≥ 131/100`.
 
@@ -68,7 +68,18 @@ above, which needs no weak limits or measures, and the plug-in of the Lean-prove
 Standard axioms only. Akhtyamov's `C1a ≥ 131/100` is built on Lean v4.35.0-rc2 (we pin v4.33.1), so it enters
 as the hypothesis `h131`; joining the two in one build (port either side) is still to do.
 
+**Limit of the method.** The inequality `c² · C_1a ≤ 4` can never give better than `2/√C_1a`, and `C_1a ≤ 1.50266…`
+(Tao's table, constant 1a), so this route stops at about `1.6315` however good the lower bounds on `C_1a` become.
+Going further needs more than the supremum of `f∗f`, for example that the smoothed sum profile of a quasi-Sidon set is
+flat (at most `2h²` almost everywhere). Observation from an external AI review (Gemini), checked by us.
+
 ## Log
+- 2026-12-06: lower bound PARKED (project decision). External AI review (Gemini) of a kick-start brief: no new bound
+  survived checking. Its "Tomar, C_1a ≥ 1.337" is not on Tao's constant-1a page and could not be found; two of its
+  citations were wrong or untraceable. Useful: the method floor above, and a warning that small-N searches for
+  stretched Erdős–Freud sets (`B ⊆ [1, αN]`, `α > 1/3`, collisions = solutions of `b1 + b2 + b3 − b4 = N`) overstate
+  what works, because the lost fraction shrinks only like `δ³`. Open structural question left: can a dense Sidon set
+  `B` have `(B+B) ∩ (N + B − B)` of size `o(N)`? A no would rule out that family.
 - 2026-12-05 evening: lower-bound scouting, no construction found; see Dead ends.
 - 2026-12-06: QS-1 Lean-checked (four files above), standard axioms; added to `Lab/Spec.lean` and the axiom audit.
 - 2026-12-06: QS-1 hand proof written. Numerical check of the key inequality `max (g∗g) ≤ 2h² + 2hE` on an
@@ -79,7 +90,7 @@ as the hypothesis `h131`; joining the two in one build (port either side) is sti
 - **Lower bound, unions of Sidon pieces (heuristic, 2026-12-05).** Write `A` as a union of pieces of full density
   (each piece a dense Sidon-type set `B_i` on an interval of length `ℓ_i`, so `|B_i| ≈ √ℓ_i`).
   (1) Two pieces with independent bases collide in `Θ(ℓ_i ℓ_j / max ℓ)` sums inside their cross family
-  (`b − c = c' − b'` has that many solutions), so comparable independent pieces cost `Θ(N)`. Only a reflected pair
+  (`b + c = b' + c'`, i.e. `b − b' = c' − c`, has that many solutions), so comparable independent pieces cost `Θ(N)`. Only a reflected pair
   `B, T − B` has a collision-free cross family (`B + (T − B) = T + (B − B)`).
   (2) Families whose sum ranges overlap on a length `L` collide in `Θ(L)` sums unless arithmetic separates them.
   Residue-class separation (for example `B ⊆ 2ℤ`, `T` odd) costs more density than it gains (`c = 1`).
