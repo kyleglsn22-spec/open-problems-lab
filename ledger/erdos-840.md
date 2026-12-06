@@ -69,10 +69,22 @@ Standard axioms only. Akhtyamov's `C1a ≥ 131/100` is built on Lean v4.35.0-rc2
 as the hypothesis `h131`; joining the two in one build (port either side) is still to do.
 
 ## Log
+- 2026-12-05 evening: lower-bound scouting, no construction found; see Dead ends.
 - 2026-12-06: QS-1 Lean-checked (four files above), standard axioms; added to `Lab/Spec.lean` and the axiom audit.
 - 2026-12-06: QS-1 hand proof written. Numerical check of the key inequality `max (g∗g) ≤ 2h² + 2hE` on an
   Erdős–Freud set (k = 50, E = 24) for h = 1, 3, 10, 40: holds, with equality at h ≤ 10. Next: Lean.
 - 2026-12-05: problem picked by Kyle after the scouting round (no claims from us before this).
 
 ## Dead ends
-- (none yet)
+- **Lower bound, unions of Sidon pieces (heuristic, 2026-12-05).** Write `A` as a union of pieces of full density
+  (each piece a dense Sidon-type set `B_i` on an interval of length `ℓ_i`, so `|B_i| ≈ √ℓ_i`).
+  (1) Two pieces with independent bases collide in `Θ(ℓ_i ℓ_j / max ℓ)` sums inside their cross family
+  (`b − c = c' − b'` has that many solutions), so comparable independent pieces cost `Θ(N)`. Only a reflected pair
+  `B, T − B` has a collision-free cross family (`B + (T − B) = T + (B − B)`).
+  (2) Families whose sum ranges overlap on a length `L` collide in `Θ(L)` sums unless arithmetic separates them.
+  Residue-class separation (for example `B ⊆ 2ℤ`, `T` odd) costs more density than it gains (`c = 1`).
+  (3) In the reflected-pair shape `A = B ∪ (T − B)` with separated sum ranges, `B` itself needs almost all
+  *differences* distinct, and by Cilleruelo such sets have size `~ √M` (erdosproblems.com/840). That gives
+  exactly `2/√3` at `M = N/3`.
+  So beating Erdős–Freud needs a structure that is not a union of Sidon-type pieces. This matches Sullivan's finding
+  that the Erdős–Freud set is locally rigid. These are heuristics, not theorems.

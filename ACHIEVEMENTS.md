@@ -1275,7 +1275,7 @@ Words we use:
   coverage check). Proof: [PR #4603](https://github.com/kyleglsn22-spec/open-problems-lab/pull/4603),
   [search and logs](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos64/README.md).
 
-- **2026-12-05, about 7:45 PM ET. Erdős #840: quasi-Sidon sets, upper bound lowered to 1.7474.** If almost all
+- **2026-12-05, 7:34 PM ET. Erdős #840: quasi-Sidon sets, upper bound lowered to 1.7474.** If almost all
   pairwise sums of a set `A ⊆ {1, …, N}` are distinct, then `|A| ≤ (1.7474 + o(1))·√N`. The best bound stated in the
   literature was 1.8639 (Pikhurko 2006), and a Lean proof of 1.857 appeared this month (Sullivan, github
   Sully2490/erdos-840). Ours links the problem to Tao's autocorrelation constant 1a: every quasi-Sidon constant `c`
