@@ -148,5 +148,9 @@ import Lab.A320043.Main
 import Lab.HittingTime.Main
 import Lab.BeginEnd.Main
 import Lab.Spec
+import Lab.Erdos840.Counting
+import Lab.Erdos840.Tent
+import Lab.Erdos840.Finite
+import Lab.Erdos840.Bridge
 
 /-! Root of the Open Problems Lab library: imports every checked file. -/

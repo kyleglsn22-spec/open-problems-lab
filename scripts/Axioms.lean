@@ -234,3 +234,5 @@ Add a `#print axioms` line for every theorem the ledger marks as checked.
 #print axioms OpenProblemsLab.Spec.boxFree_16
 #print axioms OpenProblemsLab.Spec.doubling
 #print axioms OpenProblemsLab.Spec.no_affineBoxFree_ge_10
+#print axioms OpenProblemsLab.Spec.erdos840_sq_mul_C1a_le
+#print axioms OpenProblemsLab.Spec.erdos840_le
