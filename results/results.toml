@@ -26,13 +26,13 @@
 
 [[result]]
 kind = "ours"
-date = "2026-12-06"
+date = "2026-12-05"
 title = "Erdős #840: quasi-Sidon sets have at most 1.7474·√N elements"
 line = "Every quasi-Sidon constant c satisfies c²·C1a ≤ 4, where C1a is Tao's autocorrelation constant 1a; with Akhtyamov's Lean-proved C1a ≥ 1.31 this gives c ≤ 20/√131 ≈ 1.7474 (previously 1.8639 in the literature, 1.857 in a December 2026 Lean repository)."
-status = ["Lean-checked", "not audited"]
+status = ["Lean-checked", "audited"]
 novelty = "new"
-note = "QS-1. Sullivan (github Sully2490/erdos-840) noted that a bound of this kind should follow from the autoconvolution constant via a weak limit, without proof; ours is a finite argument, Lean-checked against formal-conjectures definitions. Akhtyamov's C1a ≥ 131/100 (Palomar PALOMAR-2026-11-27-000088 v2) is a hypothesis in our build (newer Lean toolchain)."
-prs = []
+note = "QS-1. Sullivan (github Sully2490/erdos-840) noted that about 1.768 should follow from Cloninger–Steinerberger's C ≥ 1.28 via a weak limit, without proof (transfers between Sidon-type sets and autoconvolution constants are classical: Cilleruelo, Ruzsa, Vinuesa); ours is a finite argument, Lean-checked against formal-conjectures definitions. Akhtyamov's C1a ≥ 131/100 (Palomar PALOMAR-2026-11-27-000088 v2) is a hypothesis in our build (newer Lean toolchain)."
+prs = [4608]
 links = [["Lean", "Lab/Erdos840/Bridge.lean"], ["ledger", "ledger/erdos-840.md"]]
 
 [[result]]

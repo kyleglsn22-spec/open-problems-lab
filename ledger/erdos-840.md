@@ -26,7 +26,7 @@ sets `A_N ⊆ [1,N]` with `|A_N| ~ c√N`.
 ## Claims
 | ID | Claim | Author (person + AI/model) | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| QS-1 | Every quasi-Sidon constant satisfies `c² · C_1a ≤ 4`. With `C_1a ≥ 131/100` this gives `c ≤ 20/√131 ≈ 1.74741`. | Christopher Gilson + Claude | Lean-checked (`c² · C1a ≤ 4` unconditional; the numeric bound uses Akhtyamov's Lean theorem `C1a ≥ 131/100` as a hypothesis, see note) | `Lab/Erdos840/Bridge.lean` (`sq_mul_C1a_le`, `le_of_C1a_ge`), `Lab/Spec.lean`; hand proof below; `explorer/erdos840/check_finite.py` |
+| QS-1 | Every quasi-Sidon constant satisfies `c² · C_1a ≤ 4`. With `C_1a ≥ 131/100` this gives `c ≤ 20/√131 ≈ 1.74741`. | Christopher Gilson + Claude | audited (PR 4608); Lean-checked (`c² · C1a ≤ 4` unconditional; the numeric bound uses Akhtyamov's Lean theorem `C1a ≥ 131/100` as a hypothesis, see note) | `Lab/Erdos840/Bridge.lean` (`sq_mul_C1a_le`, `le_of_C1a_ge`), `Lab/Spec.lean`; hand proof below; `explorer/erdos840/check_finite.py` |
 
 ### QS-1, hand proof (finite, no weak limits)
 **Finite lemma.** Let `A ⊆ {1,…,N}` with `|A| = k`, let `E = C(k+1,2) − |A+A| ≥ 0` (the number of "lost" sums),
@@ -56,7 +56,7 @@ is admissible, so `c² C_1a ≤ 4`.
 `C_1a ≥ 1.36028952297*` would give `c ≤ 1.71482`. The constant `1.768` in the Sully2490 README is the same
 implication with Cloninger–Steinerberger's `C ≥ 1.28`.
 
-**Credit.** The link to the autoconvolution constant (via a weak limit) is noted in the Sully2490/erdos-840 README,
+**Credit.** Transfers between Sidon-type sets and autoconvolution constants are classical (Cilleruelo, Ruzsa, Vinuesa and others). The link to the autoconvolution constant (via a weak limit) is noted in the Sully2490/erdos-840 README,
 and the bin-and-window idea goes back to Cloninger–Steinerberger (2017). What is ours: the finite smoothing argument
 above, which needs no weak limits or measures, and the plug-in of the Lean-proved `C_1a ≥ 131/100`.
 

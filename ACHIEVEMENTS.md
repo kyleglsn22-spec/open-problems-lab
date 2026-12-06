@@ -1275,14 +1275,15 @@ Words we use:
   coverage check). Proof: [PR #4603](https://github.com/kyleglsn22-spec/open-problems-lab/pull/4603),
   [search and logs](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/explorer/erdos64/README.md).
 
-- **2026-12-06 (merge time TBD). Erdős #840: quasi-Sidon sets, upper bound lowered to 1.7474.** If almost all
+- **2026-12-05, about 7:45 PM ET. Erdős #840: quasi-Sidon sets, upper bound lowered to 1.7474.** If almost all
   pairwise sums of a set `A ⊆ {1, …, N}` are distinct, then `|A| ≤ (1.7474 + o(1))·√N`. The best bound stated in the
   literature was 1.8639 (Pikhurko 2006), and a Lean proof of 1.857 appeared this month (Sullivan, github
   Sully2490/erdos-840). Ours links the problem to Tao's autocorrelation constant 1a: every quasi-Sidon constant `c`
   satisfies `c² · C1a ≤ 4`, and P. Akhtyamov's Lean theorem `C1a ≥ 1.31` then gives `c ≤ 20/√131`. Sullivan's README
-  had noted that a bound like this should follow from the autoconvolution constant through a limit argument, without
-  proving it. Our proof is finite (smoothed indicator functions, no limits of measures), Lean-checked against
+  had noted that about 1.768 should follow from Cloninger–Steinerberger's autoconvolution bound 1.28 through a limit
+  argument, without proving it; transfers between Sidon-type sets and autoconvolution constants are a classical idea
+  (Cilleruelo, Ruzsa, Vinuesa and others). The new number comes from the transfer plus Akhtyamov's 1.31. Our proof is finite (smoothed indicator functions, no limits of measures), Lean-checked against
   formal-conjectures' own definitions, standard axioms only. Akhtyamov's theorem is built on a newer Lean, so in our
-  build it is a stated hypothesis. Internal audit: pending. Proof:
+  build it is a stated hypothesis. Internal audit: pass. Proof:
   [Bridge.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/Erdos840/Bridge.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/erdos-840.md) (claim QS-1).
