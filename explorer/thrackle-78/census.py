@@ -12,8 +12,8 @@ for n in n_list:
                 if p+q+s-1 == n: specs.append(f"db:{p},{q},{s}")
 wid, nw = int(sys.argv[1]), int(sys.argv[2])
 done = set()
-res = "/mnt/project-files/thrackle-audit/census_results.jsonl"
-os.makedirs(os.path.dirname(res), exist_ok=True)
+res = "census_results.jsonl"
+
 for i, s in enumerate(specs):
     if i % nw != wid: continue
     if os.path.exists(res) and any(json.loads(l)["spec"] == s for l in open(res) if l.strip()): continue

@@ -12,7 +12,7 @@ non-adjacent edges cross; components of S... we only use S whose planarisation i
 CEGAR: whenever a model's restriction to some small edge set S has genus > 0, add a clause forbidding that
 (generalised) local configuration. Clauses are validated by exhaustive enumeration of completions.
 """
-import itertools, sys, time, json, random
+import itertools, sys, time, json, random, os
 from pysat.solvers import Cadical195
 
 def graph(spec):
@@ -400,6 +400,7 @@ if __name__ == "__main__":
                       "iters": info if isinstance(info, int) else None, "cuts": S.ncuts,
                       "clauses": len(S.clauses), "esc": getattr(S, 'escalations', 0), "full": getattr(S, 'fullcuts', 0), "secs": round(time.time() - t0, 1)}), flush=True)
     if res == "UNSAT":
-        with open(f"/home/user/thr/indep/out/{spec.replace(':','_').replace(',','_').replace('#','_')}.cnf", "w") as fh:
+        os.makedirs("out", exist_ok=True)
+        with open(f"out/{spec.replace(':','_').replace(',','_').replace('#','_')}.cnf", "w") as fh:
             fh.write(f"p cnf {S.nv} {len(S.clauses)}\n")
             for c in S.clauses: fh.write(" ".join(map(str, c)) + " 0\n")
