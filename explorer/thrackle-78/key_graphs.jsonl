@@ -1,0 +1,14 @@
+{"spec": "db:8,8,0", "n": 15, "m": 16, "result": "UNSAT", "iters": 1625, "cuts": 103751, "clauses": 111951, "esc": 0, "full": 0, "secs": 2435.2}
+{"spec": "db:8,10,-2", "n": 15, "m": 16, "result": "UNSAT", "iters": 1603, "cuts": 101950, "clauses": 110314, "esc": 0, "full": 0, "secs": 3148.6}
+{"spec": "db:6,12,-2#cube0of4", "n": 15, "m": 16, "result": "UNSAT", "iters": 193, "cuts": 72330, "clauses": 99532, "esc": 0, "full": 0, "secs": 1161.6}
+{"spec": "db:6,12,-2#cube1of4", "n": 15, "m": 16, "result": "UNSAT", "iters": 251, "cuts": 80519, "clauses": 107721, "esc": 0, "full": 0, "secs": 1203.3}
+{"spec": "db:6,12,-2#cube2of4", "n": 15, "m": 16, "result": "UNSAT", "iters": 267, "cuts": 80639, "clauses": 107841, "esc": 0, "full": 0, "secs": 1204.8}
+{"spec": "db:6,12,-2#cube3of4", "n": 15, "m": 16, "result": "UNSAT", "iters": 181, "cuts": 69220, "clauses": 96422, "esc": 0, "full": 0, "secs": 1033.8}
+{"spec": "db:8,8,1#cube0of4", "n": 16, "m": 17, "result": "UNSAT", "iters": 406, "cuts": 124892, "clauses": 156462, "esc": 0, "full": 0, "secs": 1678.1}
+{"spec": "db:8,8,1#cube1of4", "n": 16, "m": 17, "result": "UNSAT", "iters": 405, "cuts": 127308, "clauses": 158878, "esc": 0, "full": 0, "secs": 1555.0}
+{"spec": "db:8,8,1#cube2of4", "n": 16, "m": 17, "result": "UNSAT", "iters": 401, "cuts": 125761, "clauses": 157331, "esc": 0, "full": 0, "secs": 1608.8}
+{"spec": "db:8,8,1#cube3of4", "n": 16, "m": 17, "result": "UNSAT", "iters": 394, "cuts": 124008, "clauses": 155578, "esc": 0, "full": 0, "secs": 1728.6}
+{"spec": "db:8,10,-1#cube0of4", "n": 16, "m": 17, "result": "UNSAT", "iters": 412, "cuts": 126453, "clauses": 158023, "esc": 0, "full": 0, "secs": 1818.2}
+{"spec": "db:8,10,-1#cube1of4", "n": 16, "m": 17, "result": "UNSAT", "iters": 298, "cuts": 111981, "clauses": 143551, "esc": 0, "full": 0, "secs": 3128.0}
+{"spec": "db:8,10,-1#cube2of4", "n": 16, "m": 17, "result": "UNSAT", "iters": 296, "cuts": 110716, "clauses": 142286, "esc": 0, "full": 0, "secs": 2891.4}
+{"spec": "db:8,10,-1#cube3of4", "n": 16, "m": 17, "result": "UNSAT", "iters": 411, "cuts": 127762, "clauses": 159332, "esc": 0, "full": 0, "secs": 1856.0}
