@@ -39,7 +39,7 @@ least number of monochromatic boxes in a colouring of `[11]^3`. Their local sear
 and they conjectured `m(11) = 8`.
 
 Within days, several people found box-free 11-cubes, so `m(11) = 0`. This answers Problem 1, refutes the
-conjecture and gives `N ≥ 11`. The earliest we know of is Genkin's [G] (20 November 2026). He gives a closed form via
+conjecture and gives `N ≥ 11`. The earliest we know of is Genkin's [G] (20 November 2026). The preprint gives a closed form via
 cyclotomic classes in `𝔽₁₂₁`, invariant under a group of order 165. A box-free 12-cube appeared soon after on the
 Trit3 site [Tr] (22 November 2026), invariant under the diagonal shift by 2 and the coordinate rotation, so
 `N ≥ 12`. A further 11-cube, with a Lean proof, was posted on 28 November [J]. It is diagonally circulant:

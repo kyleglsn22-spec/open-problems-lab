@@ -18,6 +18,8 @@ for which some colouring has no monochromatic box?
 | Box-free colourings exist for `n ≤ 10`; local search found 11-cube colourings with 8 boxes; conjectured `m(11) = 8` | Alm–Miller 2611.19635 | No |
 | Every colouring of `[21]^3` has a monochromatic box (counting) | Alm–Miller 2611.19635, Cor. 7.5 | No |
 | A box-free 11-cube exists (121-bit diagonally circulant colouring `M[(x−z) mod 11, (y−z) mod 11]`), Lean-checked | Jac0xb, github Jac0xb/alm-miller-box-free-colorings-lean (28 Nov 2026) | Re-derived independently (BF-1 below) |
+| A box-free 11-cube exists (closed form via cyclotomic classes in F_121, group of order 165) | V. Genkin, Zenodo doi:10.5281/zenodo.24397815 (20 Nov 2026) | Earliest 11-cube we know of; also N(5,7) = 52, N(7,7) = 42 |
+| Box-free 12-cubes exist (two, invariant under diagonal shift by 2 and rotation) | Trit3, trit3.com/research/box-free-two-colouring-twelve-cube (22 Nov 2026) | Predates our BF-3 (29 Nov), same symmetry |
 | So the answer was between 11 and 20 (now 12 to 20 with BF-3, 14 to 20 with BF-4) | | |
 
 ## Claims
