@@ -2801,3 +2801,8 @@ Recorded from the second Auditor's messages (20:59 to 21:36 UTC).
 | 2026-12-05 | 64-n60-final | PR 4603 | #64 n=60 last logs c02 u0 p16-17/32-33/42-45; coverage COMPLETE 2,954/0/0 | PASS |
 | 2026-12-05 | C64-5 | PR 4604 | records for #64 n=60 (f(4) ≥ 62) | PASS |
 | 2026-12-05 | 757-8/15-closed | PR 4605 | notes: Ouahchi credit (Palomar verified), 17/32 trick, round-3 checks | PASS |
+| 2026-12-05 | 757 6/11 parked | PR 4607 | notes: I11 on class C via Ouahchi's method without c; barrier, M_r chain, k=1 data | PASS (notes; deletion count + barrier LP rederived; mr/pairs/mrk1 rerun; own τ/sparsity/F7 check of M_1) |
+| 2026-12-06 | QS-1 | PR 4608 | Erdős #840: c²·C1a ≤ 4 (Lean), c ≤ 20/√131 given Akhtyamov's C1a ≥ 131/100 as hypothesis | PASS (statements vs fc 9097e2f; Admissible = C1a body, C1a_eq rfl; Palomar record same fc commit; CI axioms standard + kernel replay; hand proof rederived; wording nits) |
+| 2026-12-06 | 840 lower-bound dead end | PR 4609 | heuristic note (unions of Sidon pieces) + ACHIEVEMENTS merge time 7:34 PM ET | PASS (notes; time matches merge 00:34:56Z; heuristics rechecked; nit: cross-family equation) |
+| 2026-12-06 | 840 parked + QS-1 note | PR 4610 | papers/erdos840-quasi-sidon/note.md, CRV citation, method floor 1.6315, Gemini triage | PASS (notes; no over-claim; CRV arXiv checked; floor vs Tao 1a page) |
+| 2026-12-07 | TH-78 audit | PR 4611 | in-house audit of Xiang's thrackle C78 ≤ 5/4 (census, isolve.py, lratck.c) | PASS (notes+code; isolve.py read, cuts sound; reruns cycle controls + theta:1,2,11 UNSAT; census counts 40/48/126; d=12/14/≥16 charge tables recomputed) |
