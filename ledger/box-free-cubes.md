@@ -58,3 +58,4 @@ for which some colouring has no monochromatic box?
 - Case II of cap 19 by plain SAT with one slot pinned to a BF-9 piece: no answer even at the q = 3 analogue (4 × 30 min, 2026-12-03).
 - Extending Jac0xb's 11-cube by one new value on every axis: UNSAT (with and without `Z_11` symmetry on the new cells).
 - Cube-and-conquer on the plain `Z_12` circulant (fixing 14 variables): a single cube did not finish in 10 minutes.
+- 2026-12-07: priority correction. BF-3 was not the first 12-cube: Trit3 posted two on 22 Nov 2026 (same diagonal-shift-by-2 plus rotation symmetry), and Genkin (Zenodo, 20 Nov 2026) had an 11-cube before Jac0xb. Ours were found independently.
