@@ -18,6 +18,8 @@ for which some colouring has no monochromatic box?
 | Box-free colourings exist for `n ≤ 10`; local search found 11-cube colourings with 8 boxes; conjectured `m(11) = 8` | Alm–Miller 2611.19635 | No |
 | Every colouring of `[21]^3` has a monochromatic box (counting) | Alm–Miller 2611.19635, Cor. 7.5 | No |
 | A box-free 11-cube exists (121-bit diagonally circulant colouring `M[(x−z) mod 11, (y−z) mod 11]`), Lean-checked | Jac0xb, github Jac0xb/alm-miller-box-free-colorings-lean (28 Nov 2026) | Re-derived independently (BF-1 below) |
+| A box-free 11-cube exists (closed form via cyclotomic classes in F_121, group of order 165) | V. Genkin, Zenodo doi:10.5281/zenodo.24397815 (20 Nov 2026) | Earliest 11-cube we know of; also N(5,7) = 52, N(7,7) = 42 |
+| Box-free 12-cubes exist (two, invariant under diagonal shift by 2 and rotation) | Trit3, trit3.com/research/box-free-two-colouring-twelve-cube (22 Nov 2026) | Predates our BF-3 (29 Nov), same symmetry |
 | So the answer was between 11 and 20 (now 12 to 20 with BF-3, 14 to 20 with BF-4) | | |
 
 ## Claims
@@ -58,3 +60,4 @@ for which some colouring has no monochromatic box?
 - Case II of cap 19 by plain SAT with one slot pinned to a BF-9 piece: no answer even at the q = 3 analogue (4 × 30 min, 2026-12-03).
 - Extending Jac0xb's 11-cube by one new value on every axis: UNSAT (with and without `Z_11` symmetry on the new cells).
 - Cube-and-conquer on the plain `Z_12` circulant (fixing 14 variables): a single cube did not finish in 10 minutes.
+- 2026-12-07: priority correction. BF-3 was not the first 12-cube: Trit3 posted two on 22 Nov 2026 (same diagonal-shift-by-2 plus rotation symmetry), and Genkin (Zenodo, 20 Nov 2026) had an 11-cube before Jac0xb. Ours were found independently.

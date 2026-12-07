@@ -38,10 +38,14 @@ Purewal [FGGP] and Cooper, Fenner and Purewal [CFP]. Alm and Miller [AM] found b
 least number of monochromatic boxes in a colouring of `[11]^3`. Their local search reached colourings with 8 boxes,
 and they conjectured `m(11) = 8`.
 
-A box-free 11-cube was then posted publicly with a Lean proof [J]. It is diagonally circulant:
-`colour(x,y,z) = M[(x − z) mod 11][(y − z) mod 11]` for an `11 × 11` table `M`. So `m(11) = 0`, which answers
-Problem 1, refutes the conjecture, and gives `N ≥ 11`. **That 11-cube is not ours.** We later found an 11-cube
-with extra symmetry (9 bits) independently (§2.1), after [J] was public.
+Within days, several people found box-free 11-cubes, so `m(11) = 0`. This answers Problem 1, refutes the
+conjecture and gives `N ≥ 11`. The earliest we know of is Genkin's [G] (20 November 2026). The preprint gives a closed form via
+cyclotomic classes in `𝔽₁₂₁`, invariant under a group of order 165. A box-free 12-cube appeared soon after on the
+Trit3 site [Tr] (22 November 2026), invariant under the diagonal shift by 2 and the coordinate rotation, so
+`N ≥ 12`. A further 11-cube, with a Lean proof, was posted on 28 November [J]. It is diagonally circulant:
+`colour(x,y,z) = M[(x − z) mod 11][(y − z) mod 11]`. **None of these 11- or 12-cubes is ours.** We found our 11-
+and 12-cubes (§2.1) independently, after [G], [Tr] and [J] were public. We did not know of [G] or [Tr] until
+7 December 2026, so earlier versions of this draft wrongly called our 12-cube the first.
 
 Write `m(n)` for the least number of monochromatic boxes in a 2-colouring of `[n]³`, as in [AM]. [AM] note (under their
 Problem 2) that `m(12), m(13), …` are unknown. Our 16-cube shows **`m(n) = 0` for every `n ≤ 16`**, which settles the
@@ -100,8 +104,8 @@ same under a group of moves on the grid, which reduces the number of unknowns to
 - **11-cube.** We found an 11-cube that is unchanged under `x ↦ x + 1` and `x ↦ u·x` (`u` a non-zero square
   mod 11), applied to all three coordinates at once, and under the rotation `(x,y,z) ↦ (y,z,x)`. It is described by
   9 bits. Like [J], it has the form `M[(x − z) mod 11][(y − z) mod 11]`.
-- **12-cube.** To our knowledge this is the first explicit box-free 12-cube in print; [AM] list `m(12)` as
-  unknown, and [FGGP, CFP] treat related grid questions but give no such colouring. It is invariant under the diagonal shift `(x,y,z) ↦ (x+2, y+2, z+2)
+- **12-cube.** This is *not* the first box-free 12-cube: [Tr] posted two on 22 November 2026, with the same
+  symmetry. We found ours independently on 29 November. It is invariant under the diagonal shift `(x,y,z) ↦ (x+2, y+2, z+2)
   mod 12` and the rotation, which leaves 100 unknown bits; CaDiCaL solves it in about 35 s.
 
 This family runs out quickly: every strongly symmetric design we tried at 12 and 13 (about 90 symmetry groups) is
@@ -294,7 +298,8 @@ two colours, that maps the colouring to itself. Any non-trivial symmetry has a p
 to rule out symmetries of prime order. We listed every conjugacy type of prime-order symmetry for side 17, added
 "this map is a symmetry" to the box-free constraints, and asked a SAT solver. Of the 440 types, 174 are *inconsistent* (a colour-swapping symmetry would have to fix a cell)
 and 233 were *unsatisfiable* within a 300-second cap. **The other 33 types are unresolved**, including the 17-cycle
-acting diagonally (the "rolling table" below), so "every 17-cube is asymmetric" remains a goal, not a theorem.
+acting diagonally (the "rolling table" below), so "every 17-cube is asymmetric" remains a goal, not a theorem. Independently, [G] (§7) reports SAT verdicts that
+no box-free 17-cube is invariant under several diagonal groups ⟨T, C, M_u⟩.
 At side 18 the sweep ruled out 291 of the 375 types it ran and stopped where every remaining type leaves at least
 2,916 unknown cells.
 
@@ -382,7 +387,7 @@ searches, proofs and write-up were produced with AI assistance (Claude, Anthropi
 process in which a separate AI session re-derives each proof and re-runs each computation before it is recorded.
 Ben Bailey (RocketSloth) ran helper search chunks for this project, also with AI assistance,
 including chunks of the 17/18-cube symmetric searches and the `k = 9` doubling search. We thank Jeremy Alm for the
-problem and for correspondence. The box-free 11-cube of [J] predates our work and is credited to its author.
+problem and for correspondence. The box-free 11-cubes of [G] and [J] and the 12-cubes of [Tr] predate our work and are credited to their authors.
 
 ## References
 
@@ -392,6 +397,11 @@ problem and for correspondence. The box-free 11-cube of [J] predates our work an
   (2011), 1054–1068.
 - [FGGP] S. Fenner, W. Gasarch, C. Glover and S. Purewal, "Rectangle free coloring of grids", arXiv:1005.3750
   (2010).
+- [G] V. Genkin, "Box-free colorings of three-dimensional grids: an 11-cube, a Fano construction and new values of
+  N(a,b)", preprint, Zenodo, doi:10.5281/zenodo.24397815 (v1, 20 November 2026); v2 doi:10.5281/zenodo.24457907
+  (23 November 2026).
+- [Tr] Trit3, "Box-free 2-colourings of the 12 × 12 × 12 and 5 × 7 × 51 grids", trit3.com/research (22 November
+  2026).
 - [J] GitHub user Jac0xb, `alm-miller-box-free-colorings-lean` (28 November 2026): a box-free 11-cube with a Lean
   proof.
 - [Z] Zarankiewicz numbers: `z(16), …, z(20) = 67, 74, 81, 88, 96` as recomputed in [T] (R. K. Guy's earlier table

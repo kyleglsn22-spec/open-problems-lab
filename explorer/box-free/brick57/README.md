@@ -3,6 +3,9 @@
 Alm and Miller (arXiv 2611.19635, Problem 3) ask for N(a, b), the largest c such that the a × b × c grid
 has a 2-colouring with no monochromatic box. For (5, 7) they show 50 ≤ N(5, 7) ≤ 52 (the upper bound is
 their layer bound, since ρ(5, 7) = 8) and conjecture N(5, 7) = 50.
+*Update (2026-12-07): this is no longer open. Genkin's preprint (Zenodo, v1 20 Nov 2026) and Trit3 (22 Nov
+2026) each gave a 5 × 7 × 51 block, and Genkin's v2 (doi:10.5281/zenodo.24457907, 23 Nov 2026) proves N(5, 7) = 52.
+All predate this note.*
 
 **Idea (doubling along one axis).** Take L layers whose monochromatic rectangles sit in pairwise
 different *positions* (row pair × column pair), ignoring colour. Add the colour-flipped copy of every

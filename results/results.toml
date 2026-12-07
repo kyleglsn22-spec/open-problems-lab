@@ -1028,7 +1028,7 @@ title = "Box-free 16 × 16 × 16 grid (Alm–Miller)"
 line = "A 2-colouring of the 16 × 16 × 16 grid (and so of the 15 × 15 × 15 grid) with no monochromatic 2 × 2 × 2 box, so the largest box-free cube has side between 16 and 20; Lean-checked."
 status = ["Lean-checked", "audited"]
 novelty = "new"
-note = "Doubling construction: the 14-cube turned out to be a doubled 7-cube; doubling an 8 × 8 × 8 array with no affine box gives 16. No source claims 13 or more besides this lab (Alm–Miller v1: 10..20; Jac0xb: 11)."
+note = "Doubling construction: the 14-cube turned out to be a doubled 7-cube; doubling an 8 × 8 × 8 array with no affine box gives 16. No source claims 13 or more besides this lab (Alm–Miller v1: 10..20; 11-cubes by Genkin, Nov 20, and Jac0xb, Nov 28; 12-cubes by Trit3, Nov 22)."
 prs = [799]
 links = [["Cube16.lean", "Lab/BoxFree/Cube16.lean"], ["doubling", "explorer/box-free/doubling/README.md"], ["ledger", "ledger/box-free-cubes.md"]]
 
@@ -1039,7 +1039,7 @@ title = "Box-free 14 × 14 × 14 grid (Alm–Miller)"
 line = "A 2-colouring of the 14 × 14 × 14 grid with no monochromatic 2 × 2 × 2 box, so the largest box-free cube has side between 14 and 20; Lean-checked."
 status = ["Lean-checked", "audited"]
 novelty = "new"
-note = "Found by a symmetric-ansatz SAT helper search (#574). Previously known: 11 (Jac0xb, Nov 28), 12 (ours, BF-3)."
+note = "Found by a symmetric-ansatz SAT helper search (#574). Previously known: 11 (Genkin, Nov 20), 12 (Trit3, Nov 22; ours, BF-3, found independently Nov 29)."
 prs = [794]
 links = [["Cube14.lean", "Lab/BoxFree/Cube14.lean"], ["ledger", "ledger/box-free-cubes.md"]]
 
@@ -1050,7 +1050,7 @@ title = "Box-free 12 × 12 × 12 grid (Alm–Miller)"
 line = "A 2-colouring of the 12 × 12 × 12 grid with no monochromatic 2 × 2 × 2 box, invariant under the diagonal shift by 2 and the coordinate rotation, so the largest box-free cube has side at least 12; Lean-checked."
 status = ["Lean-checked", "audited"]
 novelty = "new"
-note = "Problem: Alm–Miller, arXiv 2611.19635 (they had 10..20). The first box-free 11-cube is due to Jac0xb (github, Nov 28 2026), not us. To our knowledge the first explicit verified 12-cube."
+note = "Problem: Alm–Miller, arXiv 2611.19635 (they had 10..20). Not the first: Genkin (Zenodo, Nov 20 2026) had an 11-cube and Trit3 (Nov 22 2026) had 12-cubes before ours; we found ours independently on Nov 29. Ours is Lean-checked."
 prs = [317]
 links = [["Cube12.lean", "Lab/BoxFree/Cube12.lean"], ["cube12.txt", "explorer/box-free/cube12.txt"], ["ledger", "ledger/box-free-cubes.md"]]
 
