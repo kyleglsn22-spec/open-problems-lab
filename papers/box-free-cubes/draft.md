@@ -153,7 +153,7 @@ with an odd number of 1s (which is affine on no rectangle) into a `4 × 4` grid 
 true maximum in the plane [FGGP]; no `3 × 3` array is affine on no rectangle, so in two dimensions doubling also stops
 exactly at the answer.
 
-*Later work.* Quintero [Q] (code posted 17 December 2026, preprint 26 December 2026) independently gives a box-free
+*Later work.* Quintero [Q] (code and Zenodo preprint 17 December 2026; Hexagon v1 26 December 2026) independently gives a box-free
 16-cube by a closed form of the same kind, `Tr((x + y)⁻¹(x + z)) + s_x + s_y + s_z` on `(F₈ × F₂)³`, an `F₈` trace
 form doubled by parity bits, with a Lean proof. Our 16-cube (Lean-checked, 29 November 2026) predates it; [Q] does not
 cite this work and appears to be independent.
@@ -414,6 +414,6 @@ problem and for correspondence. The box-free 11-cube of [J] predates our work an
 - [B] G. Barba, "Intorno al teorema di Hadamard sui determinanti a valore massimo", Giornale di Matematiche di
   Battaglini 71 (1933), 70–86. *(To be checked against the original.)*
 - [Q] B. Quintero, "Algebraic, extremal, and asymptotic results on box-free 2-colorings of grids", Hexagon 2612.08334
-  (v1, 26 December 2026), doi:10.5281/zenodo.25372812; code github.com/king-tero/box-free-grid-colorings (from
+  (v1, 26 December 2026), doi:10.5281/zenodo.25372812 (Zenodo, 17 December 2026); code github.com/king-tero/box-free-grid-colorings (from
   17 December 2026).
 - [T] J. Tan, "An attack on Zarankiewicz's problem through SAT solving", arXiv:2203.02283.
