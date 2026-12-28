@@ -153,6 +153,11 @@ with an odd number of 1s (which is affine on no rectangle) into a `4 × 4` grid 
 true maximum in the plane [FGGP]; no `3 × 3` array is affine on no rectangle, so in two dimensions doubling also stops
 exactly at the answer.
 
+*Later work.* Quintero [Q] (code posted 17 December 2026, preprint 26 December 2026) independently gives a box-free
+16-cube by a closed form of the same kind, `Tr((x + y)⁻¹(x + z)) + s_x + s_y + s_z` on `(F₈ × F₂)³`, an `F₈` trace
+form doubled by parity bits, with a Lean proof. Our 16-cube (Lean-checked, 29 November 2026) predates it; [Q] does not
+cite this work and appears to be independent.
+
 The 16-cube is perfectly balanced: every line has exactly 8 red points, so its slot-matrix total is the minimum
 `14,336` from §1.3. Its largest slot matrix has 64 ones against `z(16) = 67`, and the average slot uses 89% of
 `z(16)`. The counting bound would require an average of 91.9% at 17, 94.1% at 18, 97.2% at 19 and 98.7% at 20.
@@ -351,6 +356,13 @@ Our working guess is that 16 is the answer, perhaps 17. The most useful next ste
 the ceiling from 20 to 17, (2) a classification of near-extremal C4-free `20 × 20` matrices as a first step toward excluding 20,
 and (3) settling the 33 unresolved symmetry types at side 17.
 
+**Later work by others.** After this draft was written, Quintero [Q] posted, besides an independent 16-cube (§2.4),
+several new results with Lean proofs: every colouring of `[21]³` has at least 1,050 monochromatic boxes (against 21
+in [AM]), via a parity-sharpened lower bound on `ρ(4m+1, 4m+1)`; `m(n)/C(n,2)³ → 1/128`; a box-free
+`16 × 16 × 18` brick; a colouring of `[17]³` with 220 monochromatic boxes; and exact values of `ρ(q, q)` for two
+infinite prime-power families. None of these excludes a 17- or 18-cube, and none bears on the results of §4–5. We
+have not audited [Q].
+
 ---
 
 ## Appendix: reproducibility
@@ -401,4 +413,7 @@ problem and for correspondence. The box-free 11-cube of [J] predates our work an
   re-checked against [T] before submission.)*
 - [B] G. Barba, "Intorno al teorema di Hadamard sui determinanti a valore massimo", Giornale di Matematiche di
   Battaglini 71 (1933), 70–86. *(To be checked against the original.)*
+- [Q] B. Quintero, "Algebraic, extremal, and asymptotic results on box-free 2-colorings of grids", Hexagon 2612.08334
+  (v1, 26 December 2026), doi:10.5281/zenodo.25372812; code github.com/king-tero/box-free-grid-colorings (from
+  17 December 2026).
 - [T] J. Tan, "An attack on Zarankiewicz's problem through SAT solving", arXiv:2203.02283.
