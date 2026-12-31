@@ -1,0 +1,20 @@
+{
+ "version": "window.py v1",
+ "pattern": "path_M_eats",
+ "eco": "1,2 mutualists; 2 eats 3",
+ "n": 20000,
+ "seed": 1,
+ "counts": {
+  "not_permanent": 10041,
+  "steady": 9959,
+  "cycle": 0,
+  "complex": 0,
+  "numerical_fail": 0
+ },
+ "cycle_fraction": 0.0,
+ "robust_cycle_fraction": 0.0,
+ "median_min_rel_density_on_cycle": null,
+ "examples": [],
+ "numerical_fails": [],
+ "seconds": 173.2
+}
