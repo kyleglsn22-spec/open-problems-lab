@@ -1,0 +1,4 @@
+'erdos114_independent_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'erdos114_independent_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EHP.erdos_herzog_piranian' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0
