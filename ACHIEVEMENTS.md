@@ -873,8 +873,9 @@ Words we use:
 - **BF-3: a 12 × 12 × 12 grid can be 2-coloured with no single-colour box, checked in Lean** (2026-11-29, about
   11 AM ET). Colour every cell of an n × n × n grid red or blue. A "box" is 8 cells {x₁,x₂} × {y₁,y₂} × {z₁,z₂}. How big
   can the grid be with no box all one colour? Alm and Miller (arXiv:2611.19635, November 2026) showed n ≤ 20 and found
-  colourings up to n = 10; an 11-cube was posted on 28 Nov 2026. We found the first 12-cube by a SAT search with a
-  symmetry ansatz, so the answer is now between 12 and 20. Lean checks every box; standard axioms only. Internal audit:
+  colourings up to n = 10. We found a 12-cube by a SAT search with a symmetry ansatz. *Correction (2026-12-07): it was
+  not the first. Genkin (Zenodo, 20 Nov 2026) posted an 11-cube and Trit3 (22 Nov 2026) posted 12-cubes before us;
+  ours was found independently.* Lean checks every box; standard axioms only. Internal audit:
   pass. Proof:
   [Cube12.lean](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/Lab/BoxFree/Cube12.lean),
   [ledger](https://github.com/kyleglsn22-spec/open-problems-lab/blob/main/ledger/box-free-cubes.md).
