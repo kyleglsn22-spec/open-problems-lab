@@ -4,14 +4,23 @@
 # and leanchecker replays every module that is new or changed (or imports something that
 # changed); a module is skipped only if this exact build of it already passed leanchecker
 # (scripts/check_kernel.sh, incremental mode). A newer push cancels the older PR run.
-# Caches are written only by pushes to main (after a full replay), never by PR runs.
-# Every push to main replays ALL modules from scratch (full mode), as does a manual run.
+# Caches are written only by runs on main (pushes and the scheduled run), never by PR runs.
+# Every push to main replays ALL modules from scratch (full mode), as do the scheduled run and a manual run.
+#
+# Time limit (2026-12-31): GitHub evicts a cache that nobody restores for 7 days. After a quiet
+# spell, PR runs started cold (about 77 min to build plus a replay of every module) and hit the
+# old 120-minute cap, and main's own full runs were cancelled by the same cap before they could save
+# a fresh cache. So: the cap is 300 minutes (GitHub allows 360); main saves its build outputs right
+# after a successful build, before the replay, so a later replay timeout still leaves a warm build;
+# and a scheduled full run every 5 days keeps the caches from being evicted. Nothing is checked less.
 name: Open Problems Lab - Lean checks
 
 on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "23 7 */5 * *"
   workflow_dispatch:
     inputs:
       full_replay:
@@ -26,7 +35,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - name: Install elan
@@ -51,6 +60,16 @@ jobs:
           lake exe cache get
       - name: Build
         run: lake build
+      # Build outputs from main are saved straight after a successful build, before the replay, so
+      # a replay that runs out of time still leaves a warm build for the next run. This holds main's
+      # own .olean files and only the replay records restored from main's earlier cache (records are
+      # written only after a successful leanchecker run), so nothing unchecked is ever trusted.
+      - name: Save our build outputs (before the replay)
+        if: ${{ github.event_name == 'push' || github.event_name == 'schedule' }}
+        uses: actions/cache/save@v4
+        with:
+          path: .lake/build
+          key: lab-deps-${{ hashFiles('lakefile.toml', 'lake-manifest.json', 'lean-toolchain') }}-build-${{ github.run_id }}-prereplay
       - name: No sorry in Lab/
         run: bash scripts/check_no_sorry.sh
       - name: Axiom audit
@@ -59,17 +78,17 @@ jobs:
         env:
           KERNEL_REPLAY: ${{ (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.full_replay)) && 'incremental' || 'full' }}
         run: bash scripts/check_kernel.sh
-      # Caches are saved only by pushes to main, i.e. by merged code that just ran a FULL replay.
+      # Caches are saved only by runs on main (pushes and the schedule), i.e. merged code that just ran a FULL replay.
       # A PR run never saves, so code in a PR cannot plant replay records or build outputs that a
       # later run of the same PR would trust; PRs only reuse main's caches.
       - name: Save dependencies
-        if: ${{ github.event_name == 'push' && steps.deps.outputs.cache-hit != 'true' }}
+        if: ${{ (github.event_name == 'push' || github.event_name == 'schedule') && steps.deps.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@v4
         with:
           path: .lake/packages
           key: lab-deps-${{ hashFiles('lakefile.toml', 'lake-manifest.json', 'lean-toolchain') }}
       - name: Save our build outputs and kernel-replay records
-        if: ${{ github.event_name == 'push' }}
+        if: ${{ github.event_name == 'push' || github.event_name == 'schedule' }}
         uses: actions/cache/save@v4
         with:
           path: .lake/build
